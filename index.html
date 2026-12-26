@@ -218,7 +218,7 @@
     .kf-size { padding: 8px 16px; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; background: #0c0c0e; color: #d4d4d8; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s ease; }
     .kf-size.active { border-color: #d4af37; }
     .kf-phase-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    .kf-card, .kf-single-card { padding: 22px 18px; border: 1px solid rgba(212,175,55,.35); border-radius: 20px; background: #0c0c0e; text-align: left; box-shadow: 0 14px 40px rgba(0,0,0,.65); }
+    .kf-card, .kf-single-card { padding: 22px 18px; border: 1px solid rgba(212,175,55,.45); border-radius: 20px; background: #0c0c0e; text-align: left; box-shadow: 0 0 24px rgba(212,175,55,.1); }
     .kf-card-head, .kf-card-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
     .kf-eyebrow { color: #d4af37; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
     .kf-badge { padding: 4px 10px; border: 1px solid rgba(212,175,55,.45); border-radius: 999px; background: rgba(212,175,55,.08); color: #d4af37; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
@@ -226,7 +226,6 @@
     .kf-price-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
     .kf-price-old, .kf-normal-price { color: #71717a; font-size: 16px; font-weight: 500; text-decoration: line-through; }
     .kf-price-new, .kf-offer-price, .kf-normal-only { color: #fff; font-size: 32px; font-weight: 800; line-height: 1; }
-    .kf-save-pill, .kf-save-badge { padding: 4px 10px; border: 0; border-radius: 999px; background: linear-gradient(135deg,#9e7d36,#d4af37); color: #000; font-size: 11px; font-weight: 700; letter-spacing: .03em; }
     .kf-toggle-group, .kf-inner-toggle { display: flex; gap: 4px; margin: 0 0 12px; padding: 4px; border: 1px solid rgba(255,255,255,.08); border-radius: 999px; background: #16181d; }
     .kf-toggle-btn { flex: 1; padding: 8px 10px; border: 0; border-radius: 999px; background: transparent; color: #a1a1aa; font-size: 12px; font-weight: 600; cursor: pointer; transition: all .2s ease; }
     .kf-sub-toggle { display: flex; gap: 8px; margin-bottom: 12px; }
@@ -235,8 +234,8 @@
     .kf-rules-box { margin: 14px 0; padding: 6px 14px; border: 1px solid rgba(255,255,255,.07); border-radius: 14px; background: #16181d; }
     .kf-rule-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 13px; }
     .kf-rule-row:last-child { border-bottom: 0; }
-    .kf-rule-label { display: flex; align-items: center; gap: 8px; color: #d4d4d8; }
-    .kf-rule-icon { width: 18px; color: #d4af37; font-size: 14px; text-align: center; }
+    .kf-rule-label { display: flex; align-items: center; gap: 8px; color: #f4f4f5; }
+    .kf-rule-icon { display: block; width: 16px; height: 16px; flex: 0 0 16px; }
     .kf-rule-val { color: #fff; font-weight: 700; text-align: right; }
     .kf-features { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .kf-feature-chip { padding: 6px 10px; border: 1px solid rgba(212,175,55,.25); border-radius: 999px; background: #16181d; color: #e4e4e7; font-size: 11px; font-weight: 600; }
@@ -249,14 +248,6 @@
     .kf-trust strong, .kf-trust-badge strong { color: #22c55e; }
     .kf-card-note { margin: 8px 0 0; color: #a1a1aa; font-size: 14px; }
     @media (max-width: 640px) { .kf-card, .kf-single-card { padding: 18px 14px; } .kf-price-new,.kf-offer-price,.kf-normal-only { font-size: 30px; } .kf-tab { padding: 9px 6px; font-size: 12px; } .kf-size { padding: 7px 12px; font-size: 12px; } .kf-toggle-btn { padding: 8px 6px; font-size: 11px; } }
-    .rules-faq { margin-top: 34px; padding: 24px 20px; border: 1px solid #26262a; border-radius: 18px; background: #0c0c0e; }
-    .rules-faq h3 { margin-bottom: 16px; color: #fff; font-size: 19px; text-align: center; }
-    .rules-faq details { margin-bottom: 8px; padding: 14px 15px; border: 1px solid #22252b; border-radius: 12px; background: #16181d; }
-    .rules-faq details:last-child { margin-bottom: 0; }
-    .rules-faq summary { align-items: center; gap: 12px; color: #f4f4f5; font-size: 13px; }
-    .rules-faq summary::after { color: #d4af37; content: "+"; font-size: 18px; }
-    .rules-faq details[open] summary::after { content: "−"; }
-    .rules-faq details p { margin-top: 10px; color: #a1a1aa; line-height: 1.6; }
     @media (max-width: 820px) { .pricing-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; } }
     .perks-strip {
       display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
@@ -574,33 +565,6 @@
         </div>
 
         <div id="kf-card-container" class="kf-phase-grid"></div>
-        <section class="rules-faq" aria-labelledby="rulesFaqHeading">
-          <h3 id="rulesFaqHeading">Rules &amp; FAQ</h3>
-          <details>
-            <summary>Trailing DD (Instant Razor &amp; Edge) vs. Static DD (Instant Katana)</summary>
-            <p>Instant Razor and Instant Edge use a trailing maximum drawdown that follows account growth. Instant Katana uses a fixed static maximum drawdown level based on the account's starting balance.</p>
-          </details>
-          <details>
-            <summary>How the 15% Consistency Rule works on Instant Razor &amp; Edge</summary>
-            <p>No single trading day's profit may exceed 15% of your total accumulated profit at payout review. This encourages steady, repeatable trading rather than relying on one outsized day.</p>
-          </details>
-          <details>
-            <summary>Max risk per trade (2% rule on Instant Razor &amp; Edge)</summary>
-            <p>Keep the maximum risk on an individual trade idea to 2% of the account balance on Instant Razor and Instant Edge. Related positions in the same idea count together.</p>
-          </details>
-          <details>
-            <summary>6% vs. 9% Static DD toggle on Instant Katana</summary>
-            <p>Choose a 6% or 9% static drawdown option on Instant Katana. The selected option determines the account's fixed maximum loss threshold and its corresponding price.</p>
-          </details>
-          <details>
-            <summary>Payout cycles, profit splits, and minimum trading days</summary>
-            <p>All three instant tiers offer a 90% profit split and bi-weekly payout cycles, with no minimum trading-day requirement. Check your account dashboard for payout eligibility.</p>
-          </details>
-          <details>
-            <summary>News trading, weekend holding, and EA policies</summary>
-            <p>News trading and weekend holding are permitted when trades follow the account's risk rules. Expert advisors may be used for permitted strategies; HFT, latency arbitrage, and abusive execution tactics are not allowed.</p>
-          </details>
-        </section>
       </div>
     </section>
 
@@ -1044,11 +1008,11 @@
           "100K": { normal: 499, offer: 369 }
         },
         rules: [
-          ["🎯", "Profit Target Phase 1", "8%"], ["🎯", "Profit Target Phase 2", "6%"],
-          ["⚡", "Maximum Daily Loss", "5%"], ["📉", "Maximum Loss", "10% Static DD"],
-          ["⏱️", "Trading Period", "Unlimited (No Time Limit)"], ["⚖️", "Leverage", "1:100"],
-          ["🏆", "Rewards", "80% Bi-weekly"], ["📅", "Minimum Trading Days", "3 Days"],
-          ["🛡️", "Consistency Rule", "None"]
+          ["target", "Profit Target Phase 1", "8%"], ["target", "Profit Target Phase 2", "6%"],
+          ["daily", "Maximum Daily Loss", "5%"], ["loss", "Maximum Loss", "10% Static DD"],
+          ["period", "Trading Period", "Unlimited"], ["leverage", "Leverage", "1:100"],
+          ["reward", "Rewards", "80% Bi-weekly"], ["calendar", "Minimum Trading Days", "3 Days"],
+          ["shield", "Consistency Rule", "None"]
         ],
         features: ["News Trading", "Weekend Holding", "Unlimited Trading Period", "No Time Limits"]
       },
@@ -1060,11 +1024,11 @@
           "100K": { normal: 499, offer: 369 }
         },
         rules: [
-          ["🎯", "Profit Target Phase 1", "10%"], ["🎯", "Profit Target Phase 2", "5%"],
-          ["⚡", "Maximum Daily Loss", "5%"], ["📉", "Maximum Loss", "10% Static DD"],
-          ["⏱️", "Trading Period", "Unlimited (No Time Limit)"], ["⚖️", "Leverage", "1:100"],
-          ["🏆", "Rewards", "80% Bi-weekly"], ["📅", "Minimum Trading Days", "3 Days"],
-          ["🛡️", "Consistency Rule", "None"]
+          ["target", "Profit Target Phase 1", "10%"], ["target", "Profit Target Phase 2", "5%"],
+          ["daily", "Maximum Daily Loss", "5%"], ["loss", "Maximum Loss", "10% Static DD"],
+          ["period", "Trading Period", "Unlimited"], ["leverage", "Leverage", "1:100"],
+          ["reward", "Rewards", "80% Bi-weekly"], ["calendar", "Minimum Trading Days", "3 Days"],
+          ["shield", "Consistency Rule", "None"]
         ],
         features: ["News Trading", "Weekend Holding", "Unlimited Trading Period", "No Time Limits"]
       }
@@ -1148,15 +1112,25 @@
     }
     function renderPrice(normalPrice, offerPrice) {
       return PROMO_ACTIVE
-        ? `<div class="kf-price-row"><span class="kf-price-old">${formatPrice(normalPrice)}</span><span class="kf-price-new">${formatPrice(offerPrice)}</span><span class="kf-save-pill">SAVE $${(normalPrice - offerPrice).toLocaleString("en-US")} • ${PROMO_CODE}</span></div>`
+        ? `<div class="kf-price-row"><span class="kf-price-old">${formatPrice(normalPrice)}</span><span class="kf-price-new">${formatPrice(offerPrice)}</span></div>`
         : `<div class="kf-price-row"><strong class="kf-normal-only">${formatPrice(normalPrice)}</strong></div>`;
     }
     const PAYMENT_METHODS = ["VISA", "Mastercard", "PayPal", "₿ Bitcoin", "AMEX", "Skrill"];
     const ONE_STEP_FEATURES = ["News Trading", "Weekend Holding", "Unlimited Trading Period", "No Time Limits"];
     const INSTANT_FEATURES = ["News Trading", "Weekend Holding", "Instant Payouts"];
+    const RULE_ICONS = {
+      target: '<svg class="kf-rule-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e5c158" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 10v4m-2-2h4"/></svg>',
+      daily: '<svg class="kf-rule-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e5c158" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-13h-7z"/></svg>',
+      loss: '<svg class="kf-rule-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e5c158" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5v14h16"/><path d="m7 9 4 4 4-5 4 3"/><path d="M16 11h3V8"/></svg>',
+      period: '<svg class="kf-rule-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e5c158" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+      leverage: '<svg class="kf-rule-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e5c158" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-12h14M7 8l-4 7h8L7 8Zm10 0-4 7h8l-4-7ZM8 20h8"/></svg>',
+      reward: '<svg class="kf-rule-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e5c158" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Zm0 2H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 3v3m-4 2h8m-7-5h6"/></svg>',
+      calendar: '<svg class="kf-rule-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e5c158" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 4v4m8-4v4M4 10h16m-11 4h.01M13 14h.01"/></svg>',
+      shield: '<svg class="kf-rule-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e5c158" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-3Z"/><path d="m9 12 2 2 4-4"/></svg>'
+    };
     function renderRules(rows) {
       return `<div class="kf-rules-box" aria-label="Account rules">
-        ${rows.map(([icon, label, value]) => `<div class="kf-rule-row"><span class="kf-rule-label"><span class="kf-rule-icon" aria-hidden="true">${icon}</span>${label}</span><strong class="kf-rule-val">${value}</strong></div>`).join("")}
+        ${rows.map(([icon, label, value]) => `<div class="kf-rule-row"><span class="kf-rule-label">${RULE_ICONS[icon]}${label}</span><strong class="kf-rule-val">${value}</strong></div>`).join("")}
       </div>`;
     }
     function renderCardExtras(features) {
@@ -1185,14 +1159,14 @@
             <button type="button" class="kf-toggle-btn${state.oneStepModel === "max" ? " active" : ""}" aria-pressed="${state.oneStepModel === "max"}" data-1step="max">8% Static DD • Max</button>
           </div>
           ${renderRules([
-            ["◎", "Profit Target", model.profitTarget],
-            ["◷", "Maximum Daily Loss", model.dailyLoss],
-            ["◆", "Maximum Loss", model.drawdownOption],
-            ["∞", "Trading Period", "Unlimited (No Time Limit)"],
-            ["↗", "Leverage", "1:100"],
-            ["★", "Rewards", "80% Bi-weekly"],
-            ["◈", "Minimum Trading Days", "3 Days"],
-            ["≋", "Consistency Rule", "None"]
+            ["target", "Profit Target", model.profitTarget],
+            ["daily", "Maximum Daily Loss", model.dailyLoss],
+            ["loss", "Maximum Loss", model.drawdownOption],
+            ["period", "Trading Period", "Unlimited"],
+            ["leverage", "Leverage", "1:100"],
+            ["reward", "Rewards", "80% Bi-weekly"],
+            ["calendar", "Minimum Trading Days", "3 Days"],
+            ["shield", "Consistency Rule", "None"]
           ])}
           ${renderCardExtras(ONE_STEP_FEATURES)}
           <button type="button" class="kf-cta" id="kf-cta-btn">${model.cta}</button>
@@ -1281,12 +1255,12 @@
           </div>` : ""}
           ${renderPrice(price.normal, price.offer)}
           ${renderRules([
-            ["◷", "Maximum Daily Loss", dailyLoss],
-            ["◆", "Maximum Loss", maximumLoss],
-            ["∞", "Trading Period", "Unlimited"],
-            ["↗", "Leverage", "1:100"],
-            ["≋", "Consistency Rule", consistency],
-            ["★", "Rewards", "90% Bi-weekly"]
+            ["daily", "Maximum Daily Loss", dailyLoss],
+            ["loss", "Maximum Loss", maximumLoss],
+            ["period", "Trading Period", "Unlimited"],
+            ["leverage", "Leverage", "1:100"],
+            ["shield", "Consistency Rule", consistency],
+            ["reward", "Rewards", "90% Bi-weekly"]
           ])}
           ${renderCardExtras(INSTANT_FEATURES)}
           <button type="button" class="kf-cta" id="kf-cta-btn">${model.cta}</button>
