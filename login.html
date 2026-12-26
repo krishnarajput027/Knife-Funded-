@@ -6,131 +6,124 @@
   <meta name="theme-color" content="#000000" />
   <title>Login | KnifeFunded</title>
   <link rel="icon" href="./logo.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     if (localStorage.getItem("kf_logged_in") === "true") {
-      window.location.replace("dashboard.html");
+      window.location.href = "dashboard.html";
     }
   </script>
   <style>
-    :root { color-scheme: dark; --gold: #f4c44e; --muted: #9ca3af; --border: #26262a; }
+    :root { color-scheme: dark; }
     * { box-sizing: border-box; }
-    body { min-height: 100vh; margin: 0; padding: 24px 16px; display: grid; place-items: center; background: #000; color: #fff; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; }
-    a { color: inherit; }
-    .auth-card { width: 100%; max-width: 420px; padding: 32px 26px; border: 1px solid #1f1f22; border-radius: 20px; background: #0f0f10; box-shadow: 0 24px 80px rgba(0,0,0,.45); }
-    .brand { display: flex; align-items: center; justify-content: center; gap: 11px; margin-bottom: 26px; font-size: 20px; font-weight: 800; }
-    .brand img { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; }
-    .brand-name span { color: var(--gold); }
-    h1 { margin: 0 0 24px; font-size: 26px; font-weight: 800; letter-spacing: .04em; text-align: center; }
-    .field { margin-bottom: 16px; }
-    .field label { display: block; margin-bottom: 7px; color: #d4d4d8; font-size: 13px; font-weight: 600; }
-    .field input { width: 100%; height: 48px; padding: 0 14px; border: 1px solid #2a2a2e; border-radius: 10px; outline: none; background: #141416; color: #fff; font: inherit; font-size: 14px; }
-    .field input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(244,196,78,.1); }
+    body {
+      min-height: 100vh; margin: 0; padding: 24px 16px;
+      display: grid; place-items: center;
+      background: #000000; color: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .auth-card {
+      width: 100%; max-width: 380px; padding: 40px 24px;
+      border: 1px solid #16171a; border-radius: 28px;
+      background: #0c0c0e; box-shadow: 0 10px 30px rgba(0,0,0,.5);
+    }
+    .emblem { display: block; width: 72px; height: 72px; margin: 0 auto 16px; object-fit: contain; }
+    h1 { margin: 0 0 24px; color: #ffffff; font-size: 34px; font-weight: 900; letter-spacing: .02em; text-align: center; }
+    .auth-form { animation: form-enter .2s ease both; }
+    @keyframes form-enter { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .auth-input {
+      display: block; width: 100%; height: 52px; margin: 0 0 14px; padding: 0 18px;
+      border: 1px solid #22252b; border-radius: 14px;
+      outline: none; background: #16181d; color: #ffffff; font: inherit; font-size: 15px;
+    }
+    .auth-input::placeholder { color: #9ca3af; opacity: 1; }
+    .auth-input:focus { border: 1px solid #9e7d36; outline: none; }
     .password-wrap { position: relative; }
-    .password-wrap input { padding-right: 52px; }
-    .password-toggle { position: absolute; top: 0; right: 0; display: grid; width: 48px; height: 48px; place-items: center; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
+    .password-wrap .auth-input { padding-right: 46px; }
+    .password-toggle {
+      position: absolute; top: 50%; right: 16px; transform: translateY(-50%);
+      display: grid; width: 22px; height: 28px; padding: 0; place-items: center;
+      border: 0; background: transparent; color: #9ca3af; cursor: pointer;
+    }
     .password-toggle svg { width: 19px; height: 19px; }
-    .form-options { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 3px 0 20px; color: var(--muted); font-size: 12px; }
-    .remember-option { display: inline-flex; align-items: center; gap: 7px; }
-    .remember-option input { accent-color: var(--gold); }
-    .form-options a, .switch-prompt button { color: var(--gold); text-decoration: none; }
-    .primary-button { display: flex; width: 100%; height: 52px; align-items: center; justify-content: center; border: 0; border-radius: 12px; background: var(--gold); color: #111; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
-    .primary-button:hover { background: #f7d16e; }
-    .switch-prompt { margin: 22px 0 0; color: var(--muted); font-size: 13px; text-align: center; }
-    .switch-prompt button { padding: 0; border: 0; background: none; font: inherit; font-weight: 700; cursor: pointer; }
-    .form-message { min-height: 18px; margin: 12px 0 0; color: var(--muted); font-size: 12px; text-align: center; }
-    .back-link { display: block; margin-top: 22px; color: #777780; font-size: 12px; text-align: center; text-decoration: none; }
-    .back-link:hover { color: var(--gold); }
+    .form-options {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin: 1px 0 24px; color: #9ca3af; font-size: 13px;
+    }
+    .remember-option { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+    .remember-option input { width: 14px; height: 14px; margin: 0; accent-color: #9e7d36; }
+    .forgot-link { color: #d4af37; font-weight: 500; text-decoration: none; white-space: nowrap; }
+    .login-button {
+      display: block; width: 100%; height: 52px; margin: 0 0 24px;
+      border: none; border-radius: 999px; background: #9e7d36; color: #0c0c0e;
+      font: inherit; font-size: 16px; font-weight: 700; cursor: pointer;
+      transition: background .2s;
+    }
+    .login-button:hover { background: #b08e43; }
+    .switch-prompt { margin: 0; color: #9ca3af; font-size: 13px; text-align: center; }
+    .switch-prompt button {
+      padding: 0; border: 0; background: none; color: #d4af37;
+      font: inherit; font-weight: 500; cursor: pointer;
+    }
     [hidden] { display: none !important; }
-    @media (max-width: 380px) { .auth-card { padding: 28px 20px; } .form-options { font-size: 11px; } }
+    @media (max-width: 360px) {
+      .auth-card { padding: 36px 20px; }
+      .form-options { font-size: 12px; }
+    }
   </style>
 </head>
 <body>
   <main class="auth-card">
-    <a class="brand" href="index.html" aria-label="KnifeFunded home">
-      <img src="./logo.png" alt="" />
-      <span class="brand-name">Knife<span>Funded</span></span>
-    </a>
+    <img class="emblem" src="./logo.png" alt="" />
     <h1 id="formHeading">WELCOME</h1>
 
-    <form id="loginForm">
-      <div class="field">
-        <label for="loginEmail">Email</label>
-        <input id="loginEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
-      </div>
-      <div class="field">
-        <label for="loginPassword">Password</label>
-        <div class="password-wrap">
-          <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
-          <button class="password-toggle" type="button" data-password-target="loginPassword" aria-label="Show password" aria-pressed="false">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
-          </button>
-        </div>
+    <form class="auth-form" id="loginForm">
+      <input class="auth-input" id="loginEmail" name="email" type="email" autocomplete="email" placeholder="Email *" aria-label="Email" required />
+      <div class="password-wrap">
+        <input class="auth-input" id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Password *" aria-label="Password" required />
+        <button class="password-toggle" type="button" data-password-target="loginPassword" aria-label="Show password" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
       </div>
       <div class="form-options">
         <label class="remember-option"><input type="checkbox" name="remember" /> Remember me</label>
-        <a href="https://t.me/KnifeFundedOfficial" target="_blank" rel="noopener">Forgot password?</a>
+        <a class="forgot-link" href="https://t.me/KnifeFundedOfficial" target="_blank" rel="noopener">Forgot password?</a>
       </div>
-      <button class="primary-button" type="submit">Login</button>
+      <button class="login-button" type="submit">Login</button>
+      <p class="switch-prompt">Don't have an account? <button type="button" id="showSignup">Create one</button></p>
     </form>
 
-    <form id="signupForm" hidden>
-      <div class="field">
-        <label for="signupName">Full Name</label>
-        <input id="signupName" name="name" type="text" autocomplete="name" placeholder="Your full name" required />
+    <form class="auth-form" id="signupForm" hidden>
+      <input class="auth-input" id="signupName" name="name" type="text" autocomplete="name" placeholder="Full Name *" aria-label="Full Name" required />
+      <input class="auth-input" id="signupEmail" name="email" type="email" autocomplete="email" placeholder="Email *" aria-label="Email" required />
+      <div class="password-wrap">
+        <input class="auth-input" id="signupPassword" name="password" type="password" autocomplete="new-password" minlength="6" placeholder="Password *" aria-label="Password" required />
+        <button class="password-toggle" type="button" data-password-target="signupPassword" aria-label="Show password" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
       </div>
-      <div class="field">
-        <label for="signupEmail">Email</label>
-        <input id="signupEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
-      </div>
-      <div class="field">
-        <label for="signupPassword">Password</label>
-        <div class="password-wrap">
-          <input id="signupPassword" name="password" type="password" autocomplete="new-password" minlength="6" placeholder="Create a password" required />
-          <button class="password-toggle" type="button" data-password-target="signupPassword" aria-label="Show password" aria-pressed="false">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
-          </button>
-        </div>
-      </div>
-      <button class="primary-button" type="submit">Create Account</button>
+      <button class="login-button" type="submit">Create Account</button>
+      <p class="switch-prompt">Already have an account? <button type="button" id="showLogin">Log in</button></p>
     </form>
-
-    <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
-    <p class="switch-prompt" id="switchPrompt">Don't have an account? <button type="button" id="showSignup">Create one</button></p>
-    <a class="back-link" href="index.html">← Back to KnifeFunded</a>
   </main>
 
   <script>
     const loginForm = document.getElementById("loginForm");
     const signupForm = document.getElementById("signupForm");
     const formHeading = document.getElementById("formHeading");
-    const switchPrompt = document.getElementById("switchPrompt");
-    const formMessage = document.getElementById("formMessage");
+
+    function switchForm(showSignup) {
+      loginForm.hidden = showSignup;
+      signupForm.hidden = !showSignup;
+      formHeading.textContent = showSignup ? "CREATE ACCOUNT" : "WELCOME";
+      (showSignup ? signupForm : loginForm).classList.remove("auth-form");
+      void (showSignup ? signupForm : loginForm).offsetWidth;
+      (showSignup ? signupForm : loginForm).classList.add("auth-form");
+    }
 
     function saveSession(name, email) {
       localStorage.setItem("kf_user_name", name);
       localStorage.setItem("kf_user_email", email);
       localStorage.setItem("kf_logged_in", "true");
       window.location.href = "dashboard.html";
-    }
-
-    function showSignup() {
-      loginForm.hidden = true;
-      signupForm.hidden = false;
-      formHeading.textContent = "CREATE ACCOUNT";
-      switchPrompt.innerHTML = 'Already have an account? <button type="button" id="showLogin">Log in</button>';
-      document.getElementById("showLogin").addEventListener("click", showLogin);
-      formMessage.textContent = "";
-    }
-
-    function showLogin() {
-      signupForm.hidden = true;
-      loginForm.hidden = false;
-      formHeading.textContent = "WELCOME";
-      switchPrompt.innerHTML = `Don't have an account? <button type="button" id="showSignup">Create one</button>`;
-      document.getElementById("showSignup").addEventListener("click", showSignup);
-      formMessage.textContent = "";
     }
 
     loginForm.addEventListener("submit", event => {
@@ -155,7 +148,8 @@
       });
     });
 
-    document.getElementById("showSignup").addEventListener("click", showSignup);
+    document.getElementById("showSignup").addEventListener("click", () => switchForm(true));
+    document.getElementById("showLogin").addEventListener("click", () => switchForm(false));
   </script>
 </body>
 </html>
