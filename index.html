@@ -232,18 +232,24 @@
     .kf-sub-toggle { display: flex; gap: 8px; margin-bottom: 18px; }
     .kf-sub-btn { flex: 1; padding: 8px 12px; border: 1px solid #26272b; border-radius: 10px; background: #16181d; color: #d4d4d8; font-size: 12px; font-weight: 600; cursor: pointer; }
     .kf-sub-btn.active { border-color: #d4af37; background: rgba(158,125,54,.14); color: #d4af37; }
-    .kf-phase-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
-    .kf-phase-box { padding: 16px; border: 1px solid #26272b; border-radius: 14px; background: #16181d; }
-    .kf-phase-title { margin: 0 0 12px; color: #d4af37; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
-    .kf-rule-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.05); font-size: 13px; }
+    .kf-phase-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 14px; }
+    .kf-phase-box { padding: 12px 16px; border: 1px solid #26272b; border-radius: 14px; background: #16181d; }
+    .kf-phase-title { margin: 0 0 8px; color: #d4af37; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+    .kf-rule-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.05); font-size: 13px; }
     .kf-rule-row:last-child { border-bottom: 0; }
+    .kf-rule-name { display: inline-flex; align-items: center; gap: 9px; min-width: 0; }
+    .kf-rule-icon { width: 18px; flex: 0 0 18px; color: #d4af37; font-size: 15px; text-align: center; }
     .kf-rule-label { color: #a1a1aa; }
     .kf-rule-val { color: #fff; font-weight: 600; text-align: right; }
-    .kf-checklist { margin: 0 0 20px; padding: 16px 18px; border: 1px solid #26272b; border-radius: 14px; background: #16181d; list-style: none; }
-    .kf-checklist li { display: flex; align-items: center; gap: 10px; padding: 7px 0; color: #e4e4e7; font-size: 14px; }
+    .kf-feature-badges { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 13px; }
+    .kf-feature-badge { display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; border: 1px solid #302819; border-radius: 999px; background: #0c0c0e; color: #d4d4d8; font-size: 11px; line-height: 1.25; }
     .kf-check-icon { color: #d4af37; font-weight: 800; }
+    .kf-payment-methods { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 12px; }
+    .kf-payment-methods span { padding: 4px 8px; border: 1px solid #26272b; border-radius: 7px; background: #111216; color: #9ca3af; font-size: 9px; font-weight: 700; letter-spacing: .025em; }
     .kf-cta-btn { display: flex; justify-content: center; align-items: center; gap: 8px; width: 100%; padding: 14px 18px; border: 0; border-radius: 12px; background: linear-gradient(135deg,#9e7d36,#d4af37); color: #000; font-size: 15px; font-weight: 700; cursor: pointer; transition: transform .15s ease,box-shadow .2s ease; }
     .kf-cta-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(212,175,55,.28); }
+    .kf-trust-badge { margin: 10px 0 0; color: #9ca3af; font-size: 11px; text-align: center; }
+    .kf-trust-badge strong { color: #d4af37; font-weight: 700; }
     .kf-card-note { margin: 8px 0 0; color: #a1a1aa; font-size: 14px; }
     @media (max-width: 640px) { .kf-single-card { padding: 18px; } .kf-phase-grid { grid-template-columns: 1fr; } .kf-offer-price,.kf-normal-only { font-size: 32px; } .kf-main-tab { padding: 9px 12px; font-size: 12px; } .kf-toggle-btn { padding: 8px 6px; font-size: 11px; } }
     .rules-faq { margin-top: 34px; padding: 24px 20px; border: 1px solid #26262a; border-radius: 18px; background: #0c0c0e; }
@@ -1125,8 +1131,23 @@
     }
     function renderPrice(normalPrice, offerPrice) {
       return PROMO_ACTIVE
-        ? `<div class="kf-price-row"><span class="kf-normal-price">${formatPrice(normalPrice)}</span><span class="kf-offer-price">${formatPrice(offerPrice)}</span><span class="kf-save-badge">SAVE $${normalPrice - offerPrice} • ${PROMO_CODE}</span></div>`
+        ? `<div class="kf-price-row"><span class="kf-normal-price">${formatPrice(normalPrice)}</span><span class="kf-offer-price">${formatPrice(offerPrice)}</span><span class="kf-save-badge">SAVE ${formatPrice(normalPrice - offerPrice)} • ${PROMO_CODE}</span></div>`
         : `<div class="kf-price-row"><strong class="kf-normal-only">${formatPrice(normalPrice)}</strong></div>`;
+    }
+    const PAYMENT_METHODS = ["VISA", "Mastercard", "PayPal", "₿ Bitcoin", "AMEX", "Skrill"];
+    const ONE_STEP_FEATURES = ["News Trading", "Weekend Holding", "Unlimited Trading Period", "No Time Limits"];
+    const INSTANT_FEATURES = ["News Trading", "Weekend Holding", "Instant Payouts"];
+    function renderRules(rows) {
+      return `<div class="kf-phase-grid"><div class="kf-phase-box" aria-label="Account rules">
+        ${rows.map(([icon, label, value]) => `<div class="kf-rule-row"><span class="kf-rule-name"><span class="kf-rule-icon" aria-hidden="true">${icon}</span><span class="kf-rule-label">${label}</span></span><strong class="kf-rule-val">${value}</strong></div>`).join("")}
+      </div></div>`;
+    }
+    function renderCardExtras(features) {
+      return `<div class="kf-feature-badges">${features.map(feature => `<span class="kf-feature-badge"><span class="kf-check-icon" aria-hidden="true">✓</span>${feature}</span>`).join("")}</div>
+        <div class="kf-payment-methods" aria-label="Accepted payment methods">${PAYMENT_METHODS.map(method => `<span>${method}</span>`).join("")}</div>`;
+    }
+    function renderTrustBadge() {
+      return `<p class="kf-trust-badge"><strong>★</strong> Listed on TradingPilot 4.7</p>`;
     }
     function storeSelectedPlan(plan) {
       localStorage.setItem("kf_selected_plan", JSON.stringify(plan));
@@ -1146,27 +1167,19 @@
             <button type="button" class="kf-toggle-btn${state.oneStepModel === "core" ? " active" : ""}" aria-pressed="${state.oneStepModel === "core"}" data-1step="core">6% Static DD • Core</button>
             <button type="button" class="kf-toggle-btn${state.oneStepModel === "max" ? " active" : ""}" aria-pressed="${state.oneStepModel === "max"}" data-1step="max">8% Static DD • Max</button>
           </div>
-          <div class="kf-phase-grid">
-            <div class="kf-phase-box">
-              <div class="kf-phase-title">Phase 1 (Evaluation)</div>
-              <div class="kf-rule-row"><span class="kf-rule-label">Profit Target</span><span class="kf-rule-val">${model.profitTarget}</span></div>
-              <div class="kf-rule-row"><span class="kf-rule-label">Max Loss Limit</span><span class="kf-rule-val">${model.drawdownOption}</span></div>
-              <div class="kf-rule-row"><span class="kf-rule-label">Daily Loss Limit</span><span class="kf-rule-val">${model.dailyLoss}</span></div>
-              <div class="kf-rule-row"><span class="kf-rule-label">Consistency Rule</span><span class="kf-rule-val">None</span></div>
-              <div class="kf-rule-row"><span class="kf-rule-label">Min Trading Days</span><span class="kf-rule-val">3 Days</span></div>
-            </div>
-            <div class="kf-phase-box">
-              <div class="kf-phase-title">Funded Phase</div>
-              <div class="kf-rule-row"><span class="kf-rule-label">Profit Target</span><span class="kf-rule-val">None (Unlimited)</span></div>
-              <div class="kf-rule-row"><span class="kf-rule-label">Max Loss Limit</span><span class="kf-rule-val">${model.drawdownOption}</span></div>
-              <div class="kf-rule-row"><span class="kf-rule-label">Daily Loss Limit</span><span class="kf-rule-val">${model.dailyLoss}</span></div>
-              <div class="kf-rule-row"><span class="kf-rule-label">Consistency Rule</span><span class="kf-rule-val">None</span></div>
-              <div class="kf-rule-row"><span class="kf-rule-label">Min Trading Days</span><span class="kf-rule-val">3 Days / Payout</span></div>
-              <div class="kf-rule-row"><span class="kf-rule-label">Profit Split</span><span class="kf-rule-val">80%</span></div>
-              <div class="kf-rule-row"><span class="kf-rule-label">Payout Cycle</span><span class="kf-rule-val">Bi-weekly (14 Days)</span></div>
-            </div>
-          </div>
+          ${renderRules([
+            ["◎", "Profit Target", model.profitTarget],
+            ["◷", "Maximum Daily Loss", model.dailyLoss],
+            ["◆", "Maximum Loss", model.drawdownOption],
+            ["∞", "Trading Period", "Unlimited (No Time Limit)"],
+            ["↗", "Leverage", "1:100"],
+            ["★", "Rewards", "80% Bi-weekly"],
+            ["◈", "Minimum Trading Days", "3 Days"],
+            ["≋", "Consistency Rule", "None"]
+          ])}
+          ${renderCardExtras(ONE_STEP_FEATURES)}
           <button type="button" class="kf-cta-btn" id="kf-cta-btn">Get Funded →</button>
+          ${renderTrustBadge()}
         </div>`;
 
       cardArea.querySelectorAll("[data-1step]").forEach(button => {
@@ -1193,7 +1206,9 @@
       const isKatana = state.instantModel === "katana";
       const katanaOption = isKatana ? model.ddOptions[state.katanaDD] : null;
       const price = isKatana ? katanaOption.prices[state.size] : model.prices[state.size];
-      const rules = isKatana ? katanaOption.rules : model.rules;
+      const maximumLoss = isKatana ? katanaOption.label : state.instantModel === "razor" ? "5% Trailing" : "6% Trailing";
+      const dailyLoss = isKatana ? "4%" : "3%";
+      const consistency = isKatana ? "None" : "15% Rule";
       cardArea.innerHTML = `
         <div class="kf-single-card">
           <div class="kf-card-header">
@@ -1210,8 +1225,17 @@
             <button type="button" class="kf-sub-btn${state.katanaDD === "9" ? " active" : ""}" aria-pressed="${state.katanaDD === "9"}" data-dd="9">9% Static DD</button>
           </div>` : ""}
           ${renderPrice(price.normal, price.offer)}
-          <ul class="kf-checklist">${rules.map(rule => `<li><span class="kf-check-icon" aria-hidden="true">✓</span><span>${rule}</span></li>`).join("")}</ul>
+          ${renderRules([
+            ["◷", "Maximum Daily Loss", dailyLoss],
+            ["◆", "Maximum Loss", maximumLoss],
+            ["∞", "Trading Period", "Unlimited"],
+            ["↗", "Leverage", "1:100"],
+            ["≋", "Consistency Rule", consistency],
+            ["★", "Rewards", "90% Bi-weekly"]
+          ])}
+          ${renderCardExtras(INSTANT_FEATURES)}
           <button type="button" class="kf-cta-btn" id="kf-cta-btn">Buy Challenge →</button>
+          ${renderTrustBadge()}
         </div>`;
 
       cardArea.querySelectorAll("[data-instant]").forEach(button => {
