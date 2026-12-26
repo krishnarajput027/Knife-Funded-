@@ -1064,7 +1064,7 @@
               "25K": { normal: 549, offer: 409 }, "50K": { normal: 849, offer: 639 },
               "100K": { normal: 1399, offer: 1049 }
             },
-            rules: ["6% Static Max Drawdown", "4% Daily Loss Limit", "No Consistency Rule", "90% Profit Split", "Bi-weekly Payouts"]
+            rules: ["6% Static Max Drawdown", "3% Daily Loss Limit", "No Consistency Rule", "80% Profit Split", "Bi-weekly Payouts"]
           },
           "9": {
             label: "9% Static DD",
@@ -1073,7 +1073,7 @@
               "25K": { normal: 689, offer: 519 }, "50K": { normal: 1069, offer: 799 },
               "100K": { normal: 1749, offer: 1309 }
             },
-            rules: ["9% Static Max Drawdown", "4% Daily Loss Limit", "No Consistency Rule", "90% Profit Split", "Bi-weekly Payouts"]
+            rules: ["9% Static Max Drawdown", "3% Daily Loss Limit", "No Consistency Rule", "80% Profit Split", "Bi-weekly Payouts"]
           }
         }
       }
@@ -1241,7 +1241,7 @@
       const katanaOption = isKatana ? model.ddOptions[state.katanaDD] : null;
       const price = isKatana ? katanaOption.prices[state.size] : model.prices[state.size];
       const maximumLoss = isKatana ? katanaOption.label : state.instantModel === "razor" ? "5% Trailing" : "6% Trailing";
-      const dailyLoss = isKatana ? "4%" : "3%";
+      const dailyLoss = "3%";
       const consistency = isKatana ? "None" : "15% Rule";
       cardArea.innerHTML = `
         <div class="kf-card">
@@ -1265,7 +1265,7 @@
             ["period", "Trading Period", "Unlimited"],
             ["leverage", "Leverage", "1:100"],
             ["shield", "Consistency Rule", consistency],
-            ["reward", "Rewards", "90% Bi-weekly"]
+            ["reward", "Rewards", isKatana ? "80% Bi-weekly" : "90% Bi-weekly"]
           ])}
           ${renderCardExtras(INSTANT_FEATURES)}
           ${renderCta(model.cta)}
