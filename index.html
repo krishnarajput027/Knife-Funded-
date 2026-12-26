@@ -289,8 +289,10 @@
 
     .site-footer { border-top: 1px solid var(--border); padding: 30px 16px 24px; color: var(--muted); }
     .footer-inner { max-width: 900px; margin: 0 auto; }
-    .footer-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; color: #FFF; font-size: 17px; font-weight: 800; }
-    .footer-brand img { width: 34px; height: 34px; border-radius: 10px; object-fit: cover; }
+    .footer-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 36px; color: #FFF; }
+    .footer-brand img { width: 60px; height: 60px; border-radius: 10px; object-fit: cover; }
+    .footer-brand-divider { width: 1px; height: 56px; background: #26262F; }
+    .footer-brand-text { display: flex; flex-direction: column; font-size: 22px; line-height: 1.08; font-weight: 800; letter-spacing: .04em; }
     .footer-accordions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .footer-accordion { overflow: hidden; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
     .footer-accordion summary { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; color: #FFF; font-size: 14px; font-weight: 700; cursor: pointer; list-style: none; }
@@ -547,7 +549,8 @@
     <div class="footer-inner">
       <a class="footer-brand" href="#" onclick="showView('landing')">
         <img src="./logo.png" alt="" />
-        <span>KnifeFunded</span>
+        <span class="footer-brand-divider" aria-hidden="true"></span>
+        <span class="footer-brand-text"><span>KNIFE</span><span>FUNDED</span></span>
       </a>
       <div class="footer-accordions">
         <details class="footer-accordion">
@@ -555,6 +558,8 @@
           <nav class="footer-links" aria-label="Trading">
             <a href="#">Home</a>
             <a href="#how-it-works">How It Works</a>
+            <a href="#transparency">Transparency</a>
+            <a href="#trading-competition">Trading Competition</a>
             <a href="#plans">Plans</a>
             <a href="#faq">FAQ</a>
           </nav>
