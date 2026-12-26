@@ -36,26 +36,26 @@
 
     /* Top Announcement Bar */
     .promo-bar {
-      background: linear-gradient(90deg, #161206, #2B2208, #161206);
-      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
-      padding: 8px 12px;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 600;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      height: 38px; overflow: hidden; border-bottom: 1px solid #2c2410;
+      background: linear-gradient(90deg, #0b0b0c, #1a160a, #0b0b0c);
+      color: #FFF; font-size: 12px; font-weight: 700; letter-spacing: .06em;
     }
-    .promo-pill {
-      background: rgba(212, 175, 55, 0.16);
-      border: 1px solid var(--gold);
-      color: var(--gold-light);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
+    .promo-ticker-track {
+      display: flex; width: max-content; height: 100%;
+      animation: promo-ticker-scroll 34s linear infinite;
+    }
+    .promo-ticker-group {
+      display: flex; flex: 0 0 auto; align-items: center; justify-content: space-around; gap: 24px; min-width: 100vw;
+      padding-right: 24px; white-space: nowrap;
+    }
+    .promo-ticker-item { display: inline-flex; align-items: center; gap: 24px; }
+    .promo-ticker-dot { color: #f4c44e; }
+    .promo-ticker-highlight { color: #f4c44e; }
+    .promo-bar:hover .promo-ticker-track,
+    .promo-bar:active .promo-ticker-track { animation-play-state: paused; }
+    @keyframes promo-ticker-scroll {
+      from { transform: translateX(-50%); }
+      to { transform: translateX(0); }
     }
 
     /* Sticky Header */
@@ -451,9 +451,25 @@
 <body>
 
   <!-- Top Promo Bar -->
-  <div class="promo-bar">
-    <span id="promoText">LAUNCH OFFER • EARLY ACCESS DISCOUNT</span>
-    <button class="promo-pill" id="copyPromoBtn">CODE: KNIFE10 (Copy)</button>
+  <div class="promo-bar" aria-label="KnifeFunded announcements">
+    <div class="promo-ticker-track">
+      <div class="promo-ticker-group">
+        <span class="promo-ticker-item">LAUNCH OFFER: EARLY ACCESS DISCOUNT <span class="promo-ticker-dot">•</span></span>
+        <span class="promo-ticker-item">USE CODE: <span class="promo-ticker-highlight">KNIFE10</span> <span class="promo-ticker-dot">•</span></span>
+        <span class="promo-ticker-item">UP TO 100% PROFIT SPLIT <span class="promo-ticker-dot">•</span></span>
+        <span class="promo-ticker-item">NO TIME LIMITS <span class="promo-ticker-dot">•</span></span>
+        <span class="promo-ticker-item">FAST CRYPTO PAYOUTS <span class="promo-ticker-dot">•</span></span>
+        <span class="promo-ticker-item">CODE: <span class="promo-ticker-highlight">KNIFE10</span> <span class="promo-ticker-dot">•</span></span>
+      </div>
+      <div class="promo-ticker-group" aria-hidden="true">
+        <span class="promo-ticker-item">LAUNCH OFFER: EARLY ACCESS DISCOUNT <span class="promo-ticker-dot">•</span></span>
+        <span class="promo-ticker-item">USE CODE: <span class="promo-ticker-highlight">KNIFE10</span> <span class="promo-ticker-dot">•</span></span>
+        <span class="promo-ticker-item">UP TO 100% PROFIT SPLIT <span class="promo-ticker-dot">•</span></span>
+        <span class="promo-ticker-item">NO TIME LIMITS <span class="promo-ticker-dot">•</span></span>
+        <span class="promo-ticker-item">FAST CRYPTO PAYOUTS <span class="promo-ticker-dot">•</span></span>
+        <span class="promo-ticker-item">CODE: <span class="promo-ticker-highlight">KNIFE10</span> <span class="promo-ticker-dot">•</span></span>
+      </div>
+    </div>
   </div>
 
   <!-- Header -->
@@ -970,7 +986,6 @@
     // EDIT ALL KNIFEFUNDED PRICES, RULES & LINKS HERE
     // ====================================================
     const KNIFEFUNDED_CONFIG = {
-      promoCode: "KNIFE10",
       telegramLink: "https://t.me/KnifeFundedOfficial",
       models: {
         "1step": {
@@ -1014,14 +1029,6 @@
     // Apply config links
     document.getElementById("drawerTelegram").href = KNIFEFUNDED_CONFIG.telegramLink;
     document.getElementById("dashTelegram").href = KNIFEFUNDED_CONFIG.telegramLink;
-    document.getElementById("copyPromoBtn").textContent = "CODE: " + KNIFEFUNDED_CONFIG.promoCode + " (Copy)";
-
-    document.getElementById("copyPromoBtn").addEventListener("click", () => {
-      navigator.clipboard?.writeText(KNIFEFUNDED_CONFIG.promoCode);
-      const btn = document.getElementById("copyPromoBtn");
-      btn.textContent = "COPIED: " + KNIFEFUNDED_CONFIG.promoCode + " ✓";
-      setTimeout(() => btn.textContent = "CODE: " + KNIFEFUNDED_CONFIG.promoCode + " (Copy)", 2000);
-    });
 
     function toggleDrawer(open) {
       document.getElementById("drawer").classList.toggle("open", open);
