@@ -160,27 +160,30 @@
       border-radius: 8px; background: #f5f5f5; color: #111; font-size: 25px; font-weight: 400; line-height: 1;
     }
 
-    /* Trader Account Preview Card */
+    /* Dedicated trading support clock */
     .mockup-card {
-      max-width: 330px; margin: 0 auto;
-      background: #0f0f10; border: 1px solid #1f1f22;
-      border-radius: 20px; padding: 22px;
+      max-width: 380px; margin: 28px auto; padding: 32px 20px;
+      background: #0f0f10; border: 1px solid #1f1f22; border-radius: 24px;
       text-align: center;
-      box-shadow: 0 20px 60px rgba(212, 175, 55, 0.12);
     }
-    .mockup-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; margin-top: 8px; }
-    .mockup-bal { font-size: 32px; font-weight: 900; margin: 4px 0 5px; color: #FFF; }
-    .mockup-performance { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 14px; }
-    .mockup-sparkline { width: 112px; height: 34px; }
-    .mockup-profit-badge { padding: 5px 8px; border: 1px solid rgba(34,197,94,.24); border-radius: 999px; background: rgba(34,197,94,.12); color: #4ade80; font-size: 11px; font-weight: 700; white-space: nowrap; }
-    .mockup-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
-    .m-stat { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px; }
-    .m-stat small { display: block; font-size: 10px; color: var(--muted); }
-    .m-stat strong { font-size: 13px; color: var(--gold-light); }
-    .mockup-btn {
-      display: inline-block; padding: 10px 20px; border: 1px solid #f4c44e;
-      border-radius: 10px; background: #f4c44e; color: #111; font-size: 13px; font-weight: 700;
+    .support-title { margin-bottom: 22px; font-size: 24px; line-height: 1.2; }
+    .support-title span { display: block; color: #f4c44e; font-weight: 700; }
+    .support-title strong { display: block; color: #ffffff; font-weight: 800; }
+    .support-clock {
+      display: block; width: 220px; height: 220px; max-width: 100%; margin: 0 auto;
+      overflow: visible;
     }
+    .support-clock-face { fill: #17150e; stroke: #2a2414; stroke-width: 1.5; }
+    .support-clock-tick { stroke: #4d3f1a; stroke-width: 1.5; stroke-linecap: round; }
+    .support-clock-tick-quarter { stroke: #f4c44e; stroke-width: 2.5; filter: drop-shadow(0 0 4px rgba(244,196,78,.8)); }
+    .support-clock-hand {
+      stroke: #f4c44e; stroke-width: 2.5; stroke-linecap: round;
+      filter: drop-shadow(0 0 5px rgba(244,196,78,.85));
+    }
+    .support-clock-center { fill: #f4c44e; filter: drop-shadow(0 0 6px rgba(244,196,78,.9)); }
+    .support-status { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 18px; color: #9ca3af; font-size: 12px; }
+    .support-status-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px rgba(34,197,94,.55); animation: support-pulse 1.8s ease-in-out infinite; }
+    @keyframes support-pulse { 50% { opacity: .45; box-shadow: 0 0 3px rgba(34,197,94,.3); } }
 
     /* Trust Grid */
     .trust-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 34px 0 20px; }
@@ -510,24 +513,17 @@
         <a href="#plans" class="hero-gold-button"><span>Get Funded</span><span class="arrow-box">&gt;</span></a>
       </div>
 
-      <!-- Dashboard Preview Card -->
       <div class="mockup-card">
-        <div class="badge" style="margin:0; font-size:10px;">TRADER PORTAL PREVIEW</div>
-        <div class="mockup-label">Simulated Account Balance</div>
-        <div class="mockup-bal">$50,000.00</div>
-        <div class="mockup-performance">
-          <svg class="mockup-sparkline" viewBox="0 0 112 34" role="img" aria-label="Rising equity curve">
-            <defs><linearGradient id="heroSparkFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4ade80" stop-opacity=".28"/><stop offset="1" stop-color="#f4c44e" stop-opacity="0"/></linearGradient></defs>
-            <path d="M1 29 C14 27 16 22 26 24 S40 26 48 18 S60 22 68 15 S79 20 88 10 S101 13 111 3 V34 H1Z" fill="url(#heroSparkFill)"/>
-            <path d="M1 29 C14 27 16 22 26 24 S40 26 48 18 S60 22 68 15 S79 20 88 10 S101 13 111 3" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <span class="mockup-profit-badge">+6.4% Profit</span>
-        </div>
-        <div class="mockup-stats">
-          <div class="m-stat"><small>Profit Split</small><strong>Up to 100%</strong></div>
-          <div class="m-stat"><small>Daily DD</small><strong>4% Safe</strong></div>
-        </div>
-        <a href="#plans" class="mockup-btn">Start Challenge</a>
+        <h2 class="support-title"><span>Dedicated Trading</span><strong>Support 24/7</strong></h2>
+        <svg class="support-clock" viewBox="0 0 220 220" role="img" aria-label="Live support clock dial">
+          <circle class="support-clock-face" cx="110" cy="110" r="105" />
+          <g id="supportClockTicks"></g>
+          <g id="supportClockHand" transform="rotate(0 110 110)">
+            <line class="support-clock-hand" x1="110" y1="110" x2="110" y2="36" />
+          </g>
+          <circle class="support-clock-center" cx="110" cy="110" r="5" />
+        </svg>
+        <div class="support-status"><span class="support-status-dot" aria-hidden="true"></span><span>Live Support Online • Average Reply &lt; 5 min</span></div>
       </div>
 
       <div class="container">
@@ -1128,6 +1124,26 @@
 
     renderPicker();
     updateHeaderAuth();
+
+    const supportClockTicks = document.getElementById("supportClockTicks");
+    const supportClockHand = document.getElementById("supportClockHand");
+    const svgNamespace = "http://www.w3.org/2000/svg";
+    for (let tick = 0; tick < 36; tick++) {
+      const line = document.createElementNS(svgNamespace, "line");
+      const isQuarter = tick % 9 === 0;
+      line.setAttribute("class", isQuarter ? "support-clock-tick support-clock-tick-quarter" : "support-clock-tick");
+      line.setAttribute("x1", "110");
+      line.setAttribute("y1", isQuarter ? "13" : "17");
+      line.setAttribute("x2", "110");
+      line.setAttribute("y2", isQuarter ? "27" : "23");
+      line.setAttribute("transform", `rotate(${tick * 10} 110 110)`);
+      supportClockTicks.appendChild(line);
+    }
+    let supportClockAngle = 0;
+    window.setInterval(() => {
+      supportClockAngle = (supportClockAngle + 6) % 360;
+      supportClockHand.setAttribute("transform", `rotate(${supportClockAngle} 110 110)`);
+    }, 1000);
   </script>
 </body>
 </html>
