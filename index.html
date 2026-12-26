@@ -36,27 +36,14 @@
 
     /* Top Announcement Bar */
     .promo-bar {
-      height: 38px; overflow: hidden; border-bottom: 1px solid #2c2410;
+      min-height: 42px; padding: 9px 14px; border-bottom: 1px solid #2c2410;
       background: linear-gradient(90deg, #0b0b0c, #1a160a, #0b0b0c);
-      color: #FFF; font-size: 12px; font-weight: 700; letter-spacing: .06em;
+      color: #FFF; font-size: 11px; font-weight: 700; letter-spacing: .045em;
+      text-align: center;
     }
-    .promo-ticker-track {
-      display: flex; width: max-content; height: 100%;
-      animation: promo-ticker-scroll 34s linear infinite;
-    }
-    .promo-ticker-group {
-      display: flex; flex: 0 0 auto; align-items: center; justify-content: space-around; gap: 24px; min-width: 100vw;
-      padding-right: 24px; white-space: nowrap;
-    }
-    .promo-ticker-item { display: inline-flex; align-items: center; gap: 24px; }
-    .promo-ticker-dot { color: #f4c44e; }
-    .promo-ticker-highlight { color: #f4c44e; }
-    .promo-bar:hover .promo-ticker-track,
-    .promo-bar:active .promo-ticker-track { animation-play-state: paused; }
-    @keyframes promo-ticker-scroll {
-      from { transform: translateX(-50%); }
-      to { transform: translateX(0); }
-    }
+    .promo-bar[hidden] { display: none; }
+    .promo-bar strong, .promo-countdown { color: #d4af37; }
+    .promo-countdown { margin-left: 7px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
     /* Sticky Header */
     header {
@@ -219,66 +206,42 @@
     .sec-head { text-align: center; margin-bottom: 24px; }
     .sec-head h2 { font-size: 28px; font-weight: 900; margin-bottom: 6px; }
     .sec-head p { color: var(--muted); font-size: 14px; }
-    .plans-badge, .size-scale-badge {
-      display: inline-block; padding: 6px 14px; border: 1px solid #3a2e10;
-      border-radius: 999px; background: #171308; color: #f4c44e;
-      font-size: 11px; font-weight: 700; letter-spacing: .06em;
-    }
-    .plans-badge { margin-bottom: 10px; }
-    .size-scale-wrap { margin: -2px 0 14px; text-align: center; }
-
     /* Challenge Picker */
     .picker-section { padding: 40px 0 56px; }
-    .tabs {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
-      background: var(--card); padding: 6px; border-radius: 12px;
-      border: 1px solid var(--border); margin-bottom: 12px;
-    }
-    .tab-btn { padding: 11px 6px; border-radius: 8px; font-size: 13px; font-weight: 700; color: var(--muted); }
-    .tab-btn.active { background: var(--gold); color: #0A0A0C; }
-    .sub-tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 14px; }
-    .sub-btn {
-      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--card); font-size: 12px; font-weight: 700; color: var(--muted);
-    }
-    .sub-btn.active { border-color: var(--gold); background: rgba(212,175,55,0.14); color: var(--gold-light); }
-
-    .plan-card {
-      position: relative; background: #0f0f10; border: 1px solid #3a2e10;
-      border-radius: 18px; padding: 28px 22px 22px;
-    }
-    .plan-popular-badge { position: absolute; top: -11px; right: 16px; padding: 4px 10px; border-radius: 999px; background: #f4c44e; color: #111; font-size: 10px; font-weight: 800; }
-    .plan-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
-    .plan-name { font-size: 20px; font-weight: 800; color: var(--gold); }
-    .plan-tag {
-      font-size: 9px; font-weight: 700; padding: 4px 8px; border-radius: 999px;
-      background: var(--card-2); border: 1px solid var(--border); color: var(--muted); text-align: center;
-    }
-    .price-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 10px; margin-bottom: 10px; }
-    .price-now { font-size: 40px; font-weight: 900; }
-    .price-old { font-size: 18px; color: var(--muted); text-decoration: line-through; }
-    .price-save-badge { padding: 5px 8px; border: 1px solid rgba(244,196,78,.45); border-radius: 999px; color: #f4c44e; font-size: 9px; font-weight: 700; }
-    .plan-code-badge { display: inline-block; margin-bottom: 16px; padding: 6px 10px; border: 1px solid rgba(34,197,94,.28); border-radius: 999px; background: rgba(34,197,94,.1); color: #4ade80; font-size: 10px; font-weight: 700; }
-    .plan-funded-button {
-      display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 52px;
-      margin-bottom: 16px; padding: 6px 6px 6px 20px; border-radius: 12px; background: #f4c44e; color: #111;
-      font-size: 15px; font-weight: 700; text-align: left;
-    }
-    .plan-funded-arrow { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 8px; background: #f5f5f5; color: #111; font-size: 23px; }
-
-    .spec-list { display: flex; flex-direction: column; gap: 8px; }
-    .spec-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      background: #141416; border: 1px solid #222226;
-      padding: 11px 14px; border-radius: 10px; font-size: 13px;
-    }
-    .spec-row > div { display: flex; flex: 1; align-items: center; gap: 9px; min-width: 0; }
-    .spec-row > div > svg { width: 16px; height: 16px; flex: 0 0 16px; color: #f4c44e; }
-    .spec-target-label { flex: 1; min-width: 0; color: #d4d4d8; }
-    .spec-row strong { color: #FFF; font-weight: 700; }
-    .spec-progress { height: 3px; margin-top: 7px; overflow: hidden; border-radius: 99px; background: #29251a; }
-    .spec-progress span { display: block; height: 100%; border-radius: inherit; background: #f4c44e; }
-    .plan-credentials { margin-top: 14px; padding: 7px 9px; border: 1px solid rgba(244,196,78,.32); border-radius: 999px; color: #f4c44e; font-size: 9px; font-weight: 700; letter-spacing: .04em; text-align: center; }
+    .instant-tab-row { display: flex; justify-content: center; margin: 0 0 18px; }
+    .instant-tab { padding: 10px 18px; border: 1px solid #9e7d36; border-radius: 999px; background: #171308; color: #d4af37; font-size: 13px; font-weight: 700; }
+    .size-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
+    .size-pill { padding: 8px 15px; border: 1px solid #26262a; border-radius: 999px; background: #0c0c0e; color: #9ca3af; font-size: 12px; font-weight: 700; }
+    .size-pill.active { border-color: #9e7d36; background: rgba(158,125,54,.18); color: #d4af37; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .pricing-card { position: relative; min-width: 0; padding: 22px 18px; border: 1px solid #26262a; border-radius: 18px; background: #0c0c0e; }
+    .pricing-card.popular { border-color: rgba(158,125,54,.75); box-shadow: 0 0 24px rgba(158,125,54,.12); }
+    .tier-eyebrow { margin-bottom: 8px; color: #d4af37; font-size: 10px; font-weight: 700; letter-spacing: .1em; }
+    .tier-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 18px; }
+    .tier-header h3 { color: #fff; font-size: 19px; font-weight: 800; }
+    .tier-badge { padding: 4px 8px; border: 1px solid #3a2e10; border-radius: 999px; background: #171308; color: #d4af37; font-size: 9px; font-weight: 700; white-space: nowrap; }
+    .tier-price-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; margin-bottom: 8px; }
+    .tier-normal-price { color: #71717a; font-size: 18px; text-decoration: line-through; }
+    .tier-offer-price { color: #ffffff; font-size: 40px; font-weight: 800; line-height: 1.1; }
+    .tier-save { padding: 4px 8px; border: 1px solid rgba(158,125,54,.38); border-radius: 999px; background: rgba(158,125,54,.12); color: #d4af37; font-size: 10px; font-weight: 700; }
+    .tier-normal-only { color: #fff; font-size: 40px; font-weight: 800; line-height: 1.1; }
+    .katana-toggle { display: flex; gap: 3px; margin: 14px 0; padding: 4px; border: 1px solid #26262a; border-radius: 999px; background: #16181d; }
+    .katana-toggle button { flex: 1; padding: 8px 5px; border-radius: 999px; color: #9ca3af; font-size: 10px; font-weight: 700; white-space: nowrap; }
+    .katana-toggle button.active { background: #9e7d36; color: #0c0c0e; }
+    .tier-checklist { display: grid; gap: 11px; margin: 18px 0 22px; padding: 0; list-style: none; }
+    .tier-checklist li { display: flex; gap: 9px; color: #d4d4d8; font-size: 12px; line-height: 1.4; }
+    .tier-checklist li::before { color: #d4af37; content: "✓"; font-weight: 800; }
+    .tier-buy-button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; padding: 6px 7px 6px 14px; border-radius: 11px; background: #9e7d36; color: #0c0c0e; font-size: 13px; font-weight: 800; }
+    .tier-buy-arrow { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 8px; background: #16181d; color: #d4af37; font-size: 20px; }
+    .rules-faq { margin-top: 34px; padding: 24px 20px; border: 1px solid #26262a; border-radius: 18px; background: #0c0c0e; }
+    .rules-faq h3 { margin-bottom: 16px; color: #fff; font-size: 19px; text-align: center; }
+    .rules-faq details { margin-bottom: 8px; padding: 14px 15px; border: 1px solid #22252b; border-radius: 12px; background: #16181d; }
+    .rules-faq details:last-child { margin-bottom: 0; }
+    .rules-faq summary { align-items: center; gap: 12px; color: #f4f4f5; font-size: 13px; }
+    .rules-faq summary::after { color: #d4af37; content: "+"; font-size: 18px; }
+    .rules-faq details[open] summary::after { content: "−"; }
+    .rules-faq details p { margin-top: 10px; color: #a1a1aa; line-height: 1.6; }
+    @media (max-width: 820px) { .pricing-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; } }
     .perks-strip {
       display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
       margin-top: 14px; font-size: 12px; color: var(--muted);
@@ -496,25 +459,9 @@
 <body>
 
   <!-- Top Promo Bar -->
-  <div class="promo-bar" aria-label="KnifeFunded announcements">
-    <div class="promo-ticker-track">
-      <div class="promo-ticker-group">
-        <span class="promo-ticker-item">LAUNCH OFFER: EARLY ACCESS DISCOUNT <span class="promo-ticker-dot">•</span></span>
-        <span class="promo-ticker-item">USE CODE: <span class="promo-ticker-highlight">KNIFE10</span> <span class="promo-ticker-dot">•</span></span>
-        <span class="promo-ticker-item">UP TO 100% PROFIT SPLIT <span class="promo-ticker-dot">•</span></span>
-        <span class="promo-ticker-item">NO TIME LIMITS <span class="promo-ticker-dot">•</span></span>
-        <span class="promo-ticker-item">FAST CRYPTO PAYOUTS <span class="promo-ticker-dot">•</span></span>
-        <span class="promo-ticker-item">CODE: <span class="promo-ticker-highlight">KNIFE10</span> <span class="promo-ticker-dot">•</span></span>
-      </div>
-      <div class="promo-ticker-group" aria-hidden="true">
-        <span class="promo-ticker-item">LAUNCH OFFER: EARLY ACCESS DISCOUNT <span class="promo-ticker-dot">•</span></span>
-        <span class="promo-ticker-item">USE CODE: <span class="promo-ticker-highlight">KNIFE10</span> <span class="promo-ticker-dot">•</span></span>
-        <span class="promo-ticker-item">UP TO 100% PROFIT SPLIT <span class="promo-ticker-dot">•</span></span>
-        <span class="promo-ticker-item">NO TIME LIMITS <span class="promo-ticker-dot">•</span></span>
-        <span class="promo-ticker-item">FAST CRYPTO PAYOUTS <span class="promo-ticker-dot">•</span></span>
-        <span class="promo-ticker-item">CODE: <span class="promo-ticker-highlight">KNIFE10</span> <span class="promo-ticker-dot">•</span></span>
-      </div>
-    </div>
+  <div class="promo-bar" id="launchPromo" aria-label="Limited launch offer">
+    LIMITED LAUNCH OFFER: 25% OFF ALL INSTANT ACCOUNTS — CODE: <strong>KNIFE25</strong>
+    <span class="promo-countdown" id="promoCountdown" aria-live="off">23:59:59</span>
   </div>
 
   <!-- Header -->
@@ -594,38 +541,43 @@
     <section class="picker-section" id="plans">
       <div class="container">
         <div class="sec-head">
-          <div class="plans-badge">🔥 3 FUNDING MODELS AVAILABLE</div>
           <h2>Choose Your <span class="gold">Challenge</span></h2>
-          <p>Switch funding models and account sizes instantly.</p>
+          <p>Choose your instant funding tier and account size.</p>
         </div>
 
-        <div class="tabs" id="modelTabs">
-          <button class="tab-btn active" data-model="1step">1-Step</button>
-          <button class="tab-btn" data-model="2step">2-Step</button>
-          <button class="tab-btn" data-model="instant">Instant</button>
+        <div class="instant-tab-row">
+          <button class="instant-tab" type="button" aria-pressed="true">Instant Funding</button>
         </div>
+        <div class="size-tabs" id="sizeTabs" aria-label="Select account size"></div>
+        <div class="pricing-grid" id="pricingGrid"></div>
 
-        <div class="sub-tabs" id="sizeTabs"></div>
-        <div class="size-scale-wrap"><span class="size-scale-badge">+ Scale to $2M</span></div>
-
-        <div class="plan-card">
-          <div class="plan-popular-badge">★ MOST POPULAR</div>
-          <div class="plan-top">
-            <div class="plan-name" id="planTitle">1-Step $5K Challenge</div>
-            <div class="plan-tag" id="planTag">ONE-TIME REFUNDABLE FEE</div>
-          </div>
-          <div class="price-row">
-            <div class="price-now" id="planPrice">$49</div>
-            <div class="price-old" id="planOld">$79</div>
-            <div class="price-save-badge">SAVE 38% • NO RECURRING FEES</div>
-          </div>
-          <div class="plan-code-badge">✓ CODE: KNIFE10 APPLIED (Extra 10% OFF)</div>
-          <button class="plan-funded-button" onclick="reserveCurrentPlan()">
-            <span>Get Funded</span><span class="plan-funded-arrow">&gt;</span>
-          </button>
-          <div class="spec-list" id="specList"></div>
-          <div class="plan-credentials">⚡ INSTANT CREDENTIALS SENT VIA EMAIL</div>
-        </div>
+        <section class="rules-faq" aria-labelledby="rulesFaqHeading">
+          <h3 id="rulesFaqHeading">Rules &amp; FAQ</h3>
+          <details>
+            <summary>Trailing DD (Instant Razor &amp; Edge) vs. Static DD (Instant Katana)</summary>
+            <p>Instant Razor and Instant Edge use a trailing maximum drawdown that follows account growth. Instant Katana uses a fixed static maximum drawdown level based on the account's starting balance.</p>
+          </details>
+          <details>
+            <summary>How the 15% Consistency Rule works on Instant Razor &amp; Edge</summary>
+            <p>No single trading day's profit may exceed 15% of your total accumulated profit at payout review. This encourages steady, repeatable trading rather than relying on one outsized day.</p>
+          </details>
+          <details>
+            <summary>Max risk per trade (2% rule on Instant Razor &amp; Edge)</summary>
+            <p>Keep the maximum risk on an individual trade idea to 2% of the account balance on Instant Razor and Instant Edge. Related positions in the same idea count together.</p>
+          </details>
+          <details>
+            <summary>6% vs. 9% Static DD toggle on Instant Katana</summary>
+            <p>Choose a 6% or 9% static drawdown option on Instant Katana. The selected option determines the account's fixed maximum loss threshold and its corresponding price.</p>
+          </details>
+          <details>
+            <summary>Payout cycles, profit splits, and minimum trading days</summary>
+            <p>All three instant tiers offer a 90% profit split and bi-weekly payout cycles, with no minimum trading-day requirement. Check your account dashboard for payout eligibility.</p>
+          </details>
+          <details>
+            <summary>News trading, weekend holding, and EA policies</summary>
+            <p>News trading and weekend holding are permitted when trades follow the account's risk rules. Expert advisors may be used for permitted strategies; HFT, latency arbitrage, and abusive execution tactics are not allowed.</p>
+          </details>
+        </section>
       </div>
     </section>
 
@@ -1035,46 +987,40 @@
     // ====================================================
     // EDIT ALL KNIFEFUNDED PRICES, RULES & LINKS HERE
     // ====================================================
-    const KNIFEFUNDED_CONFIG = {
-      telegramLink: "https://t.me/KnifeFundedOfficial",
-      models: {
-        "1step": {
-          label: "1-Step",
-          tag: "ONE-TIME FEE",
-          sizes: {
-            "5K":   { price: 49,  old: 79,  target1: "10%", target2: "—",  dailyDD: "3%", maxDD: "6%", consistency: "None", leverage: "1:100", split: "80%" },
-            "10K":  { price: 89,  old: 129, target1: "10%", target2: "—",  dailyDD: "3%", maxDD: "6%", consistency: "None", leverage: "1:100", split: "80%" },
-            "25K":  { price: 189, old: 249, target1: "10%", target2: "—",  dailyDD: "3%", maxDD: "6%", consistency: "None", leverage: "1:100", split: "80%" },
-            "50K":  { price: 299, old: 399, target1: "10%", target2: "—",  dailyDD: "3%", maxDD: "6%", consistency: "None", leverage: "1:100", split: "85%" },
-            "100K": { price: 499, old: 649, target1: "10%", target2: "—",  dailyDD: "3%", maxDD: "6%", consistency: "None", leverage: "1:100", split: "85%" }
+    const PROMO_ACTIVE = true;
+    const PROMO_COUNTDOWN_KEY = "kf_launch_promo_expires_at";
+    const PROMO_DURATION_MS = 24 * 60 * 60 * 1000;
+    const KNIFEFUNDED_CONFIG = { telegramLink: "https://t.me/KnifeFundedOfficial" };
+    const INSTANT_TIERS = [
+      {
+        key: "razor", name: "Instant Razor", eyebrow: "INSTANT FUNDING", badge: "STARTER",
+        prices: {
+          "5K": [39, 29], "10K": [69, 49], "25K": [149, 109], "50K": [219, 159], "100K": [389, 289]
+        },
+        features: ["5% Trailing Max Drawdown", "3% Daily Loss Limit", "15% Consistency Rule", "90% Profit Split", "Bi-weekly Payouts"]
+      },
+      {
+        key: "edge", name: "Instant Edge", eyebrow: "INSTANT FUNDING", badge: "MOST POPULAR", popular: true,
+        prices: {
+          "5K": [65, 49], "10K": [115, 89], "25K": [249, 189], "50K": [349, 259], "100K": [599, 449]
+        },
+        features: ["6% Trailing Max Drawdown", "3% Daily Loss Limit", "15% Consistency Rule", "90% Profit Split", "Bi-weekly Payouts"]
+      },
+      {
+        key: "katana", name: "Instant Katana", eyebrow: "INSTANT • STATIC", badge: "NO CONSISTENCY",
+        prices: {
+          "6%": {
+            "5K": [149, 109], "10K": [269, 199], "25K": [549, 409], "50K": [849, 639], "100K": [1399, 1049]
+          },
+          "9%": {
+            "5K": [189, 139], "10K": [339, 249], "25K": [689, 519], "50K": [1069, 799], "100K": [1749, 1309]
           }
         },
-        "2step": {
-          label: "2-Step",
-          tag: "MOST POPULAR",
-          sizes: {
-            "5K":   { price: 39,  old: 59,  target1: "8%",  target2: "5%", dailyDD: "4%", maxDD: "10%", consistency: "None", leverage: "1:100", split: "80%" },
-            "10K":  { price: 79,  old: 119, target1: "8%",  target2: "5%", dailyDD: "4%", maxDD: "10%", consistency: "None", leverage: "1:100", split: "80%" },
-            "25K":  { price: 159, old: 219, target1: "8%",  target2: "5%", dailyDD: "4%", maxDD: "10%", consistency: "None", leverage: "1:100", split: "85%" },
-            "50K":  { price: 259, old: 349, target1: "8%",  target2: "5%", dailyDD: "4%", maxDD: "10%", consistency: "None", leverage: "1:100", split: "85%" },
-            "100K": { price: 449, old: 599, target1: "8%",  target2: "5%", dailyDD: "4%", maxDD: "10%", consistency: "None", leverage: "1:100", split: "85%" }
-          }
-        },
-        "instant": {
-          label: "Instant",
-          tag: "NO EVALUATION",
-          sizes: {
-            "5K":   { price: 89,  old: 129, target1: "—",   target2: "—",  dailyDD: "3%", maxDD: "6% Trailing", consistency: "30%", leverage: "1:50", split: "75%" },
-            "10K":  { price: 169, old: 229, target1: "—",   target2: "—",  dailyDD: "3%", maxDD: "6% Trailing", consistency: "30%", leverage: "1:50", split: "75%" },
-            "25K":  { price: 349, old: 449, target1: "—",   target2: "—",  dailyDD: "3%", maxDD: "6% Trailing", consistency: "30%", leverage: "1:50", split: "80%" },
-            "50K":  { price: 599, old: 799, target1: "—",   target2: "—",  dailyDD: "3%", maxDD: "6% Trailing", consistency: "30%", leverage: "1:50", split: "80%" },
-            "100K": { price: 999, old: 1299,target1: "—",   target2: "—",  dailyDD: "3%", maxDD: "6% Trailing", consistency: "30%", leverage: "1:50", split: "80%" }
-          }
-        }
+        features: ["3% Daily Loss Limit", "No Consistency Rule", "90% Profit Split", "Bi-weekly Payouts"]
       }
-    };
+    ];
 
-    let state = { model: "1step", size: "5K" };
+    let state = { size: "5K", katanaDd: "6%" };
 
     // Apply config links
     document.getElementById("drawerTelegram").href = KNIFEFUNDED_CONFIG.telegramLink;
@@ -1101,54 +1047,88 @@
       else showView("auth");
     }
 
-    document.querySelectorAll("#modelTabs .tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#modelTabs .tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        state.model = btn.dataset.model;
-        state.size = Object.keys(KNIFEFUNDED_CONFIG.models[state.model].sizes)[0];
-        renderPicker();
-      });
-    });
-
     function renderPicker() {
-      const m = KNIFEFUNDED_CONFIG.models[state.model];
-      const sizeTabs = document.getElementById("sizeTabs");
-      sizeTabs.innerHTML = Object.keys(m.sizes).map(s =>
-        `<button class="sub-btn ${state.size === s ? "active" : ""}" onclick="setSize('${s}')">$${s}</button>`
+      document.getElementById("sizeTabs").innerHTML = ["5K", "10K", "25K", "50K", "100K"].map(size =>
+        `<button class="size-pill${state.size === size ? " active" : ""}" type="button" aria-pressed="${state.size === size}" onclick="setSize('${size}')">$${size}</button>`
       ).join("");
 
-      const spec = m.sizes[state.size];
-      document.getElementById("planTitle").textContent = `${m.label} $${state.size} Challenge`;
-      document.getElementById("planTag").textContent = "ONE-TIME REFUNDABLE FEE";
-      document.getElementById("planPrice").textContent = "$" + spec.price;
-      document.getElementById("planOld").textContent = "$" + spec.old;
-      const targetWidth = Math.max(8, Math.min(100, Number.parseFloat(spec.target1) || 0));
-      document.getElementById("specList").innerHTML = `
-        <div class="spec-row">
-          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19V5m0 14h16M7 15l4-4 3 2 6-7"/></svg><div class="spec-target-label"><span>Profit Target Phase 1</span><div class="spec-progress"><span style="width:${targetWidth}%"></span></div></div></div>
-          <strong>${spec.target1}</strong>
-        </div>
-        <div class="spec-row"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6l-8-3Z"/></svg><span>Daily Drawdown</span></div><strong>${spec.dailyDD} (Safe)</strong></div>
-        <div class="spec-row"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Max Overall Loss</span></div><strong>${spec.maxDD}</strong></div>
-        <div class="spec-row"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18v12H3zM7 7V4h10v3"/><path d="M7 12h4"/></svg><span>Profit Split</span></div><strong>Up to ${spec.split}</strong></div>
-        <div class="spec-row"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span>Trading Days</span></div><strong>Minimum 0 Days • Unlimited</strong></div>
-        <div class="spec-row"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m13 2-3 8h6l-5 12 1-9H7l6-11Z"/></svg><span>Leverage</span></div><strong>${spec.leverage} (Crypto &amp; FX)</strong></div>
-        <div class="spec-row"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3 8-8 10-5-2-8-5-8-10V6l8-3Z"/><path d="m8 12 3 3 5-6"/></svg><span>Refundable Fee</span></div><strong>100% on First Payout</strong></div>
-      `;
+      document.getElementById("pricingGrid").innerHTML = INSTANT_TIERS.map(tier => {
+        const price = tier.key === "katana"
+          ? tier.prices[state.katanaDd][state.size]
+          : tier.prices[state.size];
+        const [normalPrice, offerPrice] = price;
+        const priceMarkup = PROMO_ACTIVE
+          ? `<div class="tier-price-line"><span class="tier-normal-price">$${normalPrice.toLocaleString("en-US")}</span><strong class="tier-offer-price">$${offerPrice.toLocaleString("en-US")}</strong><span class="tier-save">SAVE $${(normalPrice - offerPrice).toLocaleString("en-US")}</span></div>`
+          : `<div class="tier-price-line"><strong class="tier-normal-only">$${normalPrice.toLocaleString("en-US")}</strong></div>`;
+        const katanaToggle = tier.key === "katana"
+          ? `<div class="katana-toggle" role="group" aria-label="Instant Katana static drawdown">
+              <button type="button" class="${state.katanaDd === "6%" ? "active" : ""}" aria-pressed="${state.katanaDd === "6%"}" onclick="setKatanaDd('6%')">6% Static DD</button>
+              <button type="button" class="${state.katanaDd === "9%" ? "active" : ""}" aria-pressed="${state.katanaDd === "9%"}" onclick="setKatanaDd('9%')">9% Static DD</button>
+            </div>`
+          : "";
+        const features = tier.key === "katana"
+          ? [`<span id="katana-dd-label">${state.katanaDd}</span> Static Max Drawdown`, ...tier.features]
+          : tier.features;
+        return `<article class="pricing-card${tier.popular ? " popular" : ""}" data-tier="${tier.key}">
+          <div class="tier-eyebrow">${tier.eyebrow}</div>
+          <div class="tier-header"><h3>${tier.name}</h3><span class="tier-badge">${tier.badge}</span></div>
+          ${priceMarkup}
+          ${katanaToggle}
+          <ul class="tier-checklist">${features.map(feature => `<li>${feature}</li>`).join("")}</ul>
+          <button class="tier-buy-button" type="button" onclick="selectPlan('${tier.key}')"><span>Buy Challenge</span><span class="tier-buy-arrow">&gt;</span></button>
+        </article>`;
+      }).join("");
     }
-    window.setSize = s => { state.size = s; renderPicker(); };
 
-    function reserveCurrentPlan() {
-      const m = KNIFEFUNDED_CONFIG.models[state.model];
-      const spec = m.sizes[state.size];
-      localStorage.setItem("kf_reserved", JSON.stringify({
-        name: `${m.label} $${state.size}`,
-        price: "$" + spec.price,
-        split: spec.split
+    window.setSize = size => {
+      if (["5K", "10K", "25K", "50K", "100K"].includes(size)) {
+        state.size = size;
+        renderPicker();
+      }
+    };
+    window.setKatanaDd = drawdown => {
+      if (drawdown === "6%" || drawdown === "9%") {
+        state.katanaDd = drawdown;
+        renderPicker();
+      }
+    };
+    window.selectPlan = tierKey => {
+      const tier = INSTANT_TIERS.find(item => item.key === tierKey);
+      if (!tier) return;
+      const [normalPrice, offerPrice] = tier.key === "katana"
+        ? tier.prices[state.katanaDd][state.size]
+        : tier.prices[state.size];
+      localStorage.setItem("kf_selected_plan", JSON.stringify({
+        name: tier.name,
+        size: state.size,
+        normalPrice,
+        finalPrice: PROMO_ACTIVE ? offerPrice : normalPrice,
+        promoCode: PROMO_ACTIVE ? "KNIFE25" : null,
+        drawdownOption: tier.key === "katana" ? state.katanaDd : null
       }));
-      openAuthOrDash();
+      window.location.href = "login.html";
+    };
+
+    function updatePromoCountdown() {
+      const promoBar = document.getElementById("launchPromo");
+      const timer = document.getElementById("promoCountdown");
+      promoBar.hidden = !PROMO_ACTIVE;
+      if (!PROMO_ACTIVE) return;
+
+      const now = Date.now();
+      let expiresAt = Number.parseInt(localStorage.getItem(PROMO_COUNTDOWN_KEY), 10);
+      if (!Number.isFinite(expiresAt) || expiresAt <= 0) {
+        expiresAt = now + PROMO_DURATION_MS;
+        localStorage.setItem(PROMO_COUNTDOWN_KEY, String(expiresAt));
+      }
+      const remaining = Math.max(0, expiresAt - now);
+      const hours = Math.floor(remaining / 3600000);
+      const minutes = Math.floor((remaining % 3600000) / 60000);
+      const seconds = Math.floor((remaining % 60000) / 1000);
+      timer.textContent = [hours, minutes, seconds].map(value => String(value).padStart(2, "0")).join(":");
     }
+    updatePromoCountdown();
+    window.setInterval(updatePromoCountdown, 1000);
 
     function handleAuth() {
       const email = document.getElementById("authEmail").value.trim() || "trader@knifefunded.com";
