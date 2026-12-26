@@ -385,15 +385,24 @@
     .progress-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #c7952c, #f4c44e); }
     .progress-fill-green { background: linear-gradient(90deg, #16844c, #42d392); }
     .platforms-section { margin-top: 0; padding-bottom: 52px; text-align: center; }
-    .platforms-heading { margin-bottom: 24px; font-size: 27px; line-height: 1.2; }
-    .platform-card { display: flex; align-items: center; justify-content: center; min-height: 74px; margin-bottom: 12px; padding: 22px; border: 1px solid #1f1f22; border-radius: 14px; background: #0f0f10; color: #f3f4f6; font-size: 20px; font-weight: 700; letter-spacing: -.03em; }
-    .platform-card .platform-five { margin-left: 4px; color: #f4c44e; }
-    .platform-label { margin: 16px 0; color: #9ca3af; font-size: 10px; letter-spacing: .08em; line-height: 1.6; }
+    .platforms-section .dark-feature-inner { max-width: 900px; }
+    .platforms-heading { margin-bottom: 24px; color: #f7f0de !important; font-size: 27px; font-weight: 800; line-height: 1.08; text-align: center; }
+    .platform-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .platform-card { display: flex; align-items: center; justify-content: center; min-height: 74px; padding: 26px 20px; border: 1px solid rgba(212,175,55,.4); border-radius: 14px; background: linear-gradient(180deg,#1b1710 0%,#12100b 100%); color: #f3f4f6; transition: border-color .2s ease, box-shadow .2s ease; }
+    .platform-card:hover { border-color: rgba(212,175,55,.8); box-shadow: 0 0 20px rgba(212,175,55,.12); }
+    .platform-logo { display: block; width: 100%; max-width: 235px; height: 42px; }
+    .platform-match-card { min-height: 94px; }
+    .platform-match-lockup { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .platform-match-icon { display: block; width: 48px; height: 27px; }
+    .platform-match-name { color: #f4f4f5; font-size: 20px; font-weight: 700; letter-spacing: -.025em; }
+    .platform-match-subtitle { color: #9ca3af; font-size: 9px; letter-spacing: .015em; }
+    .platform-label { display: inline-block; margin: 18px 0; padding: 10px 18px; border: 1px solid rgba(255,255,255,.06); border-radius: 999px; background: #141416; color: #e4e4e7; font-size: 11px; letter-spacing: .08em; line-height: 1.6; }
     .perk-pills { display: flex; flex-direction: column; align-items: center; gap: 10px; }
     .perk-pill { display: inline-flex; align-items: center; gap: 9px; padding: 10px 18px; border: 1px solid #1f1f22; border-radius: 999px; background: #0f0f10; color: #e5e7eb; font-size: 13px; }
     .perk-pill svg { width: 16px; height: 16px; color: #f4c44e; }
     @media (min-width: 560px) {
-      .platform-card { min-height: 80px; font-size: 22px; }
+      .platform-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+      .platform-card { min-height: 112px; }
     }
 
     .reward-section { padding: 40px 16px; background: #000000; color: #FFF; }
@@ -884,10 +893,46 @@
   <section class="dark-feature-section platforms-section" aria-labelledby="platforms-heading">
     <div class="dark-feature-inner">
       <h2 class="platforms-heading" id="platforms-heading">TRADE WITH YOUR FAVORITE TRADING PLATFORMS</h2>
-      <div class="platform-card">MetaTrader <span class="platform-five">5</span></div>
-      <div class="platform-card">TradeLocker</div>
-      <div class="platform-card">Match-Trader</div>
-      <div class="platform-card">cTrader</div>
+      <div class="platform-grid">
+        <div class="platform-card" aria-label="MetaTrader 5">
+          <svg class="platform-logo" viewBox="0 0 250 48" role="img" aria-label="MetaTrader 5">
+            <g transform="translate(4 4)">
+              <circle cx="20" cy="20" r="18" fill="#15191e" stroke="#59616c" stroke-width="1.5"/>
+              <path d="M9 29 15 13l6 9 6-11 5 18h-5l-2-7-4 6-4-6-3 7Z" fill="#32a852"/>
+              <path d="m17 13 4-4 5 8-5 4Z" fill="#36a8e0"/>
+              <path d="m25 17 5-5 4 12-6 1Z" fill="#f3a52f"/>
+            </g>
+            <text x="52" y="31" fill="#9ca3af" font-family="Arial,sans-serif" font-size="23" font-weight="600">MetaTrader</text>
+            <text x="184" y="31" fill="#f59e0b" font-family="Arial,sans-serif" font-size="25" font-weight="800">5</text>
+          </svg>
+        </div>
+        <div class="platform-card" aria-label="TradeLocker">
+          <svg class="platform-logo" viewBox="0 0 250 48" role="img" aria-label="TRADELOCKER">
+            <text x="17" y="30" fill="#f4f4f5" font-family="Arial,sans-serif" font-size="21" font-weight="800" letter-spacing="1">TRADE</text>
+            <path d="M101 10h-8v28h8m48-28h8v28h-8" fill="none" stroke="#fff" stroke-width="2"/>
+            <text x="105" y="30" fill="#fff" font-family="Arial,sans-serif" font-size="21" font-weight="800" letter-spacing=".6">LOCK</text>
+            <text x="159" y="30" fill="#f4f4f5" font-family="Arial,sans-serif" font-size="21" font-weight="800" letter-spacing=".4">ER</text>
+          </svg>
+        </div>
+        <div class="platform-card platform-match-card" aria-label="Match-Trader">
+          <div class="platform-match-lockup">
+            <svg class="platform-match-icon" viewBox="0 0 64 36" role="img" aria-label="Match-Trader connected crown icon">
+              <path d="M8 27 17 12l9 9 8-13 8 13 9-9 6 15H8Z" fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M17 12 34 8m0 0 8 13m-8-13-8 13m8-13 17 4m-17 9-9 6m9-6 17 6" fill="none" stroke="#38bdf8" stroke-width="1.8"/>
+              <circle cx="17" cy="12" r="3" fill="#2dd4bf"/><circle cx="34" cy="8" r="3" fill="#38bdf8"/><circle cx="51" cy="12" r="3" fill="#2dd4bf"/>
+              <circle cx="26" cy="21" r="3" fill="#38bdf8"/><circle cx="42" cy="21" r="3" fill="#2dd4bf"/><circle cx="8" cy="27" r="3" fill="#38bdf8"/><circle cx="56" cy="27" r="3" fill="#38bdf8"/>
+            </svg>
+            <span class="platform-match-name">Match-Trader</span>
+            <span class="platform-match-subtitle">Powered by Match-Trade Technologies</span>
+          </div>
+        </div>
+        <div class="platform-card" aria-label="cTrader">
+          <svg class="platform-logo" viewBox="0 0 250 48" role="img" aria-label="cTRADER">
+            <text x="50" y="34" fill="#ef4444" font-family="Arial,sans-serif" font-size="43" font-style="italic" font-weight="900">c</text>
+            <text x="81" y="31" fill="#f4f4f5" font-family="Arial,sans-serif" font-size="25" font-style="italic" font-weight="800" letter-spacing=".5">TRADER</text>
+          </svg>
+        </div>
+      </div>
       <p class="platform-label">TRADE ON: FX PAIRS • INDICES • CRYPTO • COMMODITIES</p>
       <div class="perk-pills">
         <div class="perk-pill"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2 5 13h5l-.8 9L19 10h-5l-.8-8Z"/></svg>Lightning fast execution</div>
