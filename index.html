@@ -574,19 +574,6 @@
         </div>
 
         <div id="kf-card-container" class="kf-phase-grid"></div>
-        <div id="kf-2step-area" class="kf-phase-grid" style="display:none;">
-          <div class="kf-single-card">
-            <div class="kf-card-header">
-              <div>
-                <div class="kf-eyebrow">2-STEP CHALLENGE</div>
-                <h3 class="kf-card-title">Knife 2-Step</h3>
-              </div>
-              <span class="kf-badge">COMING SOON</span>
-            </div>
-            <p class="kf-card-note">The 2-Step challenge is coming soon.</p>
-          </div>
-        </div>
-
         <section class="rules-faq" aria-labelledby="rulesFaqHeading">
           <h3 id="rulesFaqHeading">Rules &amp; FAQ</h3>
           <details>
@@ -1030,7 +1017,7 @@
     const KNIFEFUNDED_CONFIG = { telegramLink: "https://t.me/KnifeFundedOfficial" };
     const ONE_STEP_DATA = {
       core: {
-        key: "core", name: "Knife 1-Step Core", badge: "STANDARD",
+        key: "core", name: "Knife 1-Step Core", eyebrow: "1-STEP CHALLENGE", badge: "STANDARD", cta: "Get Funded →",
         drawdownOption: "6% Static DD", profitTarget: "10%", dailyLoss: "3%",
         prices: {
           "5K": { normal: 79, offer: 59 }, "10K": { normal: 119, offer: 89 },
@@ -1039,7 +1026,7 @@
         }
       },
       max: {
-        key: "max", name: "Knife 1-Step Max", badge: "EXTRA BUFFER",
+        key: "max", name: "Knife 1-Step Max", eyebrow: "1-STEP CHALLENGE", badge: "EXTRA BUFFER", cta: "Get Funded →",
         drawdownOption: "8% Static DD", profitTarget: "12%", dailyLoss: "4%",
         prices: {
           "5K": { normal: 99, offer: 79 }, "10K": { normal: 159, offer: 119 },
@@ -1048,9 +1035,43 @@
         }
       }
     };
+    const TWO_STEP_DATA = {
+      steel: {
+        key: "steel", name: "2-Step Steel", eyebrow: "2-STEP CHALLENGE", badge: "PREMIUM", cta: "Start 2-Step →",
+        prices: {
+          "5K": { normal: 39, offer: 29 }, "10K": { normal: 79, offer: 59 },
+          "25K": { normal: 179, offer: 139 }, "50K": { normal: 279, offer: 209 },
+          "100K": { normal: 499, offer: 369 }
+        },
+        rules: [
+          ["🎯", "Profit Target Phase 1", "8%"], ["🎯", "Profit Target Phase 2", "6%"],
+          ["⚡", "Maximum Daily Loss", "5%"], ["📉", "Maximum Loss", "10% Static DD"],
+          ["⏱️", "Trading Period", "Unlimited (No Time Limit)"], ["⚖️", "Leverage", "1:100"],
+          ["🏆", "Rewards", "80% Bi-weekly"], ["📅", "Minimum Trading Days", "3 Days"],
+          ["🛡️", "Consistency Rule", "None"]
+        ],
+        features: ["News Trading", "Weekend Holding", "Unlimited Trading Period", "No Time Limits"]
+      },
+      blade: {
+        key: "blade", name: "2-Step Blade", eyebrow: "2-STEP CHALLENGE", badge: "STANDARD", cta: "Start 2-Step →",
+        prices: {
+          "5K": { normal: 39, offer: 29 }, "10K": { normal: 79, offer: 59 },
+          "25K": { normal: 179, offer: 139 }, "50K": { normal: 279, offer: 209 },
+          "100K": { normal: 499, offer: 369 }
+        },
+        rules: [
+          ["🎯", "Profit Target Phase 1", "10%"], ["🎯", "Profit Target Phase 2", "5%"],
+          ["⚡", "Maximum Daily Loss", "5%"], ["📉", "Maximum Loss", "10% Static DD"],
+          ["⏱️", "Trading Period", "Unlimited (No Time Limit)"], ["⚖️", "Leverage", "1:100"],
+          ["🏆", "Rewards", "80% Bi-weekly"], ["📅", "Minimum Trading Days", "3 Days"],
+          ["🛡️", "Consistency Rule", "None"]
+        ],
+        features: ["News Trading", "Weekend Holding", "Unlimited Trading Period", "No Time Limits"]
+      }
+    };
     const INSTANT_DATA = {
       razor: {
-        key: "razor", name: "Instant Razor", badge: "STARTER",
+        key: "razor", name: "Instant Razor", eyebrow: "INSTANT FUNDING", badge: "STARTER", cta: "Buy Challenge →",
         prices: {
           "5K": { normal: 39, offer: 29 }, "10K": { normal: 69, offer: 49 },
           "25K": { normal: 149, offer: 109 }, "50K": { normal: 219, offer: 159 },
@@ -1059,7 +1080,7 @@
         rules: ["5% Trailing Max Drawdown", "3% Daily Loss Limit", "15% Consistency Rule", "90% Profit Split", "Bi-weekly Payouts"]
       },
       edge: {
-        key: "edge", name: "Instant Edge", badge: "MOST POPULAR",
+        key: "edge", name: "Instant Edge", eyebrow: "INSTANT FUNDING", badge: "MOST POPULAR", cta: "Buy Challenge →",
         prices: {
           "5K": { normal: 65, offer: 49 }, "10K": { normal: 115, offer: 89 },
           "25K": { normal: 249, offer: 189 }, "50K": { normal: 349, offer: 259 },
@@ -1068,7 +1089,7 @@
         rules: ["6% Trailing Max Drawdown", "3% Daily Loss Limit", "15% Consistency Rule", "90% Profit Split", "Bi-weekly Payouts"]
       },
       katana: {
-        key: "katana", name: "Instant Katana", badge: "NO CONSISTENCY",
+        key: "katana", name: "Instant Katana", eyebrow: "INSTANT FUNDING", badge: "NO CONSISTENCY", cta: "Buy Challenge →",
         ddOptions: {
           "6": {
             label: "6% Static DD",
@@ -1092,7 +1113,7 @@
       }
     };
 
-    let state = { model: "1step", size: "5K", oneStepModel: "core", instantModel: "razor", katanaDD: "6" };
+    let state = { model: "1step", size: "5K", oneStepModel: "core", twoStepModel: "steel", instantModel: "razor", katanaDD: "6" };
 
     // Apply config links
     document.getElementById("drawerTelegram").href = KNIFEFUNDED_CONFIG.telegramLink;
@@ -1120,7 +1141,6 @@
     }
 
     const cardArea = document.getElementById("kf-card-container");
-    const twoStepArea = document.getElementById("kf-2step-area");
     const sizePills = document.getElementById("kf-size-pills");
 
     function formatPrice(value) {
@@ -1156,7 +1176,7 @@
       cardArea.innerHTML = `
         <div class="kf-card">
           <div class="kf-card-head">
-            <div><div class="kf-eyebrow">1-STEP CHALLENGE</div><h3 class="kf-card-title">${model.name}</h3></div>
+            <div><div class="kf-eyebrow">${model.eyebrow}</div><h3 class="kf-card-title">${model.name}</h3></div>
             <span class="kf-badge">${model.badge}</span>
           </div>
           ${renderPrice(price.normal, price.offer)}
@@ -1175,7 +1195,7 @@
             ["≋", "Consistency Rule", "None"]
           ])}
           ${renderCardExtras(ONE_STEP_FEATURES)}
-          <button type="button" class="kf-cta" id="kf-cta-btn">Get Funded →</button>
+          <button type="button" class="kf-cta" id="kf-cta-btn">${model.cta}</button>
           ${renderTrustBadge()}
         </div>`;
 
@@ -1198,6 +1218,44 @@
         });
       });
     }
+    function renderTwoStep() {
+      const model = TWO_STEP_DATA[state.twoStepModel];
+      const price = model.prices[state.size];
+      cardArea.innerHTML = `
+        <div class="kf-card">
+          <div class="kf-card-head">
+            <div><div class="kf-eyebrow">${model.eyebrow}</div><h3 class="kf-card-title">${model.name}</h3></div>
+            <span class="kf-badge">${model.badge}</span>
+          </div>
+          ${renderPrice(price.normal, price.offer)}
+          <div class="kf-toggle-group" role="group" aria-label="2-Step challenge model">
+            <button type="button" class="kf-toggle-btn${state.twoStepModel === "steel" ? " active" : ""}" aria-pressed="${state.twoStepModel === "steel"}" data-2step="steel">Steel (8% / 6%)</button>
+            <button type="button" class="kf-toggle-btn${state.twoStepModel === "blade" ? " active" : ""}" aria-pressed="${state.twoStepModel === "blade"}" data-2step="blade">Blade (10% / 5%)</button>
+          </div>
+          ${renderRules(model.rules)}
+          ${renderCardExtras(model.features)}
+          <button type="button" class="kf-cta" id="kf-cta-btn">${model.cta}</button>
+          ${renderTrustBadge()}
+        </div>`;
+
+      cardArea.querySelectorAll("[data-2step]").forEach(button => {
+        button.addEventListener("click", () => {
+          state.twoStepModel = button.getAttribute("data-2step");
+          render();
+        });
+      });
+      document.getElementById("kf-cta-btn").addEventListener("click", () => {
+        storeSelectedPlan({
+          name: model.name,
+          category: "2-Step",
+          size: "$" + state.size,
+          normalPrice: price.normal,
+          finalPrice: PROMO_ACTIVE ? price.offer : price.normal,
+          promoCode: PROMO_ACTIVE ? PROMO_CODE : null,
+          drawdownOption: "10% Static DD"
+        });
+      });
+    }
     function renderInstant() {
       const model = INSTANT_DATA[state.instantModel];
       const isKatana = state.instantModel === "katana";
@@ -1209,7 +1267,7 @@
       cardArea.innerHTML = `
         <div class="kf-card">
           <div class="kf-card-head">
-            <div><div class="kf-eyebrow">INSTANT FUNDING</div><h3 class="kf-card-title">${model.name}</h3></div>
+            <div><div class="kf-eyebrow">${model.eyebrow}</div><h3 class="kf-card-title">${model.name}</h3></div>
             <span class="kf-badge">${model.badge}</span>
           </div>
           <div class="kf-toggle-group" role="group" aria-label="Instant funding model">
@@ -1231,7 +1289,7 @@
             ["★", "Rewards", "90% Bi-weekly"]
           ])}
           ${renderCardExtras(INSTANT_FEATURES)}
-          <button type="button" class="kf-cta" id="kf-cta-btn">Buy Challenge →</button>
+          <button type="button" class="kf-cta" id="kf-cta-btn">${model.cta}</button>
           ${renderTrustBadge()}
         </div>`;
 
@@ -1271,15 +1329,17 @@
         pill.setAttribute("aria-pressed", String(active));
       });
       if (state.model === "2step") {
-        sizePills.style.display = "none";
-        cardArea.style.display = "none";
-        twoStepArea.style.display = "block";
-      } else {
         sizePills.style.display = "flex";
         cardArea.style.display = "block";
-        twoStepArea.style.display = "none";
-        if (state.model === "1step") renderOneStep();
-        if (state.model === "instant") renderInstant();
+        renderTwoStep();
+      } else if (state.model === "1step") {
+        sizePills.style.display = "flex";
+        cardArea.style.display = "block";
+        renderOneStep();
+      } else if (state.model === "instant") {
+        sizePills.style.display = "flex";
+        cardArea.style.display = "block";
+        renderInstant();
       }
     }
     document.querySelectorAll(".kf-tab").forEach(tab => {
