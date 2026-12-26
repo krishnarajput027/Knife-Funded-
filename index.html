@@ -136,6 +136,10 @@
 
     /* Hero */
     .hero { text-align: center; padding: 44px 16px 32px; }
+    .hero .hero-pill {
+      padding: 6px 14px; font-size: 11px; letter-spacing: .06em;
+      white-space: nowrap;
+    }
     .badge {
       display: inline-block; padding: 5px 14px; border-radius: 999px;
       border: 1px solid rgba(212, 175, 55, 0.45);
@@ -145,27 +149,37 @@
     }
     .hero h1 { font-size: clamp(32px, 8vw, 54px); font-weight: 900; line-height: 1.06; letter-spacing: -0.6px; margin-bottom: 14px; }
     .hero p { color: var(--muted); font-size: 15px; max-width: 520px; margin: 0 auto 24px; }
-    .hero-cta { max-width: 300px; margin: 0 auto 30px; }
+    .hero-cta { max-width: 230px; margin: 0 auto 30px; }
+    .hero-gold-button {
+      display: flex; align-items: center; justify-content: space-between; width: 100%; height: 54px;
+      padding: 6px 6px 6px 24px; border-radius: 12px; background: #f4c44e; color: #111;
+      font-size: 15px; font-weight: 600; text-align: left;
+    }
+    .hero-gold-button .arrow-box {
+      display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px;
+      border-radius: 8px; background: #f5f5f5; color: #111; font-size: 25px; font-weight: 400; line-height: 1;
+    }
 
     /* Trader Account Preview Card */
     .mockup-card {
       max-width: 330px; margin: 0 auto;
-      background: linear-gradient(180deg, #17171D 0%, #0D0D11 100%);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      border-radius: 26px;
-      padding: 20px;
+      background: #0f0f10; border: 1px solid #1f1f22;
+      border-radius: 20px; padding: 22px;
       text-align: center;
       box-shadow: 0 20px 60px rgba(212, 175, 55, 0.12);
     }
     .mockup-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; margin-top: 8px; }
-    .mockup-bal { font-size: 32px; font-weight: 900; margin: 4px 0 12px; color: #FFF; }
+    .mockup-bal { font-size: 32px; font-weight: 900; margin: 4px 0 5px; color: #FFF; }
+    .mockup-performance { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 14px; }
+    .mockup-sparkline { width: 112px; height: 34px; }
+    .mockup-profit-badge { padding: 5px 8px; border: 1px solid rgba(34,197,94,.24); border-radius: 999px; background: rgba(34,197,94,.12); color: #4ade80; font-size: 11px; font-weight: 700; white-space: nowrap; }
     .mockup-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
     .m-stat { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px; }
     .m-stat small { display: block; font-size: 10px; color: var(--muted); }
     .m-stat strong { font-size: 13px; color: var(--gold-light); }
     .mockup-btn {
-      background: #FFF; color: #0A0A0C; font-weight: 800; font-size: 12px;
-      padding: 9px 18px; border-radius: 999px; display: inline-block;
+      display: inline-block; padding: 10px 20px; border: 1px solid #f4c44e;
+      border-radius: 10px; background: #f4c44e; color: #111; font-size: 13px; font-weight: 700;
     }
 
     /* Trust Grid */
@@ -473,11 +487,11 @@
   <!-- LANDING VIEW -->
   <main id="landingView">
     <section class="hero" id="hero">
-      <div class="badge">SIMULATED CAPITAL • CLEAR RULES • FAST PAYOUTS</div>
+      <div class="badge hero-pill">SIMULATED CAPITAL • ZERO TIME LIMITS</div>
       <h1>TRADE SHARP.<br><span class="gold">GET FUNDED.</span></h1>
-      <p>Pick your funding route, trade with disciplined risk, and unlock up to 85% profit splits with fast crypto-first payouts.</p>
+      <p>Pick your funding route, trade with disciplined risk, and unlock up to 100% profit splits with fast crypto-first payouts.</p>
       <div class="hero-cta">
-        <a href="#plans" class="btn-gold"><span>Get Funded</span><span class="arrow-box">›</span></a>
+        <a href="#plans" class="hero-gold-button"><span>Get Funded</span><span class="arrow-box">&gt;</span></a>
       </div>
 
       <!-- Dashboard Preview Card -->
@@ -485,8 +499,16 @@
         <div class="badge" style="margin:0; font-size:10px;">TRADER PORTAL PREVIEW</div>
         <div class="mockup-label">Simulated Account Balance</div>
         <div class="mockup-bal">$50,000.00</div>
+        <div class="mockup-performance">
+          <svg class="mockup-sparkline" viewBox="0 0 112 34" role="img" aria-label="Rising equity curve">
+            <defs><linearGradient id="heroSparkFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4ade80" stop-opacity=".28"/><stop offset="1" stop-color="#f4c44e" stop-opacity="0"/></linearGradient></defs>
+            <path d="M1 29 C14 27 16 22 26 24 S40 26 48 18 S60 22 68 15 S79 20 88 10 S101 13 111 3 V34 H1Z" fill="url(#heroSparkFill)"/>
+            <path d="M1 29 C14 27 16 22 26 24 S40 26 48 18 S60 22 68 15 S79 20 88 10 S101 13 111 3" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="mockup-profit-badge">+6.4% Profit</span>
+        </div>
         <div class="mockup-stats">
-          <div class="m-stat"><small>Profit Split</small><strong>Up to 85%</strong></div>
+          <div class="m-stat"><small>Profit Split</small><strong>Up to 100%</strong></div>
           <div class="m-stat"><small>Daily DD</small><strong>4% Safe</strong></div>
         </div>
         <a href="#plans" class="mockup-btn">Start Challenge</a>
@@ -494,8 +516,8 @@
 
       <div class="container">
         <div class="trust-grid">
-          <div class="trust-card"><strong>$5K–$100K</strong><span>Account Sizes</span></div>
-          <div class="trust-card"><strong>Up to 85%</strong><span>Profit Split</span></div>
+          <div class="trust-card"><strong>$5K–$400K</strong><span>Scale to $2M</span></div>
+          <div class="trust-card"><strong>Up to 100%</strong><span>Profit Split</span></div>
           <div class="trust-card"><strong>One-Time</strong><span>Zero Monthly Fees</span></div>
           <div class="trust-card"><strong>USDT First</strong><span>Fast Crypto Payouts</span></div>
         </div>
