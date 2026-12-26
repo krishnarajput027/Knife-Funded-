@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="46wa_rGXJW93QtdAYKOru_SrW553DaXXMAQ0NmtyR6U" />
   <title>KnifeFunded — Trade Sharp. Get Funded.</title>
+  <link rel="icon" href="./logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
@@ -73,7 +74,6 @@
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: 0.3px; }
     .brand span { color: var(--gold); }
     .logo-img { width: 34px; height: 34px; border-radius: 8px; object-fit: cover; border: 1px solid rgba(212,175,55,0.45); }
-    .logo-svg { width: 34px; height: 34px; display: none; }
     .nav-actions { display: flex; align-items: center; gap: 8px; }
     .btn-login-sm {
       border: 1px solid var(--border);
@@ -301,12 +301,7 @@
   <!-- Header -->
   <header>
     <a href="#" class="brand" onclick="showView('landing')">
-      <img src="logo.png" alt="KnifeFunded" class="logo-img" onerror="this.style.display='none'; document.getElementById('logoSvg').style.display='block';" />
-      <svg id="logoSvg" class="logo-svg" viewBox="0 0 64 64" fill="none">
-        <rect width="64" height="64" rx="14" fill="#121216" stroke="#D4AF37" stroke-width="2"/>
-        <path d="M16 16H24V29L38 14L41 19L24 37V48H16V16Z" fill="#D4AF37"/>
-        <path d="M34 32H49V39H39V48H32V34L34 32Z" fill="#FFFFFF"/>
-      </svg>
+      <img src="./logo.png" alt="KnifeFunded" class="logo-img" />
       <div>Knife<span>Funded</span></div>
     </a>
     <div class="nav-actions">
