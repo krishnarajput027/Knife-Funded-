@@ -78,6 +78,23 @@
       font: inherit; font-weight: 500; cursor: pointer;
     }
     .form-error { margin: 0 0 14px; color: #f87171; font-size: 12px; line-height: 1.45; }
+    .otp-description { margin: -10px 0 20px; color: #9ca3af; font-size: 13px; line-height: 1.5; text-align: center; }
+    .otp-description span { color: #ffffff; font-weight: 600; overflow-wrap: anywhere; }
+    .demo-otp-banner { margin-bottom: 20px; padding: 8px 12px; border: 1px solid #3a2e10; border-radius: 10px; background: #171308; color: #d4af37; font-size: 12px; text-align: center; }
+    .otp-inputs { display: flex; justify-content: center; gap: 8px; margin-bottom: 18px; }
+    .otp-digit {
+      width: 44px; height: 52px; padding: 0; border: 1px solid #22252b; border-radius: 12px;
+      outline: none; background: #16181d; color: #ffffff; font: inherit; font-size: 20px;
+      font-weight: 700; text-align: center; caret-color: #9e7d36;
+    }
+    .otp-digit:focus { border: 1px solid #9e7d36; }
+    .otp-resend { margin: 0 0 12px; color: #9ca3af; font-size: 12px; text-align: center; }
+    .otp-resend button, .change-email {
+      padding: 0; border: 0; background: none; color: #d4af37; font: inherit; cursor: pointer;
+    }
+    .otp-resend button:disabled { color: #777780; cursor: default; }
+    .change-email { display: block; margin: 0 auto; color: #777780; font-size: 12px; }
+    .change-email:hover { color: #d4af37; }
     [hidden] { display: none !important; }
     @media (max-width: 360px) {
       .auth-card { padding: 36px 20px; }
@@ -85,6 +102,8 @@
       .name-row { gap: 8px; }
       .name-row .auth-input { padding: 0 12px; }
       .name-row .field-placeholder { left: 12px; font-size: 13px; }
+      .otp-inputs { gap: 6px; }
+      .otp-digit { width: 40px; }
     }
   </style>
 </head>
@@ -144,24 +163,52 @@
       <button class="login-button" type="submit">Sign up today</button>
       <p class="switch-prompt">Already have an account? <button type="button" id="showLogin">Log in</button></p>
     </form>
+
+    <form class="auth-form" id="otpForm" hidden novalidate>
+      <p class="otp-description">We sent a 6-digit verification code to <span id="otp-target-email"></span></p>
+      <div class="demo-otp-banner">Demo Mode OTP: <strong id="demo-otp-code"></strong><br />For testing until a real email backend is connected.</div>
+      <div class="otp-inputs" role="group" aria-label="6-digit email verification code">
+        <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Verification digit 1" required />
+        <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Verification digit 2" required />
+        <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Verification digit 3" required />
+        <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Verification digit 4" required />
+        <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Verification digit 5" required />
+        <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Verification digit 6" required />
+      </div>
+      <p class="form-error" id="otpError" role="alert" hidden></p>
+      <button class="login-button" type="submit">Verify &amp; Continue</button>
+      <p class="otp-resend">Didn't receive the code? <button id="resend-otp-btn" type="button" disabled>Resend code (30s)</button></p>
+      <button class="change-email" id="changeEmail" type="button">← Change email</button>
+    </form>
   </main>
 
   <script>
     const loginForm = document.getElementById("loginForm");
     const signupForm = document.getElementById("signupForm");
+    const otpForm = document.getElementById("otpForm");
     const formHeading = document.getElementById("formHeading");
     const loginError = document.getElementById("loginError");
     const signupError = document.getElementById("signupError");
+    const otpError = document.getElementById("otpError");
+    const otpFields = [...document.querySelectorAll(".otp-digit")];
+    let pendingSignup = null;
+    let currentOtp = "";
+    let resendTimer = null;
+    let resendSeconds = 0;
 
-    function switchForm(showSignup) {
-      loginForm.hidden = showSignup;
-      signupForm.hidden = !showSignup;
-      formHeading.innerHTML = showSignup ? "CREATE<br>ACCOUNT" : "WELCOME";
+    function showView(view) {
+      loginForm.hidden = view !== "login";
+      signupForm.hidden = view !== "signup";
+      otpForm.hidden = view !== "otp";
+      formHeading.innerHTML = view === "signup" ? "CREATE<br>ACCOUNT" : view === "otp" ? "VERIFY EMAIL" : "WELCOME";
       loginError.hidden = true;
       signupError.hidden = true;
-      (showSignup ? signupForm : loginForm).classList.remove("auth-form");
-      void (showSignup ? signupForm : loginForm).offsetWidth;
-      (showSignup ? signupForm : loginForm).classList.add("auth-form");
+      otpError.hidden = true;
+      const activeForm = view === "signup" ? signupForm : view === "otp" ? otpForm : loginForm;
+      activeForm.classList.remove("auth-form");
+      void activeForm.offsetWidth;
+      activeForm.classList.add("auth-form");
+      if (view === "otp") otpFields[0].focus();
     }
 
     function saveSession(name, email) {
@@ -169,6 +216,42 @@
       localStorage.setItem("kf_user_email", email);
       localStorage.setItem("kf_logged_in", "true");
       window.location.href = "dashboard.html";
+    }
+
+    function getRegisteredUsers() {
+      const users = JSON.parse(localStorage.getItem("kf_users") || "[]");
+      return Array.isArray(users) ? users : [];
+    }
+
+    function makeOtp() {
+      return String(100000 + crypto.getRandomValues(new Uint32Array(1))[0] % 900000);
+    }
+
+    function beginResendCountdown() {
+      clearInterval(resendTimer);
+      resendSeconds = 30;
+      updateResendButton();
+      resendTimer = window.setInterval(() => {
+        resendSeconds -= 1;
+        updateResendButton();
+        if (resendSeconds <= 0) clearInterval(resendTimer);
+      }, 1000);
+    }
+
+    function updateResendButton() {
+      const button = document.getElementById("resend-otp-btn");
+      button.disabled = resendSeconds > 0;
+      button.textContent = resendSeconds > 0 ? `Resend code (${resendSeconds}s)` : "Resend code";
+    }
+
+    function startOtpVerification(user) {
+      pendingSignup = user;
+      currentOtp = makeOtp();
+      document.getElementById("otp-target-email").textContent = user.email;
+      document.getElementById("demo-otp-code").textContent = currentOtp;
+      otpFields.forEach(field => { field.value = ""; });
+      beginResendCountdown();
+      showView("otp");
     }
 
     loginForm.addEventListener("submit", event => {
@@ -180,8 +263,15 @@
         loginError.hidden = false;
         return;
       }
-      const name = localStorage.getItem("kf_user_name") || email.split("@")[0];
-      saveSession(name, email);
+      const matchedUser = getRegisteredUsers().find(user =>
+        user.email.toLowerCase() === email.toLowerCase() && user.password === password
+      );
+      if (!matchedUser) {
+        loginError.textContent = "Invalid email or password.";
+        loginError.hidden = false;
+        return;
+      }
+      saveSession(`${matchedUser.firstName} ${matchedUser.lastName}`, matchedUser.email);
     });
 
     signupForm.addEventListener("submit", event => {
@@ -200,7 +290,73 @@
         signupError.hidden = false;
         return;
       }
-      saveSession(`${firstName} ${lastName}`, email);
+      if (getRegisteredUsers().some(user => user.email.toLowerCase() === email.toLowerCase())) {
+        signupError.textContent = "An account with this email already exists.";
+        signupError.hidden = false;
+        return;
+      }
+      startOtpVerification({ firstName, lastName, email, password });
+    });
+
+    otpForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const enteredOtp = otpFields.map(field => field.value).join("");
+      if (enteredOtp.length !== 6 || enteredOtp !== currentOtp || !pendingSignup) {
+        otpError.textContent = "Invalid verification code. Please try again.";
+        otpError.hidden = false;
+        return;
+      }
+      const users = getRegisteredUsers();
+      if (users.some(user => user.email.toLowerCase() === pendingSignup.email.toLowerCase())) {
+        otpError.textContent = "An account with this email already exists.";
+        otpError.hidden = false;
+        return;
+      }
+      users.push(pendingSignup);
+      localStorage.setItem("kf_users", JSON.stringify(users));
+      clearInterval(resendTimer);
+      saveSession(`${pendingSignup.firstName} ${pendingSignup.lastName}`, pendingSignup.email);
+    });
+
+    otpFields.forEach((field, index) => {
+      field.addEventListener("input", () => {
+        field.value = field.value.replace(/\D/g, "").slice(-1);
+        if (field.value && index < otpFields.length - 1) otpFields[index + 1].focus();
+        otpError.hidden = true;
+      });
+      field.addEventListener("keydown", event => {
+        if (event.key === "Backspace" && !field.value && index > 0) {
+          otpFields[index - 1].value = "";
+          otpFields[index - 1].focus();
+        }
+      });
+      field.addEventListener("paste", event => {
+        event.preventDefault();
+        const digits = event.clipboardData.getData("text").replace(/\D/g, "").slice(0, 6);
+        digits.split("").forEach((digit, digitIndex) => {
+          if (otpFields[digitIndex]) otpFields[digitIndex].value = digit;
+        });
+        otpFields[Math.min(digits.length, otpFields.length - 1)].focus();
+        otpError.hidden = true;
+      });
+    });
+
+    document.getElementById("resend-otp-btn").addEventListener("click", () => {
+      if (resendSeconds > 0 || !pendingSignup) return;
+      currentOtp = makeOtp();
+      document.getElementById("demo-otp-code").textContent = currentOtp;
+      otpFields.forEach(field => { field.value = ""; });
+      otpError.hidden = true;
+      beginResendCountdown();
+      otpFields[0].focus();
+    });
+
+    document.getElementById("changeEmail").addEventListener("click", () => {
+      clearInterval(resendTimer);
+      resendSeconds = 0;
+      pendingSignup = null;
+      currentOtp = "";
+      showView("signup");
     });
 
     document.querySelectorAll(".password-toggle").forEach(button => {
@@ -220,8 +376,8 @@
       updatePlaceholder();
     });
 
-    document.getElementById("showSignup").addEventListener("click", () => switchForm(true));
-    document.getElementById("showLogin").addEventListener("click", () => switchForm(false));
+    document.getElementById("showSignup").addEventListener("click", () => showView("signup"));
+    document.getElementById("showLogin").addEventListener("click", () => showView("login"));
   </script>
 </body>
 </html>
