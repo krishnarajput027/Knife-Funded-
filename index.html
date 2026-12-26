@@ -207,51 +207,48 @@
     .sec-head h2 { font-size: 28px; font-weight: 900; margin-bottom: 6px; }
     .sec-head p { color: var(--muted); font-size: 14px; }
     /* Challenge Pricing */
-    .kf-pricing-section { padding: 56px 16px; background: #000; color: #fff; }
-    .kf-pricing-container { max-width: 780px; margin: 0 auto; text-align: center; }
-    .kf-pricing-title { margin: 0 0 8px; font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
+    .kf-pricing-section { padding: 64px 16px; background: #000; color: #f5f5f7; }
+    .kf-pricing-wrap { max-width: 520px; margin: 0 auto; text-align: center; }
+    .kf-pricing-title { margin: 0 0 8px; color: #fff; font-size: clamp(28px,6vw,38px); font-weight: 800; letter-spacing: -.02em; }
     .kf-pricing-subtitle { margin: 0 0 24px; color: #9ca3af; font-size: 14px; }
-    .kf-main-tabs, .kf-inner-toggle { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 4px; border: 1px solid #26272b; border-radius: 999px; background: #0c0c0e; }
-    .kf-main-tabs { margin-bottom: 18px; }
-    .kf-main-tab, .kf-toggle-btn { padding: 10px 18px; border: 0; border-radius: 999px; background: transparent; color: #a1a1aa; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s ease; }
-    .kf-main-tab.active, .kf-toggle-btn.active, .kf-size-pill.active { background: linear-gradient(135deg, #9e7d36, #d4af37); color: #000; box-shadow: 0 0 18px rgba(212,175,55,.22); }
-    .kf-size-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
-    .kf-size-pill { padding: 8px 16px; border: 1px solid #26272b; border-radius: 999px; background: #0c0c0e; color: #d4d4d8; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s ease; }
-    .kf-card-area { max-width: 780px; margin: 0 auto; text-align: left; }
-    .kf-single-card { padding: 24px; border: 1px solid #2a2415; border-radius: 20px; background: #0c0c0e; box-shadow: 0 12px 40px rgba(0,0,0,.65); }
-    .kf-card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
-    .kf-eyebrow { margin-bottom: 4px; color: #d4af37; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-    .kf-card-title { margin: 0; color: #fff; font-size: 22px; font-weight: 700; }
-    .kf-badge { padding: 5px 10px; border: 1px solid #9e7d36; border-radius: 999px; background: rgba(158,125,54,.14); color: #d4af37; font-size: 10px; font-weight: 700; letter-spacing: .06em; white-space: nowrap; }
-    .kf-price-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 18px; }
-    .kf-normal-price { color: #71717a; font-size: 18px; font-weight: 500; text-decoration: line-through; }
-    .kf-offer-price, .kf-normal-only { color: #fff; font-size: 36px; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
-    .kf-save-badge { padding: 5px 10px; border: 1px solid #9e7d36; border-radius: 999px; background: rgba(158,125,54,.16); color: #d4af37; font-size: 11px; font-weight: 700; }
-    .kf-inner-toggle { display: flex; width: 100%; margin: 0 0 18px; background: #16181d; }
-    .kf-toggle-btn { flex: 1; padding: 9px 10px; font-size: 12px; }
-    .kf-sub-toggle { display: flex; gap: 8px; margin-bottom: 18px; }
+    .kf-tabs { display: flex; gap: 4px; margin-bottom: 16px; padding: 4px; border: 1px solid rgba(212,175,55,.25); border-radius: 999px; background: #0c0c0e; }
+    .kf-tab { flex: 1; padding: 10px 8px; border: 0; border-radius: 999px; background: transparent; color: #a1a1aa; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s ease; white-space: nowrap; }
+    .kf-tab.active, .kf-toggle-btn.active, .kf-size.active { background: linear-gradient(135deg,#9e7d36,#d4af37); color: #000; font-weight: 700; box-shadow: 0 0 18px rgba(212,175,55,.28); }
+    .kf-sizes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
+    .kf-size { padding: 8px 16px; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; background: #0c0c0e; color: #d4d4d8; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s ease; }
+    .kf-size.active { border-color: #d4af37; }
+    .kf-phase-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .kf-card, .kf-single-card { padding: 22px 18px; border: 1px solid rgba(212,175,55,.35); border-radius: 20px; background: #0c0c0e; text-align: left; box-shadow: 0 14px 40px rgba(0,0,0,.65); }
+    .kf-card-head, .kf-card-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .kf-eyebrow { color: #d4af37; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .kf-badge { padding: 4px 10px; border: 1px solid rgba(212,175,55,.45); border-radius: 999px; background: rgba(212,175,55,.08); color: #d4af37; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+    .kf-card-title { margin: 0 0 12px; color: #fff; font-size: 22px; font-weight: 800; }
+    .kf-price-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .kf-price-old, .kf-normal-price { color: #71717a; font-size: 16px; font-weight: 500; text-decoration: line-through; }
+    .kf-price-new, .kf-offer-price, .kf-normal-only { color: #fff; font-size: 32px; font-weight: 800; line-height: 1; }
+    .kf-save-pill, .kf-save-badge { padding: 4px 10px; border: 0; border-radius: 999px; background: linear-gradient(135deg,#9e7d36,#d4af37); color: #000; font-size: 11px; font-weight: 700; letter-spacing: .03em; }
+    .kf-toggle-group, .kf-inner-toggle { display: flex; gap: 4px; margin: 0 0 12px; padding: 4px; border: 1px solid rgba(255,255,255,.08); border-radius: 999px; background: #16181d; }
+    .kf-toggle-btn { flex: 1; padding: 8px 10px; border: 0; border-radius: 999px; background: transparent; color: #a1a1aa; font-size: 12px; font-weight: 600; cursor: pointer; transition: all .2s ease; }
+    .kf-sub-toggle { display: flex; gap: 8px; margin-bottom: 12px; }
     .kf-sub-btn { flex: 1; padding: 8px 12px; border: 1px solid #26272b; border-radius: 10px; background: #16181d; color: #d4d4d8; font-size: 12px; font-weight: 600; cursor: pointer; }
     .kf-sub-btn.active { border-color: #d4af37; background: rgba(158,125,54,.14); color: #d4af37; }
-    .kf-phase-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 14px; }
-    .kf-phase-box { padding: 12px 16px; border: 1px solid #26272b; border-radius: 14px; background: #16181d; }
-    .kf-phase-title { margin: 0 0 8px; color: #d4af37; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
-    .kf-rule-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.05); font-size: 13px; }
+    .kf-rules-box { margin: 14px 0; padding: 6px 14px; border: 1px solid rgba(255,255,255,.07); border-radius: 14px; background: #16181d; }
+    .kf-rule-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 13px; }
     .kf-rule-row:last-child { border-bottom: 0; }
-    .kf-rule-name { display: inline-flex; align-items: center; gap: 9px; min-width: 0; }
-    .kf-rule-icon { width: 18px; flex: 0 0 18px; color: #d4af37; font-size: 15px; text-align: center; }
-    .kf-rule-label { color: #a1a1aa; }
-    .kf-rule-val { color: #fff; font-weight: 600; text-align: right; }
-    .kf-feature-badges { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 13px; }
-    .kf-feature-badge { display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; border: 1px solid #302819; border-radius: 999px; background: #0c0c0e; color: #d4d4d8; font-size: 11px; line-height: 1.25; }
-    .kf-check-icon { color: #d4af37; font-weight: 800; }
-    .kf-payment-methods { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 12px; }
-    .kf-payment-methods span { padding: 4px 8px; border: 1px solid #26272b; border-radius: 7px; background: #111216; color: #9ca3af; font-size: 9px; font-weight: 700; letter-spacing: .025em; }
-    .kf-cta-btn { display: flex; justify-content: center; align-items: center; gap: 8px; width: 100%; padding: 14px 18px; border: 0; border-radius: 12px; background: linear-gradient(135deg,#9e7d36,#d4af37); color: #000; font-size: 15px; font-weight: 700; cursor: pointer; transition: transform .15s ease,box-shadow .2s ease; }
-    .kf-cta-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(212,175,55,.28); }
-    .kf-trust-badge { margin: 10px 0 0; color: #9ca3af; font-size: 11px; text-align: center; }
-    .kf-trust-badge strong { color: #d4af37; font-weight: 700; }
+    .kf-rule-label { display: flex; align-items: center; gap: 8px; color: #d4d4d8; }
+    .kf-rule-icon { width: 18px; color: #d4af37; font-size: 14px; text-align: center; }
+    .kf-rule-val { color: #fff; font-weight: 700; text-align: right; }
+    .kf-features { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .kf-feature-chip { padding: 6px 10px; border: 1px solid rgba(212,175,55,.25); border-radius: 999px; background: #16181d; color: #e4e4e7; font-size: 11px; font-weight: 600; }
+    .kf-feature-chip span { margin-right: 4px; color: #d4af37; }
+    .kf-payments { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-bottom: 16px; padding: 8px 10px; border: 1px solid rgba(255,255,255,.06); border-radius: 10px; background: #16181d; }
+    .kf-pay-badge { padding: 4px 8px; border: 1px solid rgba(255,255,255,.1); border-radius: 6px; background: #0c0c0e; color: #a1a1aa; font-size: 10px; font-weight: 700; letter-spacing: .04em; }
+    .kf-cta, .kf-cta-btn { width: 100%; padding: 14px 18px; border: 0; border-radius: 12px; background: linear-gradient(135deg,#9e7d36,#d4af37); color: #000; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 20px rgba(212,175,55,.25); transition: transform .15s ease,box-shadow .2s ease; }
+    .kf-cta:hover, .kf-cta-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(212,175,55,.38); }
+    .kf-trust, .kf-trust-badge { margin: 12px 0 0; color: #a1a1aa; font-size: 12px; text-align: center; }
+    .kf-trust strong, .kf-trust-badge strong { color: #22c55e; }
     .kf-card-note { margin: 8px 0 0; color: #a1a1aa; font-size: 14px; }
-    @media (max-width: 640px) { .kf-single-card { padding: 18px; } .kf-phase-grid { grid-template-columns: 1fr; } .kf-offer-price,.kf-normal-only { font-size: 32px; } .kf-main-tab { padding: 9px 12px; font-size: 12px; } .kf-toggle-btn { padding: 8px 6px; font-size: 11px; } }
+    @media (max-width: 640px) { .kf-card, .kf-single-card { padding: 18px 14px; } .kf-price-new,.kf-offer-price,.kf-normal-only { font-size: 30px; } .kf-tab { padding: 9px 6px; font-size: 12px; } .kf-size { padding: 7px 12px; font-size: 12px; } .kf-toggle-btn { padding: 8px 6px; font-size: 11px; } }
     .rules-faq { margin-top: 34px; padding: 24px 20px; border: 1px solid #26262a; border-radius: 18px; background: #0c0c0e; }
     .rules-faq h3 { margin-bottom: 16px; color: #fff; font-size: 19px; text-align: center; }
     .rules-faq details { margin-bottom: 8px; padding: 14px 15px; border: 1px solid #22252b; border-radius: 12px; background: #16181d; }
@@ -558,26 +555,26 @@
 
     <!-- Challenge Pricing -->
     <section id="plans" class="kf-pricing-section">
-      <div class="kf-pricing-container">
+      <div class="kf-pricing-wrap" id="pricing">
         <h2 class="kf-pricing-title">Challenge Pricing</h2>
         <p class="kf-pricing-subtitle">Choose your evaluation model and account size.</p>
 
-        <div class="kf-main-tabs" role="tablist" aria-label="Challenge model">
-          <button class="kf-main-tab active" data-tab="1step" type="button" role="tab" aria-selected="true">1-Step</button>
-          <button class="kf-main-tab" data-tab="2step" type="button" role="tab" aria-selected="false">2-Step</button>
-          <button class="kf-main-tab" data-tab="instant" type="button" role="tab" aria-selected="false">Instant Funding</button>
+        <div class="kf-tabs" role="tablist" aria-label="Funding Models">
+          <button class="kf-tab active" data-tab="1step" type="button" role="tab" aria-selected="true">1-Step</button>
+          <button class="kf-tab" data-tab="2step" type="button" role="tab" aria-selected="false">2-Step</button>
+          <button class="kf-tab" data-tab="instant" type="button" role="tab" aria-selected="false">Instant Funding</button>
         </div>
 
-        <div class="kf-size-pills" id="kf-size-pills" aria-label="Select account size">
-          <button class="kf-size-pill active" data-size="5K" type="button" aria-pressed="true">$5K</button>
-          <button class="kf-size-pill" data-size="10K" type="button" aria-pressed="false">$10K</button>
-          <button class="kf-size-pill" data-size="25K" type="button" aria-pressed="false">$25K</button>
-          <button class="kf-size-pill" data-size="50K" type="button" aria-pressed="false">$50K</button>
-          <button class="kf-size-pill" data-size="100K" type="button" aria-pressed="false">$100K</button>
+        <div class="kf-sizes" id="kf-size-pills" role="group" aria-label="Account Sizes">
+          <button class="kf-size active" data-size="5K" type="button" aria-pressed="true">$5K</button>
+          <button class="kf-size" data-size="10K" type="button" aria-pressed="false">$10K</button>
+          <button class="kf-size" data-size="25K" type="button" aria-pressed="false">$25K</button>
+          <button class="kf-size" data-size="50K" type="button" aria-pressed="false">$50K</button>
+          <button class="kf-size" data-size="100K" type="button" aria-pressed="false">$100K</button>
         </div>
 
-        <div id="kf-card-area" class="kf-card-area"></div>
-        <div id="kf-2step-area" class="kf-card-area" style="display:none;">
+        <div id="kf-card-container" class="kf-phase-grid"></div>
+        <div id="kf-2step-area" class="kf-phase-grid" style="display:none;">
           <div class="kf-single-card">
             <div class="kf-card-header">
               <div>
@@ -1122,7 +1119,7 @@
       else showView("auth");
     }
 
-    const cardArea = document.getElementById("kf-card-area");
+    const cardArea = document.getElementById("kf-card-container");
     const twoStepArea = document.getElementById("kf-2step-area");
     const sizePills = document.getElementById("kf-size-pills");
 
@@ -1131,23 +1128,23 @@
     }
     function renderPrice(normalPrice, offerPrice) {
       return PROMO_ACTIVE
-        ? `<div class="kf-price-row"><span class="kf-normal-price">${formatPrice(normalPrice)}</span><span class="kf-offer-price">${formatPrice(offerPrice)}</span><span class="kf-save-badge">SAVE ${formatPrice(normalPrice - offerPrice)} • ${PROMO_CODE}</span></div>`
+        ? `<div class="kf-price-row"><span class="kf-price-old">${formatPrice(normalPrice)}</span><span class="kf-price-new">${formatPrice(offerPrice)}</span><span class="kf-save-pill">SAVE $${(normalPrice - offerPrice).toLocaleString("en-US")} • ${PROMO_CODE}</span></div>`
         : `<div class="kf-price-row"><strong class="kf-normal-only">${formatPrice(normalPrice)}</strong></div>`;
     }
     const PAYMENT_METHODS = ["VISA", "Mastercard", "PayPal", "₿ Bitcoin", "AMEX", "Skrill"];
     const ONE_STEP_FEATURES = ["News Trading", "Weekend Holding", "Unlimited Trading Period", "No Time Limits"];
     const INSTANT_FEATURES = ["News Trading", "Weekend Holding", "Instant Payouts"];
     function renderRules(rows) {
-      return `<div class="kf-phase-grid"><div class="kf-phase-box" aria-label="Account rules">
-        ${rows.map(([icon, label, value]) => `<div class="kf-rule-row"><span class="kf-rule-name"><span class="kf-rule-icon" aria-hidden="true">${icon}</span><span class="kf-rule-label">${label}</span></span><strong class="kf-rule-val">${value}</strong></div>`).join("")}
-      </div></div>`;
+      return `<div class="kf-rules-box" aria-label="Account rules">
+        ${rows.map(([icon, label, value]) => `<div class="kf-rule-row"><span class="kf-rule-label"><span class="kf-rule-icon" aria-hidden="true">${icon}</span>${label}</span><strong class="kf-rule-val">${value}</strong></div>`).join("")}
+      </div>`;
     }
     function renderCardExtras(features) {
-      return `<div class="kf-feature-badges">${features.map(feature => `<span class="kf-feature-badge"><span class="kf-check-icon" aria-hidden="true">✓</span>${feature}</span>`).join("")}</div>
-        <div class="kf-payment-methods" aria-label="Accepted payment methods">${PAYMENT_METHODS.map(method => `<span>${method}</span>`).join("")}</div>`;
+      return `<div class="kf-features">${features.map(feature => `<span class="kf-feature-chip"><span aria-hidden="true">✓</span>${feature}</span>`).join("")}</div>
+        <div class="kf-payments" aria-label="Accepted payment methods">${PAYMENT_METHODS.map(method => `<span class="kf-pay-badge">${method}</span>`).join("")}</div>`;
     }
     function renderTrustBadge() {
-      return `<p class="kf-trust-badge"><strong>★</strong> Listed on TradingPilot 4.7</p>`;
+      return `<p class="kf-trust"><strong>★</strong> Listed on TradingPilot 4.7</p>`;
     }
     function storeSelectedPlan(plan) {
       localStorage.setItem("kf_selected_plan", JSON.stringify(plan));
@@ -1157,13 +1154,13 @@
       const model = ONE_STEP_DATA[state.oneStepModel];
       const price = model.prices[state.size];
       cardArea.innerHTML = `
-        <div class="kf-single-card">
-          <div class="kf-card-header">
+        <div class="kf-card">
+          <div class="kf-card-head">
             <div><div class="kf-eyebrow">1-STEP CHALLENGE</div><h3 class="kf-card-title">${model.name}</h3></div>
             <span class="kf-badge">${model.badge}</span>
           </div>
           ${renderPrice(price.normal, price.offer)}
-          <div class="kf-inner-toggle" role="group" aria-label="1-Step account model">
+          <div class="kf-toggle-group" role="group" aria-label="1-Step account model">
             <button type="button" class="kf-toggle-btn${state.oneStepModel === "core" ? " active" : ""}" aria-pressed="${state.oneStepModel === "core"}" data-1step="core">6% Static DD • Core</button>
             <button type="button" class="kf-toggle-btn${state.oneStepModel === "max" ? " active" : ""}" aria-pressed="${state.oneStepModel === "max"}" data-1step="max">8% Static DD • Max</button>
           </div>
@@ -1178,7 +1175,7 @@
             ["≋", "Consistency Rule", "None"]
           ])}
           ${renderCardExtras(ONE_STEP_FEATURES)}
-          <button type="button" class="kf-cta-btn" id="kf-cta-btn">Get Funded →</button>
+          <button type="button" class="kf-cta" id="kf-cta-btn">Get Funded →</button>
           ${renderTrustBadge()}
         </div>`;
 
@@ -1210,12 +1207,12 @@
       const dailyLoss = isKatana ? "4%" : "3%";
       const consistency = isKatana ? "None" : "15% Rule";
       cardArea.innerHTML = `
-        <div class="kf-single-card">
-          <div class="kf-card-header">
+        <div class="kf-card">
+          <div class="kf-card-head">
             <div><div class="kf-eyebrow">INSTANT FUNDING</div><h3 class="kf-card-title">${model.name}</h3></div>
             <span class="kf-badge">${model.badge}</span>
           </div>
-          <div class="kf-inner-toggle" role="group" aria-label="Instant funding model">
+          <div class="kf-toggle-group" role="group" aria-label="Instant funding model">
             <button type="button" class="kf-toggle-btn${state.instantModel === "razor" ? " active" : ""}" aria-pressed="${state.instantModel === "razor"}" data-instant="razor">Razor</button>
             <button type="button" class="kf-toggle-btn${state.instantModel === "edge" ? " active" : ""}" aria-pressed="${state.instantModel === "edge"}" data-instant="edge">Edge</button>
             <button type="button" class="kf-toggle-btn${state.instantModel === "katana" ? " active" : ""}" aria-pressed="${state.instantModel === "katana"}" data-instant="katana">Katana</button>
@@ -1234,7 +1231,7 @@
             ["★", "Rewards", "90% Bi-weekly"]
           ])}
           ${renderCardExtras(INSTANT_FEATURES)}
-          <button type="button" class="kf-cta-btn" id="kf-cta-btn">Buy Challenge →</button>
+          <button type="button" class="kf-cta" id="kf-cta-btn">Buy Challenge →</button>
           ${renderTrustBadge()}
         </div>`;
 
@@ -1263,12 +1260,12 @@
       });
     }
     function render() {
-      document.querySelectorAll(".kf-main-tab").forEach(tab => {
+      document.querySelectorAll(".kf-tab").forEach(tab => {
         const active = tab.getAttribute("data-tab") === state.model;
         tab.classList.toggle("active", active);
         tab.setAttribute("aria-selected", String(active));
       });
-      document.querySelectorAll(".kf-size-pill").forEach(pill => {
+      document.querySelectorAll(".kf-size").forEach(pill => {
         const active = pill.getAttribute("data-size") === state.size;
         pill.classList.toggle("active", active);
         pill.setAttribute("aria-pressed", String(active));
@@ -1285,13 +1282,13 @@
         if (state.model === "instant") renderInstant();
       }
     }
-    document.querySelectorAll(".kf-main-tab").forEach(tab => {
+    document.querySelectorAll(".kf-tab").forEach(tab => {
       tab.addEventListener("click", () => {
         state.model = tab.getAttribute("data-tab");
         render();
       });
     });
-    document.querySelectorAll(".kf-size-pill").forEach(pill => {
+    document.querySelectorAll(".kf-size").forEach(pill => {
       pill.addEventListener("click", () => {
         state.size = pill.getAttribute("data-size");
         render();
