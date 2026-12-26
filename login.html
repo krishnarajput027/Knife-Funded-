@@ -26,17 +26,23 @@
       background: #0c0c0e; box-shadow: 0 10px 30px rgba(0,0,0,.5);
     }
     .emblem { display: block; width: 72px; height: 72px; margin: 0 auto 16px; object-fit: contain; }
-    h1 { margin: 0 0 24px; color: #ffffff; font-size: 34px; font-weight: 900; letter-spacing: .02em; text-align: center; }
+    h1 { margin: 0 0 24px; color: #ffffff; font-size: 34px; font-weight: 900; letter-spacing: .02em; line-height: 1.05; text-align: center; }
     .auth-form { animation: form-enter .2s ease both; }
     @keyframes form-enter { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .field-wrap { position: relative; width: 100%; margin-bottom: 14px; }
     .auth-input {
-      display: block; width: 100%; height: 52px; margin: 0 0 14px; padding: 0 18px;
+      display: block; width: 100%; height: 52px; margin: 0; padding: 0 18px;
       border: 1px solid #22252b; border-radius: 14px;
       outline: none; background: #16181d; color: #ffffff; font: inherit; font-size: 15px;
     }
-    .auth-input::placeholder { color: #9ca3af; opacity: 1; }
     .auth-input:focus { border: 1px solid #9e7d36; outline: none; }
-    .password-wrap { position: relative; }
+    .field-placeholder {
+      position: absolute; top: 50%; left: 18px; transform: translateY(-50%);
+      display: flex; gap: 3px; color: #9ca3af; font-size: 15px;
+      pointer-events: none; transition: opacity .12s ease;
+    }
+    .field-placeholder .required-star { color: #ef4444; }
+    .field-wrap.has-value .field-placeholder, .field-wrap:focus-within .field-placeholder { opacity: 0; }
     .password-wrap .auth-input { padding-right: 46px; }
     .password-toggle {
       position: absolute; top: 50%; right: 16px; transform: translateY(-50%);
@@ -44,6 +50,7 @@
       border: 0; background: transparent; color: #9ca3af; cursor: pointer;
     }
     .password-toggle svg { width: 19px; height: 19px; }
+    .name-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .form-options {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       margin: 1px 0 24px; color: #9ca3af; font-size: 13px;
@@ -51,6 +58,13 @@
     .remember-option { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
     .remember-option input { width: 14px; height: 14px; margin: 0; accent-color: #9e7d36; }
     .forgot-link { color: #d4af37; font-weight: 500; text-decoration: none; white-space: nowrap; }
+    .signup-consents { display: grid; gap: 13px; margin: 2px 0 20px; }
+    .consent-option { display: flex; align-items: flex-start; gap: 9px; color: #9ca3af; font-size: 12px; line-height: 1.5; cursor: pointer; }
+    .consent-option input { width: 16px; height: 16px; flex: 0 0 16px; margin: 1px 0 0; appearance: none; border: 1px solid #4b4b51; border-radius: 4px; background: #16181d; cursor: pointer; }
+    .consent-option input:checked { border-color: #9e7d36; background: #9e7d36; }
+    .consent-option input:checked::after { display: block; color: #0c0c0e; content: "✓"; font-size: 12px; font-weight: 800; line-height: 14px; text-align: center; }
+    .consent-option a { color: #d4af37; text-decoration: none; }
+    .consent-star { color: #ef4444; }
     .login-button {
       display: block; width: 100%; height: 52px; margin: 0 0 24px;
       border: none; border-radius: 999px; background: #9e7d36; color: #0c0c0e;
@@ -63,10 +77,14 @@
       padding: 0; border: 0; background: none; color: #d4af37;
       font: inherit; font-weight: 500; cursor: pointer;
     }
+    .form-error { margin: 0 0 14px; color: #f87171; font-size: 12px; line-height: 1.45; }
     [hidden] { display: none !important; }
     @media (max-width: 360px) {
       .auth-card { padding: 36px 20px; }
       .form-options { font-size: 12px; }
+      .name-row { gap: 8px; }
+      .name-row .auth-input { padding: 0 12px; }
+      .name-row .field-placeholder { left: 12px; font-size: 13px; }
     }
   </style>
 </head>
@@ -75,14 +93,19 @@
     <img class="emblem" src="./logo.png" alt="" />
     <h1 id="formHeading">WELCOME</h1>
 
-    <form class="auth-form" id="loginForm">
-      <input class="auth-input" id="loginEmail" name="email" type="email" autocomplete="email" placeholder="Email *" aria-label="Email" required />
-      <div class="password-wrap">
-        <input class="auth-input" id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Password *" aria-label="Password" required />
+    <form class="auth-form" id="loginForm" novalidate>
+      <div class="field-wrap">
+        <input class="auth-input" id="loginEmail" name="email" type="email" autocomplete="email" aria-label="Email" required />
+        <span class="field-placeholder">Email <span class="required-star">*</span></span>
+      </div>
+      <div class="field-wrap password-wrap">
+        <input class="auth-input" id="loginPassword" name="password" type="password" autocomplete="current-password" aria-label="Password" required />
+        <span class="field-placeholder">Password <span class="required-star">*</span></span>
         <button class="password-toggle" type="button" data-password-target="loginPassword" aria-label="Show password" aria-pressed="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
         </button>
       </div>
+      <p class="form-error" id="loginError" role="alert" hidden></p>
       <div class="form-options">
         <label class="remember-option"><input type="checkbox" name="remember" /> Remember me</label>
         <a class="forgot-link" href="https://t.me/KnifeFundedOfficial" target="_blank" rel="noopener">Forgot password?</a>
@@ -91,16 +114,34 @@
       <p class="switch-prompt">Don't have an account? <button type="button" id="showSignup">Create one</button></p>
     </form>
 
-    <form class="auth-form" id="signupForm" hidden>
-      <input class="auth-input" id="signupName" name="name" type="text" autocomplete="name" placeholder="Full Name *" aria-label="Full Name" required />
-      <input class="auth-input" id="signupEmail" name="email" type="email" autocomplete="email" placeholder="Email *" aria-label="Email" required />
-      <div class="password-wrap">
-        <input class="auth-input" id="signupPassword" name="password" type="password" autocomplete="new-password" minlength="6" placeholder="Password *" aria-label="Password" required />
+    <form class="auth-form" id="signupForm" hidden novalidate>
+      <div class="name-row">
+        <div class="field-wrap">
+          <input class="auth-input" id="signupFirstName" name="firstName" type="text" autocomplete="given-name" aria-label="First Name" required />
+          <span class="field-placeholder">First Name <span class="required-star">*</span></span>
+        </div>
+        <div class="field-wrap">
+          <input class="auth-input" id="signupLastName" name="lastName" type="text" autocomplete="family-name" aria-label="Last Name" required />
+          <span class="field-placeholder">Last Name <span class="required-star">*</span></span>
+        </div>
+      </div>
+      <div class="field-wrap">
+        <input class="auth-input" id="signupEmail" name="email" type="email" autocomplete="email" aria-label="Email" required />
+        <span class="field-placeholder">Email <span class="required-star">*</span></span>
+      </div>
+      <div class="field-wrap password-wrap">
+        <input class="auth-input" id="signupPassword" name="password" type="password" autocomplete="new-password" minlength="6" aria-label="Password" required />
+        <span class="field-placeholder">Password <span class="required-star">*</span></span>
         <button class="password-toggle" type="button" data-password-target="signupPassword" aria-label="Show password" aria-pressed="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
         </button>
       </div>
-      <button class="login-button" type="submit">Create Account</button>
+      <div class="signup-consents">
+        <label class="consent-option"><input id="termsConsent" type="checkbox" required /><span>I agree to the <a href="#" target="_blank" rel="noopener">Terms &amp; Conditions</a> <span class="consent-star">*</span></span></label>
+        <label class="consent-option"><input id="updatesConsent" type="checkbox" required /><span>I agree to receive news, updates, promotions, surveys, and other communications from KnifeFunded. <span class="consent-star">*</span></span></label>
+      </div>
+      <p class="form-error" id="signupError" role="alert" hidden></p>
+      <button class="login-button" type="submit">Sign up today</button>
       <p class="switch-prompt">Already have an account? <button type="button" id="showLogin">Log in</button></p>
     </form>
   </main>
@@ -109,11 +150,15 @@
     const loginForm = document.getElementById("loginForm");
     const signupForm = document.getElementById("signupForm");
     const formHeading = document.getElementById("formHeading");
+    const loginError = document.getElementById("loginError");
+    const signupError = document.getElementById("signupError");
 
     function switchForm(showSignup) {
       loginForm.hidden = showSignup;
       signupForm.hidden = !showSignup;
-      formHeading.textContent = showSignup ? "CREATE ACCOUNT" : "WELCOME";
+      formHeading.innerHTML = showSignup ? "CREATE<br>ACCOUNT" : "WELCOME";
+      loginError.hidden = true;
+      signupError.hidden = true;
       (showSignup ? signupForm : loginForm).classList.remove("auth-form");
       void (showSignup ? signupForm : loginForm).offsetWidth;
       (showSignup ? signupForm : loginForm).classList.add("auth-form");
@@ -129,13 +174,33 @@
     loginForm.addEventListener("submit", event => {
       event.preventDefault();
       const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      if (!email || !password.trim() || !document.getElementById("loginEmail").validity.valid) {
+        loginError.textContent = "Enter a valid email and password to continue.";
+        loginError.hidden = false;
+        return;
+      }
       const name = localStorage.getItem("kf_user_name") || email.split("@")[0];
       saveSession(name, email);
     });
 
     signupForm.addEventListener("submit", event => {
       event.preventDefault();
-      saveSession(document.getElementById("signupName").value.trim(), document.getElementById("signupEmail").value.trim());
+      const firstName = document.getElementById("signupFirstName").value.trim();
+      const lastName = document.getElementById("signupLastName").value.trim();
+      const email = document.getElementById("signupEmail").value.trim();
+      const password = document.getElementById("signupPassword").value;
+      const termsAccepted = document.getElementById("termsConsent").checked;
+      const updatesAccepted = document.getElementById("updatesConsent").checked;
+      if (!firstName || !lastName || !email || !password.trim() ||
+          !document.getElementById("signupEmail").validity.valid ||
+          !document.getElementById("signupPassword").validity.valid ||
+          !termsAccepted || !updatesAccepted) {
+        signupError.textContent = "Complete every field and accept both required checkboxes.";
+        signupError.hidden = false;
+        return;
+      }
+      saveSession(`${firstName} ${lastName}`, email);
     });
 
     document.querySelectorAll(".password-toggle").forEach(button => {
@@ -143,9 +208,16 @@
         const input = document.getElementById(button.dataset.passwordTarget);
         const show = input.type === "password";
         input.type = show ? "text" : "password";
+        input.closest(".field-wrap").classList.toggle("has-value", input.value.length > 0);
         button.setAttribute("aria-label", show ? "Hide password" : "Show password");
         button.setAttribute("aria-pressed", String(show));
       });
+    });
+
+    document.querySelectorAll(".field-wrap .auth-input").forEach(input => {
+      const updatePlaceholder = () => input.closest(".field-wrap").classList.toggle("has-value", input.value.length > 0);
+      input.addEventListener("input", updatePlaceholder);
+      updatePlaceholder();
     });
 
     document.getElementById("showSignup").addEventListener("click", () => switchForm(true));
