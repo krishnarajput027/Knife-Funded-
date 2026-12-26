@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KnifeFunded — Trade Sharp. Get Funded.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0A0A0C;
+      --card: #121216;
+      --card-2: #1A1A20;
+      --border: #26262F;
+      --gold: #D4AF37;
+      --gold-light: #F3D97E;
+      --gold-dark: #A6841D;
+      --text: #FFFFFF;
+      --muted: #A1A1AA;
+      --green: #22C55E;
+      --red: #EF4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    /* Top Announcement Bar */
+    .promo-bar {
+      background: linear-gradient(90deg, #161206, #2B2208, #161206);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      padding: 8px 12px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .promo-pill {
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Sticky Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10, 10, 12, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: 0.3px; }
+    .brand span { color: var(--gold); }
+    .logo-img { width: 34px; height: 34px; border-radius: 8px; object-fit: cover; border: 1px solid rgba(212,175,55,0.45); }
+    .logo-svg { width: 34px; height: 34px; display: none; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-login-sm {
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .btn-login-sm:hover { border-color: var(--gold); color: var(--gold); }
+    .menu-btn {
+      width: 38px; height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+
+    /* Slide-out Drawer */
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 90; display: none; }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed; top: 0; right: -290px; width: 280px; height: 100%;
+      background: #0E0E12; border-left: 1px solid var(--border);
+      z-index: 100; padding: 20px;
+      transition: right 0.25s ease;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .drawer.open { right: 0; }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .drawer a, .drawer button.drawer-link {
+      text-align: left; padding: 12px 14px; border-radius: 10px;
+      background: var(--card); border: 1px solid var(--border);
+      font-size: 14px; font-weight: 600;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .drawer a:hover, .drawer button.drawer-link:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Shared */
+    .container { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+    .gold { color: var(--gold); }
+    .btn-gold {
+      background: linear-gradient(135deg, #F0D060, #C8A12A);
+      color: #0A0A0C;
+      font-weight: 800;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 15px;
+      display: inline-flex; align-items: center; justify-content: space-between; gap: 10px;
+      width: 100%;
+    }
+    .btn-gold .arrow-box {
+      background: rgba(10, 10, 12, 0.16);
+      width: 30px; height: 30px; border-radius: 8px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 16px;
+    }
+    .btn-gold:active { transform: scale(0.98); }
+
+    /* Hero */
+    .hero { text-align: center; padding: 44px 16px 32px; }
+    .badge {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: rgba(212, 175, 55, 0.08);
+      color: var(--gold-light); font-size: 11px; font-weight: 700; letter-spacing: 0.4px;
+      margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(32px, 8vw, 54px); font-weight: 900; line-height: 1.06; letter-spacing: -0.6px; margin-bottom: 14px; }
+    .hero p { color: var(--muted); font-size: 15px; max-width: 520px; margin: 0 auto 24px; }
+    .hero-cta { max-width: 300px; margin: 0 auto 30px; }
+
+    /* Trader Account Preview Card */
+    .mockup-card {
+      max-width: 330px; margin: 0 auto;
+      background: linear-gradient(180deg, #17171D 0%, #0D0D11 100%);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 26px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(212, 175, 55, 0.12);
+    }
+    .mockup-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; margin-top: 8px; }
+    .mockup-bal { font-size: 32px; font-weight: 900; margin: 4px 0 12px; color: #FFF; }
+    .mockup-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .m-stat { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px; }
+    .m-stat small { display: block; font-size: 10px; color: var(--muted); }
+    .m-stat strong { font-size: 13px; color: var(--gold-light); }
+    .mockup-btn {
+      background: #FFF; color: #0A0A0C; font-weight: 800; font-size: 12px;
+      padding: 9px 18px; border-radius: 999px; display: inline-block;
+    }
+
+    /* Trust Grid */
+    .trust-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 34px 0 20px; }
+    .trust-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px 12px; text-align: center;
+    }
+    .trust-card strong { display: block; color: var(--gold); font-size: 20px; font-weight: 800; margin-bottom: 2px; }
+    .trust-card span { font-size: 12px; color: var(--muted); }
+
+    /* Section Headings */
+    .sec-head { text-align: center; margin-bottom: 24px; }
+    .sec-head h2 { font-size: 28px; font-weight: 900; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); font-size: 14px; }
+
+    /* Challenge Picker */
+    .picker-section { padding: 40px 0 56px; }
+    .tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: var(--card); padding: 6px; border-radius: 12px;
+      border: 1px solid var(--border); margin-bottom: 12px;
+    }
+    .tab-btn { padding: 11px 6px; border-radius: 8px; font-size: 13px; font-weight: 700; color: var(--muted); }
+    .tab-btn.active { background: var(--gold); color: #0A0A0C; }
+    .sub-tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 14px; }
+    .sub-btn {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card); font-size: 12px; font-weight: 700; color: var(--muted);
+    }
+    .sub-btn.active { border-color: var(--gold); background: rgba(212,175,55,0.14); color: var(--gold-light); }
+
+    .plan-card {
+      background: var(--card); border: 1px solid rgba(212, 175, 55, 0.5);
+      border-radius: 18px; padding: 22px;
+    }
+    .plan-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .plan-name { font-size: 20px; font-weight: 800; color: var(--gold); }
+    .plan-tag {
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: var(--card-2); border: 1px solid var(--border); color: var(--muted);
+    }
+    .price-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 16px; }
+    .price-now { font-size: 40px; font-weight: 900; }
+    .price-old { font-size: 18px; color: var(--muted); text-decoration: line-through; }
+
+    .spec-list { margin-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+    .spec-row {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--card-2); border: 1px solid var(--border);
+      padding: 11px 14px; border-radius: 10px; font-size: 13px;
+    }
+    .spec-row span { color: var(--muted); }
+    .spec-row strong { color: #FFF; font-weight: 700; }
+    .perks-strip {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+      margin-top: 14px; font-size: 12px; color: var(--muted);
+    }
+
+    /* White How It Works */
+    .white-sec { background: #FFFFFF; color: #0A0A0C; padding: 56px 16px; }
+    .white-sec .sec-head p { color: #52525B; }
+    .steps-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .step-card { background: #F4F4F5; border: 1px solid #E4E4E7; border-radius: 14px; padding: 20px; }
+    .step-num {
+      display: inline-block; background: #0A0A0C; color: var(--gold);
+      font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 6px; margin-bottom: 10px;
+    }
+    .step-card h3 { font-size: 18px; margin-bottom: 4px; }
+    .step-card p { font-size: 14px; color: #52525B; }
+
+    /* Bento / Rules */
+    .bento-sec { padding: 56px 0 20px; }
+    .bento-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .bento-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .bento-card h3 { font-size: 15px; color: var(--gold); margin-bottom: 4px; }
+    .bento-card p { font-size: 13px; color: var(--muted); }
+
+    .rules-sec { padding: 36px 0; }
+    .rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+    .rule-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .rule-item strong { font-size: 13px; display: block; }
+    .rule-item small { font-size: 11px; color: var(--muted); }
+    .pill-yes { background: rgba(34,197,94,0.14); color: var(--green); border: 1px solid rgba(34,197,94,0.4); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .pill-no { background: rgba(239,68,68,0.14); color: var(--red); border: 1px solid rgba(239,68,68,0.4); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+
+    /* FAQ */
+    .faq-sec { padding: 20px 0 60px; }
+    details {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px; margin-bottom: 10px;
+    }
+    summary { font-weight: 700; font-size: 14px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+    details p { color: var(--muted); font-size: 13px; margin-top: 10px; }
+
+    /* Auth & Dashboard */
+    .hidden { display: none !important; }
+    .auth-wrap { max-width: 420px; margin: 48px auto; padding: 24px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; }
+    .auth-wrap h2 { margin-bottom: 6px; font-size: 24px; }
+    .auth-wrap p { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .field input {
+      width: 100%; padding: 12px; border-radius: 10px;
+      background: var(--card-2); border: 1px solid var(--border);
+      color: #FFF; font-size: 14px;
+    }
+    .dash-wrap { max-width: 780px; margin: 28px auto 60px; padding: 0 16px; }
+    .dash-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 14px; }
+    .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+    .dash-action {
+      background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; font-weight: 700; font-size: 13px;
+      text-align: center; display: block;
+    }
+    .dash-action:hover { border-color: var(--gold); color: var(--gold); }
+
+    footer { border-top: 1px solid var(--border); padding: 28px 16px; text-align: center; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <!-- Top Promo Bar -->
+  <div class="promo-bar">
+    <span id="promoText">LAUNCH OFFER • EARLY ACCESS DISCOUNT</span>
+    <button class="promo-pill" id="copyPromoBtn">CODE: KNIFE10 (Copy)</button>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <a href="#" class="brand" onclick="showView('landing')">
+      <img src="logo.png" alt="KnifeFunded" class="logo-img" onerror="this.style.display='none'; document.getElementById('logoSvg').style.display='block';" />
+      <svg id="logoSvg" class="logo-svg" viewBox="0 0 64 64" fill="none">
+        <rect width="64" height="64" rx="14" fill="#121216" stroke="#D4AF37" stroke-width="2"/>
+        <path d="M16 16H24V29L38 14L41 19L24 37V48H16V16Z" fill="#D4AF37"/>
+        <path d="M34 32H49V39H39V48H32V34L34 32Z" fill="#FFFFFF"/>
+      </svg>
+      <div>Knife<span>Funded</span></div>
+    </a>
+    <div class="nav-actions">
+      <button class="btn-login-sm" id="headerAuthBtn" onclick="openAuthOrDash()">Login</button>
+      <button class="menu-btn" onclick="toggleDrawer(true)" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Slide-out Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
+  <nav class="drawer" id="drawer">
+    <div class="drawer-head">
+      <strong style="color:var(--gold);">KnifeFunded</strong>
+      <button onclick="toggleDrawer(false)" style="font-size:22px;">✕</button>
+    </div>
+    <a href="#hero" onclick="goSection('hero')">Home <span>→</span></a>
+    <a href="#plans" onclick="goSection('plans')">Challenge Plans <span>→</span></a>
+    <a href="#how" onclick="goSection('how')">How It Works <span>→</span></a>
+    <a href="#rules" onclick="goSection('rules')">Trading Rules <span>→</span></a>
+    <a href="#faq" onclick="goSection('faq')">FAQ & Support <span>→</span></a>
+    <a id="drawerTelegram" href="#" target="_blank">Official Telegram <span>↗</span></a>
+    <button class="drawer-link" onclick="toggleDrawer(false); openAuthOrDash();">Login / Dashboard <span>→</span></button>
+  </nav>
+
+  <!-- LANDING VIEW -->
+  <main id="landingView">
+    <section class="hero" id="hero">
+      <div class="badge">SIMULATED CAPITAL • CLEAR RULES • FAST PAYOUTS</div>
+      <h1>TRADE SHARP.<br><span class="gold">GET FUNDED.</span></h1>
+      <p>Pick your funding route, trade with disciplined risk, and unlock up to 85% profit splits with fast crypto-first payouts.</p>
+      <div class="hero-cta">
+        <a href="#plans" class="btn-gold"><span>Get Funded</span><span class="arrow-box">›</span></a>
+      </div>
+
+      <!-- Dashboard Preview Card -->
+      <div class="mockup-card">
+        <div class="badge" style="margin:0; font-size:10px;">TRADER PORTAL PREVIEW</div>
+        <div class="mockup-label">Simulated Account Balance</div>
+        <div class="mockup-bal">$50,000.00</div>
+        <div class="mockup-stats">
+          <div class="m-stat"><small>Profit Split</small><strong>Up to 85%</strong></div>
+          <div class="m-stat"><small>Daily DD</small><strong>4% Safe</strong></div>
+        </div>
+        <a href="#plans" class="mockup-btn">Start Challenge</a>
+      </div>
+
+      <div class="container">
+        <div class="trust-grid">
+          <div class="trust-card"><strong>$5K–$100K</strong><span>Account Sizes</span></div>
+          <div class="trust-card"><strong>Up to 85%</strong><span>Profit Split</span></div>
+          <div class="trust-card"><strong>One-Time</strong><span>Zero Monthly Fees</span></div>
+          <div class="trust-card"><strong>USDT First</strong><span>Fast Crypto Payouts</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Challenge Picker -->
+    <section class="picker-section" id="plans">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Choose Your <span class="gold">Challenge</span></h2>
+          <p>Switch funding models and account sizes instantly.</p>
+        </div>
+
+        <div class="tabs" id="modelTabs">
+          <button class="tab-btn active" data-model="1step">1-Step</button>
+          <button class="tab-btn" data-model="2step">2-Step</button>
+          <button class="tab-btn" data-model="instant">Instant</button>
+        </div>
+
+        <div class="sub-tabs" id="sizeTabs"></div>
+
+        <div class="plan-card">
+          <div class="plan-top">
+            <div class="plan-name" id="planTitle">1-Step $5K</div>
+            <div class="plan-tag" id="planTag">ONE-TIME FEE</div>
+          </div>
+          <div class="price-row">
+            <div class="price-now" id="planPrice">$49</div>
+            <div class="price-old" id="planOld">$79</div>
+          </div>
+          <button class="btn-gold" onclick="reserveCurrentPlan()">
+            <span>Get Funded</span><span class="arrow-box">›</span>
+          </button>
+          <div class="spec-list" id="specList"></div>
+          <div class="perks-strip">
+            <span>✓ News Trading</span>
+            <span>✓ Weekend Holding</span>
+            <span>✓ Unlimited Period</span>
+            <span>✓ USDT Payouts</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- White How It Works -->
+    <section class="white-sec" id="how">
+      <div class="container">
+        <div class="sec-head">
+          <h2>How It Works</h2>
+          <p>Three clear steps from evaluation to payout.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">STEP 1</span>
+            <h3>Choose Your Route</h3>
+            <p>Select 1-Step, 2-Step, or Instant funding in your preferred account size.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 2</span>
+            <h3>Trade the Rules</h3>
+            <p>Hit your target while respecting daily and maximum drawdown limits.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 3</span>
+            <h3>Get Paid & Scale</h3>
+            <p>Withdraw your profit split quickly via USDT and grow your funded balance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why KnifeFunded -->
+    <section class="bento-sec">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Why <span class="gold">KnifeFunded</span></h2>
+          <p>Built for disciplined traders who want zero surprises.</p>
+        </div>
+        <div class="bento-grid">
+          <div class="bento-card"><h3>One-Time Fee</h3><p>Pay once per challenge—no recurring monthly subscriptions.</p></div>
+          <div class="bento-card"><h3>Transparent Rules</h3><p>Every target, drawdown, and consistency rule shown clearly upfront.</p></div>
+          <div class="bento-card"><h3>Crypto-First Payouts</h3><p>Fast USDT (TRC20 / BEP20) reward processing directly to your wallet.</p></div>
+          <div class="bento-card"><h3>Trader Portal</h3><p>Track your account status, reserved challenges, and rules in one dashboard.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rules Matrix -->
+    <section class="rules-sec" id="rules">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Trading Rules <span class="gold">(Yes / No)</span></h2>
+        </div>
+        <div class="rules-grid">
+          <div class="rule-item"><div><strong>News Trading</strong><small>Allowed on standard plans</small></div><span class="pill-yes">YES</span></div>
+          <div class="rule-item"><div><strong>Weekend Holding</strong><small>Hold swing positions</small></div><span class="pill-yes">YES</span></div>
+          <div class="rule-item"><div><strong>EAs / Bots</strong><small>No HFT or latency bots</small></div><span class="pill-yes">YES</span></div>
+          <div class="rule-item"><div><strong>Copy Trading</strong><small>Own accounts only</small></div><span class="pill-yes">YES</span></div>
+          <div class="rule-item"><div><strong>Martingale / Grid</strong><small>Prohibited strategy</small></div><span class="pill-no">NO</span></div>
+          <div class="rule-item"><div><strong>Arbitrage / Tick Scalping</strong><small>Prohibited strategy</small></div><span class="pill-no">NO</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-sec" id="faq">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Frequently Asked <span class="gold">Questions</span></h2>
+        </div>
+        <details><summary>Is there a monthly fee? <span>+</span></summary><p>No. Every KnifeFunded challenge is a one-time fee.</p></details>
+        <details><summary>How are payouts sent? <span>+</span></summary><p>Payouts are processed primarily via USDT (TRC20 / BEP20) for fast settlement.</p></details>
+        <details><summary>Can I change plans after signing up? <span>+</span></summary><p>Yes. Inside your dashboard you can switch or reserve any model and account size.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <!-- AUTH VIEW -->
+  <section id="authView" class="hidden">
+    <div class="auth-wrap">
+      <h2>Sign In to <span class="gold">KnifeFunded</span></h2>
+      <p>Log in or create an account to view your Trader Dashboard.</p>
+      <div class="field">
+        <label>Email Address</label>
+        <input type="email" id="authEmail" placeholder="trader@example.com" />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="authPass" placeholder="••••••••" />
+      </div>
+      <button class="btn-gold" onclick="handleAuth()">
+        <span>Continue to Dashboard</span><span class="arrow-box">›</span>
+      </button>
+      <button style="width:100%; margin-top:12px; color:var(--muted); font-size:13px;" onclick="showView('landing')">← Back to Website</button>
+    </div>
+  </section>
+
+  <!-- DASHBOARD VIEW -->
+  <section id="dashView" class="hidden">
+    <div class="dash-wrap">
+      <div class="dash-card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <span class="badge" style="margin-bottom:6px;">TRADER PORTAL</span>
+          <h2 style="font-size:22px;">Welcome, <span class="gold" id="dashEmail">Trader</span></h2>
+          <p style="font-size:13px; color:var(--muted);">Trader ID: <strong id="dashId" style="color:#FFF;">KF-0000</strong></p>
+        </div>
+        <button class="btn-login-sm" onclick="logout()">Log Out</button>
+      </div>
+
+      <div class="dash-card">
+        <h3 style="margin-bottom:8px; color:var(--gold);">Selected Challenge</h3>
+        <div id="dashReserved" style="font-size:14px; color:var(--muted);">No challenge selected yet.</div>
+      </div>
+
+      <div class="dash-card">
+        <h3 style="margin-bottom:12px;">Quick Actions</h3>
+        <div class="dash-grid">
+          <button class="dash-action" onclick="goSection('plans')">Change Challenge</button>
+          <button class="dash-action" onclick="goSection('rules')">Trading Rules</button>
+          <a class="dash-action" id="dashTelegram" href="#" target="_blank">Official Telegram ↗</a>
+          <button class="dash-action" onclick="goSection('faq')">FAQ & Support</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>KnifeFunded</strong> — All accounts are simulated for evaluation and funding programs.</p>
+    <p style="margin-top:6px;">© 2026 KnifeFunded. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // ====================================================
+    // EDIT ALL KNIFEFUNDED PRICES, RULES & LINKS HERE
+    // ====================================================
+    const KNIFEFUNDED_CONFIG = {
+      promoCode: "KNIFE10",
+      telegramLink: "https://t.me/KnifeFundedOfficial",
+      models: {
+        "1step": {
+          label: "1-Step",
+          tag: "ONE-TIME FEE",
+          sizes: {
+            "5K":   { price: 49,  old: 79,  target1: "10%", target2: "—",  dailyDD: "3%", maxDD: "6%", consistency: "None", leverage: "1:100", split: "80%" },
+            "10K":  { price: 89,  old: 129, target1: "10%", target2: "—",  dailyDD: "3%", maxDD: "6%", consistency: "None", leverage: "1:100", split: "80%" },
+            "25K":  { price: 189, old: 249, target1: "10%", target2: "—",  dailyDD: "3%", maxDD: "6%", consistency: "None", leverage: "1:100", split: "80%" },
+            "50K":  { price: 299, old: 399, target1: "10%", target2: "—",  dailyDD: "3%", maxDD: "6%", consistency: "None", leverage: "1:100", split: "85%" },
+            "100K": { price: 499, old: 649, target1: "10%", target2: "—",  dailyDD: "3%", maxDD: "6%", consistency: "None", leverage: "1:100", split: "85%" }
+          }
+        },
+        "2step": {
+          label: "2-Step",
+          tag: "MOST POPULAR",
+          sizes: {
+            "5K":   { price: 39,  old: 59,  target1: "8%",  target2: "5%", dailyDD: "4%", maxDD: "10%", consistency: "None", leverage: "1:100", split: "80%" },
+            "10K":  { price: 79,  old: 119, target1: "8%",  target2: "5%", dailyDD: "4%", maxDD: "10%", consistency: "None", leverage: "1:100", split: "80%" },
+            "25K":  { price: 159, old: 219, target1: "8%",  target2: "5%", dailyDD: "4%", maxDD: "10%", consistency: "None", leverage: "1:100", split: "85%" },
+            "50K":  { price: 259, old: 349, target1: "8%",  target2: "5%", dailyDD: "4%", maxDD: "10%", consistency: "None", leverage: "1:100", split: "85%" },
+            "100K": { price: 449, old: 599, target1: "8%",  target2: "5%", dailyDD: "4%", maxDD: "10%", consistency: "None", leverage: "1:100", split: "85%" }
+          }
+        },
+        "instant": {
+          label: "Instant",
+          tag: "NO EVALUATION",
+          sizes: {
+            "5K":   { price: 89,  old: 129, target1: "—",   target2: "—",  dailyDD: "3%", maxDD: "6% Trailing", consistency: "30%", leverage: "1:50", split: "75%" },
+            "10K":  { price: 169, old: 229, target1: "—",   target2: "—",  dailyDD: "3%", maxDD: "6% Trailing", consistency: "30%", leverage: "1:50", split: "75%" },
+            "25K":  { price: 349, old: 449, target1: "—",   target2: "—",  dailyDD: "3%", maxDD: "6% Trailing", consistency: "30%", leverage: "1:50", split: "80%" },
+            "50K":  { price: 599, old: 799, target1: "—",   target2: "—",  dailyDD: "3%", maxDD: "6% Trailing", consistency: "30%", leverage: "1:50", split: "80%" },
+            "100K": { price: 999, old: 1299,target1: "—",   target2: "—",  dailyDD: "3%", maxDD: "6% Trailing", consistency: "30%", leverage: "1:50", split: "80%" }
+          }
+        }
+      }
+    };
+
+    let state = { model: "1step", size: "5K" };
+
+    // Apply config links
+    document.getElementById("drawerTelegram").href = KNIFEFUNDED_CONFIG.telegramLink;
+    document.getElementById("dashTelegram").href = KNIFEFUNDED_CONFIG.telegramLink;
+    document.getElementById("copyPromoBtn").textContent = "CODE: " + KNIFEFUNDED_CONFIG.promoCode + " (Copy)";
+
+    document.getElementById("copyPromoBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText(KNIFEFUNDED_CONFIG.promoCode);
+      const btn = document.getElementById("copyPromoBtn");
+      btn.textContent = "COPIED: " + KNIFEFUNDED_CONFIG.promoCode + " ✓";
+      setTimeout(() => btn.textContent = "CODE: " + KNIFEFUNDED_CONFIG.promoCode + " (Copy)", 2000);
+    });
+
+    function toggleDrawer(open) {
+      document.getElementById("drawer").classList.toggle("open", open);
+      document.getElementById("drawerBackdrop").classList.toggle("open", open);
+    }
+    function goSection(id) {
+      toggleDrawer(false);
+      showView("landing");
+      setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 60);
+    }
+    function showView(name) {
+      document.getElementById("landingView").classList.toggle("hidden", name !== "landing");
+      document.getElementById("authView").classList.toggle("hidden", name !== "auth");
+      document.getElementById("dashView").classList.toggle("hidden", name !== "dash");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function openAuthOrDash() {
+      const user = JSON.parse(localStorage.getItem("kf_user") || "null");
+      if (user) { renderDash(user); showView("dash"); }
+      else showView("auth");
+    }
+
+    document.querySelectorAll("#modelTabs .tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#modelTabs .tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.model = btn.dataset.model;
+        state.size = Object.keys(KNIFEFUNDED_CONFIG.models[state.model].sizes)[0];
+        renderPicker();
+      });
+    });
+
+    function renderPicker() {
+      const m = KNIFEFUNDED_CONFIG.models[state.model];
+      const sizeTabs = document.getElementById("sizeTabs");
+      sizeTabs.innerHTML = Object.keys(m.sizes).map(s =>
+        `<button class="sub-btn ${state.size === s ? "active" : ""}" onclick="setSize('${s}')">$${s}</button>`
+      ).join("");
+
+      const spec = m.sizes[state.size];
+      document.getElementById("planTitle").textContent = `${m.label} $${state.size}`;
+      document.getElementById("planTag").textContent = m.tag;
+      document.getElementById("planPrice").textContent = "$" + spec.price;
+      document.getElementById("planOld").textContent = "$" + spec.old;
+      document.getElementById("specList").innerHTML = `
+        <div class="spec-row"><span>Profit Target Phase 1</span><strong>${spec.target1}</strong></div>
+        <div class="spec-row"><span>Profit Target Phase 2</span><strong>${spec.target2}</strong></div>
+        <div class="spec-row"><span>Max Daily Loss</span><strong>${spec.dailyDD}</strong></div>
+        <div class="spec-row"><span>Max Overall Loss</span><strong>${spec.maxDD}</strong></div>
+        <div class="spec-row"><span>Consistency Rule</span><strong>${spec.consistency}</strong></div>
+        <div class="spec-row"><span>Leverage</span><strong>${spec.leverage}</strong></div>
+        <div class="spec-row"><span>Profit Split</span><strong>${spec.split}</strong></div>
+      `;
+    }
+    window.setSize = s => { state.size = s; renderPicker(); };
+
+    function reserveCurrentPlan() {
+      const m = KNIFEFUNDED_CONFIG.models[state.model];
+      const spec = m.sizes[state.size];
+      localStorage.setItem("kf_reserved", JSON.stringify({
+        name: `${m.label} $${state.size}`,
+        price: "$" + spec.price,
+        split: spec.split
+      }));
+      openAuthOrDash();
+    }
+
+    function handleAuth() {
+      const email = document.getElementById("authEmail").value.trim() || "trader@knifefunded.com";
+      const existing = JSON.parse(localStorage.getItem("kf_user") || "null");
+      const user = existing && existing.email === email ? existing : {
+        email,
+        id: "KF-" + Math.floor(1000 + Math.random() * 9000)
+      };
+      localStorage.setItem("kf_user", JSON.stringify(user));
+      updateHeaderAuth();
+      renderDash(user);
+      showView("dash");
+    }
+    function logout() {
+      localStorage.removeItem("kf_user");
+      updateHeaderAuth();
+      showView("landing");
+    }
+    function renderDash(user) {
+      document.getElementById("dashEmail").textContent = user.email;
+      document.getElementById("dashId").textContent = user.id;
+      const res = JSON.parse(localStorage.getItem("kf_reserved") || "null");
+      document.getElementById("dashReserved").innerHTML = res
+        ? `<strong style="color:#FFF; font-size:16px;">${res.name} (${res.price})</strong><br>Profit Split: <span style="color:var(--gold);">${res.split}</span>`
+        : `No challenge selected yet. Tap "Change Challenge" below to pick one.`;
+    }
+    function updateHeaderAuth() {
+      const user = JSON.parse(localStorage.getItem("kf_user") || "null");
+      document.getElementById("headerAuthBtn").textContent = user ? "Dashboard" : "Login";
+    }
+
+    renderPicker();
+    updateHeaderAuth();
+  </script>
+</body>
+</html>
