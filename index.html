@@ -265,6 +265,30 @@
     summary { font-weight: 700; font-size: 14px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
     details p { color: var(--muted); font-size: 13px; margin-top: 10px; }
 
+    .promo-cards { display: flex; flex-direction: column; gap: 16px; width: calc(100% - 32px); max-width: 420px; margin: 0 auto 40px; }
+    .promo-card { position: relative; overflow: hidden; padding: 40px 24px; border-radius: 24px; background: #ffffff; color: #111; text-align: center; }
+    .promo-card::before {
+      position: absolute; z-index: 0; width: 160px; height: 54px; content: ""; pointer-events: none;
+      background: linear-gradient(180deg, rgba(220, 220, 220, .12), rgba(205, 205, 205, .48), rgba(245, 245, 245, .2));
+      border: 1px solid rgba(205, 205, 205, .28); border-radius: 50%; transform: rotate(-42deg);
+    }
+    .promo-card-community::before { top: 22px; right: -70px; }
+    .promo-card-discounts::before { bottom: 22px; left: -70px; }
+    .promo-card-content { position: relative; z-index: 1; }
+    .promo-card h2 { color: #111; font-size: 26px; font-weight: 800; line-height: 1.15; }
+    .promo-card-community h2 { margin-bottom: 28px; }
+    .promo-card-discounts h2 { margin-bottom: 24px; }
+    .promo-cta {
+      display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 220px; height: 54px;
+      margin: 0 auto; padding: 6px 6px 6px 24px; border-radius: 12px; background: #f4c44e; color: #111;
+      font-size: 15px; font-weight: 600; text-align: left;
+    }
+    .promo-cta-icon { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 8px; background: #f5f5f5; color: #111; font-size: 25px; line-height: 1; }
+    .promo-form { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+    .promo-email { width: 100%; height: 52px; padding: 0 18px; border: none; border-radius: 10px; background: #f2f2f2; color: #111; font-size: 14px; }
+    .promo-email::placeholder { color: #777; }
+    .promo-success { margin: 0; color: #16803c; font-size: 13px; font-weight: 600; }
+
     /* Auth & Dashboard */
     .hidden { display: none !important; }
     .auth-wrap { max-width: 420px; margin: 48px auto; padding: 24px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; }
@@ -543,6 +567,32 @@
         </div>
       </div>
     </div>
+  </section>
+
+  <section class="promo-cards" aria-label="Community and offers">
+    <article class="promo-card promo-card-community">
+      <div class="promo-card-content">
+        <h2>LEVEL UP. JOIN OUR COMMUNITY.</h2>
+        <!-- Swap this href to your Discord invite URL anytime. -->
+        <a class="promo-cta" href="https://t.me/KnifeFunded" target="_blank" rel="noopener">
+          <span>Discord</span>
+          <span class="promo-cta-icon" aria-hidden="true">&gt;</span>
+        </a>
+      </div>
+    </article>
+    <article class="promo-card promo-card-discounts">
+      <div class="promo-card-content">
+        <h2>EXCLUSIVE DISCOUNTS &amp; GIVEAWAYS</h2>
+        <form class="promo-form" onsubmit="event.preventDefault(); this.querySelector('.promo-email').value = ''; this.querySelector('.promo-success').hidden = false;">
+          <input class="promo-email" type="email" required placeholder="Enter email" aria-label="Email address" />
+          <button class="promo-cta" type="submit">
+            <span>Send</span>
+            <span class="promo-cta-icon" aria-hidden="true">&gt;</span>
+          </button>
+          <p class="promo-success" role="status" hidden>Thanks! You're on the list.</p>
+        </form>
+      </div>
+    </article>
   </section>
 
   <footer class="site-footer">
