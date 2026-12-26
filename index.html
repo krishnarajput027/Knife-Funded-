@@ -287,7 +287,31 @@
     }
     .dash-action:hover { border-color: var(--gold); color: var(--gold); }
 
-    footer { border-top: 1px solid var(--border); padding: 28px 16px; text-align: center; font-size: 12px; color: var(--muted); }
+    .site-footer { border-top: 1px solid var(--border); padding: 30px 16px 24px; color: var(--muted); }
+    .footer-inner { max-width: 900px; margin: 0 auto; }
+    .footer-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; color: #FFF; font-size: 17px; font-weight: 800; }
+    .footer-brand img { width: 34px; height: 34px; border-radius: 10px; object-fit: cover; }
+    .footer-accordions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .footer-accordion { overflow: hidden; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+    .footer-accordion summary { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; color: #FFF; font-size: 14px; font-weight: 700; cursor: pointer; list-style: none; }
+    .footer-accordion summary::-webkit-details-marker { display: none; }
+    .footer-chevron { color: var(--gold); font-size: 16px; transition: transform .2s ease; }
+    .footer-accordion[open] .footer-chevron { transform: rotate(180deg); }
+    .footer-links { display: grid; gap: 3px; padding: 0 16px 14px; }
+    .footer-links a { padding: 4px 0; color: var(--muted); font-size: 13px; }
+    .footer-links a:hover { color: var(--gold-light); }
+    .footer-payments { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 22px; margin: 24px 0; color: #777780; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+    .payment-mastercard { display: inline-flex; align-items: center; gap: 6px; }
+    .payment-mastercard-mark { display: inline-flex; align-items: center; }
+    .payment-mastercard-mark i { width: 12px; height: 12px; border: 1px solid #777780; border-radius: 50%; }
+    .payment-mastercard-mark i + i { margin-left: -4px; }
+    .payment-amex { line-height: 1.05; text-align: center; }
+    .footer-disclaimer { padding: 15px 16px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; color: #888891; font-size: 11px; line-height: 1.7; }
+    .footer-copyright { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); color: #777780; font-size: 12px; text-align: center; }
+    @media (max-width: 560px) {
+      .footer-accordions { grid-template-columns: 1fr; }
+      .footer-payments { gap: 12px 18px; }
+    }
   </style>
 </head>
 <body>
@@ -519,9 +543,62 @@
     </div>
   </section>
 
-  <footer>
-    <p><strong>KnifeFunded</strong> — All accounts are simulated for evaluation and funding programs.</p>
-    <p style="margin-top:6px;">© 2026 KnifeFunded. All rights reserved.</p>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="footer-brand" href="#" onclick="showView('landing')">
+        <img src="./logo.png" alt="" />
+        <span>KnifeFunded</span>
+      </a>
+      <div class="footer-accordions">
+        <details class="footer-accordion">
+          <summary>Trading <span class="footer-chevron" aria-hidden="true">⌄</span></summary>
+          <nav class="footer-links" aria-label="Trading">
+            <a href="#">Home</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#plans">Plans</a>
+            <a href="#faq">FAQ</a>
+          </nav>
+        </details>
+        <details class="footer-accordion">
+          <summary>Company <span class="footer-chevron" aria-hidden="true">⌄</span></summary>
+          <nav class="footer-links" aria-label="Company">
+            <a href="#about">About</a>
+            <a href="#affiliate">Affiliate</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </details>
+        <details class="footer-accordion">
+          <summary>Socials <span class="footer-chevron" aria-hidden="true">⌄</span></summary>
+          <nav class="footer-links" aria-label="Social media">
+            <a href="https://t.me/KnifeFunded">Telegram</a>
+            <a href="#">Discord</a>
+            <a href="#">X</a>
+            <a href="#">Instagram</a>
+            <a href="#">YouTube</a>
+            <a href="#">LinkedIn</a>
+          </nav>
+        </details>
+        <details class="footer-accordion">
+          <summary>Policy <span class="footer-chevron" aria-hidden="true">⌄</span></summary>
+          <nav class="footer-links" aria-label="Policies">
+            <a href="#disclaimer">Funded Account Disclaimer</a>
+            <a href="#refund">Refund Policy</a>
+            <a href="#terms">Terms &amp; Conditions</a>
+            <a href="#privacy">Privacy Policy</a>
+          </nav>
+        </details>
+      </div>
+      <div class="footer-payments" aria-label="Accepted payment methods">
+        <span>VISA</span>
+        <span>PayPal</span>
+        <span>₿ Bitcoin</span>
+        <span class="payment-mastercard"><span class="payment-mastercard-mark" aria-hidden="true"><i></i><i></i></span>Mastercard</span>
+        <span class="payment-amex">AMERICAN<br />EXPRESS</span>
+        <span>Skrill</span>
+      </div>
+      <p class="footer-disclaimer" id="disclaimer">Disclaimer: KnifeFunded provides access to simulated (demo) trading evaluations only. All content on this website is for informational and educational purposes and is not investment, financial, or trading advice. KnifeFunded is not a financial broker and does not accept customer deposits. Purchase fees are strictly for participation in simulated evaluations and access to the simulated trading environment. Hypothetical or simulated performance results have inherent limitations and do not represent actual trading. Past performance is not indicative of future results. Any trading decisions are solely your own responsibility.</p>
+      <p class="footer-copyright">© 2026 KnifeFunded. All rights reserved.</p>
+    </div>
   </footer>
 
   <script>
