@@ -29,12 +29,12 @@
     .icon-button:hover { border-color: rgba(245,200,76,.55); background: #17181e; }
     .icon-button svg { width: 19px; height: 19px; }
     .home-brand { gap: 10px; font-size: 15px; font-weight: 700; }
-    .kf-mark { display: inline-grid; width: 32px; height: 32px; flex: 0 0 32px; place-items: center; border-radius: 9px; background: var(--gold); color: #101012; font-size: 10px; font-weight: 900; letter-spacing: -.04em; }
+    .kf-mark { display: block; width: 32px; height: 32px; flex: 0 0 32px; border-radius: 9px; object-fit: contain; }
     .topbar-label { color: #e5e5e8; font-size: 14px; font-weight: 650; }
     .main-layout { display: grid; grid-template-columns: 252px minmax(0,1fr); min-height: calc(100vh - 68px); }
     .sidebar { position: sticky; top: 68px; display: flex; height: calc(100vh - 68px); min-height: 600px; flex-direction: column; padding: 22px 14px 14px; border-right: 1px solid var(--border); background: #0b0c0f; }
     .sidebar-brand { display: flex; align-items: center; gap: 11px; padding: 2px 8px 20px; font-size: 16px; font-weight: 800; }
-    .sidebar-brand .kf-mark { width: 36px; height: 36px; flex-basis: 36px; border-radius: 10px; font-size: 11px; }
+    .sidebar-brand .kf-mark { width: 36px; height: 36px; flex-basis: 36px; border-radius: 10px; }
     .workspace { display: grid; gap: 8px; padding: 14px 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); }
     .workspace-label, .nav-heading { color: #858793; font-size: 10px; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; }
     .workspace-select { width: 100%; min-height: 38px; padding: 0 10px; border: 1px solid var(--border); border-radius: 9px; outline: none; background: #0b0c0f; color: #eeeef1; font-size: 12px; }
@@ -53,7 +53,8 @@
     .lock-icon { width: 14px; height: 14px; color: #747681; }
     .profile-bar { display: flex; width: 100%; align-items: center; gap: 10px; margin-top: auto; padding: 13px 8px 12px; border: 1px solid var(--border); border-radius: 13px; background: #101115; text-align: left; cursor: pointer; }
     .avatar { display: grid; width: 36px; height: 36px; flex: 0 0 36px; overflow: hidden; place-items: center; border: 1px solid rgba(245,200,76,.3); border-radius: 50%; background: linear-gradient(145deg,#343036,#18191e); color: var(--gold); font-size: 13px; font-weight: 800; object-fit: cover; }
-    .profile-copy { min-width: 0; flex: 1; }
+    .avatar[hidden] { display: none; }
+    .profile-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; }
     .profile-name { overflow: hidden; color: #f5f5f6; font-size: 11px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
     .profile-id { margin-top: 4px; color: #858793; font-size: 10px; }
     .profile-settings-icon { width: 16px; color: #92949e; }
@@ -78,9 +79,9 @@
     .kpi-icon { position: absolute; top: 14px; right: 14px; display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid rgba(245,200,76,.14); border-radius: 9px; background: rgba(245,200,76,.07); color: var(--gold); font-size: 14px; }
     .points-banner { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin: 0 0 27px; padding: 19px 20px; border: 1px solid rgba(245,200,76,.32); border-radius: 16px; background: linear-gradient(105deg,rgba(245,200,76,.11),#121318 48%,#101115); cursor: pointer; transition: border-color .18s ease, transform .18s ease; }
     .points-banner:hover { transform: translateY(-1px); border-color: rgba(245,200,76,.55); }
-    .points-title { margin: 0; color: #f8f4e8; font-size: 14px; font-weight: 750; }
+    .points-title { display: block; margin: 0; color: #f8f4e8; font-size: 14px; font-weight: 750; }
     .points-title span { color: var(--gold); }
-    .points-copy { margin: 6px 0 0; color: #a6a7af; font-size: 11px; }
+    .points-copy { display: block; margin: 6px 0 0; color: #a6a7af; font-size: 11px; }
     .points-mark { display: grid; width: 39px; height: 39px; flex: 0 0 39px; place-items: center; border: 1px solid rgba(245,200,76,.28); border-radius: 12px; background: rgba(245,200,76,.1); color: var(--gold); font-size: 18px; }
     .accounts-heading { margin-bottom: 12px; }
     .account-count { color: #858793; font-size: 11px; }
@@ -152,6 +153,7 @@
     .payment-intro p, .social-intro { margin: 0 0 17px; color: #9a9ca5; font-size: 10px; line-height: 1.6; }
     .disclaimer { margin-top: 12px; padding: 12px; border: 1px solid rgba(245,200,76,.44); border-radius: 11px; background: rgba(245,200,76,.055); color: #d8c992; font-size: 10px; line-height: 1.55; }
     .disclaimer strong { display: block; margin-bottom: 4px; color: var(--gold); font-size: 10px; }
+    .payment-info { margin-bottom: 13px; padding: 13px; border: 1px solid var(--border); border-radius: 11px; background: #0b0c10; color: #bfc0c8; font-size: 10px; line-height: 1.6; }
     .social-list { display: grid; gap: 9px; }
     .social-card { display: grid; grid-template-columns: 112px minmax(0,1fr) auto; align-items: center; gap: 9px; padding: 11px; border: 1px solid var(--border); border-radius: 12px; background: #0d0e12; }
     .social-platform { display: flex; align-items: center; gap: 7px; font-size: 10px; font-weight: 700; }
@@ -226,7 +228,7 @@
       <button class="icon-button" id="menuButton" type="button" aria-label="Open navigation menu" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
-      <a class="home-brand" href="index.html" aria-label="KnifeFunded home"><span class="kf-mark">KF</span><span class="topbar-label">Home</span></a>
+      <a class="home-brand" href="index.html" aria-label="KnifeFunded home"><img class="kf-mark" src="./logo.png" alt="" /><span class="topbar-label">Home</span></a>
     </div>
     <div class="topbar-end">
       <button class="icon-button" id="notificationButton" type="button" aria-label="Notifications">
@@ -238,7 +240,7 @@
   <div class="main-layout">
     <aside class="sidebar" id="sidebar" aria-label="Dashboard navigation">
       <div class="sidebar-brand-row">
-        <a class="sidebar-brand" href="index.html"><span class="kf-mark">KF</span><span>KnifeFunded</span></a>
+        <a class="sidebar-brand" href="index.html"><img class="kf-mark" src="./logo.png" alt="" /><span>KnifeFunded</span></a>
         <button class="drawer-close" id="drawerClose" type="button" aria-label="Close navigation">×</button>
       </div>
       <div class="workspace">
@@ -261,7 +263,7 @@
         <a class="nav-item" href="#" data-coming-soon><span class="nav-icon">▣</span>Order History</a>
       </nav>
       <button class="profile-bar" id="profileButton" type="button" aria-label="Open settings">
-        <img class="avatar" id="sidebarAvatar" alt="" hidden />
+        <img class="avatar" id="sidebarAvatar" alt="Profile picture" hidden />
         <span class="avatar" id="sidebarInitials" aria-hidden="true">KF</span>
         <span class="profile-copy"><span class="profile-name" id="sidebarName">Trader</span><span class="profile-id" id="sidebarId">ID: KF-00000</span></span>
         <svg class="profile-settings-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="3"/><path d="m16 11.5 1.2 1-.9 1.6-1.5-.4a6 6 0 0 1-1.3.8l-.3 1.5h-1.9l-.4-1.5a6 6 0 0 1-1.3-.8l-1.5.4-.9-1.6 1.2-1a5 5 0 0 1 0-1.5l-1.2-1 .9-1.6 1.5.4a6 6 0 0 1 1.3-.8l.4-1.5h1.9l.3 1.5a6 6 0 0 1 1.3.8l1.5-.4.9 1.6-1.2 1a5 5 0 0 1 0 1.5Z"/></svg>
@@ -338,11 +340,19 @@
         </section>
 
         <section class="settings-panel" id="panelPayment" role="tabpanel" aria-labelledby="tabPayment" hidden>
-          <form id="paymentForm">
+          <form id="preferredMethodForm">
             <div class="payment-intro"><h3>Preferred payout method</h3><p>Choose how you would prefer to receive eligible payouts.</p></div>
             <div class="form-field"><label for="payoutMethod">Payout method</label><select class="field-select" id="payoutMethod" name="method"><option value="">No preference</option><option value="Crypto">Crypto</option><option value="Rise">Rise</option><option value="Bank Transfer">Bank Transfer</option><option value="MassPay">MassPay</option></select></div>
-            <div class="field-grid" id="paymentFields" style="margin-top:13px"></div>
-            <div class="disclaimer" id="cryptoDisclaimer" hidden><strong>Disclaimer</strong>Only send USDC on the ERC20 network to this address. Transactions sent to incorrect networks may result in permanent loss of funds.</div>
+            <div class="save-row"><button class="primary-button" type="submit">Save preferred method</button></div>
+          </form>
+          <div class="modal-tabs payment-tabs" role="tablist" aria-label="Payment details type" style="margin:17px 0 13px">
+            <button class="modal-tab active" type="button" role="tab" aria-selected="true" data-payment-tab="Rise">Rise</button>
+            <button class="modal-tab" type="button" role="tab" aria-selected="false" data-payment-tab="Crypto">Crypto</button>
+            <button class="modal-tab" type="button" role="tab" aria-selected="false" data-payment-tab="Bank Transfer">Bank Transfer</button>
+            <button class="modal-tab" type="button" role="tab" aria-selected="false" data-payment-tab="MassPay">MassPay</button>
+          </div>
+          <form id="paymentDetailsForm">
+            <div id="paymentDetailsPanel"></div>
             <div class="save-row full-save"><button class="primary-button" type="submit">Save Changes</button></div>
           </form>
         </section>
@@ -364,10 +374,13 @@
       const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
       const SOCIAL_PLATFORMS = ["Discord", "Instagram", "TikTok", "Telegram", "X", "YouTube", "Facebook", "LinkedIn"];
       const ACCOUNT_FIELDS = ["fullName", "dateOfBirth", "phone", "country", "state", "postalCode", "city", "address1", "address2", "username"];
+      const PAYMENT_TABS = ["Rise", "Crypto", "Bank Transfer", "MassPay"];
       let toastTimer = 0;
-      let userProfile = readObject("kf_dashboard_profile");
-      let paymentDetails = readObject("kf_payment_details");
-      let socialLinks = readObject("kf_social_links");
+      let userProfile = readObject(profileStorageKey());
+      if (!userProfile.fullName) userProfile.fullName = localStorage.getItem("kf_user_name") || "";
+      let paymentDetails = userProfile.paymentDetails && typeof userProfile.paymentDetails === "object" ? userProfile.paymentDetails : {};
+      let socialLinks = userProfile.socialLinks && typeof userProfile.socialLinks === "object" ? userProfile.socialLinks : {};
+      let activePaymentTab = PAYMENT_TABS.includes(paymentDetails.activeTab) ? paymentDetails.activeTab : "Rise";
       let accountData = [];
       let payouts = [];
       let traderId = getTraderId();
@@ -382,6 +395,15 @@
           console.error(`Could not read ${key} from localStorage.`, error);
           return {};
         }
+      }
+      function profileStorageKey() {
+        const email = String(localStorage.getItem("kf_user_email") || "guest").trim().toLowerCase();
+        return `kf_dashboard_profile:${encodeURIComponent(email)}`;
+      }
+      function saveUserProfile() {
+        userProfile.paymentDetails = paymentDetails;
+        userProfile.socialLinks = socialLinks;
+        localStorage.setItem(profileStorageKey(), JSON.stringify(userProfile));
       }
       function readArray(key) {
         const raw = localStorage.getItem(key);
@@ -433,18 +455,6 @@
       function loadLiveData() {
         accountData = readArray("kf_accounts");
         if (!accountData.length) accountData = readArray("kf_purchased_accounts");
-        if (!accountData.length) {
-          const reserved = readObject("kf_reserved");
-          if (Object.keys(reserved).length) {
-            accountData = [{
-              ...reserved,
-              id: reserved.accountId || reserved.id || "KF-000001",
-              planName: reserved.planName || reserved.name || reserved.plan,
-              size: reserved.size || reserved.accountSize,
-              status: reserved.status || "active"
-            }];
-          }
-        }
         const accountPayouts = accountData.flatMap(account => Array.isArray(account.payouts) ? account.payouts : []);
         payouts = readArray("kf_payouts");
         if (!payouts.length) payouts = accountPayouts;
@@ -486,7 +496,7 @@
       function renderAccounts() {
         const query = $("#accountSearch").value.trim().toLowerCase();
         const matches = accountData.filter((account, index) => {
-          const id = cleanText(account.accountId || account.id, `KF-${String(index + 1).padStart(6, "0")}`);
+          const id = cleanText(account.accountId || account.id, "ID unavailable");
           const searchable = `${id} ${account.planName || account.name || account.plan || ""} ${account.status || account.state || "active"}`.toLowerCase();
           return searchable.includes(query);
         });
@@ -506,7 +516,7 @@
         matches.forEach(account => {
           const index = accountData.indexOf(account);
           const status = getAccountStatus(account);
-          const id = cleanText(account.accountId || account.id, `KF-${String(index + 1).padStart(6, "0")}`);
+          const id = cleanText(account.accountId || account.id, "ID unavailable");
           const name = cleanText(account.planName || account.name || account.plan, "Trading Account");
           const size = cleanText(account.size || account.accountSize, "—");
           const card = document.createElement("article");
@@ -514,7 +524,7 @@
           card.innerHTML = `<div class="account-top"><div style="min-width:0"><p class="account-plan"></p><p class="account-size"></p></div><span class="status-badge ${status}">${status[0].toUpperCase()}${status.slice(1)}</span></div><p class="account-id"></p><div class="account-metrics"><div><div class="metric-label">Balance</div><div class="metric-value balance-value"></div></div><div><div class="metric-label">Equity</div><div class="metric-value equity-value"></div></div><div><div class="metric-label">Target</div><div class="metric-value target-value"></div></div></div><div class="account-bottom"><span class="account-target"></span><a class="metrics-link" href="#" data-metrics>View Metrics &gt;</a></div>`;
           $(".account-plan", card).textContent = name;
           $(".account-size", card).textContent = size;
-          $(".account-id", card).textContent = `Account ID: #${id.replace(/^#/, "")}`;
+          $(".account-id", card).textContent = `Account ID: ${id.startsWith("ID ") ? id : `#${id.replace(/^#/, "")}`}`;
           $(".balance-value", card).textContent = formatMoney(account.balance);
           $(".equity-value", card).textContent = formatMoney(account.equity);
           $(".target-value", card).textContent = cleanText(account.target || account.profitTarget, "—");
@@ -548,26 +558,67 @@
         $(`input[name="publicNameMode"][value="${mode}"]`).checked = true;
         $("#usernameWrap").hidden = mode !== "username";
       }
-      function setPaymentFields() {
-        const method = $("#payoutMethod").value;
-        const fields = $("#paymentFields");
-        fields.replaceChildren();
-        $("#cryptoDisclaimer").hidden = method !== "Crypto";
-        const configs = {
-          Crypto: [["cryptoAddress", "USDC (ERC20) address", "text"]],
-          Rise: [["riseEmail", "Rise email", "email"], ["riseId", "Rise ID", "text"]],
-          "Bank Transfer": [["bankAccountName", "Account holder name", "text"], ["bankAccount", "Bank account details", "text"]],
-          MassPay: [["massPayEmail", "MassPay email", "email"]]
+      function renderPaymentDetails(tab = activePaymentTab) {
+        activePaymentTab = PAYMENT_TABS.includes(tab) ? tab : "Rise";
+        paymentDetails.activeTab = activePaymentTab;
+        $$(".payment-tabs [data-payment-tab]").forEach(button => {
+          const active = button.dataset.paymentTab === activePaymentTab;
+          button.classList.toggle("active", active);
+          button.setAttribute("aria-selected", String(active));
+        });
+        const panel = $("#paymentDetailsPanel");
+        panel.replaceChildren();
+        const addInfo = text => {
+          const info = document.createElement("div");
+          info.className = "payment-info";
+          info.textContent = text;
+          panel.append(info);
         };
-        (configs[method] || []).forEach(([name, label, type]) => {
+        const addField = (key, label, placeholder, type = "text", optional = false) => {
           const wrapper = document.createElement("div");
           wrapper.className = "form-field full";
-          const fieldId = `payment-${name}`;
-          wrapper.innerHTML = `<label for="${fieldId}"></label><input class="field-input" id="${fieldId}" name="${name}" type="${type}" />`;
-          $("label", wrapper).textContent = label;
-          $("input", wrapper).value = cleanText(paymentDetails[name]);
-          fields.append(wrapper);
-        });
+          const id = `payment-${key}`;
+          const labelElement = document.createElement("label");
+          labelElement.htmlFor = id;
+          labelElement.textContent = label;
+          const input = document.createElement("input");
+          input.className = "field-input";
+          input.id = id;
+          input.name = key;
+          input.type = type;
+          input.placeholder = placeholder;
+          input.value = cleanText(paymentDetails[key]);
+          if (optional) labelElement.textContent += " (optional)";
+          input.addEventListener("input", () => { paymentDetails[key] = input.value; });
+          wrapper.append(labelElement, input);
+          panel.append(wrapper);
+        };
+        const addDisclaimer = text => {
+          const alert = document.createElement("div");
+          alert.className = "disclaimer";
+          const title = document.createElement("strong");
+          title.textContent = "Disclaimer";
+          alert.append(title, document.createTextNode(text));
+          panel.append(alert);
+        };
+        if (activePaymentTab === "Rise") {
+          addInfo("Payouts are processed through Rise. No additional payment details are required — just choose Rise when you request a payout.");
+          addField("riseEmail", "Rise email", "Enter your Rise email", "email", true);
+        } else if (activePaymentTab === "Crypto") {
+          addInfo("Paying out to crypto — Crypto payouts are held while more than one address is saved. Keep the address you'd like to be paid on and clear the rest.");
+          addField("usdcErc20Address", "USDC (ERC20) address", "Enter your ERC20 wallet address");
+          addDisclaimer("Only send USDC on the ERC20 network to this address. Transactions sent to incorrect addresses or via incompatible networks cannot be recovered.");
+          addField("usdtTrc20Address", "USDT (TRC20) address", "Enter your TRC20 wallet address");
+          addDisclaimer("Only send USDT on the TRC20 network to this address.");
+        } else if (activePaymentTab === "Bank Transfer") {
+          addField("accountHolderName", "Account Holder Name", "Enter account holder name");
+          addField("bankName", "Bank Name", "Enter bank name");
+          addField("accountNumberIban", "Account Number / IBAN", "Enter account number or IBAN");
+          addField("swiftBicIfsc", "SWIFT / BIC / IFSC Code", "Enter SWIFT, BIC, or IFSC code");
+        } else {
+          addInfo("Payouts are processed through MassPay. Enter your MassPay account email below.");
+          addField("massPayEmail", "MassPay Email Address", "Enter your MassPay email", "email");
+        }
       }
       function renderSocialLinks() {
         const list = $("#socialList");
@@ -632,8 +683,8 @@
         document.body.classList.add("modal-open");
         updateIdentity();
         populateAccountForm();
-        $("#payoutMethod").value = cleanText(paymentDetails.method);
-        setPaymentFields();
+        $("#payoutMethod").value = cleanText(paymentDetails.preferredMethod);
+        renderPaymentDetails(paymentDetails.activeTab);
         renderSocialLinks();
         selectTab(tab);
         $("#modalClose").focus();
@@ -644,7 +695,7 @@
         document.body.classList.remove("modal-open");
       }
       function selectTab(name) {
-        $$(".modal-tab").forEach(tab => {
+        $$(".modal-tabs:not(.payment-tabs) .modal-tab").forEach(tab => {
           const active = tab.dataset.tab === name;
           tab.classList.toggle("active", active);
           tab.setAttribute("aria-selected", String(active));
@@ -698,7 +749,7 @@
             else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
           }
         });
-        $$(".modal-tab").forEach((tab, index, tabs) => {
+        $$(".modal-tabs:not(.payment-tabs) .modal-tab").forEach((tab, index, tabs) => {
           tab.addEventListener("click", () => selectTab(tab.dataset.tab));
           tab.addEventListener("keydown", event => {
             if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
@@ -708,6 +759,7 @@
             selectTab(next.dataset.tab);
           });
         });
+        $$(".payment-tabs [data-payment-tab]").forEach(tab => tab.addEventListener("click", () => renderPaymentDetails(tab.dataset.paymentTab)));
         $$('input[name="publicNameMode"]').forEach(radio => radio.addEventListener("change", () => { $("#usernameWrap").hidden = radio.value !== "username"; }));
         $("#choosePicture").addEventListener("click", () => $("#pictureUpload").click());
         $("#pictureUpload").addEventListener("change", event => {
@@ -738,17 +790,20 @@
           if (mode === "username" && oldUsername !== nextUsername) userProfile.usernameChangedAt = Date.now();
           userProfile.publicNameMode = mode;
           userProfile.fullName = String(data.get("fullName") || "").trim();
-          localStorage.setItem("kf_dashboard_profile", JSON.stringify(userProfile));
+          saveUserProfile();
           if (userProfile.fullName) localStorage.setItem("kf_user_name", userProfile.fullName);
           updateIdentity();
           showToast("Settings saved!");
         });
-        $("#payoutMethod").addEventListener("change", setPaymentFields);
-        $("#paymentForm").addEventListener("submit", event => {
+        $("#preferredMethodForm").addEventListener("submit", event => {
           event.preventDefault();
-          paymentDetails.method = $("#payoutMethod").value;
-          $$("input[name]", $("#paymentFields")).forEach(input => { paymentDetails[input.name] = input.value.trim(); });
-          localStorage.setItem("kf_payment_details", JSON.stringify(paymentDetails));
+          paymentDetails.preferredMethod = $("#payoutMethod").value;
+          saveUserProfile();
+          showToast("Preferred method saved!");
+        });
+        $("#paymentDetailsForm").addEventListener("submit", event => {
+          event.preventDefault();
+          saveUserProfile();
           showToast("Payment details saved!");
         });
         $("#socialList").addEventListener("click", event => {
@@ -759,7 +814,7 @@
           const input = $(".social-input", card);
           if (action.dataset.socialAction === "unlink") {
             delete socialLinks[key];
-            localStorage.setItem("kf_social_links", JSON.stringify(socialLinks));
+            saveUserProfile();
             input.value = "";
             updateSocialCard(card, false);
             showToast(`${key[0].toUpperCase()}${key.slice(1)} disconnected.`);
@@ -768,14 +823,18 @@
           const value = input.value.trim();
           if (!value) { showToast("Enter a handle or username first."); input.focus(); return; }
           socialLinks[key] = value;
-          localStorage.setItem("kf_social_links", JSON.stringify(socialLinks));
+          saveUserProfile();
           updateSocialCard(card, true);
           showToast(`${key[0].toUpperCase()}${key.slice(1)} saved.`);
         });
         window.addEventListener("storage", event => {
           if (["kf_accounts", "kf_purchased_accounts", "kf_payouts"].includes(event.key)) loadLiveData();
-          if (["kf_user_name", "kf_user_email", "kf_dashboard_profile", "kf_trader_id"].includes(event.key)) {
-            userProfile = readObject("kf_dashboard_profile");
+          if (["kf_user_name", "kf_user_email", "kf_trader_id", profileStorageKey()].includes(event.key)) {
+            userProfile = readObject(profileStorageKey());
+            if (!userProfile.fullName) userProfile.fullName = localStorage.getItem("kf_user_name") || "";
+            paymentDetails = userProfile.paymentDetails && typeof userProfile.paymentDetails === "object" ? userProfile.paymentDetails : {};
+            socialLinks = userProfile.socialLinks && typeof userProfile.socialLinks === "object" ? userProfile.socialLinks : {};
+            activePaymentTab = PAYMENT_TABS.includes(paymentDetails.activeTab) ? paymentDetails.activeTab : "Rise";
             traderId = getTraderId();
             updateIdentity();
           }
@@ -785,8 +844,8 @@
 
       updateIdentity();
       populateAccountForm();
-      $("#payoutMethod").value = cleanText(paymentDetails.method);
-      setPaymentFields();
+      $("#payoutMethod").value = cleanText(paymentDetails.preferredMethod);
+      renderPaymentDetails(paymentDetails.activeTab);
       renderSocialLinks();
       loadLiveData();
       bindEvents();
