@@ -96,8 +96,6 @@
     .drawer-brand-mark { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 8px; background: #f4c44e; color: #111; font-size: 10px; font-weight: 900; }
     .drawer-brand span span { color: #f4c44e; }
     .drawer-close { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid #26262a; border-radius: 10px; background: #141416; color: #FFF; font-size: 18px; }
-    .drawer-offer { padding: 10px 12px; border: 1px solid #3a2e10; border-radius: 10px; background: #171308; color: #FFF; font-size: 11px; font-weight: 700; line-height: 1.5; text-align: center; }
-    .drawer-offer strong { color: #f4c44e; }
     .drawer-links { display: flex; flex-direction: column; gap: 10px; }
     .drawer-link {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -105,12 +103,19 @@
       border: 1px solid #1f1f22; border-radius: 12px; background: #0f0f10;
       color: #FFF; font-size: 14px; font-weight: 600; text-align: left;
     }
+    .drawer-accordion-toggle { font-family: inherit; cursor: pointer; }
+    .drawer-chevron { color: #f4c44e; font-size: 18px; line-height: 1; transition: transform .25s ease; }
+    .drawer-accordion.open .drawer-chevron { transform: rotate(180deg); }
+    .drawer-sub-links { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s ease; }
+    .drawer-accordion.open .drawer-sub-links { grid-template-rows: 1fr; }
+    .drawer-sub-links-inner { display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow: hidden; }
+    .drawer-sub-link { display: block; margin-left: 12px; padding: 11px 14px; border: 1px solid #1f1f22; border-radius: 12px; background: #0f0f10; color: #d4d4d8; font-size: 13px; font-weight: 500; text-decoration: none; }
+    .drawer-sub-link:hover { border-color: #f4c44e; color: #f4c44e; }
     .drawer-link-label { display: inline-flex; align-items: center; gap: 8px; }
     .drawer-link-end { display: inline-flex; align-items: center; gap: 8px; color: #f4c44e; }
     .drawer-live-pill { padding: 3px 7px; border-radius: 999px; background: #f4c44e; color: #111; font-size: 9px; font-weight: 800; }
     .drawer-affiliate-mark { color: #f4c44e; font-size: 16px; font-weight: 800; }
     .drawer-account { margin-top: auto; padding-top: 8px; }
-    .drawer-account-label { margin-bottom: 10px; color: #f4c44e; font-size: 11px; font-weight: 700; letter-spacing: .08em; }
     .drawer-login-button { display: flex; align-items: center; justify-content: center; width: 100%; height: 48px; margin-bottom: 10px; border: 1px solid #2a2a2e; border-radius: 12px; background: #141416; color: #FFF; font-size: 14px; font-weight: 700; text-decoration: none; }
     .drawer-funded-button {
       display: flex; align-items: center; justify-content: space-between; width: 100%; height: 52px;
@@ -529,18 +534,33 @@
       </a>
       <button class="drawer-close" onclick="toggleDrawer(false)" aria-label="Close navigation">✕</button>
     </div>
-    <div class="drawer-offer">🔥 ACTIVE OFFER: USE CODE <strong>KNIFE10</strong> FOR 10% OFF</div>
     <div class="drawer-links">
       <a class="drawer-link" href="#hero" onclick="goSection('hero')"><span>Home</span><span class="drawer-link-end">&gt;</span></a>
+      <div class="drawer-accordion">
+        <button type="button" class="drawer-link drawer-accordion-toggle" aria-expanded="false" aria-controls="drawer-trading-links" onclick="toggleDrawerAccordion(this)"><span>Trading</span><span class="drawer-chevron" aria-hidden="true">⌄</span></button>
+        <div class="drawer-sub-links" id="drawer-trading-links" aria-hidden="true" inert>
+          <div class="drawer-sub-links-inner">
+            <a class="drawer-sub-link" href="#plans" onclick="goSection('plans')">Challenge Plans</a>
+            <a class="drawer-sub-link" href="#how" onclick="goSection('how')">Trading Rules &amp; How It Works</a>
+          </div>
+        </div>
+      </div>
+      <div class="drawer-accordion">
+        <button type="button" class="drawer-link drawer-accordion-toggle" aria-expanded="false" aria-controls="drawer-transparency-links" onclick="toggleDrawerAccordion(this)"><span>Transparency</span><span class="drawer-chevron" aria-hidden="true">⌄</span></button>
+        <div class="drawer-sub-links" id="drawer-transparency-links" aria-hidden="true" inert>
+          <div class="drawer-sub-links-inner">
+            <a class="drawer-sub-link" href="#how" onclick="goSection('how')">Payouts &amp; Rules</a>
+            <a class="drawer-sub-link" href="#faq" onclick="goSection('faq')">Verified Stats / FAQ</a>
+          </div>
+        </div>
+      </div>
       <a class="drawer-link" href="#plans" onclick="goSection('plans')"><span>Challenge Plans</span><span class="drawer-link-end">&gt;</span></a>
       <a class="drawer-link" href="#" onclick="event.preventDefault(); toggleDrawer(false)"><span>Free Trading Competition</span><span class="drawer-link-end"><span class="drawer-live-pill">★ LIVE</span>&gt;</span></a>
       <a class="drawer-link" href="#" onclick="event.preventDefault(); toggleDrawer(false)"><span class="drawer-link-label"><span class="drawer-affiliate-mark">%</span>Affiliate Program</span><span class="drawer-link-end">&gt;</span></a>
       <a class="drawer-link" href="#how" onclick="goSection('how')"><span>Trading Rules &amp; How It Works</span><span class="drawer-link-end">&gt;</span></a>
       <a class="drawer-link" href="https://t.me/KnifeFundedOfficial" target="_blank" rel="noopener"><span>FAQ &amp; Support</span><span class="drawer-link-end">&gt;</span></a>
-      <a class="drawer-link" id="drawerTelegram" href="https://t.me/KnifeFundedOfficial" target="_blank" rel="noopener"><span>Official Telegram Community</span><span class="drawer-link-end">↗</span></a>
     </div>
     <div class="drawer-account">
-      <div class="drawer-account-label">TRADER ACCOUNT</div>
       <a class="drawer-login-button" href="/login.html">Log In</a>
       <a class="drawer-funded-button" href="#plans" onclick="goSection('plans')"><span>Get Funded</span><span class="drawer-funded-arrow">&gt;</span></a>
       <div class="drawer-status"><span class="drawer-status-dot">●</span>Live Support 24/7 • 100% Secure</div>
@@ -1203,12 +1223,19 @@
     let state = { model: "1step", size: "5K", oneStepModel: "core", twoStepModel: "blade", instantModel: "razor", katanaDD: "6" };
 
     // Apply config links
-    document.getElementById("drawerTelegram").href = KNIFEFUNDED_CONFIG.telegramLink;
     document.getElementById("dashTelegram").href = KNIFEFUNDED_CONFIG.telegramLink;
 
     function toggleDrawer(open) {
       document.getElementById("drawer").classList.toggle("open", open);
       document.getElementById("drawerBackdrop").classList.toggle("open", open);
+    }
+    function toggleDrawerAccordion(button) {
+      const expanded = button.getAttribute("aria-expanded") !== "true";
+      button.setAttribute("aria-expanded", String(expanded));
+      button.parentElement.classList.toggle("open", expanded);
+      const links = document.getElementById(button.getAttribute("aria-controls"));
+      links.setAttribute("aria-hidden", String(!expanded));
+      links.inert = !expanded;
     }
     function goSection(id) {
       toggleDrawer(false);
