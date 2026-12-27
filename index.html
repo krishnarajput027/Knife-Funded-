@@ -224,6 +224,8 @@
     .kf-price-new, .kf-offer-price, .kf-normal-only { color: #fff; font-size: 32px; font-weight: 800; line-height: 1; }
     .kf-toggle-group, .kf-inner-toggle { display: flex; gap: 4px; margin: 0 0 12px; padding: 4px; border: 1px solid rgba(255,255,255,.08); border-radius: 999px; background: #16181d; }
     .kf-toggle-btn { flex: 1; padding: 8px 10px; border: 0; border-radius: 999px; background: transparent; color: #a1a1aa; font-size: 12px; font-weight: 600; cursor: pointer; transition: all .2s ease; }
+    .kf-two-step-card { border: 1px solid rgba(245, 200, 76, 0.28); background: linear-gradient(180deg, #121318 0%, #0d0e12 100%); }
+    .kf-two-step-card .kf-toggle-btn.active { background: linear-gradient(135deg, #f5c84c 0%, #e5b233 100%); color: #0b0b0d; font-weight: 700; box-shadow: 0 4px 16px rgba(245, 200, 76, 0.28); }
     .kf-sub-toggle { display: flex; gap: 8px; margin-bottom: 12px; }
     .kf-sub-btn { flex: 1; padding: 8px 12px; border: 1px solid #26272b; border-radius: 10px; background: #16181d; color: #d4d4d8; font-size: 12px; font-weight: 600; cursor: pointer; }
     .kf-sub-btn.active { border-color: #e6b830; background: linear-gradient(135deg,#f5d365 0%,#e6b830 100%); color: #111111; font-weight: 700; }
@@ -1123,30 +1125,30 @@
       }
     };
     const TWO_STEP_DATA = {
-      steel: {
-        key: "steel", name: "2-Step Steel", eyebrow: "2-STEP CHALLENGE", badge: "PREMIUM", cta: "Start 2-Step",
+      blade: {
+        key: "blade", name: "2-Step Blade", eyebrow: "2-STEP CHALLENGE", badge: "STANDARD", cta: "Start 2-Step",
         prices: {
           "5K": { normal: 39, offer: 29 }, "10K": { normal: 79, offer: 59 },
-          "25K": { normal: 179, offer: 139 }, "50K": { normal: 279, offer: 209 },
-          "100K": { normal: 499, offer: 369 }
+          "25K": { normal: 149, offer: 119 }, "50K": { normal: 259, offer: 199 },
+          "100K": { normal: 459, offer: 359 }
         },
         rules: [
-          ["target", "Profit Target Phase 1", "8%"], ["target", "Profit Target Phase 2", "6%"],
+          ["target", "Profit Target Phase 1", "10%"], ["target", "Profit Target Phase 2", "5%"],
           ["daily", "Maximum Daily Loss", "5%"], ["loss", "Maximum Loss", "10% Static DD"],
           ["period", "Trading Period", "Unlimited"], ["leverage", "Leverage", "1:100"],
           ["reward", "Rewards", "80% Bi-weekly"], ["calendar", "Minimum Trading Days", "3 Days"],
           ["shield", "Consistency Rule", "None"]
         ]
       },
-      blade: {
-        key: "blade", name: "2-Step Blade", eyebrow: "2-STEP CHALLENGE", badge: "STANDARD", cta: "Start 2-Step",
+      steel: {
+        key: "steel", name: "2-Step Steel", eyebrow: "2-STEP CHALLENGE", badge: "PREMIUM", cta: "Start 2-Step",
         prices: {
-          "5K": { normal: 39, offer: 29 }, "10K": { normal: 79, offer: 59 },
-          "25K": { normal: 179, offer: 139 }, "50K": { normal: 279, offer: 209 },
-          "100K": { normal: 499, offer: 369 }
+          "5K": { normal: 49, offer: 39 }, "10K": { normal: 89, offer: 69 },
+          "25K": { normal: 169, offer: 139 }, "50K": { normal: 289, offer: 229 },
+          "100K": { normal: 499, offer: 399 }
         },
         rules: [
-          ["target", "Profit Target Phase 1", "10%"], ["target", "Profit Target Phase 2", "5%"],
+          ["target", "Profit Target Phase 1", "8%"], ["target", "Profit Target Phase 2", "6%"],
           ["daily", "Maximum Daily Loss", "5%"], ["loss", "Maximum Loss", "10% Static DD"],
           ["period", "Trading Period", "Unlimited"], ["leverage", "Leverage", "1:100"],
           ["reward", "Rewards", "80% Bi-weekly"], ["calendar", "Minimum Trading Days", "3 Days"],
@@ -1198,7 +1200,7 @@
       }
     };
 
-    let state = { model: "1step", size: "5K", oneStepModel: "core", twoStepModel: "steel", instantModel: "razor", katanaDD: "6" };
+    let state = { model: "1step", size: "5K", oneStepModel: "core", twoStepModel: "blade", instantModel: "razor", katanaDD: "6" };
 
     // Apply config links
     document.getElementById("drawerTelegram").href = KNIFEFUNDED_CONFIG.telegramLink;
@@ -1326,15 +1328,15 @@
       const model = TWO_STEP_DATA[state.twoStepModel];
       const price = model.prices[state.size];
       cardArea.innerHTML = `
-        <div class="kf-card">
+        <div class="kf-card kf-two-step-card">
           <div class="kf-card-head">
             <div><div class="kf-eyebrow">${model.eyebrow}</div><h3 class="kf-card-title">${model.name}</h3></div>
             <span class="kf-badge">${model.badge}</span>
           </div>
           ${renderPrice(price.normal, price.offer)}
           <div class="kf-toggle-group" role="group" aria-label="2-Step challenge model">
-            <button type="button" class="kf-toggle-btn${state.twoStepModel === "steel" ? " active" : ""}" aria-pressed="${state.twoStepModel === "steel"}" data-2step="steel">Steel (8% / 6%)</button>
             <button type="button" class="kf-toggle-btn${state.twoStepModel === "blade" ? " active" : ""}" aria-pressed="${state.twoStepModel === "blade"}" data-2step="blade">Blade (10% / 5%)</button>
+            <button type="button" class="kf-toggle-btn${state.twoStepModel === "steel" ? " active" : ""}" aria-pressed="${state.twoStepModel === "steel"}" data-2step="steel">Steel (8% / 6%)</button>
           </div>
           ${renderRules(model.rules)}
           ${renderCardExtras()}
