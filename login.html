@@ -32,10 +32,13 @@
     .field-wrap { position: relative; width: 100%; margin-bottom: 14px; }
     .auth-input {
       display: block; width: 100%; height: 52px; margin: 0; padding: 0 18px;
-      border: 1px solid #22252b; border-radius: 14px;
-      outline: none; background: #16181d; color: #ffffff; font: inherit; font-size: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 14px;
+      outline: none; background: #16161a; color: #ffffff; font: inherit; font-size: 15px;
+      transition: all 0.2s ease;
     }
-    .auth-input:focus { border: 1px solid #9e7d36; outline: none; }
+    .auth-input:focus, .auth-input.filled {
+      border: 1px solid #f59e0b; box-shadow: 0 0 10px rgba(245, 158, 11, 0.25);
+    }
     .field-placeholder {
       position: absolute; top: 50%; left: 18px; transform: translateY(-50%);
       display: flex; gap: 3px; color: #9ca3af; font-size: 15px;
@@ -67,11 +70,17 @@
     .consent-star { color: #ef4444; }
     .login-button {
       display: block; width: 100%; height: 52px; margin: 0 0 24px;
-      border: none; border-radius: 999px; background: #9e7d36; color: #0c0c0e;
-      font: inherit; font-size: 16px; font-weight: 700; cursor: pointer;
-      transition: background .2s;
+      border: none; border-radius: 999px; background: #7c622c; color: #1a1a1a;
+      font: inherit; font-size: 16px; font-weight: 700; opacity: 0.6;
+      cursor: not-allowed; box-shadow: none; transition: all 0.2s ease;
     }
-    .login-button:hover { background: #b08e43; }
+    .login-button.active {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      color: #111111; font-weight: 800; opacity: 1; cursor: pointer;
+      box-shadow: 0 4px 18px rgba(245, 158, 11, 0.45), 0 0 14px rgba(251, 191, 36, 0.3);
+      transition: all 0.25s ease;
+    }
+    .login-button.active:hover { filter: brightness(1.05); }
     .switch-prompt { margin: 0; color: #9ca3af; font-size: 13px; text-align: center; }
     .switch-prompt button {
       padding: 0; border: 0; background: none; color: #d4af37;
@@ -83,11 +92,13 @@
     .demo-otp-banner { margin-bottom: 20px; padding: 8px 12px; border: 1px solid #3a2e10; border-radius: 10px; background: #171308; color: #d4af37; font-size: 12px; text-align: center; }
     .otp-inputs { display: flex; justify-content: center; gap: 8px; margin-bottom: 18px; }
     .otp-digit {
-      width: 44px; height: 52px; padding: 0; border: 1px solid #22252b; border-radius: 12px;
-      outline: none; background: #16181d; color: #ffffff; font: inherit; font-size: 20px;
-      font-weight: 700; text-align: center; caret-color: #9e7d36;
+      width: 44px; height: 52px; padding: 0; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px;
+      outline: none; background: #16161a; color: #ffffff; font: inherit; font-size: 20px;
+      font-weight: 700; text-align: center; caret-color: #f59e0b; transition: all 0.2s ease;
     }
-    .otp-digit:focus { border: 1px solid #9e7d36; }
+    .otp-digit:focus, .otp-digit.filled {
+      border: 1px solid #f59e0b; box-shadow: 0 0 10px rgba(245, 158, 11, 0.25);
+    }
     .otp-resend { margin: 0 0 12px; color: #9ca3af; font-size: 12px; text-align: center; }
     .otp-resend button, .change-email {
       padding: 0; border: 0; background: none; color: #d4af37; font: inherit; cursor: pointer;
@@ -196,6 +207,32 @@
     let resendTimer = null;
     let resendSeconds = 0;
 
+    function updateFormState(form) {
+      form.querySelectorAll(".auth-input, .otp-digit").forEach(input => {
+        input.classList.toggle("filled", input.value.trim().length > 0);
+      });
+      const requiredInputs = [...form.querySelectorAll("input[required]")];
+      let complete = requiredInputs.every(input =>
+        input.type === "checkbox" ? input.checked : input.value.trim().length > 0
+      );
+      const confirmPassword = [...form.querySelectorAll('input[type="password"]')]
+        .find(input => /confirm/i.test(`${input.name} ${input.id}`));
+      if (complete && confirmPassword) {
+        const password = [...form.querySelectorAll('input[type="password"]')]
+          .find(input => input !== confirmPassword);
+        complete = Boolean(password && password.value === confirmPassword.value);
+      }
+      const button = form.querySelector('.login-button[type="submit"]');
+      if (button) {
+        button.disabled = !complete;
+        button.classList.toggle("active", complete);
+      }
+    }
+
+    function refreshFormStates() {
+      [loginForm, signupForm, otpForm].forEach(updateFormState);
+    }
+
     function showView(view) {
       loginForm.hidden = view !== "login";
       signupForm.hidden = view !== "signup";
@@ -208,6 +245,7 @@
       activeForm.classList.remove("auth-form");
       void activeForm.offsetWidth;
       activeForm.classList.add("auth-form");
+      updateFormState(activeForm);
       if (view === "otp") otpFields[0].focus();
     }
 
@@ -327,6 +365,7 @@
       field.addEventListener("keydown", event => {
         if (event.key === "Backspace" && !field.value && index > 0) {
           otpFields[index - 1].value = "";
+          updateFormState(otpForm);
           otpFields[index - 1].focus();
         }
       });
@@ -337,6 +376,7 @@
           if (otpFields[digitIndex]) otpFields[digitIndex].value = digit;
         });
         otpFields[Math.min(digits.length, otpFields.length - 1)].focus();
+        updateFormState(otpForm);
         otpError.hidden = true;
       });
     });
@@ -346,6 +386,7 @@
       currentOtp = makeOtp();
       document.getElementById("demo-otp-code").textContent = currentOtp;
       otpFields.forEach(field => { field.value = ""; });
+      updateFormState(otpForm);
       otpError.hidden = true;
       beginResendCountdown();
       otpFields[0].focus();
@@ -371,10 +412,24 @@
     });
 
     document.querySelectorAll(".field-wrap .auth-input").forEach(input => {
-      const updatePlaceholder = () => input.closest(".field-wrap").classList.toggle("has-value", input.value.length > 0);
+      const updatePlaceholder = () => {
+        const hasValue = input.value.trim().length > 0;
+        input.closest(".field-wrap").classList.toggle("has-value", hasValue);
+        input.classList.toggle("filled", hasValue);
+      };
       input.addEventListener("input", updatePlaceholder);
+      input.addEventListener("change", () => {
+        updatePlaceholder();
+      });
       updatePlaceholder();
     });
+
+    document.querySelectorAll("form input").forEach(input => {
+      input.addEventListener("input", () => updateFormState(input.form));
+      input.addEventListener("change", () => updateFormState(input.form));
+    });
+    document.addEventListener("DOMContentLoaded", refreshFormStates);
+    refreshFormStates();
 
     document.getElementById("showSignup").addEventListener("click", () => showView("signup"));
     document.getElementById("showLogin").addEventListener("click", () => showView("login"));
