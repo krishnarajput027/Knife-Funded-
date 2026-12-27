@@ -10,15 +10,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0A0A0C;
-      --card: #121216;
-      --card-2: #1A1A20;
-      --border: #26262F;
-      --gold: #D4AF37;
-      --gold-light: #F3D97E;
+      --kf-bg: #070709;
+      --kf-card: #101114;
+      --kf-surface: #18191e;
+      --kf-gold: #f5c84c;
+      --kf-gold-hover: #ffd966;
+      --kf-gold-soft: rgba(245, 200, 76, 0.14);
+      --kf-border: rgba(245, 200, 76, 0.28);
+      --kf-text: #f9fafb;
+      --kf-muted: #9ca3af;
+      --bg: var(--kf-bg);
+      --card: var(--kf-card);
+      --card-2: var(--kf-surface);
+      --border: var(--kf-border);
+      --gold: var(--kf-gold);
+      --gold-light: var(--kf-gold-hover);
       --gold-dark: #A6841D;
-      --text: #FFFFFF;
-      --muted: #A1A1AA;
+      --text: var(--kf-text);
+      --muted: var(--kf-muted);
       --green: #22C55E;
       --red: #EF4444;
     }
@@ -26,8 +35,8 @@
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      background: var(--kf-bg);
+      color: var(--kf-text);
       line-height: 1.5;
       overflow-x: hidden;
     }
@@ -203,27 +212,28 @@
     .sec-head h2 { font-size: 28px; font-weight: 900; margin-bottom: 6px; }
     .sec-head p { color: var(--muted); font-size: 14px; }
     /* Challenge Pricing */
-    .kf-pricing-section { padding: 64px 16px; background: #000; color: #f5f5f7; }
+    .kf-pricing-section { padding: 64px 16px; background: var(--kf-bg); color: var(--kf-text); }
     .kf-pricing-wrap { max-width: 520px; margin: 0 auto; text-align: center; }
     .kf-pricing-title { margin: 0 0 8px; color: #fff; font-size: clamp(28px,6vw,38px); font-weight: 800; letter-spacing: -.02em; }
     .kf-pricing-subtitle { margin: 0 0 24px; color: #9ca3af; font-size: 14px; }
-    .kf-tabs { display: flex; gap: 4px; margin-bottom: 16px; padding: 4px; border: 1px solid rgba(212,175,55,.25); border-radius: 999px; background: #0c0c0e; }
-    .kf-tab { flex: 1; padding: 10px 8px; border: 0; border-radius: 999px; background: transparent; color: #a1a1aa; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s ease; white-space: nowrap; }
-    .kf-tab.active, .kf-toggle-btn.active, .kf-size.active { background: linear-gradient(135deg,#f5d365 0%,#e6b830 100%); color: #111111; font-weight: 700; box-shadow: 0 0 18px rgba(212,175,55,.28); }
+    .kf-tabs { display: flex; gap: 4px; margin-bottom: 16px; padding: 4px; border: 1px solid var(--kf-border); border-radius: 999px; background: var(--kf-card); }
+    .kf-tab { flex: 1; padding: 10px 8px; border: 1px solid rgba(255,255,255,.08); border-radius: 999px; background: transparent; color: var(--kf-muted); font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s ease; white-space: nowrap; }
+    .kf-tab.active, .kf-toggle-btn.active, .kf-size.active { background: linear-gradient(135deg,#f5c84c 0%,#e5b233 100%); color: #0b0b0d; font-weight: 700; box-shadow: 0 4px 16px rgba(245,200,76,.28); }
     .kf-sizes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
-    .kf-size { padding: 8px 16px; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; background: #0c0c0e; color: #d4d4d8; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s ease; }
-    .kf-size.active { border-color: #d4af37; }
+    .kf-size { padding: 8px 16px; border: 1px solid rgba(255,255,255,.08); border-radius: 999px; background: transparent; color: var(--kf-muted); font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s ease; }
+    .kf-tab:not(.active):hover, .kf-toggle-btn:not(.active):hover, .kf-size:not(.active):hover { color: var(--kf-text); border-color: var(--kf-border); }
+    .kf-size.active { border-color: var(--kf-gold); }
     .kf-phase-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    .kf-card, .kf-single-card { padding: 22px 18px; border: 1px solid rgba(212,175,55,.45); border-radius: 20px; background: #0c0c0e; text-align: left; box-shadow: 0 0 24px rgba(212,175,55,.1); }
+    .kf-card, .kf-single-card { padding: 22px 18px; border: 1px solid var(--kf-border); border-radius: 22px; background: linear-gradient(180deg, #121318 0%, #0d0e12 100%); text-align: left; box-shadow: 0 18px 50px rgba(0,0,0,.6), 0 0 24px rgba(245,200,76,.06); }
     .kf-card-head, .kf-card-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
-    .kf-eyebrow { color: #d4af37; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-    .kf-badge { padding: 4px 10px; border: 1px solid rgba(212,175,55,.45); border-radius: 999px; background: rgba(212,175,55,.08); color: #d4af37; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+    .kf-eyebrow { color: var(--kf-gold); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .kf-badge { padding: 4px 10px; border: 1px solid var(--kf-border); border-radius: 999px; background: var(--kf-gold-soft); color: var(--kf-gold); font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
     .kf-card-title { margin: 0 0 12px; color: #fff; font-size: 22px; font-weight: 800; }
     .kf-price-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
     .kf-price-old, .kf-normal-price { color: #71717a; font-size: 16px; font-weight: 500; text-decoration: line-through; }
     .kf-price-new, .kf-offer-price, .kf-normal-only { color: #fff; font-size: 32px; font-weight: 800; line-height: 1; }
     .kf-toggle-group, .kf-inner-toggle { display: flex; gap: 4px; margin: 0 0 12px; padding: 4px; border: 1px solid rgba(255,255,255,.08); border-radius: 999px; background: #16181d; }
-    .kf-toggle-btn { flex: 1; padding: 8px 10px; border: 0; border-radius: 999px; background: transparent; color: #a1a1aa; font-size: 12px; font-weight: 600; cursor: pointer; transition: all .2s ease; }
+    .kf-toggle-btn { flex: 1; padding: 8px 10px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--kf-muted); font-size: 12px; font-weight: 600; cursor: pointer; transition: all .2s ease; }
     .kf-sub-toggle { display: flex; gap: 8px; margin-bottom: 12px; }
     .kf-sub-btn { flex: 1; padding: 8px 12px; border: 1px solid #26272b; border-radius: 10px; background: #16181d; color: #d4d4d8; font-size: 12px; font-weight: 600; cursor: pointer; }
     .kf-sub-btn.active { border-color: #e6b830; background: linear-gradient(135deg,#f5d365 0%,#e6b830 100%); color: #111111; font-weight: 700; }
