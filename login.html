@@ -14,15 +14,17 @@
   <style>
     :root { color-scheme: dark; }
     * { box-sizing: border-box; }
+    html { overflow-x: hidden; }
+    img { max-width: 100%; height: auto; }
     body {
-      min-height: 100vh; margin: 0; padding: 24px 16px;
+      min-height: 100vh; margin: 0; padding: 24px 16px; overflow-x: hidden;
       display: grid; place-items: center;
       background: #000000; color: #ffffff;
       font-family: Arial, Helvetica, sans-serif;
     }
     .auth-card {
-      width: 100%; max-width: 380px; padding: 40px 24px;
-      border: 1px solid #16171a; border-radius: 28px;
+      width: 100%; max-width: 440px; padding: 40px 24px;
+      border: 1px solid rgba(245,200,76,.2); border-radius: 28px;
       background: #0c0c0e; box-shadow: 0 10px 30px rgba(0,0,0,.5);
     }
     .emblem { display: block; width: 72px; height: 72px; margin: 0 auto 16px; object-fit: contain; }
@@ -115,6 +117,16 @@
       .name-row .field-placeholder { left: 12px; font-size: 13px; }
       .otp-inputs { gap: 6px; }
       .otp-digit { width: 40px; }
+    }
+    @media (max-width: 767px) {
+      body { padding: 16px; }
+      .auth-card { width: 100%; padding: 32px 20px; }
+      .name-row { grid-template-columns: 1fr; }
+      .otp-inputs { gap: clamp(4px,2vw,8px); }
+      .otp-digit { width: min(44px,12vw); }
+    }
+    @media (min-width: 768px) {
+      .auth-card { box-shadow: 0 12px 42px rgba(0,0,0,.55), 0 0 28px rgba(245,200,76,.055); }
     }
   </style>
 </head>
