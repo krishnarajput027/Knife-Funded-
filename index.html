@@ -22,7 +22,8 @@
       --green: #22C55E;
       --red: #EF4444;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; padding: 0; }
     html { scroll-behavior: smooth; overflow-x: hidden; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -516,7 +517,7 @@
       .kf-phase-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,360px),1fr)); }
       .kf-phase-grid > * { width: min(100%,520px); justify-self: center; }
     }
-    @media (min-width: 1024px) {
+    @media (min-width: 980px) {
       header { padding-right: max(24px,calc((100vw - 1200px)/2)); padding-left: max(24px,calc((100vw - 1200px)/2)); }
       .menu-btn { display: none; }
       .drawer-backdrop { display: none !important; }
@@ -544,6 +545,23 @@
     @media (min-width: 1440px) {
       .hero, .kf-pricing-wrap, .how-it-works-inner, .dark-feature-inner, .reward-inner, .footer-inner { max-width: 1200px; }
       .kf-pricing-wrap { max-width: 1120px; }
+    }
+    @media (min-width: 980px) and (max-width: 1100px) {
+      .container, .hero, .kf-pricing-wrap, .how-it-works-inner, .dark-feature-inner, .reward-inner, .footer-inner {
+        width: 100%; max-width: 1040px; padding-right: 24px; padding-left: 24px;
+      }
+      .hero { padding-top: 20px; padding-bottom: 32px; }
+      .drawer { padding-right: 16px; padding-left: 16px; }
+      .drawer-links { flex-wrap: nowrap; justify-content: space-between; gap: 2px; }
+      .drawer-link { min-width: 0; padding-right: 5px; padding-left: 5px; font-size: 10px; }
+      .drawer-link-end { gap: 4px; }
+      .drawer-chevron-icon { width: 13px; height: 13px; }
+      .trust-grid, .kf-phase-grid, .kf-features, .bento-grid, .rules-grid, .benefit-grid,
+      .platform-grid, .dash-grid, .footer-accordions {
+        grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      }
+      .drawer-link, .drawer-sub-link, .kf-tab, .kf-size, .kf-toggle-btn { min-height: 40px; }
+      .drawer-sub-link { display: flex; align-items: center; }
     }
   </style>
 </head>

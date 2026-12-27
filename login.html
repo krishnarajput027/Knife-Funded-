@@ -13,7 +13,7 @@
   </script>
   <style>
     :root { color-scheme: dark; }
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     html { overflow-x: hidden; }
     img { max-width: 100%; height: auto; }
     body {
@@ -127,6 +127,9 @@
     }
     @media (min-width: 768px) {
       .auth-card { box-shadow: 0 12px 42px rgba(0,0,0,.55), 0 0 28px rgba(245,200,76,.055); }
+    }
+    @media (min-width: 980px) and (max-width: 1100px) {
+      .name-row { grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); }
     }
   </style>
 </head>
