@@ -359,9 +359,9 @@
       <div class="viewed-list">
         <button class="viewed-item" type="button" data-search-item data-keywords="platforms trade knife funded" data-article-route="platforms"><span class="viewed-number">01</span><span class="viewed-question">Which platforms can I trade on?</span></button>
         <button class="viewed-item" type="button" data-search-item data-keywords="instruments trade knife funded" data-article-route="platforms-instruments"><span class="viewed-number">02</span><span class="viewed-question">What instruments can I trade?</span></button>
-        <button class="viewed-item" type="button" data-search-item data-keywords="news trading allowed rules" data-article-route="news"><span class="viewed-number">03</span><span class="viewed-question">Is News Trading allowed?</span></button>
-        <button class="viewed-item" type="button" data-search-item data-keywords="payout reward receive processing arrival"><span class="viewed-number">04</span><span class="viewed-question">How long does it take to receive my reward?</span></button>
-        <button class="viewed-item" type="button" data-search-item data-keywords="payouts eligibility request processing arrival"><span class="viewed-number">05</span><span class="viewed-question">How payouts work: eligibility, request, processing and arrival</span></button>
+        <button class="viewed-item" type="button" data-search-item data-keywords="news trading allowed rules" data-article-route="news-trading"><span class="viewed-number">03</span><span class="viewed-question">Is News Trading allowed?</span></button>
+        <button class="viewed-item" type="button" data-search-item data-keywords="payout reward receive processing arrival" data-article-route="payout-how-long"><span class="viewed-number">04</span><span class="viewed-question">How long does it take to receive my reward?</span></button>
+        <button class="viewed-item" type="button" data-search-item data-keywords="payouts eligibility request processing arrival" data-article-route="payout-how-it-works"><span class="viewed-number">05</span><span class="viewed-question">How payouts work: eligibility, request, processing and arrival</span></button>
         <button class="viewed-item" type="button" data-search-item data-keywords="account leverage models" data-article-route="platforms-leverage"><span class="viewed-number">06</span><span class="viewed-question">What is the account leverage?</span></button>
       </div>
     </section>
@@ -2030,6 +2030,20 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
       function openArticleRoute(route) {
+        const sectionRoutes = {
+          "news-trading": { open: () => openTradingRules("news"), target: "rule-news-trading" },
+          "payout-how-long": { open: () => openRewardsArticle("request"), target: "payout-how-long" },
+          "payout-how-it-works": { open: () => openRewardsArticle("request"), target: "payout-how-it-works" },
+          "platforms-leverage": { open: () => openPlatformsArticle("leverage"), target: "platforms-account-leverage" }
+        };
+        if (sectionRoutes[route]) {
+          const sectionRoute = sectionRoutes[route];
+          sectionRoute.open();
+          requestAnimationFrame(() => {
+            document.getElementById(sectionRoute.target).scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+          return true;
+        }
         const ruleTabs = {
           rules: "allowed",
           news: "news",
@@ -2054,8 +2068,7 @@
         }
         const platformsRoutes = {
           platforms: "platforms",
-          "platforms-instruments": "instruments",
-          "platforms-leverage": "leverage"
+          "platforms-instruments": "instruments"
         };
         if (platformsRoutes[route]) {
           openPlatformsArticle(platformsRoutes[route]);
