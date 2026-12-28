@@ -118,6 +118,37 @@
     .editorial-support-card .support-action { display: inline-flex; margin: 0; color: #d4a644; font-size: 14px; font-weight: 600; }
     .editorial-section .search-empty { margin: 0 0 24px; border-color: rgba(0,0,0,.12); color: #777; }
     .footer.minimal-footer { display: block; padding: 12px 0 28px; border: 0; color: #777; font-size: 13px; font-weight: 400; text-align: center; }
+    body.article-mode { background: #f6f4ef; color: #111; }
+    body.article-mode .topbar { background: rgba(7,7,9,.96); }
+    .article-view { width: min(100% - 36px,760px); margin: 0 auto; padding: 30px 0 64px; color: #111; }
+    .article-tools, .trading-article-card { padding: 20px; border: 1px solid rgba(0,0,0,.08); border-radius: 18px; background: #fff; box-shadow: 0 8px 26px rgba(17,17,17,.035); }
+    .article-tools { margin-bottom: 18px; }
+    .article-search-wrap { position: relative; }
+    .article-search-wrap svg { position: absolute; top: 50%; left: 15px; width: 18px; height: 18px; color: #777; transform: translateY(-50%); }
+    .article-search { width: 100%; height: 48px; padding: 0 14px 0 43px; border: 1px solid rgba(0,0,0,.1); border-radius: 11px; outline: none; background: #fff; color: #111; font-size: 13px; }
+    .article-search:focus { border-color: rgba(212,166,68,.65); box-shadow: 0 0 0 3px rgba(212,166,68,.15); }
+    .browse-topics { width: 100%; min-height: 44px; margin-top: 11px; border: 1px solid rgba(0,0,0,.14); border-radius: 11px; background: #fff; color: #111; font-size: 13px; font-weight: 650; cursor: pointer; transition: background .16s ease,border-color .16s ease; }
+    .browse-topics:hover { border-color: rgba(212,166,68,.7); background: #fdfcf9; }
+    .article-breadcrumb { margin: 0 0 12px; color: #777; font-size: 12px; line-height: 1.5; }
+    .article-breadcrumb span { padding: 0 5px; color: #aaa; }
+    .trading-article-card { padding: clamp(20px,5vw,36px); }
+    .trading-article-card h1 { margin: 0 0 22px; color: #111; font-size: 28px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
+    .rule-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
+    .rule-tab { min-height: 39px; padding: 8px 14px; border: 1px solid rgba(0,0,0,.12); border-radius: 999px; background: #f6f4ef; color: #111; font-size: 12px; font-weight: 600; cursor: pointer; transition: background .16s ease,border-color .16s ease,color .16s ease; }
+    .rule-tab[aria-selected="true"] { border-color: #0d0e11; background: #0d0e11; color: #fff; }
+    .rule-tab:focus-visible, .browse-topics:focus-visible, .article-anchor:focus-visible { outline: 3px solid rgba(212,166,68,.45); outline-offset: 3px; }
+    .rule-panel[hidden] { display: none; }
+    .in-this-tab { margin-bottom: 22px; padding: 18px; border: 1px solid rgba(0,0,0,.08); border-radius: 14px; background: #f6f4ef; }
+    .in-this-tab-label { margin: 0 0 12px; color: #d4a644; font-size: 11px; font-weight: 600; letter-spacing: .08em; }
+    .article-anchor-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 20px; }
+    .article-anchor { color: #b8892d; font-size: 13px; line-height: 1.5; text-decoration: underline; text-decoration-color: rgba(184,137,45,.55); text-underline-offset: 3px; }
+    .article-anchor:hover { color: #d4a644; text-decoration-color: currentColor; }
+    .rule-intro { margin: 0 0 18px; color: #555; font-size: 14px; line-height: 1.65; }
+    .rule-detail { scroll-margin-top: 96px; margin: 0 0 12px; padding: 18px; border: 1px solid rgba(0,0,0,.08); border-radius: 14px; background: #fff; }
+    .rule-detail:last-child { margin-bottom: 0; }
+    .rule-detail h2 { margin: 0; color: #111; font-size: 16px; font-weight: 700; letter-spacing: -.01em; line-height: 1.4; }
+    .rule-detail p { margin: 9px 0 0; color: #555; font-size: 13px; line-height: 1.65; }
+    .article-back-link { display: inline-flex; margin-top: 24px; color: #b8892d; font-size: 13px; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
     .support-card { margin: 32px 0 30px; padding: clamp(20px,5vw,30px); border: 1px solid rgba(245,200,76,.3); border-radius: 18px; background: linear-gradient(145deg,rgba(245,200,76,.055),#121318 45%,#101115); }
     .support-card h2 { margin: 0 0 17px; font-size: 23px; letter-spacing: -.035em; }
     .support-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
@@ -154,6 +185,11 @@
       .card-icon { width: 31px; height: 31px; flex-basis: 31px; }
       .learn-more { font-size: 9px; }
       .support-options { grid-template-columns: 1fr; }
+      .article-view { width: min(100% - 30px,760px); padding-top: 20px; }
+      .article-tools { padding: 15px; }
+      .article-anchor-list { grid-template-columns: 1fr; gap: 9px; }
+      .rule-tabs { gap: 7px; }
+      .rule-tab { font-size: 11px; }
     }
     @media (max-width: 767px) {
       .popular { justify-content: flex-start; flex-wrap: wrap; overflow: visible; padding: 2px 1px 6px; }
@@ -202,7 +238,7 @@
     </div>
   </header>
 
-  <main class="page">
+  <main class="page" id="faqHome">
     <section class="hero" aria-labelledby="heroTitle">
       <p class="eyebrow">KNIFEFUNDED SUPPORT</p>
       <h1 id="heroTitle">How can we help you today?</h1>
@@ -212,7 +248,7 @@
       </div>
       <div class="popular" aria-label="Popular help topics">
         <span>Popular:</span>
-        <button class="filter-pill" type="button" data-filter="news trading">News trading</button>
+        <button class="filter-pill" type="button" data-filter="news trading" data-article-route="news">News trading</button>
         <button class="filter-pill" type="button" data-filter="drawdown rules">Knife Guard</button>
         <button class="filter-pill" type="button" data-filter="payouts">Payouts</button>
         <button class="filter-pill" type="button" data-filter="consistency rule">Consistency rule</button>
@@ -225,7 +261,7 @@
       <div class="viewed-list">
         <button class="viewed-item" type="button" data-search-item data-keywords="platforms trade knife funded"><span class="viewed-number">01</span><span class="viewed-question">Which platforms can I trade on?</span></button>
         <button class="viewed-item" type="button" data-search-item data-keywords="instruments trade knife funded"><span class="viewed-number">02</span><span class="viewed-question">What instruments can I trade?</span></button>
-        <button class="viewed-item" type="button" data-search-item data-keywords="news trading allowed rules"><span class="viewed-number">03</span><span class="viewed-question">Is News Trading allowed?</span></button>
+        <button class="viewed-item" type="button" data-search-item data-keywords="news trading allowed rules" data-article-route="news"><span class="viewed-number">03</span><span class="viewed-question">Is News Trading allowed?</span></button>
         <button class="viewed-item" type="button" data-search-item data-keywords="payout reward receive processing arrival"><span class="viewed-number">04</span><span class="viewed-question">How long does it take to receive my reward?</span></button>
         <button class="viewed-item" type="button" data-search-item data-keywords="payouts eligibility request processing arrival"><span class="viewed-number">05</span><span class="viewed-question">How payouts work: eligibility, request, processing and arrival</span></button>
         <button class="viewed-item" type="button" data-search-item data-keywords="account leverage models"><span class="viewed-number">06</span><span class="viewed-question">What is the account leverage?</span></button>
@@ -301,7 +337,7 @@
         <section class="editorial-rules" data-filter-section>
           <div class="section-heading"><p class="eyebrow">RULES</p><h2>Know what closes an account, and what does not</h2></div>
           <div class="editorial-rule-cards">
-            <article class="help-card editorial-info-card editorial-rule-card" role="button" tabindex="0" data-search-item data-keywords="policy trading rules news trading">
+            <article class="help-card editorial-info-card editorial-rule-card" role="button" tabindex="0" data-search-item data-keywords="policy trading rules news trading" data-article-route="rules">
               <span class="card-kicker">POLICY</span>
               <span class="card-title">Trading rules</span>
               <span class="learn-more">Learn more →</span>
@@ -372,6 +408,70 @@
     </section>
   </main>
 
+  <main class="article-view" id="tradingRulesView" aria-labelledby="tradingRulesTitle" hidden>
+    <section class="article-tools" aria-label="Help center search">
+      <label class="article-search-wrap">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.8"/><path d="m13 13 4 4"/></svg>
+        <input class="article-search" id="articleSearch" type="search" placeholder="Search the help center..." aria-label="Search the help center" />
+      </label>
+      <button class="browse-topics" id="browseTopics" type="button">Browse all topics</button>
+    </section>
+
+    <article class="trading-article-card">
+      <p class="article-breadcrumb">Help Center <span>/</span> Rules <span>/</span> Trading rules</p>
+      <h1 id="tradingRulesTitle">Trading rules</h1>
+      <div class="rule-tabs" role="tablist" aria-label="Trading rules categories">
+        <button class="rule-tab" id="ruleTabAllowed" type="button" role="tab" aria-selected="true" aria-controls="rulePanelAllowed" data-rule-tab="allowed">Allowed and not allowed</button>
+        <button class="rule-tab" id="ruleTabNews" type="button" role="tab" aria-selected="false" aria-controls="rulePanelNews" data-rule-tab="news" tabindex="-1">News and weekends</button>
+        <button class="rule-tab" id="ruleTabDays" type="button" role="tab" aria-selected="false" aria-controls="rulePanelDays" data-rule-tab="days" tabindex="-1">Trading days and consistency</button>
+        <button class="rule-tab" id="ruleTabProhibited" type="button" role="tab" aria-selected="false" aria-controls="rulePanelProhibited" data-rule-tab="prohibited" tabindex="-1">Prohibited practices</button>
+      </div>
+
+      <section class="rule-panel" id="rulePanelAllowed" role="tabpanel" aria-labelledby="ruleTabAllowed" data-rule-panel="allowed">
+        <nav class="in-this-tab" aria-label="In this tab">
+          <p class="in-this-tab-label">IN THIS TAB</p>
+          <div class="article-anchor-list">
+            <a class="article-anchor" href="#rule-hedging">Is hedging allowed?</a>
+            <a class="article-anchor" href="#rule-eas">Can I use Expert Advisors (EAs)?</a>
+            <a class="article-anchor" href="#rule-copy-trading">Copy trading and signals</a>
+            <a class="article-anchor" href="#rule-all-or-nothing">Does KnifeFunded Allow "All or Nothing" Trading Strategies?</a>
+            <a class="article-anchor" href="#rule-minimum-holding">What is the minimum holding time for trades?</a>
+            <a class="article-anchor" href="#rule-stop-loss">Is it Mandatory to use stop loss and take profit?</a>
+            <a class="article-anchor" href="#rule-trade-copier">KnifeFunded Trade Copier: how it works and what it costs</a>
+            <a class="article-anchor" href="#rule-margin">How does the 80% margin rule work?</a>
+          </div>
+        </nav>
+        <p class="rule-intro">Review the rules that apply to your selected KnifeFunded account before trading. The sections below outline the topics covered in this category.</p>
+        <section class="rule-detail" id="rule-hedging"><h2>Is hedging allowed?</h2><p>Check your account’s current KnifeFunded rules for the requirements that apply to hedging.</p></section>
+        <section class="rule-detail" id="rule-eas"><h2>Can I use Expert Advisors (EAs)?</h2><p>Review the current account rules before using an Expert Advisor or other automated trading tool.</p></section>
+        <section class="rule-detail" id="rule-copy-trading"><h2>Copy trading and signals</h2><p>Refer to the current KnifeFunded rules for guidance on copy trading and the use of trading signals.</p></section>
+        <section class="rule-detail" id="rule-all-or-nothing"><h2>Does KnifeFunded Allow "All or Nothing" Trading Strategies?</h2><p>Check the rules for your selected account model before using a concentrated or high-risk trading approach.</p></section>
+        <section class="rule-detail" id="rule-minimum-holding"><h2>What is the minimum holding time for trades?</h2><p>Consult your account’s current terms for any trade-duration requirements.</p></section>
+        <section class="rule-detail" id="rule-stop-loss"><h2>Is it Mandatory to use stop loss and take profit?</h2><p>Review the current rules for your account model for requirements related to protective orders.</p></section>
+        <section class="rule-detail" id="rule-trade-copier"><h2>KnifeFunded Trade Copier: how it works and what it costs</h2><p>Check the latest KnifeFunded product information and account rules for Trade Copier availability and pricing.</p></section>
+        <section class="rule-detail" id="rule-margin"><h2>How does the 80% margin rule work?</h2><p>Refer to the current account rules for details on the 80% margin rule and how it applies to your trading.</p></section>
+      </section>
+
+      <section class="rule-panel" id="rulePanelNews" role="tabpanel" aria-labelledby="ruleTabNews" data-rule-panel="news" hidden>
+        <p class="rule-intro">News and weekend trading guidance for KnifeFunded accounts.</p>
+        <section class="rule-detail" id="rule-news-trading"><h2>Is News Trading allowed?</h2><p>KnifeFunded lists news trading as allowed. Review your account’s current rules for any requirements that apply to trading around news events.</p></section>
+        <section class="rule-detail" id="rule-weekend-trading"><h2>Can I hold trades over the weekend?</h2><p>Weekend holding is listed among KnifeFunded account features. Check your selected account’s current terms for any model-specific requirements.</p></section>
+      </section>
+
+      <section class="rule-panel" id="rulePanelDays" role="tabpanel" aria-labelledby="ruleTabDays" data-rule-panel="days" hidden>
+        <p class="rule-intro">Trading-day and consistency requirements may be specific to your selected KnifeFunded account. Check its current terms for exact criteria.</p>
+        <section class="rule-detail"><h2>Trading days</h2><p>Review your account rules for the applicable trading-day requirements.</p></section>
+        <section class="rule-detail"><h2>Consistency</h2><p>Refer to the current rules for your account model for any consistency criteria.</p></section>
+      </section>
+
+      <section class="rule-panel" id="rulePanelProhibited" role="tabpanel" aria-labelledby="ruleTabProhibited" data-rule-panel="prohibited" hidden>
+        <p class="rule-intro">Trading activity must follow the current KnifeFunded rules and the terms for your selected account.</p>
+        <section class="rule-detail"><h2>Prohibited practices</h2><p>Check the current account rules for the complete list of prohibited trading practices and applicable restrictions.</p></section>
+      </section>
+      <a class="article-back-link" href="#faqHome" id="articleBackLink">← Back to Help Center</a>
+    </article>
+  </main>
+
   <div class="article-modal" id="articleModal" aria-hidden="true">
     <section class="article-dialog" role="dialog" aria-modal="true" aria-labelledby="articleTitle">
       <div class="article-dialog-head"><h2 id="articleTitle">KnifeFunded help article</h2><button class="close-button" id="closeArticle" type="button" aria-label="Close article">×</button></div>
@@ -388,8 +488,33 @@
       const menuPopover = $("#menuPopover");
       const search = $("#helpSearch");
       const modal = $("#articleModal");
+      const faqHome = $("#faqHome");
+      const tradingRulesView = $("#tradingRulesView");
       let lastFocused = null;
 
+      function selectRuleTab(tabName, focusTab = false) {
+        $$("[data-rule-tab]").forEach(tab => {
+          const selected = tab.dataset.ruleTab === tabName;
+          tab.setAttribute("aria-selected", String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          if (selected && focusTab) tab.focus();
+        });
+        $$("[data-rule-panel]").forEach(panel => {
+          panel.hidden = panel.dataset.rulePanel !== tabName;
+        });
+      }
+      function openTradingRules(tabName = "allowed") {
+        faqHome.hidden = true;
+        tradingRulesView.hidden = false;
+        document.body.classList.add("article-mode");
+        selectRuleTab(tabName);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      function showFaqHome() {
+        tradingRulesView.hidden = true;
+        faqHome.hidden = false;
+        document.body.classList.remove("article-mode");
+      }
       function openArticle(title) {
         lastFocused = document.activeElement;
         $("#articleTitle").textContent = title;
@@ -429,14 +554,25 @@
         }
       });
       $("#menuSupport").addEventListener("click", () => {
+        if (!tradingRulesView.hidden) {
+          showFaqHome();
+          setTimeout(() => $("#support").scrollIntoView({ behavior: "smooth", block: "center" }), 0);
+        }
         menuButton.setAttribute("aria-expanded", "false");
         menuPopover.hidden = true;
+      });
+      $("#menuSupport").addEventListener("click", event => {
+        if (!tradingRulesView.hidden) event.preventDefault();
       });
       search.addEventListener("input", () => {
         $$(".filter-pill").forEach(pill => pill.classList.remove("active"));
         applySearch(search.value);
       });
       $$(".filter-pill").forEach(pill => pill.addEventListener("click", () => {
+        if (pill.dataset.articleRoute === "news") {
+          openTradingRules("news");
+          return;
+        }
         const wasActive = pill.classList.contains("active");
         $$(".filter-pill").forEach(item => item.classList.remove("active"));
         if (wasActive) {
@@ -448,7 +584,17 @@
         applySearch(search.value);
       }));
       $$("[data-search-item]").forEach(item => {
-        item.addEventListener("click", () => openArticle(item.querySelector(".viewed-question, .card-title")?.textContent || item.textContent.trim()));
+        item.addEventListener("click", () => {
+          if (item.dataset.articleRoute === "news") {
+            openTradingRules("news");
+            return;
+          }
+          if (item.dataset.articleRoute === "rules") {
+            openTradingRules("allowed");
+            return;
+          }
+          openArticle(item.querySelector(".viewed-question, .card-title")?.textContent || item.textContent.trim());
+        });
         item.addEventListener("keydown", event => {
           if (item.matches("button")) return;
           if (event.key === "Enter" || event.key === " ") {
@@ -456,6 +602,39 @@
             item.click();
           }
         });
+      });
+      $$("[data-rule-tab]").forEach((tab, index, tabs) => {
+        tab.addEventListener("click", () => selectRuleTab(tab.dataset.ruleTab));
+        tab.addEventListener("keydown", event => {
+          if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+          event.preventDefault();
+          const nextIndex = event.key === "Home" ? 0
+            : event.key === "End" ? tabs.length - 1
+            : (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+          selectRuleTab(tabs[nextIndex].dataset.ruleTab, true);
+        });
+      });
+      $("#browseTopics").addEventListener("click", () => {
+        showFaqHome();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      $("#articleBackLink").addEventListener("click", event => {
+        event.preventDefault();
+        showFaqHome();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      function searchFromArticle(value) {
+        showFaqHome();
+        search.value = value;
+        $$(".filter-pill").forEach(pill => pill.classList.remove("active"));
+        applySearch(value);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      $("#articleSearch").addEventListener("change", event => searchFromArticle(event.currentTarget.value));
+      $("#articleSearch").addEventListener("keydown", event => {
+        if (event.key !== "Enter") return;
+        event.preventDefault();
+        searchFromArticle(event.currentTarget.value);
       });
       $$("[data-placeholder]").forEach(button => button.addEventListener("click", () => openArticle(button.dataset.placeholder)));
       $("#closeArticle").addEventListener("click", closeArticle);
