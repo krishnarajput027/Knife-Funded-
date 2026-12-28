@@ -235,6 +235,10 @@
     .rewards-table td:first-child { font-weight: 700; }
     .rewards-table-small { min-width: 650px; }
     .rewards-copy-status { margin-top: 18px !important; }
+    .platforms-tabs { margin-bottom: 28px; }
+    .platforms-tabs .rule-tab { background: #fff; }
+    .platforms-tabs .rule-tab[aria-selected="true"] { background: #0d0e11; }
+    .platforms-panel[hidden] { display: none; }
     .support-card { margin: 32px 0 30px; padding: clamp(20px,5vw,30px); border: 1px solid rgba(245,200,76,.3); border-radius: 18px; background: linear-gradient(145deg,rgba(245,200,76,.055),#121318 45%,#101115); }
     .support-card h2 { margin: 0 0 17px; font-size: 23px; letter-spacing: -.035em; }
     .support-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
@@ -353,12 +357,12 @@
     <section class="help-section" id="mostViewed" data-filter-section>
       <div class="section-heading"><p class="eyebrow">MOST VIEWED</p></div>
       <div class="viewed-list">
-        <button class="viewed-item" type="button" data-search-item data-keywords="platforms trade knife funded"><span class="viewed-number">01</span><span class="viewed-question">Which platforms can I trade on?</span></button>
-        <button class="viewed-item" type="button" data-search-item data-keywords="instruments trade knife funded"><span class="viewed-number">02</span><span class="viewed-question">What instruments can I trade?</span></button>
+        <button class="viewed-item" type="button" data-search-item data-keywords="platforms trade knife funded" data-article-route="platforms"><span class="viewed-number">01</span><span class="viewed-question">Which platforms can I trade on?</span></button>
+        <button class="viewed-item" type="button" data-search-item data-keywords="instruments trade knife funded" data-article-route="platforms-instruments"><span class="viewed-number">02</span><span class="viewed-question">What instruments can I trade?</span></button>
         <button class="viewed-item" type="button" data-search-item data-keywords="news trading allowed rules" data-article-route="news"><span class="viewed-number">03</span><span class="viewed-question">Is News Trading allowed?</span></button>
         <button class="viewed-item" type="button" data-search-item data-keywords="payout reward receive processing arrival"><span class="viewed-number">04</span><span class="viewed-question">How long does it take to receive my reward?</span></button>
         <button class="viewed-item" type="button" data-search-item data-keywords="payouts eligibility request processing arrival"><span class="viewed-number">05</span><span class="viewed-question">How payouts work: eligibility, request, processing and arrival</span></button>
-        <button class="viewed-item" type="button" data-search-item data-keywords="account leverage models"><span class="viewed-number">06</span><span class="viewed-question">What is the account leverage?</span></button>
+        <button class="viewed-item" type="button" data-search-item data-keywords="account leverage models" data-article-route="platforms-leverage"><span class="viewed-number">06</span><span class="viewed-question">What is the account leverage?</span></button>
       </div>
     </section>
 
@@ -463,7 +467,7 @@
         </section>
         <section class="editorial-lower-section" data-filter-section>
           <div class="section-heading"><p class="eyebrow">MORE</p><h2>Everything else</h2></div>
-          <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="toolkit platforms conditions instruments trade">
+          <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="toolkit platforms conditions instruments trade leverage commissions" data-article-route="platforms">
             <span class="card-kicker">TOOLKIT</span>
             <span class="card-title">Platforms and conditions</span>
             <span class="learn-more">Learn more →</span>
@@ -1730,6 +1734,179 @@
     <footer class="footer minimal-footer">KnifeFunded Help Center</footer>
   </main>
 
+  <main class="article-view" id="platformsArticleView" aria-labelledby="platformsArticleTitle" hidden>
+    <section class="article-tools" aria-label="Help center search">
+      <label class="article-search-wrap">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.8"/><path d="m13 13 4 4"/></svg>
+        <input class="article-search" type="search" placeholder="Search the help center..." aria-label="Search the help center" data-article-search />
+      </label>
+      <button class="browse-topics" type="button" data-browse-topics>Browse all topics</button>
+    </section>
+
+    <article class="guard-article-card platforms-article-card">
+      <p class="article-breadcrumb">Help Center <span>/</span> Trading toolkit <span>/</span> Platforms and conditions</p>
+      <h1 id="platformsArticleTitle">Platforms and conditions</h1>
+      <div class="rule-tabs platforms-tabs" role="tablist" aria-label="Platforms and conditions categories">
+        <button class="rule-tab" id="platformsTabPlatforms" type="button" role="tab" aria-selected="true" aria-controls="platformsPanelPlatforms" data-platforms-tab="platforms">Platforms</button>
+        <button class="rule-tab" id="platformsTabInstruments" type="button" role="tab" aria-selected="false" aria-controls="platformsPanelInstruments" data-platforms-tab="instruments" tabindex="-1">Instruments</button>
+        <button class="rule-tab" id="platformsTabLeverage" type="button" role="tab" aria-selected="false" aria-controls="platformsPanelLeverage" data-platforms-tab="leverage" tabindex="-1">Leverage and commissions</button>
+      </div>
+
+      <section class="platforms-panel" id="platformsPanelPlatforms" role="tabpanel" aria-labelledby="platformsTabPlatforms" data-platforms-panel="platforms">
+        <nav class="in-this-tab" aria-label="In this tab">
+          <p class="in-this-tab-label">IN THIS TAB</p>
+          <div class="article-anchor-list">
+            <a class="article-anchor" href="#platforms-which-platforms">Which platforms can I trade on?</a>
+            <a class="article-anchor" href="#platforms-tradingview">How does KnifeFunded utilize TradingView?</a>
+            <a class="article-anchor" href="#platforms-mobile-app">KnifeFunded Mobile App</a>
+          </div>
+        </nav>
+        <section class="rewards-section" id="platforms-which-platforms">
+          <div class="rewards-heading"><h2>Which platforms can I trade on?</h2><button class="guard-copy-link" type="button" data-copy-link="platforms-which-platforms">Copy link</button></div>
+          <p>Currently, our platform exclusively grants access to cTrader, TradeLocker, MatchTrader, Volumetrica and MT5.</p>
+          <p>Please note that MT5 and cTrader are not available to clients located in the USA.</p>
+          <p>All other platforms (TradeLocker, MatchTrader, and Volumetrica) are available to US traders.</p>
+          <section class="rewards-subsection" id="platforms-change-platform">
+            <div class="rewards-heading"><h3>Can I change my trading platform?</h3><button class="guard-copy-link" type="button" data-copy-link="platforms-change-platform">Copy link</button></div>
+            <p>You may request one platform change, provided no trades have been placed on the account. Platform availability restrictions still apply.</p>
+            <p>Please contact our Support Team to request the change.</p>
+          </section>
+        </section>
+        <section class="rule-detail" id="platforms-tradingview">
+          <div class="rewards-heading"><h2>How does KnifeFunded utilize TradingView?</h2><button class="guard-copy-link" type="button" data-copy-link="platforms-tradingview">Copy link</button></div>
+          <details class="rule-answer">
+            <summary>Show answer</summary>
+            <p>KnifeFunded uses TradingView technology to provide market quotes through advanced charting. TradingView provides a wide range of analytical tools for financial instruments' price tracking and access to the latest market insights.</p>
+          </details>
+        </section>
+        <section class="rewards-section" id="platforms-mobile-app">
+          <div class="rewards-heading"><h2>KnifeFunded Mobile App</h2><button class="guard-copy-link" type="button" data-copy-link="platforms-mobile-app">Copy link</button></div>
+          <section class="rewards-subsection" id="platforms-mobile-login">
+            <div class="rewards-heading"><h3>Can I log in with my existing account?</h3><button class="guard-copy-link" type="button" data-copy-link="platforms-mobile-login">Copy link</button></div>
+            <p>Yes. You can log in using the same credentials you use on the KnifeFunded dashboard. No new account setup is required.</p>
+          </section>
+          <section class="rewards-subsection" id="platforms-mobile-rewards">
+            <div class="rewards-heading"><h3>Are there rewards for downloading or rating the app?</h3><button class="guard-copy-link" type="button" data-copy-link="platforms-mobile-rewards">Copy link</button></div>
+            <p>Yes! We've added two new reward tasks under the Rewards section:</p>
+            <ul class="guard-article-list">
+              <li>Download the KnifeFunded App — 40 Points</li>
+              <li>Rate the KnifeFunded App on the iOS App Store or Google Play Store — 60 Points</li>
+            </ul>
+          </section>
+          <section class="rewards-subsection" id="platforms-mobile-points">
+            <div class="rewards-heading"><h3>Why haven't my reward points been added yet?</h3><button class="guard-copy-link" type="button" data-copy-link="platforms-mobile-points">Copy link</button></div>
+            <p>Both of these app-related tasks require manual verification.</p>
+            <ul class="guard-article-list">
+              <li>Points are not added instantly</li>
+              <li>Verification may take some time depending on request volume</li>
+            </ul>
+            <p>Please be patient while our team reviews and approves submissions.</p>
+          </section>
+          <section class="rewards-subsection" id="platforms-mobile-proof">
+            <div class="rewards-heading"><h3>What proof is required for reward verification?</h3><button class="guard-copy-link" type="button" data-copy-link="platforms-mobile-proof">Copy link</button></div>
+            <p>You may be asked to provide:</p>
+            <ul class="guard-article-list">
+              <li>A screenshot showing the app installed on your device</li>
+              <li>A screenshot of your app rating/review on the App Store or Google Play Store</li>
+            </ul>
+            <p>Make sure screenshots are clear and show the correct app.</p>
+          </section>
+          <section class="rewards-subsection" id="platforms-mobile-download-links">
+            <div class="rewards-heading"><h3>Download Links:</h3><button class="guard-copy-link" type="button" data-copy-link="platforms-mobile-download-links">Copy link</button></div>
+            <ul class="guard-article-list">
+              <li>Android (Google Play Store)</li>
+              <li>iOS (App Store)</li>
+            </ul>
+          </section>
+        </section>
+      </section>
+
+      <section class="platforms-panel" id="platformsPanelInstruments" role="tabpanel" aria-labelledby="platformsTabInstruments" data-platforms-panel="instruments" hidden>
+        <section class="rule-detail" id="platforms-instruments">
+          <div class="rewards-heading"><h2>What instruments can I trade?</h2><button class="guard-copy-link" type="button" data-copy-link="platforms-instruments">Copy link</button></div>
+          <details class="rule-answer">
+            <summary>Show answer</summary>
+            <p>FX pairs, CFD indices, metals, commodities, stocks and cryptocurrencies.</p>
+            <section class="rewards-subsection" id="platforms-spread-test-account">
+              <div class="rewards-heading"><h3>Spread Test Account</h3><button class="guard-copy-link" type="button" data-copy-link="platforms-spread-test-account">Copy link</button></div>
+              <p>You can check our live spreads on any of these instruments using the account below. This is an investor login, so trades cannot be taken. It is view-only, giving you full transparency on our real trading conditions.</p>
+              <ul class="guard-article-list">
+                <li>Login - (Investor login ID)</li>
+                <li>Password - (Investor password)</li>
+                <li>Server - KnifeFunded-Server</li>
+                <li>Server Link - (Server URL)</li>
+                <li>Platform - (MT5 download link)</li>
+              </ul>
+            </section>
+          </details>
+        </section>
+      </section>
+
+      <section class="platforms-panel" id="platformsPanelLeverage" role="tabpanel" aria-labelledby="platformsTabLeverage" data-platforms-panel="leverage" hidden>
+        <section class="rule-detail" id="platforms-account-leverage">
+          <div class="rewards-heading"><h2>What is the account leverage?</h2><button class="guard-copy-link" type="button" data-copy-link="platforms-account-leverage">Copy link</button></div>
+          <details class="rule-answer">
+            <summary>Show answer</summary>
+            <p>The account leverage is the ratio of a trader's capital to the size of positions they can control.</p>
+            <ul class="guard-article-list">
+              <li>Forex : 1:100</li>
+              <li>Indices : 1:20</li>
+              <li>Commodities : 1:20</li>
+              <li>Crypto : 1:2</li>
+              <li>Stocks : 1:5</li>
+            </ul>
+            <p>Max Leverage is applied to all phases of the Evaluation.</p>
+            <p>Consequently, we use lower leverage to protect us from unforeseen losses as a distributor of large capital on a funded account.</p>
+            <ul class="guard-article-list">
+              <li>Forex : 1:50</li>
+              <li>Indices : 1:10</li>
+              <li>Commodities : 1:10</li>
+              <li>Crypto : 1:2</li>
+              <li>Stocks : 1:5</li>
+            </ul>
+            <p>Depending on the traders risk management we increase the leverage back to its Max.</p>
+          </details>
+        </section>
+        <section class="rule-detail" id="platforms-commissions">
+          <div class="rewards-heading"><h2>How does the commission work for different trading instruments?</h2><button class="guard-copy-link" type="button" data-copy-link="platforms-commissions">Copy link</button></div>
+          <details class="rule-answer">
+            <summary>Show answer</summary>
+            <p>Commission depends on what you trade. The rates are the same on MT5, Match-Trader and TradeLocker.</p>
+            <div class="rewards-table-scroll" role="region" aria-label="Commission by instrument" tabindex="0">
+              <table class="rewards-table">
+                <thead><tr><th scope="col">INSTRUMENT</th><th scope="col">COMMISSION</th></tr></thead>
+                <tbody>
+                  <tr><td>Forex and metals</td><td>$7 per lot</td></tr>
+                  <tr><td>Cryptocurrencies</td><td>0.04% of the position value</td></tr>
+                  <tr><td>Indices, commodities and stocks</td><td>$0</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>You can check live spreads with the Spread Test Account in What instruments can I trade?</p>
+          </details>
+        </section>
+        <section class="rule-detail" id="platforms-swap-free">
+          <div class="rewards-heading"><h2>Do you offer Islamic or Swap-free accounts?</h2><button class="guard-copy-link" type="button" data-copy-link="platforms-swap-free">Copy link</button></div>
+          <details class="rule-answer">
+            <summary>Show answer</summary>
+            <p>We do not offer Islamic or Swap-free accounts at this time. All challenge and funded accounts are subject to swap fees when trades are held overnight.</p>
+          </details>
+        </section>
+      </section>
+      <p class="copy-status rewards-copy-status" data-copy-status role="status" aria-live="polite"></p>
+      <a class="article-back-link" href="#faqHome" data-platforms-back>← Back to Help Center</a>
+    </article>
+    <section class="support-card editorial-support-card" aria-labelledby="platformsSupportTitle">
+      <p class="eyebrow">SUPPORT</p>
+      <h2 id="platformsSupportTitle">Still need help?</h2>
+      <div class="support-options">
+        <article class="support-option"><span class="card-kicker">FASTEST</span><h3>Live chat</h3><p>Open the chat and talk to the KnifeFunded support team.</p><button class="support-action" type="button" data-placeholder="Live chat">Open live chat →</button></article>
+        <article class="support-option"><span class="card-kicker">EMAIL</span><h3><a href="mailto:support@knifefunded.com">support@knifefunded.com</a></h3><p>For anything that needs documents or a longer explanation.</p></article>
+      </div>
+    </section>
+    <footer class="footer minimal-footer">KnifeFunded Help Center</footer>
+  </main>
+
   <div class="article-modal" id="articleModal" aria-hidden="true">
     <section class="article-dialog" role="dialog" aria-modal="true" aria-labelledby="articleTitle">
       <div class="article-dialog-head"><h2 id="articleTitle">KnifeFunded help article</h2><button class="close-button" id="closeArticle" type="button" aria-label="Close article">×</button></div>
@@ -1751,6 +1928,7 @@
       const knifeGuardView = $("#knifeGuardView");
       const growthArticleView = $("#growthArticleView");
       const rewardsArticleView = $("#rewardsArticleView");
+      const platformsArticleView = $("#platformsArticleView");
       let lastFocused = null;
 
       function selectRuleTab(tabName, focusTab = false) {
@@ -1769,6 +1947,7 @@
         knifeGuardView.hidden = true;
         growthArticleView.hidden = true;
         rewardsArticleView.hidden = true;
+        platformsArticleView.hidden = true;
         tradingRulesView.hidden = false;
         document.body.classList.add("article-mode");
         selectRuleTab(tabName);
@@ -1779,6 +1958,7 @@
         tradingRulesView.hidden = true;
         growthArticleView.hidden = true;
         rewardsArticleView.hidden = true;
+        platformsArticleView.hidden = true;
         knifeGuardView.hidden = false;
         document.body.classList.add("article-mode");
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1799,6 +1979,7 @@
         tradingRulesView.hidden = true;
         knifeGuardView.hidden = true;
         rewardsArticleView.hidden = true;
+        platformsArticleView.hidden = true;
         growthArticleView.hidden = false;
         document.body.classList.add("article-mode");
         selectGrowthTab(tabName);
@@ -1820,9 +2001,32 @@
         tradingRulesView.hidden = true;
         knifeGuardView.hidden = true;
         growthArticleView.hidden = true;
+        platformsArticleView.hidden = true;
         rewardsArticleView.hidden = false;
         document.body.classList.add("article-mode");
         selectRewardsTab(tabName);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      function selectPlatformsTab(tabName, focusTab = false) {
+        $$("[data-platforms-tab]").forEach(tab => {
+          const selected = tab.dataset.platformsTab === tabName;
+          tab.setAttribute("aria-selected", String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          if (selected && focusTab) tab.focus();
+        });
+        $$("[data-platforms-panel]").forEach(panel => {
+          panel.hidden = panel.dataset.platformsPanel !== tabName;
+        });
+      }
+      function openPlatformsArticle(tabName = "platforms") {
+        faqHome.hidden = true;
+        tradingRulesView.hidden = true;
+        knifeGuardView.hidden = true;
+        growthArticleView.hidden = true;
+        rewardsArticleView.hidden = true;
+        platformsArticleView.hidden = false;
+        document.body.classList.add("article-mode");
+        selectPlatformsTab(tabName);
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
       function openArticleRoute(route) {
@@ -1848,6 +2052,15 @@
           openRewardsArticle();
           return true;
         }
+        const platformsRoutes = {
+          platforms: "platforms",
+          "platforms-instruments": "instruments",
+          "platforms-leverage": "leverage"
+        };
+        if (platformsRoutes[route]) {
+          openPlatformsArticle(platformsRoutes[route]);
+          return true;
+        }
         return false;
       }
       function showFaqHome() {
@@ -1855,6 +2068,7 @@
         knifeGuardView.hidden = true;
         growthArticleView.hidden = true;
         rewardsArticleView.hidden = true;
+        platformsArticleView.hidden = true;
         faqHome.hidden = false;
         document.body.classList.remove("article-mode");
       }
@@ -1897,7 +2111,7 @@
         }
       });
       $("#menuSupport").addEventListener("click", event => {
-        const activeArticle = [tradingRulesView, knifeGuardView, growthArticleView, rewardsArticleView].find(view => !view.hidden);
+        const activeArticle = [tradingRulesView, knifeGuardView, growthArticleView, rewardsArticleView, platformsArticleView].find(view => !view.hidden);
         if (activeArticle) {
           event.preventDefault();
           activeArticle.querySelector(".editorial-support-card")?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -1973,6 +2187,17 @@
             selectRewardsTab(tabs[nextIndex].dataset.rewardsTab, true);
           });
         });
+        $$("[data-platforms-tab]").forEach((tab, index, tabs) => {
+          tab.addEventListener("click", () => selectPlatformsTab(tab.dataset.platformsTab));
+          tab.addEventListener("keydown", event => {
+            if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+            event.preventDefault();
+            const nextIndex = event.key === "Home" ? 0
+              : event.key === "End" ? tabs.length - 1
+              : (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+            selectPlatformsTab(tabs[nextIndex].dataset.platformsTab, true);
+          });
+        });
       });
       $("#browseTopics").addEventListener("click", () => {
         showFaqHome();
@@ -1993,6 +2218,11 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       }));
       $$("[data-rewards-back]").forEach(link => link.addEventListener("click", event => {
+        event.preventDefault();
+        showFaqHome();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }));
+      $$("[data-platforms-back]").forEach(link => link.addEventListener("click", event => {
         event.preventDefault();
         showFaqHome();
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2092,6 +2322,22 @@
         "caps-funded-account-guidelines", "caps-daily-profit-limit",
         "caps-profit-withdrawal-limits", "caps-why-limits-necessary"
       ];
+      const platformsAnchorTabs = {
+        "platforms-which-platforms": "platforms",
+        "platforms-change-platform": "platforms",
+        "platforms-tradingview": "platforms",
+        "platforms-mobile-app": "platforms",
+        "platforms-mobile-login": "platforms",
+        "platforms-mobile-rewards": "platforms",
+        "platforms-mobile-points": "platforms",
+        "platforms-mobile-proof": "platforms",
+        "platforms-mobile-download-links": "platforms",
+        "platforms-instruments": "instruments",
+        "platforms-spread-test-account": "instruments",
+        "platforms-account-leverage": "leverage",
+        "platforms-commissions": "leverage",
+        "platforms-swap-free": "leverage"
+      };
       if (rewardsAnchorIds.includes(initialAnchor)) {
         openRewardsArticle("profit");
         requestAnimationFrame(() => document.getElementById(initialAnchor).scrollIntoView());
@@ -2106,6 +2352,11 @@
       }
       if (rewardsCapsAnchorIds.includes(initialAnchor)) {
         openRewardsArticle("caps");
+        requestAnimationFrame(() => document.getElementById(initialAnchor).scrollIntoView());
+      }
+      if (platformsAnchorTabs[initialAnchor]) {
+        openPlatformsArticle(platformsAnchorTabs[initialAnchor]);
+        document.getElementById(initialAnchor).closest("details")?.setAttribute("open", "");
         requestAnimationFrame(() => document.getElementById(initialAnchor).scrollIntoView());
       }
       $$("[data-placeholder]").forEach(button => button.addEventListener("click", () => openArticle(button.dataset.placeholder)));
