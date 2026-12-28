@@ -149,6 +149,34 @@
     .rule-detail h2 { margin: 0; color: #111; font-size: 16px; font-weight: 700; letter-spacing: -.01em; line-height: 1.4; }
     .rule-detail p { margin: 9px 0 0; color: #555; font-size: 13px; line-height: 1.65; }
     .article-back-link { display: inline-flex; margin-top: 24px; color: #b8892d; font-size: 13px; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+    .guard-article-card { padding: clamp(20px,5vw,36px); border: 1px solid rgba(0,0,0,.08); border-radius: 18px; background: #fff; box-shadow: 0 8px 26px rgba(17,17,17,.035); }
+    .guard-article-card h1 { margin: 0 0 22px; color: #111; font-size: 28px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
+    .guard-section { scroll-margin-top: 92px; margin-top: 30px; }
+    .guard-section-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .guard-section-heading h2 { margin: 0; color: #0d0e11; font-size: 18px; font-weight: 750; letter-spacing: -.02em; line-height: 1.35; }
+    .guard-copy-link { flex: 0 0 auto; padding: 6px 12px; border: 1px solid rgba(212,166,68,.4); border-radius: 999px; background: #fcf6e8; color: #8e691e; font-size: 11px; font-weight: 650; cursor: pointer; }
+    .guard-copy-link:hover { border-color: #d4a644; background: #f9f0dc; }
+    .guard-subheading-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 9px; }
+    .guard-subheading-row h2 { margin: 0; color: #0d0e11; font-size: 18px; font-weight: 750; letter-spacing: -.02em; }
+    .guard-article-card p { margin: 0 0 13px; color: #343434; font-size: 14px; line-height: 1.72; }
+    .guard-table-scroll { overflow-x: auto; margin: 20px 0 28px; border: 1px solid rgba(0,0,0,.1); border-radius: 12px; background: #fff; -webkit-overflow-scrolling: touch; }
+    .guard-table { width: 100%; min-width: 700px; border-collapse: collapse; text-align: left; }
+    .guard-table th { padding: 13px 15px; background: #0d0e11; color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .guard-table td { padding: 15px; border-top: 1px solid rgba(0,0,0,.09); color: #343434; font-size: 12px; line-height: 1.65; vertical-align: top; }
+    .guard-table td:nth-child(2) { min-width: 165px; font-weight: 700; color: #111; }
+    .guard-example { margin: 16px 0 0; padding: 16px; border: 1px solid rgba(212,166,68,0.28); border-radius: 12px; background: #fcf6e8; }
+    .guard-example-label { margin: 0 0 11px !important; color: #d4a644 !important; font-size: 11px !important; font-weight: 700; letter-spacing: .08em; }
+    .guard-example-row { display: flex; justify-content: space-between; gap: 18px; margin: 0 0 9px; color: #343434; font-size: 13px; line-height: 1.55; }
+    .guard-example-row strong { color: #111; text-align: right; }
+    .guard-example-note { margin: 8px 0 !important; color: #555 !important; font-size: 12px !important; }
+    .guard-example-footer { margin: 8px 0 0 !important; color: #111 !important; font-size: 13px !important; font-weight: 750; }
+    .guard-trigger-group { margin: 0 0 20px; padding: 17px; border: 1px solid rgba(0,0,0,.08); border-radius: 13px; background: #f6f4ef; }
+    .guard-trigger-group h3, .guard-example h3 { margin: 0 0 10px; color: #0d0e11; font-size: 14px; font-weight: 750; line-height: 1.5; }
+    .guard-trigger-group ul, .guard-article-list { margin: 0; padding-left: 21px; color: #343434; font-size: 13px; line-height: 1.7; }
+    .guard-trigger-group li + li, .guard-article-list li + li { margin-top: 6px; }
+    .guard-trigger-note { margin: 12px 0 0 !important; color: #555 !important; font-size: 12px !important; }
+    .guard-example-prose { margin: 0 !important; color: #343434 !important; font-size: 13px !important; line-height: 1.72 !important; }
+    .copy-status { min-height: 18px; margin: 8px 0 0 !important; color: #777 !important; font-size: 11px !important; }
     .support-card { margin: 32px 0 30px; padding: clamp(20px,5vw,30px); border: 1px solid rgba(245,200,76,.3); border-radius: 18px; background: linear-gradient(145deg,rgba(245,200,76,.055),#121318 45%,#101115); }
     .support-card h2 { margin: 0 0 17px; font-size: 23px; letter-spacing: -.035em; }
     .support-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
@@ -249,7 +277,7 @@
       <div class="popular" aria-label="Popular help topics">
         <span>Popular:</span>
         <button class="filter-pill" type="button" data-filter="news trading" data-article-route="news">News trading</button>
-        <button class="filter-pill" type="button" data-filter="drawdown rules">Knife Guard</button>
+        <button class="filter-pill" type="button" data-filter="drawdown rules" data-article-route="guard">Knife Guard</button>
         <button class="filter-pill" type="button" data-filter="payouts">Payouts</button>
         <button class="filter-pill" type="button" data-filter="consistency rule">Consistency rule</button>
         <button class="filter-pill" type="button" data-filter="resets">Resets</button>
@@ -342,7 +370,7 @@
               <span class="card-title">Trading rules</span>
               <span class="learn-more">Learn more →</span>
             </article>
-            <article class="help-card editorial-info-card editorial-rule-card" role="button" tabindex="0" data-search-item data-keywords="risk protection knife guard drawdown rules limits daily maximum loss">
+            <article class="help-card editorial-info-card editorial-rule-card" role="button" tabindex="0" data-search-item data-keywords="risk protection knife guard drawdown rules limits daily maximum loss" data-article-route="guard">
               <span class="card-kicker">RISK PROTECTION</span>
               <span class="card-title">Knife Guard</span>
               <span class="learn-more">Learn more →</span>
@@ -472,6 +500,138 @@
     </article>
   </main>
 
+  <main class="article-view" id="knifeGuardView" aria-labelledby="knifeGuardTitle" hidden>
+    <section class="article-tools" aria-label="Help center search">
+      <label class="article-search-wrap">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.8"/><path d="m13 13 4 4"/></svg>
+        <input class="article-search" type="search" placeholder="Search the help center..." aria-label="Search the help center" data-article-search />
+      </label>
+      <button class="browse-topics" type="button" data-browse-topics>Browse all topics</button>
+    </section>
+
+    <article class="guard-article-card">
+      <p class="article-breadcrumb">Help Center <span>/</span> Rules <span>/</span> Knife Guard</p>
+      <h1 id="knifeGuardTitle">Knife Guard</h1>
+
+      <section class="guard-section" id="knife-guard-intro">
+        <div class="guard-subheading-row">
+          <h2>What is Knife Guard?</h2>
+          <button class="guard-copy-link" type="button" data-copy-link="knife-guard-intro">Copy link</button>
+        </div>
+        <p>Knife Guard is KnifeFunded's risk management system for funded accounts. It watches the combined floating loss of your open positions and triggers when that loss reaches a set percentage of your initial account size.</p>
+        <p>The percentage, and what each trigger does, depends on your model and on when you bought your account.</p>
+      </section>
+
+      <div class="guard-table-scroll" role="region" aria-label="Knife Guard account thresholds" tabindex="0">
+        <table class="guard-table">
+          <thead>
+            <tr><th scope="col">YOUR ACCOUNT</th><th scope="col">THRESHOLD</th><th scope="col">WHAT HAPPENS</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1-Step Apex, 1-Step Apex Max, 2-Step Classic, and 2-Step Premium accounts bought on or after 2 December 2026</td>
+              <td>1% of initial account size</td>
+              <td>1st trigger: profit split drops to 60%. 2nd: 40%. 3rd: 20%. 4th: account breached.</td>
+            </tr>
+            <tr>
+              <td>All other accounts with Knife Guard, including 1-Step Apex, 2-Step Classic and 2-Step Premium accounts bought before 2 December 2026</td>
+              <td>2% of initial account size</td>
+              <td>1st trigger: profit split drops to 50%. 2nd: account breached.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <section class="guard-section" id="knife-guard-threshold">
+        <div class="guard-section-heading">
+          <h2>HOW IS THE THRESHOLD CALCULATED?</h2>
+          <button class="guard-copy-link" type="button" data-copy-link="knife-guard-threshold">Copy link</button>
+        </div>
+        <p>The threshold is always measured against the initial size of your account. It is not measured against your current balance, and it is not measured against your equity.</p>
+        <p>Your Knife Guard threshold is therefore a fixed amount for the life of the account. It does not increase as your balance grows.</p>
+        <div class="guard-example">
+          <p class="guard-example-label">WORKED EXAMPLE</p>
+          <div class="guard-example-row"><span>Initial account size</span><strong>$5,000</strong></div>
+          <div class="guard-example-row"><span>Knife Guard threshold at 1%</span><strong>$5,000 × 1% = $50 (at 2% it would be $100)</strong></div>
+          <p class="guard-example-note">Your balance later grows to $5,500. The threshold is still $50. It does not become $55.</p>
+          <p class="guard-example-footer">A combined floating loss reaching $50 triggers Knife Guard.</p>
+        </div>
+      </section>
+
+      <section class="guard-section" id="knife-guard-triggered">
+        <div class="guard-section-heading">
+          <h2>WHAT HAPPENS WHEN KNIFE GUARD IS TRIGGERED?</h2>
+          <button class="guard-copy-link" type="button" data-copy-link="knife-guard-triggered">Copy link</button>
+        </div>
+        <div class="guard-trigger-group">
+          <h3>1-Step Apex, 1-Step Apex Max, 2-Step Classic and 2-Step Premium accounts bought on or after 2 December 2026</h3>
+          <ul>
+            <li>First trigger: you receive an email and your profit split drops to 60%.</li>
+            <li>Second trigger: your profit split drops to 40%.</li>
+            <li>Third trigger: your profit split drops to 20%.</li>
+            <li>Fourth trigger: your account is breached and permanently closed.</li>
+          </ul>
+          <p class="guard-trigger-note">After the first, second and third triggers, your open positions remain open, your account stays active, and you can continue trading.</p>
+        </div>
+        <div class="guard-trigger-group">
+          <h3>All other accounts with Knife Guard</h3>
+          <ul>
+            <li>First trigger: you receive an email and your profit split drops to 50%. Your open positions remain open, your account stays active, and you can continue trading.</li>
+            <li>Second trigger: your account is breached and permanently closed.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="guard-section" id="knife-guard-trigger-calculation">
+        <div class="guard-section-heading">
+          <h2>HOW ARE KNIFE GUARD TRIGGERS CALCULATED?</h2>
+          <button class="guard-copy-link" type="button" data-copy-link="knife-guard-trigger-calculation">Copy link</button>
+        </div>
+        <p>When Knife Guard is triggered, KnifeFunded records a snapshot of all positions open at that moment.</p>
+        <p>As long as that exact group of positions remains unchanged, those positions continuing to fluctuate below the threshold will not cause another trigger.</p>
+        <p>A new snapshot is created whenever the composition of your open positions changes, for example if:</p>
+        <ul class="guard-article-list">
+          <li>One or more positions from the original snapshot are closed, or</li>
+          <li>A new position is opened.</li>
+        </ul>
+        <p>Once the snapshot changes, if the new set of positions reaches the threshold, Knife Guard triggers again. That counts as your next trigger.</p>
+        <div class="guard-example">
+          <p class="guard-example-label">EXAMPLE</p>
+          <p class="guard-example-prose">You have a $100,000 account bought on or after 2 December 2026, with Position A and Position B open. Your Knife Guard threshold is $1,000, which is 1% of the $100,000 initial account size.<br /><br />Their combined floating P/L reaches -$1,000, triggering Knife Guard for the first time. Your positions remain open, your account remains active, and your profit split drops to 60%.<br /><br />If A and B remain open and their loss continues to fluctuate around or below -$1,000, this remains the same trigger.<br /><br />However, if you close A or B, or open a new Position C, a new snapshot is created. If that new set of positions reaches the -$1,000 threshold, it counts as your second trigger and your profit split drops to 40%.<br /><br />On an account with the 2% version, the threshold is $2,000 and the second trigger breaches the account.</p>
+        </div>
+      </section>
+
+      <section class="guard-section" id="knife-guard-why">
+        <div class="guard-section-heading">
+          <h2>WHY DOES KNIFEFUNDED HAVE KNIFE GUARD?</h2>
+          <button class="guard-copy-link" type="button" data-copy-link="knife-guard-why">Copy link</button>
+        </div>
+        <p>Knife Guard encourages better risk management by warning traders when their floating exposure becomes excessive.</p>
+        <p>Every trigger before the last one lets you keep trading with a lower profit split. The last one breaches the account.</p>
+      </section>
+
+      <section class="guard-section" id="knife-guard-keep-trading">
+        <div class="guard-section-heading">
+          <h2>CAN I KEEP TRADING AFTER KNIFE GUARD IS TRIGGERED?</h2>
+          <button class="guard-copy-link" type="button" data-copy-link="knife-guard-keep-trading">Copy link</button>
+        </div>
+        <p>Yes, as long as that trigger did not breach your account. Your account remains active, your positions remain open, and you can continue trading immediately.</p>
+        <p>On 1-Step Apex, 1-Step Apex Max, 2-Step Classic and 2-Step Premium accounts bought on or after 2 December 2026, that is true after the first three triggers. On all other accounts with Knife Guard, it is true after the first trigger.</p>
+      </section>
+
+      <section class="guard-section" id="knife-guard-applies">
+        <div class="guard-section-heading">
+          <h2>WHERE DOES KNIFE GUARD APPLY?</h2>
+          <button class="guard-copy-link" type="button" data-copy-link="knife-guard-applies">Copy link</button>
+        </div>
+        <p>Knife Guard applies to all funded accounts excluding Instant Models (Razor, Edge, Katana) where hard breach rules apply separately.</p>
+        <p>The 1% version applies to 1-Step Apex, 1-Step Apex Max, 2-Step Classic and 2-Step Premium accounts bought on or after 2 December 2026. Every other funded account with Knife Guard keeps the 2% version.</p>
+      </section>
+      <p class="copy-status" id="guardCopyStatus" role="status" aria-live="polite"></p>
+      <a class="article-back-link" href="#faqHome" data-guard-back>← Back to Help Center</a>
+    </article>
+  </main>
+
   <div class="article-modal" id="articleModal" aria-hidden="true">
     <section class="article-dialog" role="dialog" aria-modal="true" aria-labelledby="articleTitle">
       <div class="article-dialog-head"><h2 id="articleTitle">KnifeFunded help article</h2><button class="close-button" id="closeArticle" type="button" aria-label="Close article">×</button></div>
@@ -490,6 +650,7 @@
       const modal = $("#articleModal");
       const faqHome = $("#faqHome");
       const tradingRulesView = $("#tradingRulesView");
+      const knifeGuardView = $("#knifeGuardView");
       let lastFocused = null;
 
       function selectRuleTab(tabName, focusTab = false) {
@@ -505,13 +666,22 @@
       }
       function openTradingRules(tabName = "allowed") {
         faqHome.hidden = true;
+        knifeGuardView.hidden = true;
         tradingRulesView.hidden = false;
         document.body.classList.add("article-mode");
         selectRuleTab(tabName);
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
+      function openKnifeGuard() {
+        faqHome.hidden = true;
+        tradingRulesView.hidden = true;
+        knifeGuardView.hidden = false;
+        document.body.classList.add("article-mode");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
       function showFaqHome() {
         tradingRulesView.hidden = true;
+        knifeGuardView.hidden = true;
         faqHome.hidden = false;
         document.body.classList.remove("article-mode");
       }
@@ -554,7 +724,7 @@
         }
       });
       $("#menuSupport").addEventListener("click", () => {
-        if (!tradingRulesView.hidden) {
+        if (!tradingRulesView.hidden || !knifeGuardView.hidden) {
           showFaqHome();
           setTimeout(() => $("#support").scrollIntoView({ behavior: "smooth", block: "center" }), 0);
         }
@@ -562,7 +732,7 @@
         menuPopover.hidden = true;
       });
       $("#menuSupport").addEventListener("click", event => {
-        if (!tradingRulesView.hidden) event.preventDefault();
+        if (!tradingRulesView.hidden || !knifeGuardView.hidden) event.preventDefault();
       });
       search.addEventListener("input", () => {
         $$(".filter-pill").forEach(pill => pill.classList.remove("active"));
@@ -571,6 +741,10 @@
       $$(".filter-pill").forEach(pill => pill.addEventListener("click", () => {
         if (pill.dataset.articleRoute === "news") {
           openTradingRules("news");
+          return;
+        }
+        if (pill.dataset.articleRoute === "guard") {
+          openKnifeGuard();
           return;
         }
         const wasActive = pill.classList.contains("active");
@@ -591,6 +765,10 @@
           }
           if (item.dataset.articleRoute === "rules") {
             openTradingRules("allowed");
+            return;
+          }
+          if (item.dataset.articleRoute === "guard") {
+            openKnifeGuard();
             return;
           }
           openArticle(item.querySelector(".viewed-question, .card-title")?.textContent || item.textContent.trim());
@@ -618,6 +796,10 @@
         showFaqHome();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
+      $$("[data-browse-topics]").forEach(button => button.addEventListener("click", () => {
+        showFaqHome();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }));
       $("#articleBackLink").addEventListener("click", event => {
         event.preventDefault();
         showFaqHome();
@@ -636,6 +818,31 @@
         event.preventDefault();
         searchFromArticle(event.currentTarget.value);
       });
+      $$("[data-article-search]").forEach(input => {
+        input.addEventListener("change", event => searchFromArticle(event.currentTarget.value));
+        input.addEventListener("keydown", event => {
+          if (event.key !== "Enter") return;
+          event.preventDefault();
+          searchFromArticle(event.currentTarget.value);
+        });
+      });
+      $$("[data-copy-link]").forEach(button => button.addEventListener("click", async () => {
+        const url = new URL(window.location.href);
+        url.hash = button.dataset.copyLink;
+        const status = $("#guardCopyStatus");
+        try {
+          await navigator.clipboard.writeText(url.href);
+          status.textContent = "Link copied.";
+        } catch (error) {
+          status.textContent = "Unable to copy link. Copy the page address from your browser.";
+        }
+      }));
+      const guardAnchorIds = ["knife-guard-intro", "knife-guard-threshold", "knife-guard-triggered", "knife-guard-trigger-calculation", "knife-guard-why", "knife-guard-keep-trading", "knife-guard-applies"];
+      const initialGuardAnchor = decodeURIComponent(window.location.hash.slice(1));
+      if (guardAnchorIds.includes(initialGuardAnchor)) {
+        openKnifeGuard();
+        requestAnimationFrame(() => document.getElementById(initialGuardAnchor).scrollIntoView());
+      }
       $$("[data-placeholder]").forEach(button => button.addEventListener("click", () => openArticle(button.dataset.placeholder)));
       $("#closeArticle").addEventListener("click", closeArticle);
       $("#doneArticle").addEventListener("click", closeArticle);
