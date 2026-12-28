@@ -506,41 +506,153 @@
             <a class="article-anchor" href="#rule-all-or-nothing">Does KnifeFunded Allow "All or Nothing" Trading Strategies?</a>
             <a class="article-anchor" href="#rule-minimum-holding">What is the minimum holding time for trades?</a>
             <a class="article-anchor" href="#rule-stop-loss">Is it Mandatory to use stop loss and take profit?</a>
-            <a class="article-anchor" href="#rule-trade-copier">KnifeFunded Trade Copier: how it works and what it costs</a>
             <a class="article-anchor" href="#rule-margin">How does the 80% margin rule work?</a>
           </div>
         </nav>
         <section class="rule-detail" id="rule-hedging">
           <div class="guard-section-heading rule-detail-heading"><h2>Is hedging allowed?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-hedging">Copy link</button></div>
-          <p>Hedging is prohibited within the same account, across accounts belonging to the same trader, and between different traders.</p>
+          <details class="rule-answer">
+            <summary>Show answer</summary>
+            <p>No, hedging is strictly prohibited. This includes:</p>
+            <ul class="guard-article-list">
+              <li>Hedging within the same trading account.</li>
+              <li>Hedging between multiple accounts owned by the same trader.</li>
+              <li>Hedging between accounts owned by different traders.</li>
+              <li>Hedging between a KnifeFunded account and another firm's account, even if the two accounts are owned by the same person or by two different people.</li>
+            </ul>
+            <p>Hedging is defined as opening two opposite positions on the same asset regardless of lot size or calculated risk. This rule is in place to ensure fair and transparent trading practices within our community and to protect the integrity of our trading environment.</p>
+            <p>If we detect any hedging activity — especially between a KnifeFunded account and an external firm — the account will be breached immediately, and the user will be permanently banned from our platform. In the case of a Simulated Funded Account, the trader will not be eligible for any rewards.</p>
+          </details>
         </section>
         <section class="rule-detail" id="rule-eas">
           <div class="guard-section-heading rule-detail-heading"><h2>Can I use Expert Advisors (EAs)?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-eas">Copy link</button></div>
-          <p>Only self-developed Expert Advisors are allowed. Third-party or commercial EAs are prohibited. KnifeFunded may request proof of development or source code.</p>
+          <p>You may use an Expert Advisor only if you developed it yourself. Third-party EAs are not allowed at any time. This includes purchased, shared and off-the-shelf tools, and they will be disabled in your account area. Our team has the right to request proof of ownership at any time, for example the source code. If you cannot provide it, the account is treated as in breach.</p>
+          <p>High-Frequency Trading (HFT) systems and tick scalping EAs are not allowed in any case, and your EA must still follow the prohibited trading practices rule.</p>
+          <p>Trade copier EAs, bots, or automated copying tools are not allowed on KnifeFunded accounts.</p>
+          <p>Note: From October 12, 2026, VPNs, VPSs, proxies and any other hosting service are not allowed while trading on any account. If your EA needs a VPS to run, you cannot use it on a KnifeFunded account.</p>
         </section>
         <section class="rule-detail" id="rule-copy-trading">
           <div class="guard-section-heading rule-detail-heading"><h2>Copy trading and signals</h2><button class="guard-copy-link" type="button" data-copy-link="rule-copy-trading">Copy link</button></div>
-          <p>External copy trading and trading signals are not allowed. You may copy trades internally between your own KnifeFunded accounts.</p>
+          <p>Signal services and copying trades from other people are not permitted on KnifeFunded accounts. This includes trades you copy by hand.</p>
+          <p>Copying trades from signal providers, trading groups, third-party services, or other traders is considered a prohibited trading practice and may result in account termination.</p>
+          <p>You can copy trades between your own KnifeFunded accounts by hand. This includes copying from one evaluation account to another and between evaluation and funded accounts in either direction.</p>
+          <p>Copying trades from an external account is not allowed, even if the external account is your own. Any trade copier, copy trading tool or copier EA is not allowed either. Using one is a prohibited trading practice and may result in account termination.</p>
+          <p>All trading decisions must be made independently by the account holder. Traders are expected to manage their own positions and execute trades based on their own analysis and judgment.</p>
+          <p>If you are unsure whether a particular service or trading method is permitted, please contact our Support team before using it.</p>
         </section>
         <section class="rule-detail" id="rule-all-or-nothing">
           <div class="guard-section-heading rule-detail-heading"><h2>Does KnifeFunded Allow "All or Nothing" Trading Strategies?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-all-or-nothing">Copy link</button></div>
-          <p>No. Reckless full-margin gambling or all-or-nothing trading is prohibited. Trading must follow a coherent, sustainable strategy.</p>
+          <p>At KnifeFunded, we have a strict policy against high-risk, 'all or nothing' trading strategies. Our goal is to support traders who demonstrate strong risk management, consistent performance, and the ability to generate sustainable profits. These are the traders we partner with, offering simulated funded accounts of up to $400,000.</p>
+          <p>We define gambling trading as any trade where more than 80% of available margin is used in a single trade. Such excessive risk exposure indicates a lack of proper risk management, which goes against the principles we uphold.</p>
+          <p>For worked examples and how to check your margin, see <a class="article-anchor" href="#rule-margin">How does the 80% margin rule work?</a></p>
+          <p>Trading strategies that rely on high-risk, all-or-nothing approaches are not permitted. If a trader engages in such activities, it may lead to profit deductions or account review.</p>
+          <p>At KnifeFunded, we promote disciplined and strategic trading to ensure long-term success in the financial markets.</p>
         </section>
         <section class="rule-detail" id="rule-minimum-holding">
           <div class="guard-section-heading rule-detail-heading"><h2>What is the minimum holding time for trades?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-minimum-holding">Copy link</button></div>
-          <p>This article does not specify a minimum trade holding time. Check the current rules and terms for your account model for any duration requirements.</p>
+          <p>For funded accounts, any profit from a trade held open for less than the minimum holding time is considered invalid and is removed when a payout is requested.</p>
+          <p>The minimum holding time depends on when the account was purchased:</p>
+          <ul class="guard-article-list">
+            <li>Purchased before 6 October 2026 (10:55 UTC): 2 minutes (120 seconds)</li>
+            <li>Purchased from 6 October 2026 (10:55 UTC) onward: 1 minute (60 seconds)</li>
+          </ul>
+          <p>A funded account follows the purchase date of the challenge it came from. If you pass a challenge that was purchased before 6 October 2026, it stays at 2 minutes, even if the pass happens after that date.</p>
+          <p>Any losses from trades closed before the minimum holding time remain and are the trader's responsibility.</p>
+          <p>This means you may open and close positions faster than the minimum holding time if you wish, however those trades are not included in payout calculations, while losses still count.</p>
+          <p>Having profits removed for this reason is not a breach or violation of KnifeFunded's rules. It only affects the payout amount.</p>
+          <p>This rule applies only to funded accounts and does not affect evaluation (challenge) accounts.</p>
+          <p>This policy helps ensure fair trading conditions and aligns with the liquidity and risk management standards required for consistent and sustainable trading across all funded traders.</p>
         </section>
         <section class="rule-detail" id="rule-stop-loss">
           <div class="guard-section-heading rule-detail-heading"><h2>Is it Mandatory to use stop loss and take profit?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-stop-loss">Copy link</button></div>
-          <p>Stop-loss and take-profit requirements can depend on your account model. Refer to the current rules shown for your account before trading.</p>
-        </section>
-        <section class="rule-detail" id="rule-trade-copier">
-          <div class="guard-section-heading rule-detail-heading"><h2>KnifeFunded Trade Copier: how it works and what it costs</h2><button class="guard-copy-link" type="button" data-copy-link="rule-trade-copier">Copy link</button></div>
-          <p>Availability, setup, and any applicable cost are subject to the current Trade Copier information for your account. Check your dashboard or contact support for the latest details.</p>
+          <details class="rule-answer"><summary>Show answer</summary><p>No, it is not. While we highly encourage using stop losses and take profits as part of disciplined risk management, we do not make them mandatory.</p></details>
         </section>
         <section class="rule-detail" id="rule-margin">
           <div class="guard-section-heading rule-detail-heading"><h2>How does the 80% margin rule work?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-margin">Copy link</button></div>
-          <p>The exact calculation and account impact are defined by the current rules for your model. Review the applicable account terms before trading.</p>
+          <p>You can't use more than 80% of your account's margin at once. This article shows how the margin on a trade is worked out, how traders go over the limit without noticing, and where to check your margin before you trade.</p>
+          <h3>The rule</h3>
+          <p>Margin usage = margin used by all open trades ÷ your equity × 100</p>
+          <p>Equity includes the floating profit or loss on your open trades, so this figure changes while your trades are open.</p>
+          <p>Every open trade counts. If you have three trades open at the same time, their margin is added together and checked as one total.</p>
+          <h3>How much margin a trade uses</h3>
+          <p>Margin for one trade = lot size × contract size × price ÷ leverage</p>
+          <ul class="guard-article-list">
+            <li>Forex: 1 lot is 100,000 units of the first currency in the pair.</li>
+            <li>Gold (XAUUSD): 1 lot is 100 ounces.</li>
+            <li>Indices and other symbols: contract sizes differ. Open the symbol's specification in your platform to see it.</li>
+          </ul>
+          <p>Leverage depends on the phase:</p>
+          <div class="guard-table-scroll rule-table-scroll" role="region" aria-label="Evaluation and funded leverage by asset" tabindex="0">
+            <table class="guard-table rule-table">
+              <thead><tr><th scope="col">ASSET</th><th scope="col">EVALUATION</th><th scope="col">FUNDED</th></tr></thead>
+              <tbody>
+                <tr><td>Forex</td><td>1:100</td><td>1:50</td></tr>
+                <tr><td>Indices</td><td>1:20</td><td>1:10</td></tr>
+                <tr><td>Commodities, inc. gold</td><td>1:20</td><td>1:10</td></tr>
+                <tr><td>Crypto</td><td>1:2</td><td>1:2</td></tr>
+                <tr><td>Stocks</td><td>1:5</td><td>1:5</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Funded accounts deal at half the evaluation leverage on forex, indices and commodities. The same trade uses twice as much margin once you're funded.</p>
+          <h3>Example 1: one trade that is too big</h3>
+          <p>$10,000 evaluation account. Gold is at $4,000 (a round number for the example). Leverage is 1:20.</p>
+          <ul class="guard-article-list">
+            <li>1 lot of gold uses 100 × $4,000 ÷ 20 = $20,000 of margin.</li>
+            <li>0.30 lot uses $6,000. That's 60% of $10,000, so it's within the rule.</li>
+            <li>0.45 lot uses $9,000. That's 90%, over the rule.</li>
+          </ul>
+          <h3>Example 2: several small trades together</h3>
+          <p>Same account, same price. You open three gold trades of 0.15 lot each.</p>
+          <ul class="guard-article-list">
+            <li>Each one uses $3,000, which is 30% on its own.</li>
+            <li>Together they use $9,000, which is 90%. Over the rule.</li>
+          </ul>
+          <p>The rule looks at the total, not at each trade.</p>
+          <h3>Example 3: the same lot size after you're funded</h3>
+          <p>$10,000 funded account at 1:10. Gold at $4,000.</p>
+          <ul class="guard-article-list">
+            <li>1 lot of gold uses 100 × $4,000 ÷ 10 = $40,000 of margin.</li>
+            <li>0.25 lot uses $10,000. That's 100%. Over the rule.</li>
+          </ul>
+          <p>In the evaluation, the same 0.25 lot used $5,000, or 50%. A lot size that was fine in your evaluation can break the rule on your funded account.</p>
+          <h3>Example 4: a losing trade pushes you over</h3>
+          <p>$10,000 funded account at 1:50. You open 3.8 lots of USDJPY. The dollar is the first currency in the pair, so 1 lot is $100,000.</p>
+          <ul class="guard-article-list">
+            <li>Margin: 3.8 × $100,000 ÷ 50 = $7,600. That's 76%, within the rule.</li>
+            <li>The trade goes $600 against you. Your equity drops to $9,400.</li>
+            <li>$7,600 ÷ $9,400 = 80.9%. You're over the rule without opening anything new.</li>
+          </ul>
+          <p>If a floating loss alone takes you over, your trades were already close to the limit when you opened them.</p>
+          <h3>Where to check your margin</h3>
+          <p>Trading platforms don't show margin usage. They show Margin Level, which uses the same two numbers the other way round:</p>
+          <p>Margin Level = equity ÷ margin × 100</p>
+          <div class="guard-table-scroll rule-table-scroll" role="region" aria-label="Margin usage and platform margin level" tabindex="0">
+            <table class="guard-table rule-table rule-table-small">
+              <thead><tr><th scope="col">MARGIN USAGE (OUR RULE)</th><th scope="col">MARGIN LEVEL (YOUR PLATFORM)</th></tr></thead>
+              <tbody>
+                <tr><td>50%</td><td>200%</td></tr>
+                <tr><td>80%</td><td>125%</td></tr>
+                <tr><td>100%</td><td>100%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>If your Margin Level is above 125%, you're under 80%.</p>
+          <ul class="guard-article-list">
+            <li>MT5 desktop. Open the Toolbox (Ctrl+T) and go to the Trade tab. The line above your open trades shows Balance, Equity, Margin, Free Margin and Margin Level. Margin Level only appears while a trade is open.</li>
+            <li>MT5 mobile. Open the Trade tab. Balance, Equity, Margin, Free Margin and Margin Level are at the top.</li>
+            <li>cTrader. The TradeWatch panel at the bottom of the screen shows Balance, Equity, Margin, Free Margin and Margin Level.</li>
+          </ul>
+          <h3>What happens if you go over</h3>
+          <p>Going over 80% doesn't close your trade or stop you opening new ones. Your trader dashboard shows flagged trades in the Flagged so far card, but the final amount is set when our Risk team reviews your payout.</p>
+          <p>On a funded account, our Risk team removes the profit made on flagged trades when it reviews your payout. Only profit is removed. A flagged trade that closed at a loss stays in your results. Depending on the case, our Risk team can instead move a funded account back to an evaluation phase.</p>
+          <p>On an evaluation account, nothing happens to your account while you trade. Moving from Phase 1 to Phase 2 is automatic. Our Risk team reviews flagged trades from all phases together when you pass your final phase, before your account goes live.</p>
+          <p>Risk looks at how much of your profit came from flagged trades. If it's a small amount, your pass stands. If it's a large part of your profit, Risk removes that profit and your pass isn't validated. You get a new account for your final phase (a new Phase 2 on a 2-Step, a new account on a 1-Step), and your trading days start again:</p>
+          <ul class="guard-article-list">
+            <li>If you still have profit left after the deduction, it carries over to the new account.</li>
+            <li>If the deduction would take you below your starting balance, the new account starts at your starting balance.</li>
+          </ul>
+          <p>Example: you pass Phase 2 of a $5,000 evaluation at $5,400. $350 of your profit came from flagged trades. Risk removes the $350 and your new Phase 2 starts at $5,050. If the flagged trades had made $500, removing it would leave you below $5,000, so your new Phase 2 would start at $5,000.</p>
         </section>
       </section>
 
@@ -1275,7 +1387,7 @@
       const ruleAnchorTabs = {
         "rule-hedging": "allowed", "rule-eas": "allowed", "rule-copy-trading": "allowed",
         "rule-all-or-nothing": "allowed", "rule-minimum-holding": "allowed", "rule-stop-loss": "allowed",
-        "rule-trade-copier": "allowed", "rule-margin": "allowed",
+        "rule-margin": "allowed",
         "rule-news-trading": "news", "rule-weekend-trading": "news", "rule-weekend-gap": "news",
         "rule-day-start": "days", "rule-trading-day": "days", "rule-minimum-profitable-days": "days",
         "rule-consistency": "days", "rule-inactivity": "days",
