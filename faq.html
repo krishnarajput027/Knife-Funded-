@@ -101,6 +101,23 @@
     .editorial-rules .section-heading .eyebrow { margin-bottom: 6px; letter-spacing: .1em; }
     .editorial-rules .section-heading h2 { line-height: 1.15; }
     .editorial-rule-card:last-child { margin-bottom: 36px; }
+    .editorial-lower-section .section-heading { margin-bottom: 20px; }
+    .editorial-lower-section .section-heading .eyebrow { margin-bottom: 6px; letter-spacing: .1em; }
+    .editorial-lower-section .section-heading h2 { line-height: 1.15; }
+    .editorial-payout-card { margin-bottom: 12px; }
+    .editorial-last-card { margin-bottom: 40px; }
+    .editorial-support-card.support-card { margin: 0 0 28px; padding: 28px 20px; border: 0; border-radius: 20px; background: #0d0e11; color: #fff; }
+    .editorial-support-card .eyebrow { margin-bottom: 6px; color: #d4a644; font-size: 11px; font-weight: 600; letter-spacing: .1em; }
+    .editorial-support-card.support-card h2 { margin: 0 0 20px; color: #fff; font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+    .editorial-support-card .support-options { grid-template-columns: 1fr; gap: 12px; }
+    .editorial-support-card .support-option { padding: 18px; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; background: #141519; }
+    .editorial-support-card .support-option .card-kicker { margin-bottom: 0; color: #d4a644; font-size: 11px; font-weight: 600; letter-spacing: .08em; }
+    .editorial-support-card .support-option h3 { margin: 4px 0 6px; color: #fff; font-size: 16px; font-weight: 700; }
+    .editorial-support-card .support-option p { margin: 0 0 10px; color: #9ca3af; font-size: 13.5px; line-height: 1.45; }
+    .editorial-support-card .support-option p:last-child { margin-bottom: 0; }
+    .editorial-support-card .support-action { display: inline-flex; margin: 0; color: #d4a644; font-size: 14px; font-weight: 600; }
+    .editorial-section .search-empty { margin: 0 0 24px; border-color: rgba(0,0,0,.12); color: #777; }
+    .footer.minimal-footer { display: block; padding: 12px 0 28px; border: 0; color: #777; font-size: 13px; font-weight: 400; text-align: center; }
     .support-card { margin: 32px 0 30px; padding: clamp(20px,5vw,30px); border: 1px solid rgba(245,200,76,.3); border-radius: 18px; background: linear-gradient(145deg,rgba(245,200,76,.055),#121318 45%,#101115); }
     .support-card h2 { margin: 0 0 17px; font-size: 23px; letter-spacing: -.035em; }
     .support-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
@@ -140,7 +157,7 @@
       .card-icon { width: 31px; height: 31px; flex-basis: 31px; }
       .learn-more { font-size: 9px; }
       .support-options { grid-template-columns: 1fr; }
-      .chat-button { right: 15px; bottom: 15px; width: 50px; height: 50px; }
+      .chat-button { right: 16px; bottom: 16px; width: 46px; height: 46px; }
     }
     @media (max-width: 767px) {
       .popular { justify-content: flex-start; flex-wrap: wrap; overflow: visible; padding: 2px 1px 6px; }
@@ -241,48 +258,50 @@
       </div>
     </section>
 
-    <section class="help-section models-section" data-filter-section>
+    <section class="help-section models-section">
       <div class="editorial-section">
-        <div class="section-heading"><p class="eyebrow">MODELS</p><h2>Choose a model</h2></div>
-        <div class="model-group">
-          <p class="group-label">EVALUATION MODELS</p>
-          <div class="model-pills">
-            <button class="model-pill" type="button" data-search-item data-keywords="knife funded 1-step 6% static apex evaluation">1-Step Apex</button>
-            <button class="model-pill" type="button" data-search-item data-keywords="knife funded 1-step 8% static apex max evaluation">1-Step Apex Max</button>
-            <button class="model-pill" type="button" data-search-item data-keywords="knife funded 2-step 10% 5% classic evaluation">2-Step Classic</button>
-            <button class="model-pill" type="button" data-search-item data-keywords="knife funded 2-step 8% 6% premium evaluation">2-Step Premium</button>
+        <section class="editorial-models" data-filter-section>
+          <div class="section-heading"><p class="eyebrow">MODELS</p><h2>Choose a model</h2></div>
+          <div class="model-group">
+            <p class="group-label">EVALUATION MODELS</p>
+            <div class="model-pills">
+              <button class="model-pill" type="button" data-search-item data-keywords="knife funded 1-step 6% static apex evaluation">1-Step Apex</button>
+              <button class="model-pill" type="button" data-search-item data-keywords="knife funded 1-step 8% static apex max evaluation">1-Step Apex Max</button>
+              <button class="model-pill" type="button" data-search-item data-keywords="knife funded 2-step 10% 5% classic evaluation">2-Step Classic</button>
+              <button class="model-pill" type="button" data-search-item data-keywords="knife funded 2-step 8% 6% premium evaluation">2-Step Premium</button>
+            </div>
           </div>
-        </div>
-        <div class="model-group">
-          <p class="group-label">INSTANT MODELS</p>
-          <div class="model-pills">
-            <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant razor 6% static">Instant Razor</button>
-            <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant edge 9% static">Instant Edge</button>
-            <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant katana">Instant Katana</button>
+          <div class="model-group">
+            <p class="group-label">INSTANT MODELS</p>
+            <div class="model-pills">
+              <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant razor 6% static">Instant Razor</button>
+              <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant edge 9% static">Instant Edge</button>
+              <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant katana">Instant Katana</button>
+            </div>
           </div>
-        </div>
-        <div class="editorial-info-cards">
-          <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="step by step evaluation funded model">
-            <span class="card-kicker">STEP BY STEP</span>
-            <span class="card-title">Evaluation to funded</span>
-            <span class="learn-more">Learn more →</span>
-          </article>
-          <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="hard breaches account violations drawdown rules">
-            <span class="card-kicker">HARD BREACHES</span>
-            <span class="card-title">Account violations</span>
-            <span class="learn-more">Learn more →</span>
-          </article>
-          <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="getting paid knife funded rewards payouts">
-            <span class="card-kicker">GETTING PAID</span>
-            <span class="card-title">Rewards</span>
-            <span class="learn-more">Learn more →</span>
-          </article>
-          <article class="help-card editorial-info-card editorial-info-card-dark" role="button" tabindex="0" data-search-item data-keywords="not sure compare all knife funded models consistency rule resets">
-            <span class="card-kicker">NOT SURE YET?</span>
-            <span class="card-title">Compare all models</span>
-            <span class="learn-more">Learn more →</span>
-          </article>
-        </div>
+          <div class="editorial-info-cards">
+            <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="step by step evaluation funded model">
+              <span class="card-kicker">STEP BY STEP</span>
+              <span class="card-title">Evaluation to funded</span>
+              <span class="learn-more">Learn more →</span>
+            </article>
+            <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="hard breaches account violations drawdown rules">
+              <span class="card-kicker">HARD BREACHES</span>
+              <span class="card-title">Account violations</span>
+              <span class="learn-more">Learn more →</span>
+            </article>
+            <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="getting paid knife funded rewards payouts">
+              <span class="card-kicker">GETTING PAID</span>
+              <span class="card-title">Rewards</span>
+              <span class="learn-more">Learn more →</span>
+            </article>
+            <article class="help-card editorial-info-card editorial-info-card-dark" role="button" tabindex="0" data-search-item data-keywords="not sure compare all knife funded models consistency rule resets">
+              <span class="card-kicker">NOT SURE YET?</span>
+              <span class="card-title">Compare all models</span>
+              <span class="learn-more">Learn more →</span>
+            </article>
+          </div>
+        </section>
         <section class="editorial-rules" data-filter-section>
           <div class="section-heading"><p class="eyebrow">RULES</p><h2>Know what closes an account, and what does not</h2></div>
           <div class="editorial-rule-cards">
@@ -303,48 +322,58 @@
             </article>
           </div>
         </section>
+        <section class="editorial-lower-section" data-filter-section>
+          <div class="section-heading"><p class="eyebrow">REWARDS</p><h2>Your rewards, start to finish</h2></div>
+          <article class="help-card editorial-info-card editorial-info-card-dark editorial-payout-card" role="button" tabindex="0" data-search-item data-keywords="payouts rewards payout eligibility request processing">
+            <span class="card-kicker">PAYOUTS</span>
+            <span class="card-title">Rewards and payouts</span>
+            <span class="learn-more">Learn more →</span>
+          </article>
+          <article class="help-card editorial-info-card editorial-last-card" role="button" tabindex="0" data-search-item data-keywords="growth scaling resets knife points consistency rule">
+            <span class="card-kicker">GROWTH</span>
+            <span class="card-title">Scaling, resets and Knife Points</span>
+            <span class="learn-more">Learn more →</span>
+          </article>
+        </section>
+        <section class="editorial-lower-section" data-filter-section>
+          <div class="section-heading"><p class="eyebrow">MORE</p><h2>Everything else</h2></div>
+          <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="toolkit platforms conditions instruments trade">
+            <span class="card-kicker">TOOLKIT</span>
+            <span class="card-title">Platforms and conditions</span>
+            <span class="learn-more">Learn more →</span>
+          </article>
+          <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="partnerships affiliate program">
+            <span class="card-kicker">PARTNERSHIPS</span>
+            <span class="card-title">Affiliate program</span>
+            <span class="learn-more">Learn more →</span>
+          </article>
+          <article class="help-card editorial-info-card editorial-last-card" role="button" tabindex="0" data-search-item data-keywords="about knife funded why">
+            <span class="card-kicker">ABOUT</span>
+            <span class="card-title">Why KnifeFunded</span>
+            <span class="learn-more">Learn more →</span>
+          </article>
+        </section>
+        <div class="search-empty" id="searchEmpty">No help articles match your search. Try a different phrase or popular topic.</div>
+        <section class="support-card editorial-support-card" id="support">
+          <p class="eyebrow">SUPPORT</p>
+          <h2>Still need help?</h2>
+          <div class="support-options">
+            <article class="support-option">
+              <span class="card-kicker">FASTEST</span>
+              <h3>Live chat</h3>
+              <p>Open the chat and talk to the KnifeFunded support team.</p>
+              <button class="support-action" type="button" data-placeholder="Live chat">Open live chat →</button>
+            </article>
+            <article class="support-option">
+              <span class="card-kicker">EMAIL</span>
+              <h3><a href="mailto:support@knifefunded.com">support@knifefunded.com</a></h3>
+              <p>For anything that needs documents or a longer explanation.</p>
+            </article>
+          </div>
+        </section>
+        <footer class="footer minimal-footer">KnifeFunded Help Center</footer>
       </div>
     </section>
-
-    <section class="help-section" data-filter-section>
-      <div class="section-heading"><p class="eyebrow">REWARDS</p><h2>Your KnifeFunded rewards, start to finish</h2></div>
-      <div class="card-stack">
-        <article class="help-card" role="button" tabindex="0" data-search-item data-keywords="payouts rewards payout eligibility request processing">
-          <span class="card-icon">$</span><span class="card-copy"><span class="card-kicker">PAYOUTS</span><span class="card-title">Rewards and payouts</span></span><span class="learn-more">Learn more →</span>
-        </article>
-        <article class="help-card" role="button" tabindex="0" data-search-item data-keywords="growth scaling resets knife points consistency rule">
-          <span class="card-icon">＋</span><span class="card-copy"><span class="card-kicker">GROWTH</span><span class="card-title">Scaling, resets and Knife Points</span></span><span class="learn-more">Learn more →</span>
-        </article>
-      </div>
-    </section>
-
-    <section class="help-section" data-filter-section>
-      <div class="section-heading"><p class="eyebrow">MORE</p><h2>Everything else</h2></div>
-      <div class="card-stack">
-        <article class="help-card" role="button" tabindex="0" data-search-item data-keywords="toolkit platforms conditions instruments trade">
-          <span class="card-icon">⌘</span><span class="card-copy"><span class="card-kicker">TOOLKIT</span><span class="card-title">Platforms and conditions</span></span><span class="learn-more">Learn more →</span>
-        </article>
-      </div>
-    </section>
-    <div class="search-empty" id="searchEmpty">No help articles match your search. Try a different phrase or popular topic.</div>
-
-    <section class="support-card" id="support">
-      <p class="eyebrow">SUPPORT</p>
-      <h2>Still need help?</h2>
-      <div class="support-options">
-        <article class="support-option">
-          <span class="card-kicker">FASTEST</span><h3>Live chat</h3>
-          <p>Open the chat and talk to the KnifeFunded support team.</p>
-          <button class="support-action" type="button" data-placeholder="Live chat">Open live chat →</button>
-        </article>
-        <article class="support-option">
-          <span class="card-kicker">EMAIL</span><h3><a href="mailto:support@knifefunded.com">support@knifefunded.com</a></h3>
-          <p>For anything that needs documents or a longer explanation.</p>
-        </article>
-      </div>
-    </section>
-
-    <footer class="footer"><a class="footer-brand" href="dashboard.html" aria-label="KnifeFunded dashboard"><img src="./logo.png" alt="KnifeFunded logo" /></a><span>KnifeFunded Help Center</span></footer>
   </main>
 
   <button class="chat-button" id="chatButton" type="button" aria-label="Open KnifeFunded support">
