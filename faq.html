@@ -1639,7 +1639,31 @@
         </section>
       </section>
       <section class="rewards-panel" id="rewardsPanelCaps" role="tabpanel" aria-labelledby="rewardsTabCaps" data-rewards-panel="caps" hidden>
-        <p class="growth-updating">Caps, limits and fees information is covered in the Profit split and eligibility article sections above.</p>
+        <section class="rewards-section" id="caps-funded-account-guidelines">
+          <div class="rewards-heading"><h2>Funded Account Reward Guidelines</h2><button class="guard-copy-link" type="button" data-copy-link="caps-funded-account-guidelines">Copy link</button></div>
+          <p>At KnifeFunded, we prioritize a fair and secure trading environment. To maintain stability, we have implemented the following rules for funded accounts:</p>
+          <section class="rewards-subsection" id="caps-daily-profit-limit">
+            <div class="rewards-heading"><h3>Daily Profit Limit</h3><button class="guard-copy-link" type="button" data-copy-link="caps-daily-profit-limit">Copy link</button></div>
+            <ul class="guard-article-list">
+              <li>Traders on funded accounts can generate a maximum profit of $4,000 per trading day.</li>
+              <li>Any profits exceeding this limit will be deducted from the account.</li>
+              <li>This is not considered a breach; the deduction is only to maintain a controlled and sustainable trading system.</li>
+            </ul>
+          </section>
+          <section class="rewards-subsection" id="caps-profit-withdrawal-limits">
+            <div class="rewards-heading"><h3>Profit Withdrawal Limits for Initial Rewards</h3><button class="guard-copy-link" type="button" data-copy-link="caps-profit-withdrawal-limits">Copy link</button></div>
+            <ul class="guard-article-list">
+              <li>For the first two reward requests, traders can withdraw a maximum of 6% of the initial account balance or $10,000, whichever is lower. For $5K Two-Step accounts (Standard and Classic) purchased from 25 July 2026 onward, the cap is 4% of the initial account balance. The same 4% cap applies to $5K Instant accounts purchased from 6 October 2026 onward.</li>
+              <li>Any profits beyond this limit will be deducted from the account balance.</li>
+              <li>After the first two rewards, this restriction is removed, and there are no further withdrawal limits.</li>
+            </ul>
+          </section>
+          <section class="rewards-subsection" id="caps-why-limits-necessary">
+            <div class="rewards-heading"><h3>Why Are These Limits Necessary?</h3><button class="guard-copy-link" type="button" data-copy-link="caps-why-limits-necessary">Copy link</button></div>
+            <p>These limits help create a stable and secure trading environment while allowing us to properly assess each trader's performance. The period between purchasing the program and receiving the first rewards is often too short for a full evaluation of trading behavior. By implementing these temporary restrictions, we ensure fairness, sustainability, and long-term opportunities for all traders.</p>
+            <p>If you have</p>
+          </section>
+        </section>
       </section>
       <section class="rewards-panel" id="rewardsPanelKyc" role="tabpanel" aria-labelledby="rewardsTabKyc" data-rewards-panel="kyc" hidden>
         <section class="rewards-section" id="kyc-what-to-expect">
@@ -2064,6 +2088,10 @@
         "kyc-what-to-expect", "kyc-when-you-get-invite", "kyc-already-verified", "kyc-what-check-involves",
         "kyc-taking-payout-through-rise", "kyc-verification-declined", "kyc-tips"
       ];
+      const rewardsCapsAnchorIds = [
+        "caps-funded-account-guidelines", "caps-daily-profit-limit",
+        "caps-profit-withdrawal-limits", "caps-why-limits-necessary"
+      ];
       if (rewardsAnchorIds.includes(initialAnchor)) {
         openRewardsArticle("profit");
         requestAnimationFrame(() => document.getElementById(initialAnchor).scrollIntoView());
@@ -2074,6 +2102,10 @@
       }
       if (rewardsKycAnchorIds.includes(initialAnchor)) {
         openRewardsArticle("kyc");
+        requestAnimationFrame(() => document.getElementById(initialAnchor).scrollIntoView());
+      }
+      if (rewardsCapsAnchorIds.includes(initialAnchor)) {
+        openRewardsArticle("caps");
         requestAnimationFrame(() => document.getElementById(initialAnchor).scrollIntoView());
       }
       $$("[data-placeholder]").forEach(button => button.addEventListener("click", () => openArticle(button.dataset.placeholder)));
