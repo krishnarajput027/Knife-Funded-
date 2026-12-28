@@ -136,7 +136,7 @@
     .rule-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
     .rule-tab { min-height: 39px; padding: 8px 14px; border: 1px solid rgba(0,0,0,.12); border-radius: 999px; background: #f6f4ef; color: #111; font-size: 12px; font-weight: 600; cursor: pointer; transition: background .16s ease,border-color .16s ease,color .16s ease; }
     .rule-tab[aria-selected="true"] { border-color: #0d0e11; background: #0d0e11; color: #fff; }
-    .rule-tab:focus-visible, .browse-topics:focus-visible, .article-anchor:focus-visible { outline: 3px solid rgba(212,166,68,.45); outline-offset: 3px; }
+    .rule-tab:focus-visible, .browse-topics:focus-visible, .article-anchor:focus-visible, .guard-copy-link:focus-visible { outline: 3px solid rgba(212,166,68,.45); outline-offset: 3px; }
     .rule-panel[hidden] { display: none; }
     .in-this-tab { margin-bottom: 22px; padding: 18px; border: 1px solid rgba(0,0,0,.08); border-radius: 14px; background: #f6f4ef; }
     .in-this-tab-label { margin: 0 0 12px; color: #d4a644; font-size: 11px; font-weight: 600; letter-spacing: .08em; }
@@ -177,6 +177,21 @@
     .guard-trigger-note { margin: 12px 0 0 !important; color: #555 !important; font-size: 12px !important; }
     .guard-example-prose { margin: 0 !important; color: #343434 !important; font-size: 13px !important; line-height: 1.72 !important; }
     .copy-status { min-height: 18px; margin: 8px 0 0 !important; color: #777 !important; font-size: 11px !important; }
+    .growth-tabs { margin-bottom: 28px; }
+    .growth-tabs .rule-tab { background: #fff; }
+    .growth-tabs .rule-tab[aria-selected="true"] { background: #0d0e11; }
+    .growth-article-card h1 { color: #0d0e11; }
+    .growth-panel[hidden] { display: none; }
+    .growth-section { scroll-margin-top: 92px; margin-top: 28px; }
+    .growth-section:first-child { margin-top: 0; }
+    .growth-section h2 { color: #0d0e11; }
+    .growth-article-card .guard-article-list { margin: 9px 0 13px; }
+    .growth-article-card .guard-example { margin: 14px 0 0; }
+    .growth-table-scroll { margin: 16px 0 10px; }
+    .growth-table { min-width: 520px; }
+    .growth-table td:nth-child(2) { min-width: 0; }
+    .growth-table-note { margin-top: 12px !important; color: #555 !important; font-size: 12px !important; }
+    .growth-updating { min-height: 160px; display: grid; align-content: center; padding: 22px; border: 1px solid rgba(0,0,0,.08); border-radius: 14px; background: #f6f4ef; color: #555; font-size: 14px; line-height: 1.65; }
     .support-card { margin: 32px 0 30px; padding: clamp(20px,5vw,30px); border: 1px solid rgba(245,200,76,.3); border-radius: 18px; background: linear-gradient(145deg,rgba(245,200,76,.055),#121318 45%,#101115); }
     .support-card h2 { margin: 0 0 17px; font-size: 23px; letter-spacing: -.035em; }
     .support-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
@@ -280,7 +295,7 @@
         <button class="filter-pill" type="button" data-filter="drawdown rules" data-article-route="guard">Knife Guard</button>
         <button class="filter-pill" type="button" data-filter="payouts">Payouts</button>
         <button class="filter-pill" type="button" data-filter="consistency rule">Consistency rule</button>
-        <button class="filter-pill" type="button" data-filter="resets">Resets</button>
+        <button class="filter-pill" type="button" data-filter="resets" data-article-route="growth-resets">Resets</button>
       </div>
     </section>
 
@@ -389,7 +404,7 @@
             <span class="card-title">Rewards and payouts</span>
             <span class="learn-more">Learn more →</span>
           </article>
-          <article class="help-card editorial-info-card editorial-last-card" role="button" tabindex="0" data-search-item data-keywords="growth scaling resets knife points consistency rule">
+          <article class="help-card editorial-info-card editorial-last-card" role="button" tabindex="0" data-search-item data-keywords="growth scaling resets knife points consistency rule" data-article-route="growth">
             <span class="card-kicker">GROWTH</span>
             <span class="card-title">Scaling, resets and Knife Points</span>
             <span class="learn-more">Learn more →</span>
@@ -627,9 +642,176 @@
         <p>Knife Guard applies to all funded accounts excluding Instant Models (Razor, Edge, Katana) where hard breach rules apply separately.</p>
         <p>The 1% version applies to 1-Step Apex, 1-Step Apex Max, 2-Step Classic and 2-Step Premium accounts bought on or after 2 December 2026. Every other funded account with Knife Guard keeps the 2% version.</p>
       </section>
-      <p class="copy-status" id="guardCopyStatus" role="status" aria-live="polite"></p>
+      <p class="copy-status" id="guardCopyStatus" data-copy-status role="status" aria-live="polite"></p>
       <a class="article-back-link" href="#faqHome" data-guard-back>← Back to Help Center</a>
     </article>
+  </main>
+
+  <main class="article-view" id="growthArticleView" aria-labelledby="growthArticleTitle" hidden>
+    <section class="article-tools" aria-label="Help center search">
+      <label class="article-search-wrap">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.8"/><path d="m13 13 4 4"/></svg>
+        <input class="article-search" type="search" placeholder="Search the help center..." aria-label="Search the help center" data-article-search />
+      </label>
+      <button class="browse-topics" type="button" data-browse-topics>Browse all topics</button>
+    </section>
+
+    <article class="guard-article-card growth-article-card">
+      <p class="article-breadcrumb">Help Center <span>/</span> Rewards <span>/</span> Scaling, resets and Knife Points</p>
+      <h1 id="growthArticleTitle">Scaling, resets and Knife Points</h1>
+      <div class="rule-tabs growth-tabs" role="tablist" aria-label="Scaling, resets and Knife Points categories">
+        <button class="rule-tab" id="growthTabScaling" type="button" role="tab" aria-selected="true" aria-controls="growthPanelScaling" data-growth-tab="scaling">Scaling plan</button>
+        <button class="rule-tab" id="growthTabResets" type="button" role="tab" aria-selected="false" aria-controls="growthPanelResets" data-growth-tab="resets" tabindex="-1">Resets</button>
+        <button class="rule-tab" id="growthTabKnifePoints" type="button" role="tab" aria-selected="false" aria-controls="growthPanelKnifePoints" data-growth-tab="knife-points" tabindex="-1">Knife Points</button>
+        <button class="rule-tab" id="growthTabCertificates" type="button" role="tab" aria-selected="false" aria-controls="growthPanelCertificates" data-growth-tab="certificates" tabindex="-1">Certificates</button>
+      </div>
+
+      <section class="growth-panel" id="growthPanelScaling" role="tabpanel" aria-labelledby="growthTabScaling" data-growth-panel="scaling">
+        <p class="growth-updating">Scaling plan information is coming soon.</p>
+      </section>
+      <section class="growth-panel" id="growthPanelResets" role="tabpanel" aria-labelledby="growthTabResets" data-growth-panel="resets" hidden>
+        <section class="guard-section growth-section" id="reset-how-do-resets-work">
+          <div class="guard-section-heading"><h2>How do Resets work?</h2><button class="guard-copy-link" type="button" data-copy-link="reset-how-do-resets-work">Copy link</button></div>
+          <p>KnifeFunded's Reset feature gives you a second chance after breaching your account. Instead of purchasing a brand-new Challenge and starting your journey from the beginning, you can purchase a Reset and continue from the phase where the breach occurred.</p>
+          <p>This means that if you've already passed one or more phases, your progress is preserved; you only need to repeat the phase you breached.</p>
+          <p>Note: Resets are only available for account purchases made from June 18th, 2025 onward — accounts purchased before that date are not eligible for a Reset. Additionally, Account Resets are not available for Pay Later models or older discontinued models.</p>
+          <p>Accounts received through Knife Points, giveaways, or competitions do not have the reset option, so if your account came from one of those, the option not appearing is expected and nothing is wrong.</p>
+          <p>Funded accounts on 1-Step and 2-Step Challenges cannot be reset. Instant Funding accounts can only be reset if they have not received a payout.</p>
+        </section>
+
+        <section class="guard-section growth-section" id="reset-which-accounts-cant-be-reset">
+          <div class="guard-section-heading"><h2>Which accounts can't be reset?</h2><button class="guard-copy-link" type="button" data-copy-link="reset-which-accounts-cant-be-reset">Copy link</button></div>
+          <p>Resets are only available on the current version of a model we sell. When we stop selling a model or replace it with a new version, resets end for every account on the old one, including accounts bought before the change.</p>
+          <p>These accounts can't be reset:</p>
+          <ul class="guard-article-list">
+            <li>Accounts on an older version of a model, even if we still sell a newer version under the same name</li>
+            <li>Accounts purchased before June 18th, 2025</li>
+            <li>Accounts from Knife Points, giveaways, or competitions</li>
+            <li>Funded accounts on 1-Step and 2-Step Challenges</li>
+            <li>Instant Funding accounts that have received a payout</li>
+          </ul>
+          <p>The account itself stays active on its current rules. If it breaches, you'll need to purchase a new account to continue.</p>
+        </section>
+
+        <section class="guard-section growth-section" id="reset-what-happens-after-purchase">
+          <div class="guard-section-heading"><h2>What happens when I purchase a Reset?</h2><button class="guard-copy-link" type="button" data-copy-link="reset-what-happens-after-purchase">Copy link</button></div>
+          <p>Once your Reset purchase is completed, a brand-new account will be issued. Your previous account is not restored or modified and cannot be used anymore.</p>
+          <p>Your new account will:</p>
+          <ul class="guard-article-list">
+            <li>Start with the same initial balance as your original purchase.</li>
+            <li>Have the same Challenge type and account size as originally purchased.</li>
+            <li>Keep the same rules you bought.</li>
+            <li>Begin directly from the phase you're resetting.</li>
+          </ul>
+          <div class="guard-example"><p class="guard-example-prose"><strong>Example:</strong> If you purchased a $100,000 Two-Step Challenge, passed Phase 1, and then breached Phase 2, your Reset will issue a new $100,000 Phase 2 account. You will not need to complete Phase 1 again.</p></div>
+        </section>
+
+        <section class="guard-section growth-section" id="reset-which-phase">
+          <div class="guard-section-heading"><h2>Which phase will I restart from?</h2><button class="guard-copy-link" type="button" data-copy-link="reset-which-phase">Copy link</button></div>
+          <p>You always restart from the phase where the breach occurred. For example:</p>
+          <ul class="guard-article-list">
+            <li>Breach Phase 1 → Restart from Phase 1.</li>
+            <li>Breach Phase 2 after passing Phase 1 → Restart from Phase 2.</li>
+            <li>Breach a 1-Step or 2-Step Funded Account → No reset is available. You'll need to purchase a new Challenge.</li>
+            <li>Breach an Instant Funding account → Receive a brand-new Instant Funding account, as long as the account has not received a payout.</li>
+          </ul>
+        </section>
+
+        <section class="guard-section growth-section" id="reset-when-can-i-purchase">
+          <div class="guard-section-heading"><h2>When can I purchase a Reset?</h2><button class="guard-copy-link" type="button" data-copy-link="reset-when-can-i-purchase">Copy link</button></div>
+          <p>On a model that can still be reset, you can purchase a Reset at any time, except on 1-Step and 2-Step funded accounts and on Instant Funding accounts that have received a payout.</p>
+          <p>This means you don't have to wait until your account is breached. If your account is still active but you're in a significant drawdown and prefer to start that phase over, you can choose to purchase a Reset instead.</p>
+          <p>If your account has already been breached, you have 14 calendar days from the date of the breach to purchase a Reset.</p>
+          <p>After the 14-day period expires, the Reset option for that account will no longer be available, and you'll need to purchase a new Challenge if you wish to continue.</p>
+          <p><strong>Important:</strong> Once an account has been breached, the Reset must be purchased within 14 calendar days. After this period, the Reset option permanently expires for that account.</p>
+        </section>
+
+        <section class="guard-section growth-section" id="reset-how-much-does-it-cost">
+          <div class="guard-section-heading"><h2>How much does a Reset cost?</h2><button class="guard-copy-link" type="button" data-copy-link="reset-how-much-does-it-cost">Copy link</button></div>
+          <p>The Reset price depends on both:</p>
+          <ul class="guard-article-list">
+            <li>The Challenge type you originally purchased.</li>
+            <li>The phase you're resetting.</li>
+          </ul>
+          <p>Prices are calculated as a percentage adjustment of what you paid for the original Challenge, after any coupon:</p>
+          <div class="guard-table-scroll growth-table-scroll" role="region" aria-label="Reset price adjustments" tabindex="0">
+            <table class="guard-table growth-table">
+              <thead><tr><th scope="col">Challenge type</th><th scope="col">Phase 1</th><th scope="col">Phase 2</th><th scope="col">Funded</th></tr></thead>
+              <tbody>
+                <tr><td>1-Step</td><td>-4%</td><td>-</td><td>-</td></tr>
+                <tr><td>2-Step</td><td>-4%</td><td>+10.5%</td><td>-</td></tr>
+                <tr><td>Instant</td><td>-</td><td>-</td><td>-4%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="growth-table-note">The percentages shown above represent the adjustment applied to the original purchase price of your Challenge when purchasing a Reset. They only apply to accounts that can still be reset; see 'Which accounts can't be reset?' above.</p>
+        </section>
+
+        <section class="guard-section growth-section" id="reset-why-is-phase-1-cheaper">
+          <div class="guard-section-heading"><h2>Why is Phase 1 cheaper?</h2><button class="guard-copy-link" type="button" data-copy-link="reset-why-is-phase-1-cheaper">Copy link</button></div>
+          <p>If you breach before passing any phase, you'll receive a 4% discount compared to purchasing the same Challenge again. This gives traders a more affordable way to try again.</p>
+        </section>
+
+        <section class="guard-section growth-section" id="reset-why-do-later-phases-cost-more">
+          <div class="guard-section-heading"><h2>Why do later phases cost more?</h2><button class="guard-copy-link" type="button" data-copy-link="reset-why-do-later-phases-cost-more">Copy link</button></div>
+          <p>The later you are in your journey, the more valuable your Reset becomes. Rather than forcing you to restart from the beginning, a Reset preserves the progress you've already earned and allows you to continue directly from the phase where you breached your account.</p>
+        </section>
+
+        <section class="guard-section growth-section" id="reset-can-i-reset-a-funded-account">
+          <div class="guard-section-heading"><h2>Can I reset a Funded Account?</h2><button class="guard-copy-link" type="button" data-copy-link="reset-can-i-reset-a-funded-account">Copy link</button></div>
+          <p>Not on 1-Step or 2-Step Challenges. Funded accounts on these Challenges can't be reset, and your dashboard shows 'Resets are not available for funded accounts.' If your funded account is breached, you'll need to purchase a new Challenge to continue.</p>
+          <p>Instant Funding accounts can still be reset, as long as the model can still be reset and the account has not received a payout. The Reset issues a brand-new Instant Funding account.</p>
+          <p>Once an Instant Funding account has received a payout, it can no longer be reset. This also applies to accounts that received a payout before this rule was introduced.</p>
+          <p>In that case your dashboard shows 'Resets aren't available on an account that has received a payout.' If that account is breached, you'll need to purchase a new account to continue.</p>
+        </section>
+
+        <section class="guard-section growth-section" id="reset-how-many-can-i-purchase">
+          <div class="guard-section-heading"><h2>How many Resets can I purchase?</h2><button class="guard-copy-link" type="button" data-copy-link="reset-how-many-can-i-purchase">Copy link</button></div>
+          <p>Each phase can only be reset once. For example, on a Two-Step Challenge you may purchase:</p>
+          <ul class="guard-article-list">
+            <li>One Phase 1 Reset.</li>
+            <li>One Phase 2 Reset.</li>
+          </ul>
+          <p>If you breach the same phase again after using its Reset, you'll need to purchase a new Challenge.</p>
+        </section>
+
+        <section class="guard-section growth-section" id="reset-why-reset-instead-of-new">
+          <div class="guard-section-heading"><h2>Why should I purchase a Reset instead of a new Challenge?</h2><button class="guard-copy-link" type="button" data-copy-link="reset-why-reset-instead-of-new">Copy link</button></div>
+          <p>A Reset allows you to continue from the phase where you breached your account instead of starting your evaluation from scratch. This preserves the progress you've already earned, gets you back to trading faster, and eliminates the need to repeat phases you've already successfully completed.</p>
+        </section>
+
+        <section class="guard-section growth-section" id="reset-can-i-get-a-discount">
+          <div class="guard-section-heading"><h2>Can I get a discount on a Reset?</h2><button class="guard-copy-link" type="button" data-copy-link="reset-can-i-get-a-discount">Copy link</button></div>
+          <p>Yes! From time to time, KnifeFunded may offer special promotions or discounts on Reset purchases. Be sure to regularly check the My offers section of your dashboard, where any available Reset promotions will be displayed. We may also announce limited-time Reset promotions on our official social media channels, so make sure to follow us to stay up to date and avoid missing any offers.</p>
+        </section>
+        <p class="copy-status" data-copy-status role="status" aria-live="polite"></p>
+      </section>
+      <section class="growth-panel" id="growthPanelKnifePoints" role="tabpanel" aria-labelledby="growthTabKnifePoints" data-growth-panel="knife-points" hidden>
+        <p class="growth-updating">Knife Points information is coming soon.</p>
+      </section>
+      <section class="growth-panel" id="growthPanelCertificates" role="tabpanel" aria-labelledby="growthTabCertificates" data-growth-panel="certificates" hidden>
+        <p class="growth-updating">Certificates information is coming soon.</p>
+      </section>
+      <a class="article-back-link" href="#faqHome" data-growth-back>← Back to Help Center</a>
+    </article>
+    <section class="support-card editorial-support-card" aria-labelledby="growthSupportTitle">
+      <p class="eyebrow">SUPPORT</p>
+      <h2 id="growthSupportTitle">Still need help?</h2>
+      <div class="support-options">
+        <article class="support-option">
+          <span class="card-kicker">FASTEST</span>
+          <h3>Live chat</h3>
+          <p>Open the chat and talk to the KnifeFunded support team.</p>
+          <button class="support-action" type="button" data-placeholder="Live chat">Open live chat →</button>
+        </article>
+        <article class="support-option">
+          <span class="card-kicker">EMAIL</span>
+          <h3><a href="mailto:support@knifefunded.com">support@knifefunded.com</a></h3>
+          <p>For anything that needs documents or a longer explanation.</p>
+        </article>
+      </div>
+    </section>
+    <footer class="footer minimal-footer">KnifeFunded Help Center</footer>
   </main>
 
   <div class="article-modal" id="articleModal" aria-hidden="true">
@@ -651,6 +833,7 @@
       const faqHome = $("#faqHome");
       const tradingRulesView = $("#tradingRulesView");
       const knifeGuardView = $("#knifeGuardView");
+      const growthArticleView = $("#growthArticleView");
       let lastFocused = null;
 
       function selectRuleTab(tabName, focusTab = false) {
@@ -667,6 +850,7 @@
       function openTradingRules(tabName = "allowed") {
         faqHome.hidden = true;
         knifeGuardView.hidden = true;
+        growthArticleView.hidden = true;
         tradingRulesView.hidden = false;
         document.body.classList.add("article-mode");
         selectRuleTab(tabName);
@@ -675,13 +859,35 @@
       function openKnifeGuard() {
         faqHome.hidden = true;
         tradingRulesView.hidden = true;
+        growthArticleView.hidden = true;
         knifeGuardView.hidden = false;
         document.body.classList.add("article-mode");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      function selectGrowthTab(tabName, focusTab = false) {
+        $$("[data-growth-tab]").forEach(tab => {
+          const selected = tab.dataset.growthTab === tabName;
+          tab.setAttribute("aria-selected", String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          if (selected && focusTab) tab.focus();
+        });
+        $$("[data-growth-panel]").forEach(panel => {
+          panel.hidden = panel.dataset.growthPanel !== tabName;
+        });
+      }
+      function openGrowthArticle(tabName = "scaling") {
+        faqHome.hidden = true;
+        tradingRulesView.hidden = true;
+        knifeGuardView.hidden = true;
+        growthArticleView.hidden = false;
+        document.body.classList.add("article-mode");
+        selectGrowthTab(tabName);
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
       function showFaqHome() {
         tradingRulesView.hidden = true;
         knifeGuardView.hidden = true;
+        growthArticleView.hidden = true;
         faqHome.hidden = false;
         document.body.classList.remove("article-mode");
       }
@@ -724,7 +930,7 @@
         }
       });
       $("#menuSupport").addEventListener("click", () => {
-        if (!tradingRulesView.hidden || !knifeGuardView.hidden) {
+        if (!tradingRulesView.hidden || !knifeGuardView.hidden || !growthArticleView.hidden) {
           showFaqHome();
           setTimeout(() => $("#support").scrollIntoView({ behavior: "smooth", block: "center" }), 0);
         }
@@ -732,7 +938,7 @@
         menuPopover.hidden = true;
       });
       $("#menuSupport").addEventListener("click", event => {
-        if (!tradingRulesView.hidden || !knifeGuardView.hidden) event.preventDefault();
+        if (!tradingRulesView.hidden || !knifeGuardView.hidden || !growthArticleView.hidden) event.preventDefault();
       });
       search.addEventListener("input", () => {
         $$(".filter-pill").forEach(pill => pill.classList.remove("active"));
@@ -745,6 +951,10 @@
         }
         if (pill.dataset.articleRoute === "guard") {
           openKnifeGuard();
+          return;
+        }
+        if (pill.dataset.articleRoute === "growth-resets") {
+          openGrowthArticle("resets");
           return;
         }
         const wasActive = pill.classList.contains("active");
@@ -771,6 +981,10 @@
             openKnifeGuard();
             return;
           }
+          if (item.dataset.articleRoute === "growth") {
+            openGrowthArticle();
+            return;
+          }
           openArticle(item.querySelector(".viewed-question, .card-title")?.textContent || item.textContent.trim());
         });
         item.addEventListener("keydown", event => {
@@ -792,6 +1006,17 @@
           selectRuleTab(tabs[nextIndex].dataset.ruleTab, true);
         });
       });
+      $$("[data-growth-tab]").forEach((tab, index, tabs) => {
+        tab.addEventListener("click", () => selectGrowthTab(tab.dataset.growthTab));
+        tab.addEventListener("keydown", event => {
+          if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+          event.preventDefault();
+          const nextIndex = event.key === "Home" ? 0
+            : event.key === "End" ? tabs.length - 1
+            : (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+          selectGrowthTab(tabs[nextIndex].dataset.growthTab, true);
+        });
+      });
       $("#browseTopics").addEventListener("click", () => {
         showFaqHome();
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -805,6 +1030,11 @@
         showFaqHome();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
+      $$("[data-growth-back]").forEach(link => link.addEventListener("click", event => {
+        event.preventDefault();
+        showFaqHome();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }));
       function searchFromArticle(value) {
         showFaqHome();
         search.value = value;
@@ -829,7 +1059,7 @@
       $$("[data-copy-link]").forEach(button => button.addEventListener("click", async () => {
         const url = new URL(window.location.href);
         url.hash = button.dataset.copyLink;
-        const status = $("#guardCopyStatus");
+        const status = button.closest(".article-view").querySelector("[data-copy-status]");
         try {
           await navigator.clipboard.writeText(url.href);
           status.textContent = "Link copied.";
@@ -841,6 +1071,17 @@
       const initialGuardAnchor = decodeURIComponent(window.location.hash.slice(1));
       if (guardAnchorIds.includes(initialGuardAnchor)) {
         openKnifeGuard();
+        requestAnimationFrame(() => document.getElementById(initialGuardAnchor).scrollIntoView());
+      }
+      const resetAnchorIds = [
+        "reset-how-do-resets-work", "reset-which-accounts-cant-be-reset", "reset-what-happens-after-purchase",
+        "reset-which-phase", "reset-when-can-i-purchase", "reset-how-much-does-it-cost",
+        "reset-why-is-phase-1-cheaper", "reset-why-do-later-phases-cost-more",
+        "reset-can-i-reset-a-funded-account", "reset-how-many-can-i-purchase",
+        "reset-why-reset-instead-of-new", "reset-can-i-get-a-discount"
+      ];
+      if (resetAnchorIds.includes(initialGuardAnchor)) {
+        openGrowthArticle("resets");
         requestAnimationFrame(() => document.getElementById(initialGuardAnchor).scrollIntoView());
       }
       $$("[data-placeholder]").forEach(button => button.addEventListener("click", () => openArticle(button.dataset.placeholder)));
