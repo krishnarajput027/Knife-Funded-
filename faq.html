@@ -87,6 +87,20 @@
     .models-section .model-pill { display: inline-flex; min-width: 0; min-height: 0; justify-content: center; align-items: center; padding: 12px 16px; border: 1px solid rgba(0,0,0,.08); border-radius: 999px; background: #fff; color: #111; font-size: 14px; font-weight: 600; text-align: center; white-space: normal; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform .16s ease,border-color .16s ease,box-shadow .16s ease; }
     .models-section .model-pill:hover { transform: translateY(-1px); border-color: rgba(212,166,68,.45); background: #fff; color: #111; box-shadow: 0 6px 16px rgba(17,17,17,.06); }
     .models-section .model-pill:active { transform: scale(.98); }
+    .editorial-info-cards { margin-top: 24px; }
+    .editorial-info-card { display: block; min-height: 0; margin: 0 0 12px; padding: 20px; border: 1px solid rgba(0,0,0,.06); border-radius: 16px; background: #fff; color: #111; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    .editorial-info-card:hover { border-color: rgba(0,0,0,.06); background: #fff; box-shadow: 0 7px 18px rgba(17,17,17,.06); }
+    .editorial-info-card:active { transform: scale(.99); }
+    .editorial-info-card .card-kicker { margin-bottom: 0; color: #d4a644; font-size: 11px; font-weight: 600; letter-spacing: .08em; }
+    .editorial-info-card .card-title { margin: 4px 0 10px; color: #111; font-size: 17px; font-weight: 700; line-height: 1.35; }
+    .editorial-info-card .learn-more { display: inline-flex; color: #d4a644; font-size: 14px; font-weight: 600; }
+    .editorial-info-card-dark { margin-bottom: 40px; background: #0d0e11; }
+    .editorial-info-card-dark:hover { border-color: rgba(0,0,0,.06); background: #0d0e11; }
+    .editorial-info-card-dark .card-title { color: #fff; }
+    .editorial-rules .section-heading { margin-bottom: 24px; }
+    .editorial-rules .section-heading .eyebrow { margin-bottom: 6px; letter-spacing: .1em; }
+    .editorial-rules .section-heading h2 { line-height: 1.15; }
+    .editorial-rule-card:last-child { margin-bottom: 36px; }
     .support-card { margin: 32px 0 30px; padding: clamp(20px,5vw,30px); border: 1px solid rgba(245,200,76,.3); border-radius: 18px; background: linear-gradient(145deg,rgba(245,200,76,.055),#121318 45%,#101115); }
     .support-card h2 { margin: 0 0 17px; font-size: 23px; letter-spacing: -.035em; }
     .support-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
@@ -122,7 +136,7 @@
       .hero { padding-top: 49px; }
       .help-section { padding: 20px 0; }
       .viewed-item { grid-template-columns: 29px minmax(0,1fr); gap: 7px; padding: 13px 0; }
-      .help-card:not(.onboarding-card) { gap: 10px; padding: 12px; }
+      .help-card:not(.onboarding-card):not(.editorial-info-card) { gap: 10px; padding: 12px; }
       .card-icon { width: 31px; height: 31px; flex-basis: 31px; }
       .learn-more { font-size: 9px; }
       .support-options { grid-template-columns: 1fr; }
@@ -247,35 +261,48 @@
             <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant katana">Instant Katana</button>
           </div>
         </div>
-      </div>
-      <div class="card-stack">
-        <article class="help-card highlight" role="button" tabindex="0" data-search-item data-keywords="step by step evaluation funded model">
-          <span class="card-icon">↗</span><span class="card-copy"><span class="card-kicker">STEP BY STEP</span><span class="card-title">Evaluation to funded</span></span><span class="learn-more">Learn more →</span>
-        </article>
-        <article class="help-card" role="button" tabindex="0" data-search-item data-keywords="hard breaches account violations drawdown rules">
-          <span class="card-icon">!</span><span class="card-copy"><span class="card-kicker">HARD BREACHES</span><span class="card-title">Account violations</span></span><span class="learn-more">Learn more →</span>
-        </article>
-        <article class="help-card" role="button" tabindex="0" data-search-item data-keywords="getting paid knife funded rewards payouts">
-          <span class="card-icon">$</span><span class="card-copy"><span class="card-kicker">GETTING PAID</span><span class="card-title">KnifeFunded rewards</span></span><span class="learn-more">Learn more →</span>
-        </article>
-        <article class="help-card" role="button" tabindex="0" data-search-item data-keywords="not sure compare all knife funded models consistency rule resets">
-          <span class="card-icon">?</span><span class="card-copy"><span class="card-kicker">NOT SURE YET?</span><span class="card-title">Compare all KnifeFunded models</span></span><span class="learn-more">Learn more →</span>
-        </article>
-      </div>
-    </section>
-
-    <section class="help-section" data-filter-section>
-      <div class="section-heading"><p class="eyebrow">RULES</p><h2>Know what closes an account, and what does not</h2></div>
-      <div class="card-stack">
-        <article class="help-card" role="button" tabindex="0" data-search-item data-keywords="policy trading rules news trading">
-          <span class="card-icon">✓</span><span class="card-copy"><span class="card-kicker">POLICY</span><span class="card-title">Trading rules</span></span><span class="learn-more">Learn more →</span>
-        </article>
-        <article class="help-card" role="button" tabindex="0" data-search-item data-keywords="risk protection drawdown rules limits daily maximum loss">
-          <span class="card-icon">◈</span><span class="card-copy"><span class="card-kicker">RISK PROTECTION</span><span class="card-title">Drawdown &amp; risk limits</span></span><span class="learn-more">Learn more →</span>
-        </article>
-        <article class="help-card" role="button" tabindex="0" data-search-item data-keywords="compliance ip devices accounts">
-          <span class="card-icon">⌁</span><span class="card-copy"><span class="card-kicker">COMPLIANCE</span><span class="card-title">IP, devices and accounts</span></span><span class="learn-more">Learn more →</span>
-        </article>
+        <div class="editorial-info-cards">
+          <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="step by step evaluation funded model">
+            <span class="card-kicker">STEP BY STEP</span>
+            <span class="card-title">Evaluation to funded</span>
+            <span class="learn-more">Learn more →</span>
+          </article>
+          <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="hard breaches account violations drawdown rules">
+            <span class="card-kicker">HARD BREACHES</span>
+            <span class="card-title">Account violations</span>
+            <span class="learn-more">Learn more →</span>
+          </article>
+          <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="getting paid knife funded rewards payouts">
+            <span class="card-kicker">GETTING PAID</span>
+            <span class="card-title">Rewards</span>
+            <span class="learn-more">Learn more →</span>
+          </article>
+          <article class="help-card editorial-info-card editorial-info-card-dark" role="button" tabindex="0" data-search-item data-keywords="not sure compare all knife funded models consistency rule resets">
+            <span class="card-kicker">NOT SURE YET?</span>
+            <span class="card-title">Compare all models</span>
+            <span class="learn-more">Learn more →</span>
+          </article>
+        </div>
+        <section class="editorial-rules" data-filter-section>
+          <div class="section-heading"><p class="eyebrow">RULES</p><h2>Know what closes an account, and what does not</h2></div>
+          <div class="editorial-rule-cards">
+            <article class="help-card editorial-info-card editorial-rule-card" role="button" tabindex="0" data-search-item data-keywords="policy trading rules news trading">
+              <span class="card-kicker">POLICY</span>
+              <span class="card-title">Trading rules</span>
+              <span class="learn-more">Learn more →</span>
+            </article>
+            <article class="help-card editorial-info-card editorial-rule-card" role="button" tabindex="0" data-search-item data-keywords="risk protection knife guard drawdown rules limits daily maximum loss">
+              <span class="card-kicker">RISK PROTECTION</span>
+              <span class="card-title">Knife Guard</span>
+              <span class="learn-more">Learn more →</span>
+            </article>
+            <article class="help-card editorial-info-card editorial-rule-card" role="button" tabindex="0" data-search-item data-keywords="compliance ip devices accounts">
+              <span class="card-kicker">COMPLIANCE</span>
+              <span class="card-title">IP, devices and accounts</span>
+              <span class="learn-more">Learn more →</span>
+            </article>
+          </div>
+        </section>
       </div>
     </section>
 
