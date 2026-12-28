@@ -225,12 +225,12 @@
     .kf-card-head, .kf-card-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
     .kf-eyebrow { color: #d4af37; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
     .kf-badge { padding: 4px 10px; border: 1px solid rgba(212,175,55,.45); border-radius: 999px; background: rgba(212,175,55,.08); color: #d4af37; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
-    .kf-card-title { margin: 0 0 12px; color: #fff; font-size: 22px; font-weight: 800; }
+    .kf-card-title { margin: 0 0 12px; color: #fff; font-size: 22px; font-weight: 800; white-space: nowrap; }
     .kf-price-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
     .kf-price-old, .kf-normal-price { color: #71717a; font-size: 16px; font-weight: 500; text-decoration: line-through; }
     .kf-price-new, .kf-offer-price, .kf-normal-only { color: #fff; font-size: 32px; font-weight: 800; line-height: 1; }
     .kf-toggle-group, .kf-inner-toggle { display: flex; gap: 4px; margin: 0 0 12px; padding: 4px; border: 1px solid rgba(255,255,255,.08); border-radius: 999px; background: #16181d; }
-    .kf-toggle-btn { flex: 1; padding: 8px 10px; border: 0; border-radius: 999px; background: transparent; color: #a1a1aa; font-size: 12px; font-weight: 600; cursor: pointer; transition: all .2s ease; }
+    .kf-toggle-btn { flex: 1; padding: 8px 10px; border: 0; border-radius: 999px; background: transparent; color: #a1a1aa; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: all .2s ease; }
     .kf-two-step-card { border: 1px solid rgba(245, 200, 76, 0.28); background: linear-gradient(180deg, #121318 0%, #0d0e12 100%); }
     .kf-two-step-card .kf-toggle-btn.active { background: linear-gradient(135deg, #f5c84c 0%, #e5b233 100%); color: #0b0b0d; font-weight: 700; box-shadow: 0 4px 16px rgba(245, 200, 76, 0.28); }
     .kf-sub-toggle { display: flex; gap: 8px; margin-bottom: 12px; }
@@ -271,7 +271,8 @@
     .kf-trust, .kf-trust-badge { margin: 12px 0 0; color: #a1a1aa; font-size: 12px; text-align: center; }
     .kf-trust strong, .kf-trust-badge strong { color: #22c55e; }
     .kf-card-note { margin: 8px 0 0; color: #a1a1aa; font-size: 14px; }
-    @media (max-width: 640px) { .kf-card, .kf-single-card { padding: 18px 14px; } .kf-price-new,.kf-offer-price,.kf-normal-only { font-size: 30px; } .kf-tab { padding: 9px 6px; font-size: 12px; } .kf-size { padding: 7px 12px; font-size: 12px; } .kf-toggle-btn { padding: 8px 6px; font-size: 11px; } }
+    @media (max-width: 640px) { .kf-card, .kf-single-card { padding: 18px 14px; } .kf-card-title { font-size: 20px; } .kf-price-new,.kf-offer-price,.kf-normal-only { font-size: 30px; } .kf-tab { padding: 9px 6px; font-size: 12px; } .kf-size { padding: 7px 12px; font-size: 12px; } .kf-toggle-btn { padding: 8px 6px; font-size: 11px; } }
+    @media (max-width: 379px) { .kf-card-title { font-size: 18px; } }
     @media (max-width: 820px) { .pricing-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; } }
     .perks-strip {
       display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
@@ -1187,7 +1188,7 @@
     const KNIFEFUNDED_CONFIG = { telegramLink: "https://t.me/KnifeFundedOfficial" };
     const ONE_STEP_DATA = {
       core: {
-        key: "core", name: "Knife 1-Step Core", eyebrow: "1-STEP CHALLENGE", badge: "STANDARD", cta: "Get Funded",
+        key: "core", name: "1-Step Apex", eyebrow: "1-STEP CHALLENGE", badge: "6% DD", cta: "Get Funded",
         drawdownOption: "6% Static DD", profitTarget: "10%", dailyLoss: "3%",
         prices: {
           "5K": { normal: 79, offer: 59 }, "10K": { normal: 119, offer: 89 },
@@ -1196,7 +1197,7 @@
         }
       },
       max: {
-        key: "max", name: "Knife 1-Step Max", eyebrow: "1-STEP CHALLENGE", badge: "EXTRA BUFFER", cta: "Get Funded",
+        key: "max", name: "1-Step Apex Max", eyebrow: "1-STEP CHALLENGE", badge: "8% DD", cta: "Get Funded",
         drawdownOption: "8% Static DD", profitTarget: "12%", dailyLoss: "4%",
         prices: {
           "5K": { normal: 99, offer: 79 }, "10K": { normal: 159, offer: 119 },
@@ -1207,7 +1208,7 @@
     };
     const TWO_STEP_DATA = {
       blade: {
-        key: "blade", name: "2-Step Blade", eyebrow: "2-STEP CHALLENGE", badge: "STANDARD", cta: "Start 2-Step",
+        key: "blade", name: "2-Step Classic", eyebrow: "2-STEP CHALLENGE", badge: "STANDARD", cta: "Start 2-Step",
         prices: {
           "5K": { normal: 39, offer: 29 }, "10K": { normal: 79, offer: 59 },
           "25K": { normal: 149, offer: 119 }, "50K": { normal: 259, offer: 199 },
@@ -1222,7 +1223,7 @@
         ]
       },
       steel: {
-        key: "steel", name: "2-Step Steel", eyebrow: "2-STEP CHALLENGE", badge: "PREMIUM", cta: "Start 2-Step",
+        key: "steel", name: "2-Step Premium", eyebrow: "2-STEP CHALLENGE", badge: "PREMIUM", cta: "Start 2-Step",
         prices: {
           "5K": { normal: 49, offer: 39 }, "10K": { normal: 89, offer: 69 },
           "25K": { normal: 169, offer: 139 }, "50K": { normal: 289, offer: 229 },
@@ -1375,8 +1376,8 @@
           </div>
           ${renderPrice(price.normal, price.offer)}
           <div class="kf-toggle-group" role="group" aria-label="1-Step account model">
-            <button type="button" class="kf-toggle-btn${state.oneStepModel === "core" ? " active" : ""}" aria-pressed="${state.oneStepModel === "core"}" data-1step="core">6% Static DD • Core</button>
-            <button type="button" class="kf-toggle-btn${state.oneStepModel === "max" ? " active" : ""}" aria-pressed="${state.oneStepModel === "max"}" data-1step="max">8% Static DD • Max</button>
+            <button type="button" class="kf-toggle-btn${state.oneStepModel === "core" ? " active" : ""}" aria-pressed="${state.oneStepModel === "core"}" data-1step="core">6% Static DD • Apex</button>
+            <button type="button" class="kf-toggle-btn${state.oneStepModel === "max" ? " active" : ""}" aria-pressed="${state.oneStepModel === "max"}" data-1step="max">8% Static DD • Apex Max</button>
           </div>
           ${renderRules([
             ["target", "Profit Target", model.profitTarget],
@@ -1423,8 +1424,8 @@
           </div>
           ${renderPrice(price.normal, price.offer)}
           <div class="kf-toggle-group" role="group" aria-label="2-Step challenge model">
-            <button type="button" class="kf-toggle-btn${state.twoStepModel === "blade" ? " active" : ""}" aria-pressed="${state.twoStepModel === "blade"}" data-2step="blade">Blade (10% / 5%)</button>
-            <button type="button" class="kf-toggle-btn${state.twoStepModel === "steel" ? " active" : ""}" aria-pressed="${state.twoStepModel === "steel"}" data-2step="steel">Steel (8% / 6%)</button>
+            <button type="button" class="kf-toggle-btn${state.twoStepModel === "blade" ? " active" : ""}" aria-pressed="${state.twoStepModel === "blade"}" data-2step="blade">Classic (10% / 5%)</button>
+            <button type="button" class="kf-toggle-btn${state.twoStepModel === "steel" ? " active" : ""}" aria-pressed="${state.twoStepModel === "steel"}" data-2step="steel">Premium (8% / 6%)</button>
           </div>
           ${renderRules(model.rules)}
           ${renderCardExtras()}

@@ -65,7 +65,7 @@
     .model-group { margin-bottom: 15px; }
     .group-label { margin: 0 0 8px 2px; color: #8a8c96; font-size: 9px; font-weight: 750; letter-spacing: .1em; }
     .model-pills { display: flex; flex-wrap: wrap; gap: 7px; }
-    .model-pill { min-height: 34px; padding: 0 11px; border: 1px solid rgba(245,200,76,.25); border-radius: 999px; background: #111216; color: #d4d4d9; font-size: 9px; font-weight: 600; cursor: pointer; transition: background .17s ease,border-color .17s ease,color .17s ease; }
+    .model-pill { min-height: 34px; padding: 0 11px; border: 1px solid rgba(245,200,76,.25); border-radius: 999px; background: #111216; color: #d4d4d9; font-size: 9px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background .17s ease,border-color .17s ease,color .17s ease; }
     .model-pill:hover { border-color: var(--gold); background: rgba(245,200,76,.09); color: var(--gold); }
     .support-card { margin: 32px 0 30px; padding: clamp(20px,5vw,30px); border: 1px solid rgba(245,200,76,.3); border-radius: 18px; background: linear-gradient(145deg,rgba(245,200,76,.055),#121318 45%,#101115); }
     .support-card h2 { margin: 0 0 17px; font-size: 23px; letter-spacing: -.035em; }
@@ -207,9 +207,10 @@
       <div class="model-group">
         <p class="group-label">EVALUATION MODELS</p>
         <div class="model-pills">
-          <button class="model-pill" type="button" data-search-item data-keywords="knife funded 1-step evaluation model">KnifeFunded 1-Step</button>
-          <button class="model-pill" type="button" data-search-item data-keywords="knife funded 2-step 8% 6% steel evaluation">KnifeFunded 2-Step (8%/6%)</button>
-          <button class="model-pill" type="button" data-search-item data-keywords="knife funded 2-step 10% 5% blade evaluation">KnifeFunded 2-Step (10%/5%)</button>
+          <button class="model-pill" type="button" data-search-item data-keywords="knife funded 1-step 6% static apex evaluation">1-Step Apex (6% Static DD)</button>
+          <button class="model-pill" type="button" data-search-item data-keywords="knife funded 1-step 8% static apex max evaluation">1-Step Apex Max (8% Static DD)</button>
+          <button class="model-pill" type="button" data-search-item data-keywords="knife funded 2-step 10% 5% classic evaluation">2-Step Classic (10% / 5%)</button>
+          <button class="model-pill" type="button" data-search-item data-keywords="knife funded 2-step 8% 6% premium evaluation">2-Step Premium (8% / 6%)</button>
         </div>
       </div>
       <div class="model-group">
