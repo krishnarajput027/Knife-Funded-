@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#070709" />
+  <meta name="theme-color" content="#0d0e11" />
   <title>Help Center | KnifeFunded</title>
   <link rel="icon" href="./logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,7 +17,7 @@
     a { color: inherit; text-decoration: none; }
     button, input { font: inherit; }
     button { color: inherit; }
-    .topbar { position: sticky; z-index: 10; top: 0; display: flex; height: 70px; align-items: center; justify-content: space-between; gap: 16px; padding: 0 clamp(17px,5vw,60px); border-bottom: 1px solid var(--border); background: rgba(7,7,9,.92); backdrop-filter: blur(16px); }
+    .topbar { position: sticky; z-index: 10; top: 0; display: flex; height: 70px; align-items: center; justify-content: space-between; gap: 16px; padding: 0 clamp(17px,5vw,60px); border-bottom: 1px solid var(--border); background: #0d0e11; backdrop-filter: blur(16px); }
     .brand { display: inline-flex; min-width: 0; align-items: center; gap: 11px; font-size: 14px; font-weight: 800; }
     .brand img, .footer-brand img { display: block; width: 36px; height: 36px; flex: 0 0 36px; border-radius: 9px; object-fit: contain; }
     .brand-divider { width: 1px; height: 24px; background: rgba(255,255,255,.15); }
@@ -34,6 +34,12 @@
     .eyebrow { margin: 0 0 12px; color: var(--gold); font-size: 11px; font-weight: 600; letter-spacing: .1em; }
     .hero h1 { margin: 0; color: #fff; font-size: clamp(32px,8vw,36px); font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
     .search-wrap { position: relative; width: min(100%,560px); margin: 24px auto 15px; }
+    .home-search-card { display: flex; width: min(100%,620px); align-items: center; gap: 8px; margin: 24px auto 15px; padding: 7px; border: 1px solid rgba(0,0,0,.08); border-radius: 16px; background: #fff; box-shadow: 0 8px 26px rgba(17,17,17,.06); }
+    .home-search-card .search-wrap { min-width: 0; flex: 1; margin: 0; }
+    .home-search-card .search { height: 48px; border-radius: 11px; }
+    .home-browse-topics { min-height: 44px; flex: 0 0 auto; padding: 0 14px; border: 1px solid rgba(0,0,0,.14); border-radius: 11px; background: #fff; color: #111; font-size: 12px; font-weight: 650; cursor: pointer; }
+    .home-browse-topics:hover { border-color: rgba(212,166,68,.7); background: #fdfcf9; }
+    .home-browse-topics:focus-visible { outline: 3px solid rgba(212,166,68,.45); outline-offset: 2px; }
     .search-wrap svg { position: absolute; top: 50%; left: 16px; width: 18px; height: 18px; color: #55565b; transform: translateY(-50%); }
     .search { width: 100%; height: 52px; padding: 0 16px 0 45px; border: 0; border-radius: 12px; outline: none; background: #fff; color: #17171a; font-size: 13px; box-shadow: none; }
     .search::placeholder { color: #5c5d62; opacity: 1; }
@@ -119,7 +125,7 @@
     .editorial-section .search-empty { margin: 0 0 24px; border-color: rgba(0,0,0,.12); color: #777; }
     .footer.minimal-footer { display: block; padding: 12px 0 28px; border: 0; color: #777; font-size: 13px; font-weight: 400; text-align: center; }
     body.article-mode { background: #f6f4ef; color: #111; }
-    body.article-mode .topbar { background: rgba(7,7,9,.96); }
+    body.article-mode .topbar { background: #0d0e11; }
     .article-view { width: min(100% - 36px,760px); margin: 0 auto; padding: 30px 0 64px; color: #111; }
     .article-tools, .trading-article-card { padding: 20px; border: 1px solid rgba(0,0,0,.08); border-radius: 18px; background: #fff; box-shadow: 0 8px 26px rgba(17,17,17,.035); }
     .article-tools { margin-bottom: 18px; }
@@ -147,7 +153,19 @@
     .rule-detail { scroll-margin-top: 96px; margin: 0 0 12px; padding: 18px; border: 1px solid rgba(0,0,0,.08); border-radius: 14px; background: #fff; }
     .rule-detail:last-child { margin-bottom: 0; }
     .rule-detail h2 { margin: 0; color: #111; font-size: 16px; font-weight: 700; letter-spacing: -.01em; line-height: 1.4; }
-    .rule-detail p { margin: 9px 0 0; color: #555; font-size: 13px; line-height: 1.65; }
+    .rule-detail p { margin: 9px 0 0; color: #111; font-size: 13px; line-height: 1.65; }
+    .rule-detail-heading { margin-bottom: 10px; }
+    .rule-detail-heading h2 { color: #0d0e11; font-size: 17px; }
+    .rule-detail h3 { margin: 14px 0 0; color: #0d0e11; font-size: 13px; font-weight: 750; line-height: 1.5; }
+    .rule-detail h3 + p { margin-top: 5px; }
+    .rule-answer { margin-top: 12px; border-top: 1px solid rgba(0,0,0,.08); padding-top: 10px; }
+    .rule-answer summary { color: #8e691e; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .rule-answer summary:focus-visible { outline: 3px solid rgba(212,166,68,.45); outline-offset: 3px; }
+    .consistency-warning { margin: 14px 0 0; padding: 14px 16px; border: 1px solid rgba(169,54,54,.13); border-radius: 12px; background: #fdf2f2; color: #713838; font-size: 13px; line-height: 1.65; }
+    .rule-detail .guard-article-list { margin-top: 9px; }
+    .rule-table-scroll { margin: 14px 0 0; }
+    .rule-table { min-width: 700px; }
+    .rule-table-small { min-width: 430px; }
     .article-back-link { display: inline-flex; margin-top: 24px; color: #b8892d; font-size: 13px; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
     .guard-article-card { padding: clamp(20px,5vw,36px); border: 1px solid rgba(0,0,0,.08); border-radius: 18px; background: #fff; box-shadow: 0 8px 26px rgba(17,17,17,.035); }
     .guard-article-card h1 { margin: 0 0 22px; color: #111; font-size: 28px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
@@ -158,24 +176,24 @@
     .guard-copy-link:hover { border-color: #d4a644; background: #f9f0dc; }
     .guard-subheading-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 9px; }
     .guard-subheading-row h2 { margin: 0; color: #0d0e11; font-size: 18px; font-weight: 750; letter-spacing: -.02em; }
-    .guard-article-card p { margin: 0 0 13px; color: #343434; font-size: 14px; line-height: 1.72; }
+    .guard-article-card p { margin: 0 0 13px; color: #111; font-size: 14px; line-height: 1.72; }
     .guard-table-scroll { overflow-x: auto; margin: 20px 0 28px; border: 1px solid rgba(0,0,0,.1); border-radius: 12px; background: #fff; -webkit-overflow-scrolling: touch; }
     .guard-table { width: 100%; min-width: 700px; border-collapse: collapse; text-align: left; }
     .guard-table th { padding: 13px 15px; background: #0d0e11; color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-    .guard-table td { padding: 15px; border-top: 1px solid rgba(0,0,0,.09); color: #343434; font-size: 12px; line-height: 1.65; vertical-align: top; }
+    .guard-table td { padding: 15px; border-top: 1px solid rgba(0,0,0,.09); color: #111; font-size: 12px; line-height: 1.65; vertical-align: top; }
     .guard-table td:nth-child(2) { min-width: 165px; font-weight: 700; color: #111; }
     .guard-example { margin: 16px 0 0; padding: 16px; border: 1px solid rgba(212,166,68,0.28); border-radius: 12px; background: #fcf6e8; }
     .guard-example-label { margin: 0 0 11px !important; color: #d4a644 !important; font-size: 11px !important; font-weight: 700; letter-spacing: .08em; }
-    .guard-example-row { display: flex; justify-content: space-between; gap: 18px; margin: 0 0 9px; color: #343434; font-size: 13px; line-height: 1.55; }
+    .guard-example-row { display: flex; justify-content: space-between; gap: 18px; margin: 0 0 9px; color: #111; font-size: 13px; line-height: 1.55; }
     .guard-example-row strong { color: #111; text-align: right; }
-    .guard-example-note { margin: 8px 0 !important; color: #555 !important; font-size: 12px !important; }
+    .guard-example-note { margin: 8px 0 !important; color: #111 !important; font-size: 12px !important; }
     .guard-example-footer { margin: 8px 0 0 !important; color: #111 !important; font-size: 13px !important; font-weight: 750; }
     .guard-trigger-group { margin: 0 0 20px; padding: 17px; border: 1px solid rgba(0,0,0,.08); border-radius: 13px; background: #f6f4ef; }
     .guard-trigger-group h3, .guard-example h3 { margin: 0 0 10px; color: #0d0e11; font-size: 14px; font-weight: 750; line-height: 1.5; }
-    .guard-trigger-group ul, .guard-article-list { margin: 0; padding-left: 21px; color: #343434; font-size: 13px; line-height: 1.7; }
+    .guard-trigger-group ul, .guard-article-list { margin: 0; padding-left: 21px; color: #111; font-size: 13px; line-height: 1.7; }
     .guard-trigger-group li + li, .guard-article-list li + li { margin-top: 6px; }
     .guard-trigger-note { margin: 12px 0 0 !important; color: #555 !important; font-size: 12px !important; }
-    .guard-example-prose { margin: 0 !important; color: #343434 !important; font-size: 13px !important; line-height: 1.72 !important; }
+    .guard-example-prose { margin: 0 !important; color: #111 !important; font-size: 13px !important; line-height: 1.72 !important; }
     .copy-status { min-height: 18px; margin: 8px 0 0 !important; color: #777 !important; font-size: 11px !important; }
     .growth-tabs { margin-bottom: 28px; }
     .growth-tabs .rule-tab { background: #fff; }
@@ -222,6 +240,9 @@
       .menu-button { min-height: 35px; padding: 0 12px; font-size: 10px; }
       .page { width: min(100% - 30px,760px); }
       .hero { padding-top: 49px; }
+      .home-search-card { width: 100%; gap: 5px; padding: 6px; }
+      .home-browse-topics { min-height: 42px; padding: 0 9px; font-size: 10px; white-space: nowrap; }
+      .home-search-card .search { height: 44px; font-size: 12px; }
       .help-section { padding: 20px 0; }
       .viewed-item { grid-template-columns: 29px minmax(0,1fr); gap: 7px; padding: 13px 0; }
       .help-card:not(.onboarding-card):not(.editorial-info-card) { gap: 10px; padding: 12px; }
@@ -269,7 +290,7 @@
   <header class="topbar">
     <a class="brand" href="dashboard.html" aria-label="KnifeFunded Help Center">
       <img src="./logo.png" alt="KnifeFunded logo" />
-      <span>KF KnifeFunded</span><span class="brand-divider" aria-hidden="true"></span><span class="brand-section">Help Center</span>
+      <span>KnifeFunded</span><span class="brand-divider" aria-hidden="true"></span><span class="brand-section">Help Center</span>
     </a>
     <div class="menu-wrap">
       <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="menuPopover">Menu</button>
@@ -285,16 +306,21 @@
     <section class="hero" aria-labelledby="heroTitle">
       <p class="eyebrow">KNIFEFUNDED SUPPORT</p>
       <h1 id="heroTitle">How can we help you today?</h1>
-      <div class="search-wrap">
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.8"/><path d="m13 13 4 4"/></svg>
-        <input class="search" id="helpSearch" type="search" placeholder="Search the help center..." aria-label="Search the help center" />
+      <div class="home-search-card">
+        <label class="search-wrap">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.8"/><path d="m13 13 4 4"/></svg>
+          <input class="search" id="helpSearch" type="search" placeholder="Search the help center..." aria-label="Search the help center" />
+        </label>
+        <button class="home-browse-topics" id="homeBrowseTopics" type="button">Browse all topics</button>
       </div>
       <div class="popular" aria-label="Popular help topics">
         <span>Popular:</span>
+        <button class="filter-pill" type="button" data-article-route="rules">Trading rules</button>
         <button class="filter-pill" type="button" data-filter="news trading" data-article-route="news">News trading</button>
         <button class="filter-pill" type="button" data-filter="drawdown rules" data-article-route="guard">Knife Guard</button>
         <button class="filter-pill" type="button" data-filter="payouts">Payouts</button>
-        <button class="filter-pill" type="button" data-filter="consistency rule">Consistency rule</button>
+        <button class="filter-pill" type="button" data-filter="consistency rule" data-article-route="rules-days">Consistency rule</button>
+        <button class="filter-pill" type="button" data-article-route="rules-prohibited">Prohibited practices</button>
         <button class="filter-pill" type="button" data-filter="resets" data-article-route="growth-resets">Resets</button>
       </div>
     </section>
@@ -484,35 +510,204 @@
             <a class="article-anchor" href="#rule-margin">How does the 80% margin rule work?</a>
           </div>
         </nav>
-        <p class="rule-intro">Review the rules that apply to your selected KnifeFunded account before trading. The sections below outline the topics covered in this category.</p>
-        <section class="rule-detail" id="rule-hedging"><h2>Is hedging allowed?</h2><p>Check your account’s current KnifeFunded rules for the requirements that apply to hedging.</p></section>
-        <section class="rule-detail" id="rule-eas"><h2>Can I use Expert Advisors (EAs)?</h2><p>Review the current account rules before using an Expert Advisor or other automated trading tool.</p></section>
-        <section class="rule-detail" id="rule-copy-trading"><h2>Copy trading and signals</h2><p>Refer to the current KnifeFunded rules for guidance on copy trading and the use of trading signals.</p></section>
-        <section class="rule-detail" id="rule-all-or-nothing"><h2>Does KnifeFunded Allow "All or Nothing" Trading Strategies?</h2><p>Check the rules for your selected account model before using a concentrated or high-risk trading approach.</p></section>
-        <section class="rule-detail" id="rule-minimum-holding"><h2>What is the minimum holding time for trades?</h2><p>Consult your account’s current terms for any trade-duration requirements.</p></section>
-        <section class="rule-detail" id="rule-stop-loss"><h2>Is it Mandatory to use stop loss and take profit?</h2><p>Review the current rules for your account model for requirements related to protective orders.</p></section>
-        <section class="rule-detail" id="rule-trade-copier"><h2>KnifeFunded Trade Copier: how it works and what it costs</h2><p>Check the latest KnifeFunded product information and account rules for Trade Copier availability and pricing.</p></section>
-        <section class="rule-detail" id="rule-margin"><h2>How does the 80% margin rule work?</h2><p>Refer to the current account rules for details on the 80% margin rule and how it applies to your trading.</p></section>
+        <section class="rule-detail" id="rule-hedging">
+          <div class="guard-section-heading rule-detail-heading"><h2>Is hedging allowed?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-hedging">Copy link</button></div>
+          <p>Hedging is prohibited within the same account, across accounts belonging to the same trader, and between different traders.</p>
+        </section>
+        <section class="rule-detail" id="rule-eas">
+          <div class="guard-section-heading rule-detail-heading"><h2>Can I use Expert Advisors (EAs)?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-eas">Copy link</button></div>
+          <p>Only self-developed Expert Advisors are allowed. Third-party or commercial EAs are prohibited. KnifeFunded may request proof of development or source code.</p>
+        </section>
+        <section class="rule-detail" id="rule-copy-trading">
+          <div class="guard-section-heading rule-detail-heading"><h2>Copy trading and signals</h2><button class="guard-copy-link" type="button" data-copy-link="rule-copy-trading">Copy link</button></div>
+          <p>External copy trading and trading signals are not allowed. You may copy trades internally between your own KnifeFunded accounts.</p>
+        </section>
+        <section class="rule-detail" id="rule-all-or-nothing">
+          <div class="guard-section-heading rule-detail-heading"><h2>Does KnifeFunded Allow "All or Nothing" Trading Strategies?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-all-or-nothing">Copy link</button></div>
+          <p>No. Reckless full-margin gambling or all-or-nothing trading is prohibited. Trading must follow a coherent, sustainable strategy.</p>
+        </section>
+        <section class="rule-detail" id="rule-minimum-holding">
+          <div class="guard-section-heading rule-detail-heading"><h2>What is the minimum holding time for trades?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-minimum-holding">Copy link</button></div>
+          <p>This article does not specify a minimum trade holding time. Check the current rules and terms for your account model for any duration requirements.</p>
+        </section>
+        <section class="rule-detail" id="rule-stop-loss">
+          <div class="guard-section-heading rule-detail-heading"><h2>Is it Mandatory to use stop loss and take profit?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-stop-loss">Copy link</button></div>
+          <p>Stop-loss and take-profit requirements can depend on your account model. Refer to the current rules shown for your account before trading.</p>
+        </section>
+        <section class="rule-detail" id="rule-trade-copier">
+          <div class="guard-section-heading rule-detail-heading"><h2>KnifeFunded Trade Copier: how it works and what it costs</h2><button class="guard-copy-link" type="button" data-copy-link="rule-trade-copier">Copy link</button></div>
+          <p>Availability, setup, and any applicable cost are subject to the current Trade Copier information for your account. Check your dashboard or contact support for the latest details.</p>
+        </section>
+        <section class="rule-detail" id="rule-margin">
+          <div class="guard-section-heading rule-detail-heading"><h2>How does the 80% margin rule work?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-margin">Copy link</button></div>
+          <p>The exact calculation and account impact are defined by the current rules for your model. Review the applicable account terms before trading.</p>
+        </section>
       </section>
 
       <section class="rule-panel" id="rulePanelNews" role="tabpanel" aria-labelledby="ruleTabNews" data-rule-panel="news" hidden>
-        <p class="rule-intro">News and weekend trading guidance for KnifeFunded accounts.</p>
-        <section class="rule-detail" id="rule-news-trading"><h2>Is News Trading allowed?</h2><p>KnifeFunded lists news trading as allowed. Review your account’s current rules for any requirements that apply to trading around news events.</p></section>
-        <section class="rule-detail" id="rule-weekend-trading"><h2>Can I hold trades over the weekend?</h2><p>Weekend holding is listed among KnifeFunded account features. Check your selected account’s current terms for any model-specific requirements.</p></section>
+        <nav class="in-this-tab" aria-label="In this tab">
+          <p class="in-this-tab-label">IN THIS TAB</p>
+          <div class="article-anchor-list">
+            <a class="article-anchor" href="#rule-news-trading">Is News Trading allowed?</a>
+            <a class="article-anchor" href="#rule-weekend-trading">Can I hold trades over the weekend?</a>
+            <a class="article-anchor" href="#rule-weekend-gap">Do you allow trading the weekend gap?</a>
+          </div>
+        </nav>
+        <section class="rule-detail" id="rule-news-trading">
+          <div class="guard-section-heading rule-detail-heading"><h2>Is News Trading allowed?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-news-trading">Copy link</button></div>
+          <p>Trading during news events is permitted, subject to profit caps around high-impact (red-folder) releases.</p>
+          <h3>News Window</h3>
+          <p>Any trade opened or closed within 5 minutes before or 5 minutes after a high-impact release counts toward that event's cap. This includes trades opened earlier and closed inside the window, opened inside the window, pending orders triggered inside the window, and stop-loss, take-profit, or manual closes inside the window.</p>
+          <h3>Overlapping releases</h3>
+          <p>A trade opened during one release and closed during another counts toward both releases.</p>
+          <h3>Combined Profit Cap</h3>
+          <p>All profits from trades tied to the same release are totaled together once closed, even if they are closed later.</p>
+          <ul class="guard-article-list">
+            <li>Accounts purchased on or after 10 November 2025: 1% of initial account balance per news release.</li>
+            <li>Accounts purchased before 10 November 2025: 2% of initial account balance per news release.</li>
+          </ul>
+          <h3>Limit Basis</h3>
+          <p>The limit is determined strictly by the original Challenge purchase date. Funded accounts keep the same limit as the evaluation they came from. The cap applies to both evaluation and funded stages.</p>
+          <h3>Excess Profit</h3>
+          <p>Profits above the cap are deducted during account reviews without breaching the account.</p>
+          <div class="guard-example">
+            <p class="guard-example-label">EXAMPLE: $100,000 ACCOUNT, $4,000 COMBINED NEWS PROFIT</p>
+            <div class="guard-example-row"><span>1% cap</span><strong>$1,000 kept; $3,000 deducted</strong></div>
+            <div class="guard-example-row"><span>2% cap</span><strong>$2,000 kept; $2,000 deducted</strong></div>
+          </div>
+          <h3>Policy Update (24 November 2025)</h3>
+          <p>The cap changed from per-trade to combined per-news-release, applying to pending payout reviews from that date onward.</p>
+        </section>
+        <section class="rule-detail" id="rule-weekend-trading">
+          <div class="guard-section-heading rule-detail-heading"><h2>Can I hold trades over the weekend?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-weekend-trading">Copy link</button></div>
+          <details class="rule-answer"><summary>Show answer</summary><p>Yes, holding open positions over the weekend is allowed.</p></details>
+        </section>
+        <section class="rule-detail" id="rule-weekend-gap">
+          <div class="guard-section-heading rule-detail-heading"><h2>Do you allow trading the weekend gap?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-weekend-gap">Copy link</button></div>
+          <details class="rule-answer"><summary>Show answer</summary><p>Holding over the weekend is allowed, but opening trades specifically to exploit Sunday open price gaps is not. Trades opened in the final 3 hours Friday and closed within the first 3 hours Sunday are subject to review; profits on funded accounts may be deducted as a profit adjustment, not a hard breach.</p></details>
+        </section>
       </section>
 
       <section class="rule-panel" id="rulePanelDays" role="tabpanel" aria-labelledby="ruleTabDays" data-rule-panel="days" hidden>
-        <p class="rule-intro">Trading-day and consistency requirements may be specific to your selected KnifeFunded account. Check its current terms for exact criteria.</p>
-        <section class="rule-detail"><h2>Trading days</h2><p>Review your account rules for the applicable trading-day requirements.</p></section>
-        <section class="rule-detail"><h2>Consistency</h2><p>Refer to the current rules for your account model for any consistency criteria.</p></section>
+        <nav class="in-this-tab" aria-label="In this tab">
+          <p class="in-this-tab-label">IN THIS TAB</p>
+          <div class="article-anchor-list">
+            <a class="article-anchor" href="#rule-day-start">What Time Does a Trading Day Start?</a>
+            <a class="article-anchor" href="#rule-trading-day">What is considered a Trading Day?</a>
+            <a class="article-anchor" href="#rule-minimum-profitable-days">What are the Minimum Profitable Days?</a>
+            <a class="article-anchor" href="#rule-consistency">What is the Consistency Rule?</a>
+            <a class="article-anchor" href="#rule-inactivity">Is there any Inactivity limit?</a>
+          </div>
+        </nav>
+        <section class="rule-detail" id="rule-day-start">
+          <div class="guard-section-heading rule-detail-heading"><h2>What Time Does a Trading Day Start?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-day-start">Copy link</button></div>
+          <details class="rule-answer"><summary>Show answer</summary><p>A trading day starts at the 5 PM EST rollover and runs from 5:00:01 PM EST to 4:59:59 PM EST the next day. Trades count toward the day they close: a trade closed Monday at 4 PM EST counts toward Monday, while one closed Monday at 6 PM EST counts toward Tuesday.</p></details>
+        </section>
+        <section class="rule-detail" id="rule-trading-day">
+          <div class="guard-section-heading rule-detail-heading"><h2>What is considered a Trading Day?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-trading-day">Copy link</button></div>
+          <details class="rule-answer"><summary>Show answer</summary><p>A Trading Day is a day when you close at least one position within the 5 PM–5 PM EST window and meet the minimum daily profit requirement where applicable: 0.5% of initial balance, net of fees and commissions. Opening a position without closing it does not count.</p></details>
+        </section>
+        <section class="rule-detail" id="rule-minimum-profitable-days">
+          <div class="guard-section-heading rule-detail-heading"><h2>What are the Minimum Profitable Days?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-minimum-profitable-days">Copy link</button></div>
+          <p>A Minimum Profitable Day has at least one closed trade and net profit of at least 0.5% of the initial balance. The required days apply to each evaluation phase and reset when you enter a new phase. They also apply before each funded payout and reset after each payout.</p>
+          <div class="guard-example">
+            <p class="guard-example-label">WORKED EXAMPLE</p>
+            <p class="guard-example-prose">On a $100,000 account, 0.5% is $500 net profit after fees and commissions.</p>
+          </div>
+          <h3>Evaluation Models</h3>
+          <div class="guard-table-scroll rule-table-scroll" role="region" aria-label="Minimum profitable days for evaluation models" tabindex="0">
+            <table class="guard-table rule-table">
+              <thead><tr><th scope="col">Model</th><th scope="col">Each evaluation phase</th><th scope="col">Funded, before each payout</th></tr></thead>
+              <tbody>
+                <tr><td>1-Step Apex / 1-Step Apex Max</td><td>3 days</td><td>3 days</td></tr>
+                <tr><td>2-Step Standard</td><td>3 days</td><td>3 days (or 5 days on newer versions)</td></tr>
+                <tr><td>2-Step Classic</td><td>3 days</td><td>3 days (or 5 days on newer versions)</td></tr>
+                <tr><td>2-Step Premium</td><td>3 days</td><td>7 days</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Instant Funding Models</h3>
+          <div class="guard-table-scroll rule-table-scroll" role="region" aria-label="Minimum profitable days for Instant Funding models" tabindex="0">
+            <table class="guard-table rule-table rule-table-small">
+              <thead><tr><th scope="col">Model</th><th scope="col">Before each payout</th></tr></thead>
+              <tbody>
+                <tr><td>Instant Razor</td><td>5 days</td></tr>
+                <tr><td>Instant Edge</td><td>5 days</td></tr>
+                <tr><td>Instant Katana</td><td>5 days</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Minimum Profitable Days do not need to be consecutive.</p>
+        </section>
+        <section class="rule-detail" id="rule-consistency">
+          <div class="guard-section-heading rule-detail-heading"><h2>What is the Consistency Rule?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-consistency">Copy link</button></div>
+          <p>No single trading day can account for X% or more of your total profits during a payout period. The exact percentage varies by model.</p>
+          <div class="guard-example">
+            <p class="guard-example-label">EXAMPLE</p>
+            <p class="guard-example-prose">At a 15% consistency limit with $5,000 total profit, the maximum single day is $750 ($5,000 × 15%).</p>
+          </div>
+          <p>If you exceed the limit, it is not a breach. Payout requests pause until additional profits bring your largest day below X% of total profits.</p>
+          <div class="consistency-warning"><strong>Important:</strong> New profit must be smaller than your current highest profit day to lower your consistency percentage.</div>
+          <p>Partial closes count on the day each part closes, using the 5 PM–5 PM EST trading-day window. For example, if you close one part of a position on Monday, another part on Tuesday, and the final part on Wednesday, each part contributes to the trading day on which it closed.</p>
+        </section>
+        <section class="rule-detail" id="rule-inactivity">
+          <div class="guard-section-heading rule-detail-heading"><h2>Is there any Inactivity limit?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-inactivity">Copy link</button></div>
+          <p>Thirty consecutive days without trades breaches both Evaluation and Simulated Funded accounts. The account cannot be reinstated and no refund is issued. To avoid reaching the limit, aim to place at least one trade every 29 days as a buffer.</p>
+          <p>There is no separate monthly minimum-days rule outside the progression and payout requirements described above.</p>
+        </section>
       </section>
 
       <section class="rule-panel" id="rulePanelProhibited" role="tabpanel" aria-labelledby="ruleTabProhibited" data-rule-panel="prohibited" hidden>
-        <p class="rule-intro">Trading activity must follow the current KnifeFunded rules and the terms for your selected account.</p>
-        <section class="rule-detail"><h2>Prohibited practices</h2><p>Check the current account rules for the complete list of prohibited trading practices and applicable restrictions.</p></section>
+        <nav class="in-this-tab" aria-label="In this tab">
+          <p class="in-this-tab-label">IN THIS TAB</p>
+          <div class="article-anchor-list">
+            <a class="article-anchor" href="#rule-prohibited-practices">What are Prohibited Trading Practices?</a>
+            <a class="article-anchor" href="#rule-risk-limitation">Risk Limitation Policy</a>
+            <a class="article-anchor" href="#rule-violation-detected">What happens if a rule violation is detected on my account?</a>
+          </div>
+        </nav>
+        <section class="rule-detail" id="rule-prohibited-practices">
+          <div class="guard-section-heading rule-detail-heading"><h2>What are Prohibited Trading Practices?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-prohibited-practices">Copy link</button></div>
+          <p>The following trading practices are prohibited:</p>
+          <ul class="guard-article-list">
+            <li>Taking advantage of pricing delays, feed errors, or platform glitches.</li>
+            <li>Using non-public or insider information, or front-running.</li>
+            <li>Actions that harm the firm's relationship with its broker or create regulatory issues.</li>
+            <li>All-or-nothing or reckless full-margin gambling trades.</li>
+            <li>A long-term unsustainable trading style.</li>
+            <li>Hedging within the same account, across accounts belonging to the same trader, or between different traders.</li>
+            <li>Using third-party or commercial Expert Advisors. Only self-developed EAs are allowed; proof or source code may be requested.</li>
+            <li>Switching strategies between evaluation and funded stages.</li>
+            <li>External copy trading or trading signals. Internal copying between your own KnifeFunded accounts is allowed.</li>
+            <li>Martingale and grid-martingale strategies, including increasing lot sizes after losses.</li>
+          </ul>
+          <h3>Enforcement</h3>
+          <p>Violations can lead to account termination, profit forfeiture, and denial of access to simulated funded trading.</p>
+          <h3>Abuse of the Simulated Environment</h3>
+          <p>Oversized volume without a coherent strategy risks warnings, trading limits, suspension, or termination.</p>
+        </section>
+        <section class="rule-detail" id="rule-risk-limitation">
+          <div class="guard-section-heading rule-detail-heading"><h2>Risk Limitation Policy</h2><button class="guard-copy-link" type="button" data-copy-link="rule-risk-limitation">Copy link</button></div>
+          <p>KnifeFunded may apply account-specific risk limits when excessive risk-taking is identified. For example, an account may be subject to a daily risk cap of 1% of its initial balance.</p>
+          <p>Failure to comply after notification can result in a breach and loss of payout eligibility. Limits may be lifted after sustained compliant trading.</p>
+        </section>
+        <section class="rule-detail" id="rule-violation-detected">
+          <div class="guard-section-heading rule-detail-heading"><h2>What happens if a rule violation is detected on my account?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-violation-detected">Copy link</button></div>
+          <details class="rule-answer"><summary>Show answer</summary><p>Violations may result in suspension and ineligibility for payouts or advancing to the next stage.</p></details>
+        </section>
       </section>
+      <p class="copy-status" id="tradingRulesCopyStatus" data-copy-status role="status" aria-live="polite"></p>
       <a class="article-back-link" href="#faqHome" id="articleBackLink">← Back to Help Center</a>
     </article>
+    <section class="support-card editorial-support-card" aria-labelledby="tradingSupportTitle">
+      <p class="eyebrow">SUPPORT</p>
+      <h2 id="tradingSupportTitle">Still need help?</h2>
+      <div class="support-options">
+        <article class="support-option"><span class="card-kicker">FASTEST</span><h3>Live chat</h3><p>Open the chat and talk to the KnifeFunded support team.</p><button class="support-action" type="button" data-placeholder="Live chat">Open live chat →</button></article>
+        <article class="support-option"><span class="card-kicker">EMAIL</span><h3><a href="mailto:support@knifefunded.com">support@knifefunded.com</a></h3><p>For anything that needs documents or a longer explanation.</p></article>
+      </div>
+    </section>
+    <footer class="footer minimal-footer">KnifeFunded Help Center</footer>
   </main>
 
   <main class="article-view" id="knifeGuardView" aria-labelledby="knifeGuardTitle" hidden>
@@ -549,7 +744,7 @@
               <td>1st trigger: profit split drops to 60%. 2nd: 40%. 3rd: 20%. 4th: account breached.</td>
             </tr>
             <tr>
-              <td>All other accounts with Knife Guard, including 1-Step Apex, 2-Step Classic and 2-Step Premium accounts bought before 2 December 2026</td>
+              <td>All other accounts with Knife Guard, including 1-Step Apex, 2-Step Classic, and 2-Step Premium accounts bought before 2 December 2026</td>
               <td>2% of initial account size</td>
               <td>1st trigger: profit split drops to 50%. 2nd: account breached.</td>
             </tr>
@@ -645,6 +840,15 @@
       <p class="copy-status" id="guardCopyStatus" data-copy-status role="status" aria-live="polite"></p>
       <a class="article-back-link" href="#faqHome" data-guard-back>← Back to Help Center</a>
     </article>
+    <section class="support-card editorial-support-card" aria-labelledby="guardSupportTitle">
+      <p class="eyebrow">SUPPORT</p>
+      <h2 id="guardSupportTitle">Still need help?</h2>
+      <div class="support-options">
+        <article class="support-option"><span class="card-kicker">FASTEST</span><h3>Live chat</h3><p>Open the chat and talk to the KnifeFunded support team.</p><button class="support-action" type="button" data-placeholder="Live chat">Open live chat →</button></article>
+        <article class="support-option"><span class="card-kicker">EMAIL</span><h3><a href="mailto:support@knifefunded.com">support@knifefunded.com</a></h3><p>For anything that needs documents or a longer explanation.</p></article>
+      </div>
+    </section>
+    <footer class="footer minimal-footer">KnifeFunded Help Center</footer>
   </main>
 
   <main class="article-view" id="growthArticleView" aria-labelledby="growthArticleTitle" hidden>
@@ -875,7 +1079,7 @@
           panel.hidden = panel.dataset.growthPanel !== tabName;
         });
       }
-      function openGrowthArticle(tabName = "scaling") {
+      function openGrowthArticle(tabName = "resets") {
         faqHome.hidden = true;
         tradingRulesView.hidden = true;
         knifeGuardView.hidden = true;
@@ -883,6 +1087,27 @@
         document.body.classList.add("article-mode");
         selectGrowthTab(tabName);
         window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      function openArticleRoute(route) {
+        const ruleTabs = {
+          rules: "allowed",
+          news: "news",
+          "rules-days": "days",
+          "rules-prohibited": "prohibited"
+        };
+        if (ruleTabs[route]) {
+          openTradingRules(ruleTabs[route]);
+          return true;
+        }
+        if (route === "guard") {
+          openKnifeGuard();
+          return true;
+        }
+        if (route === "growth-resets" || route === "growth") {
+          openGrowthArticle("resets");
+          return true;
+        }
+        return false;
       }
       function showFaqHome() {
         tradingRulesView.hidden = true;
@@ -929,34 +1154,28 @@
           menuPopover.hidden = true;
         }
       });
-      $("#menuSupport").addEventListener("click", () => {
-        if (!tradingRulesView.hidden || !knifeGuardView.hidden || !growthArticleView.hidden) {
-          showFaqHome();
-          setTimeout(() => $("#support").scrollIntoView({ behavior: "smooth", block: "center" }), 0);
+      $("#menuSupport").addEventListener("click", event => {
+        const activeArticle = [tradingRulesView, knifeGuardView, growthArticleView].find(view => !view.hidden);
+        if (activeArticle) {
+          event.preventDefault();
+          activeArticle.querySelector(".editorial-support-card")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        } else {
+          $("#support").scrollIntoView({ behavior: "smooth", block: "center" });
         }
         menuButton.setAttribute("aria-expanded", "false");
         menuPopover.hidden = true;
       });
-      $("#menuSupport").addEventListener("click", event => {
-        if (!tradingRulesView.hidden || !knifeGuardView.hidden || !growthArticleView.hidden) event.preventDefault();
+      $("#homeBrowseTopics").addEventListener("click", () => {
+        search.value = "";
+        applySearch("");
+        $("#mostViewed").scrollIntoView({ behavior: "smooth", block: "start" });
       });
       search.addEventListener("input", () => {
         $$(".filter-pill").forEach(pill => pill.classList.remove("active"));
         applySearch(search.value);
       });
       $$(".filter-pill").forEach(pill => pill.addEventListener("click", () => {
-        if (pill.dataset.articleRoute === "news") {
-          openTradingRules("news");
-          return;
-        }
-        if (pill.dataset.articleRoute === "guard") {
-          openKnifeGuard();
-          return;
-        }
-        if (pill.dataset.articleRoute === "growth-resets") {
-          openGrowthArticle("resets");
-          return;
-        }
+        if (openArticleRoute(pill.dataset.articleRoute)) return;
         const wasActive = pill.classList.contains("active");
         $$(".filter-pill").forEach(item => item.classList.remove("active"));
         if (wasActive) {
@@ -969,22 +1188,7 @@
       }));
       $$("[data-search-item]").forEach(item => {
         item.addEventListener("click", () => {
-          if (item.dataset.articleRoute === "news") {
-            openTradingRules("news");
-            return;
-          }
-          if (item.dataset.articleRoute === "rules") {
-            openTradingRules("allowed");
-            return;
-          }
-          if (item.dataset.articleRoute === "guard") {
-            openKnifeGuard();
-            return;
-          }
-          if (item.dataset.articleRoute === "growth") {
-            openGrowthArticle();
-            return;
-          }
+          if (openArticleRoute(item.dataset.articleRoute)) return;
           openArticle(item.querySelector(".viewed-question, .card-title")?.textContent || item.textContent.trim());
         });
         item.addEventListener("keydown", event => {
@@ -1067,11 +1271,25 @@
           status.textContent = "Unable to copy link. Copy the page address from your browser.";
         }
       }));
+      const initialAnchor = decodeURIComponent(window.location.hash.slice(1));
+      const ruleAnchorTabs = {
+        "rule-hedging": "allowed", "rule-eas": "allowed", "rule-copy-trading": "allowed",
+        "rule-all-or-nothing": "allowed", "rule-minimum-holding": "allowed", "rule-stop-loss": "allowed",
+        "rule-trade-copier": "allowed", "rule-margin": "allowed",
+        "rule-news-trading": "news", "rule-weekend-trading": "news", "rule-weekend-gap": "news",
+        "rule-day-start": "days", "rule-trading-day": "days", "rule-minimum-profitable-days": "days",
+        "rule-consistency": "days", "rule-inactivity": "days",
+        "rule-prohibited-practices": "prohibited", "rule-risk-limitation": "prohibited",
+        "rule-violation-detected": "prohibited"
+      };
+      if (ruleAnchorTabs[initialAnchor]) {
+        openTradingRules(ruleAnchorTabs[initialAnchor]);
+        requestAnimationFrame(() => document.getElementById(initialAnchor).scrollIntoView());
+      }
       const guardAnchorIds = ["knife-guard-intro", "knife-guard-threshold", "knife-guard-triggered", "knife-guard-trigger-calculation", "knife-guard-why", "knife-guard-keep-trading", "knife-guard-applies"];
-      const initialGuardAnchor = decodeURIComponent(window.location.hash.slice(1));
-      if (guardAnchorIds.includes(initialGuardAnchor)) {
+      if (guardAnchorIds.includes(initialAnchor)) {
         openKnifeGuard();
-        requestAnimationFrame(() => document.getElementById(initialGuardAnchor).scrollIntoView());
+        requestAnimationFrame(() => document.getElementById(initialAnchor).scrollIntoView());
       }
       const resetAnchorIds = [
         "reset-how-do-resets-work", "reset-which-accounts-cant-be-reset", "reset-what-happens-after-purchase",
@@ -1080,9 +1298,9 @@
         "reset-can-i-reset-a-funded-account", "reset-how-many-can-i-purchase",
         "reset-why-reset-instead-of-new", "reset-can-i-get-a-discount"
       ];
-      if (resetAnchorIds.includes(initialGuardAnchor)) {
+      if (resetAnchorIds.includes(initialAnchor)) {
         openGrowthArticle("resets");
-        requestAnimationFrame(() => document.getElementById(initialGuardAnchor).scrollIntoView());
+        requestAnimationFrame(() => document.getElementById(initialAnchor).scrollIntoView());
       }
       $$("[data-placeholder]").forEach(button => button.addEventListener("click", () => openArticle(button.dataset.placeholder)));
       $("#closeArticle").addEventListener("click", closeArticle);

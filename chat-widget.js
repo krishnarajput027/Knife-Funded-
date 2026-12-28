@@ -80,13 +80,40 @@
   });
 
   let lastScrollY = window.scrollY;
+  let hiddenForScroll = false;
+  function isVisibleOverlay(element) {
+    for (let node = element; node && node !== document.body; node = node.parentElement) {
+      const style = getComputedStyle(node);
+      if (node.hidden || node.getAttribute("aria-hidden") === "true" || style.display === "none" || style.visibility === "hidden" || style.opacity === "0") return false;
+    }
+    return true;
+  }
+  function hasOpenOverlay() {
+    return [...document.querySelectorAll(
+      ".article-modal, .menu-popover, dialog, [data-overlay], [data-live-chat-widget], #liveChatModal, #chatModal, .live-chat-widget, .chat-widget, [role='dialog'][aria-modal='true']"
+    )].some(element => {
+      if (element.matches(".article-modal")) return element.classList.contains("open");
+      if (typeof HTMLDialogElement !== "undefined" && element instanceof HTMLDialogElement) return element.open;
+      if (element.classList.contains("open") || element.getAttribute("aria-hidden") === "false") return true;
+      return isVisibleOverlay(element);
+    });
+  }
+  function updateButtonVisibility() {
+    button.classList.toggle("chat-btn--hidden", hiddenForScroll || hasOpenOverlay());
+  }
+  const overlayObserver = new MutationObserver(updateButtonVisibility);
+  overlayObserver.observe(document.body, {
+    attributes: true,
+    attributeFilter: ["aria-hidden", "class", "hidden", "open", "style"],
+    childList: true,
+    subtree: true
+  });
   window.addEventListener("scroll", () => {
     const currentScrollY = window.scrollY;
-    if (currentScrollY > lastScrollY && currentScrollY > 120) {
-      button.classList.add("chat-btn--hidden");
-    } else if (currentScrollY < lastScrollY || currentScrollY <= 120) {
-      button.classList.remove("chat-btn--hidden");
-    }
+    if (currentScrollY > lastScrollY && currentScrollY > 120) hiddenForScroll = true;
+    else if (currentScrollY < lastScrollY || currentScrollY <= 120) hiddenForScroll = false;
     lastScrollY = currentScrollY;
+    updateButtonVisibility();
   }, { passive: true });
+  updateButtonVisibility();
 })();
