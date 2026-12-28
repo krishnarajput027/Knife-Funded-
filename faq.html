@@ -210,6 +210,31 @@
     .growth-table td:nth-child(2) { min-width: 0; }
     .growth-table-note { margin-top: 12px !important; color: #555 !important; font-size: 12px !important; }
     .growth-updating { min-height: 160px; display: grid; align-content: center; padding: 22px; border: 1px solid rgba(0,0,0,.08); border-radius: 14px; background: #f6f4ef; color: #555; font-size: 14px; line-height: 1.65; }
+    .rewards-tabs { margin-bottom: 28px; }
+    .rewards-tabs .rule-tab { background: #fff; }
+    .rewards-tabs .rule-tab[aria-selected="true"] { background: #0d0e11; }
+    .rewards-panel[hidden] { display: none; }
+    .rewards-section { scroll-margin-top: 92px; margin-top: 30px; }
+    .rewards-section:first-child { margin-top: 0; }
+    .rewards-section h3 { color: #0d0e11; }
+    .rewards-section p { color: #111; }
+    .rewards-section .guard-article-list { margin: 8px 0 14px; }
+    .rewards-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 12px; }
+    .rewards-heading h2, .rewards-heading h3 { margin: 0; color: #0d0e11; font-size: 18px; font-weight: 750; line-height: 1.4; }
+    .rewards-heading h3 { font-size: 15px; }
+    .rewards-subsection { scroll-margin-top: 92px; margin-top: 22px; }
+    .rewards-subsection .rewards-heading { margin-bottom: 10px; }
+    .rewards-green-callout { margin: 13px 0 0; padding: 14px 16px; border: 1px solid rgba(42,119,73,.2); border-radius: 12px; background: #eff8f1; color: #183d27; font-size: 13px; line-height: 1.7; }
+    .rewards-green-callout strong { color: #155d32; }
+    .rewards-example { margin: 14px 0 0; padding: 15px 16px; border: 1px solid rgba(212,166,68,.3); border-radius: 12px; background: #fcf6e8; color: #111; font-size: 13px; line-height: 1.7; }
+    .rewards-accordion { margin-top: 12px; }
+    .rewards-table-scroll { overflow-x: auto; margin: 14px 0 20px; border: 1px solid rgba(0,0,0,.1); border-radius: 12px; background: #fff; -webkit-overflow-scrolling: touch; }
+    .rewards-table { width: 100%; min-width: 520px; border-collapse: collapse; text-align: left; }
+    .rewards-table th { padding: 13px 15px; background: #0d0e11; color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .rewards-table td { padding: 13px 15px; border-top: 1px solid rgba(0,0,0,.09); color: #111; font-size: 12px; line-height: 1.65; vertical-align: top; }
+    .rewards-table td:first-child { font-weight: 700; }
+    .rewards-table-small { min-width: 650px; }
+    .rewards-copy-status { margin-top: 18px !important; }
     .support-card { margin: 32px 0 30px; padding: clamp(20px,5vw,30px); border: 1px solid rgba(245,200,76,.3); border-radius: 18px; background: linear-gradient(145deg,rgba(245,200,76,.055),#121318 45%,#101115); }
     .support-card h2 { margin: 0 0 17px; font-size: 23px; letter-spacing: -.035em; }
     .support-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
@@ -425,7 +450,7 @@
         </section>
         <section class="editorial-lower-section" data-filter-section>
           <div class="section-heading"><p class="eyebrow">REWARDS</p><h2>Your rewards, start to finish</h2></div>
-          <article class="help-card editorial-info-card editorial-info-card-dark editorial-payout-card" role="button" tabindex="0" data-search-item data-keywords="payouts rewards payout eligibility request processing">
+          <article class="help-card editorial-info-card editorial-info-card-dark editorial-payout-card" role="button" tabindex="0" data-search-item data-keywords="payouts rewards payout eligibility request processing" data-article-route="payouts">
             <span class="card-kicker">PAYOUTS</span>
             <span class="card-title">Rewards and payouts</span>
             <span class="learn-more">Learn more →</span>
@@ -528,7 +553,7 @@
           <div class="guard-section-heading rule-detail-heading"><h2>Can I use Expert Advisors (EAs)?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-eas">Copy link</button></div>
           <p>You may use an Expert Advisor only if you developed it yourself. Third-party EAs are not allowed at any time. This includes purchased, shared and off-the-shelf tools, and they will be disabled in your account area. Our team has the right to request proof of ownership at any time, for example the source code. If you cannot provide it, the account is treated as in breach.</p>
           <p>High-Frequency Trading (HFT) systems and tick scalping EAs are not allowed in any case, and your EA must still follow the prohibited trading practices rule.</p>
-          <p>Trade copier EAs, bots, or automated copying tools are not allowed on KnifeFunded accounts.</p>
+          <p>Automated copying EAs, bots, or copying tools are not allowed on KnifeFunded accounts.</p>
           <p>Note: From October 12, 2026, VPNs, VPSs, proxies and any other hosting service are not allowed while trading on any account. If your EA needs a VPS to run, you cannot use it on a KnifeFunded account.</p>
         </section>
         <section class="rule-detail" id="rule-copy-trading">
@@ -536,7 +561,7 @@
           <p>Signal services and copying trades from other people are not permitted on KnifeFunded accounts. This includes trades you copy by hand.</p>
           <p>Copying trades from signal providers, trading groups, third-party services, or other traders is considered a prohibited trading practice and may result in account termination.</p>
           <p>You can copy trades between your own KnifeFunded accounts by hand. This includes copying from one evaluation account to another and between evaluation and funded accounts in either direction.</p>
-          <p>Copying trades from an external account is not allowed, even if the external account is your own. Any trade copier, copy trading tool or copier EA is not allowed either. Using one is a prohibited trading practice and may result in account termination.</p>
+          <p>Copying trades from an external account is not allowed, even if the external account is your own. Any automated trade-copying tool, copy trading tool or copier EA is not allowed either. Using one is a prohibited trading practice and may result in account termination.</p>
           <p>All trading decisions must be made independently by the account holder. Traders are expected to manage their own positions and execute trades based on their own analysis and judgment.</p>
           <p>If you are unsure whether a particular service or trading method is permitted, please contact our Support team before using it.</p>
         </section>
@@ -1130,6 +1155,390 @@
     <footer class="footer minimal-footer">KnifeFunded Help Center</footer>
   </main>
 
+  <main class="article-view" id="rewardsArticleView" aria-labelledby="rewardsArticleTitle" hidden>
+    <section class="article-tools" aria-label="Help center search">
+      <label class="article-search-wrap">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.8"/><path d="m13 13 4 4"/></svg>
+        <input class="article-search" type="search" placeholder="Search the help center..." aria-label="Search the help center" data-article-search />
+      </label>
+      <button class="browse-topics" type="button" data-browse-topics>Browse all topics</button>
+    </section>
+
+    <article class="guard-article-card rewards-article-card">
+      <p class="article-breadcrumb">Help Center <span>/</span> Rewards <span>/</span> Rewards and payouts</p>
+      <h1 id="rewardsArticleTitle">Rewards and payouts</h1>
+      <div class="rule-tabs rewards-tabs" role="tablist" aria-label="Rewards and payouts categories">
+        <button class="rule-tab" id="rewardsTabProfit" type="button" role="tab" aria-selected="true" aria-controls="rewardsPanelProfit" data-rewards-tab="profit">Profit split and eligibility</button>
+        <button class="rule-tab" id="rewardsTabRequest" type="button" role="tab" aria-selected="false" aria-controls="rewardsPanelRequest" data-rewards-tab="request" tabindex="-1">Request and timeline</button>
+        <button class="rule-tab" id="rewardsTabCaps" type="button" role="tab" aria-selected="false" aria-controls="rewardsPanelCaps" data-rewards-tab="caps" tabindex="-1">Caps, limits and fees</button>
+        <button class="rule-tab" id="rewardsTabKyc" type="button" role="tab" aria-selected="false" aria-controls="rewardsPanelKyc" data-rewards-tab="kyc" tabindex="-1">KYC and payout details</button>
+      </div>
+
+      <section class="rewards-panel" id="rewardsPanelProfit" role="tabpanel" aria-labelledby="rewardsTabProfit" data-rewards-panel="profit">
+        <nav class="in-this-tab" aria-label="In this tab">
+          <p class="in-this-tab-label">IN THIS TAB</p>
+          <div class="article-anchor-list">
+            <a class="article-anchor" href="#rewards-all-about">All about Rewards and Profit Splits</a>
+            <a class="article-anchor" href="#rewards-on-demand-eligibility">Reward on Demand Eligibility Criteria</a>
+            <a class="article-anchor" href="#rewards-triple-payday">What is the "Triple Payday" reward schedule?</a>
+            <a class="article-anchor" href="#rewards-monthly-competitions">KnifeFunded Monthly Competitions: how they work</a>
+            <a class="article-anchor" href="#rewards-own-payment-method">Do I need to pay with a payment method in my own name?</a>
+            <a class="article-anchor" href="#rewards-change-account-name">Can I change the name on my account?</a>
+          </div>
+        </nav>
+
+        <section class="rewards-section" id="rewards-all-about">
+          <div class="rewards-heading"><h2>All about Rewards and Profit Splits</h2><button class="guard-copy-link" type="button" data-copy-link="rewards-all-about">Copy link</button></div>
+          <section class="rewards-subsection" id="rewards-reward">
+            <div class="rewards-heading"><h3>REWARD</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-reward">Copy link</button></div>
+            <p>At KnifeFunded, we offer multiple reward structures tailored to different account models, ensuring traders have flexibility in withdrawing their profits. Below is a breakdown of how rewards work for each model:</p>
+          </section>
+          <section class="rewards-subsection" id="rewards-1-step-model">
+            <div class="rewards-heading"><h3>1-Step Model</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-1-step-model">Copy link</button></div>
+            <ul class="guard-article-list"><li>Bi-weekly rewards: Traders can withdraw their profits every 14 days after placing their first trade.</li></ul>
+          </section>
+          <section class="rewards-subsection" id="rewards-2-step-model">
+            <div class="rewards-heading"><h3>2-Step Model</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-2-step-model">Copy link</button></div>
+            <section class="rewards-subsection" id="rewards-2-step-standard">
+              <div class="rewards-heading"><h3>Standard Model</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-2-step-standard">Copy link</button></div>
+              <p>No longer available for new purchases. Existing accounts keep these terms, except that resets are no longer available.</p>
+              <ul class="guard-article-list">
+                <li>Bi-weekly rewards: Traders can withdraw their profits every 14 days after placing their first trade.</li>
+                <li>Simply request a reward, and your earnings will be processed accordingly.</li>
+              </ul>
+            </section>
+            <section class="rewards-subsection" id="rewards-2-step-knifefunded">
+              <div class="rewards-heading"><h3>KnifeFunded Model</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-2-step-knifefunded">Copy link</button></div>
+              <ul class="guard-article-list">
+                <li>Traders have the flexibility to choose between:
+                  <ul><li>On-demand first reward (withdraw at any time once eligible).</li></ul>
+                </li>
+                <li>After the first reward, subsequent rewards will be processed bi-weekly.</li>
+              </ul>
+            </section>
+            <section class="rewards-subsection" id="rewards-2-step-pro">
+              <div class="rewards-heading"><h3>PRO Model</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-2-step-pro">Copy link</button></div>
+              <ul class="guard-article-list"><li>Bi-weekly rewards: Traders can withdraw their profits every 14 days after placing their first trade.</li></ul>
+            </section>
+            <section class="rewards-subsection" id="rewards-2-step-premium">
+              <div class="rewards-heading"><h3>Premium Model</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-2-step-premium">Copy link</button></div>
+              <ul class="guard-article-list"><li>Anytime rewards: Traders can withdraw their profits at any time once they have completed 7 minimum profitable days, each with at least 0.5% profit. The 7 days reset after each payout.</li></ul>
+            </section>
+          </section>
+          <section class="rewards-subsection" id="rewards-instant-funding">
+            <div class="rewards-heading"><h3>Instant Funding Model</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-instant-funding">Copy link</button></div>
+            <section class="rewards-subsection" id="rewards-standard-instant-funding">
+              <div class="rewards-heading"><h3>Standard Instant Funding</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-standard-instant-funding">Copy link</button></div>
+              <ul class="guard-article-list"><li>Triple payday rewards, allowing traders to withdraw profits every 10 days.</li></ul>
+            </section>
+            <section class="rewards-subsection" id="rewards-knifefunded-instant-funding">
+              <div class="rewards-heading"><h3>KnifeFunded Instant Funding</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-knifefunded-instant-funding">Copy link</button></div>
+              <ul class="guard-article-list"><li>Bi-weekly rewards: Traders can withdraw profits every 14 days after placing their first trade.</li></ul>
+            </section>
+          </section>
+          <section class="rewards-subsection" id="rewards-blitz-model">
+            <div class="rewards-heading"><h3>KnifeFunded Blitz Model</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-blitz-model">Copy link</button></div>
+            <ul class="guard-article-list"><li>Bi-weekly rewards: Traders can withdraw their profits every 14 days after placing their first trade.</li></ul>
+          </section>
+          <section class="rewards-subsection" id="rewards-general-conditions">
+            <div class="rewards-heading"><h3>General Reward Conditions</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-general-conditions">Copy link</button></div>
+            <ul class="guard-article-list">
+              <li>All rewards must be requested through the trader dashboard.</li>
+              <li>To access the first on-demand reward, traders must have a minimum of 3% profit on their account.</li>
+              <li>Traders must have no open trades or pending orders to receive a reward.</li>
+              <li>Minimum withdrawal amount: $100 for funded account rewards and affiliate withdrawals. First payouts on funded accounts need at least $200 in your share after the profit split, which is a request of at least $250 at an 80% split.</li>
+              <li>Withdrawals are processed through Rise, Crypto, Skrill and Bank transfer (Bank transfer available in Kenya, South Africa, Egypt, Nigeria, Côte d'Ivoire, Tanzania, Cameroon and Ghana only).</li>
+              <li>You need to pass identity verification (KYC) before you can request a payout, and you sign the Trader Agreement before your first payout. See "How payouts work: eligibility, request, processing and arrival" for details.</li>
+              <li>Once a payout is requested, your selected payout method is locked and cannot be changed.</li>
+            </ul>
+          </section>
+          <section class="rewards-subsection" id="rewards-profit-split">
+            <div class="rewards-heading"><h3>PROFIT SPLIT</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-profit-split">Copy link</button></div>
+            <p>We offer competitive profit splits across all account models, traders can also opt for an upgrade to a 100% profit split during checkout. Below is a detailed breakdown of profit splits for each model:</p>
+            <section class="rewards-subsection" id="rewards-payout-boost">
+              <div class="rewards-heading"><h3>What is Payout Boost?</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-payout-boost">Copy link</button></div>
+              <p>Payout Boost raises your profit split from 80% to 90% on a payout. It's free and optional, and you never pay for it.</p>
+              <p>To get it, complete 4 extra minimum profitable days than your model requires before you request the payout. Each extra day needs at least 0.5% profit on the initial balance, the same as your other minimum profitable days. If you request the payout with only the normal minimum, that payout is paid at 80%.</p>
+              <p>Example: a 1-Step funded account needs 4 minimum profitable days per payout. Complete 8 and that payout is paid at 90%. On a $5,000 profit you receive $4,500 instead of $4,000.</p>
+              <p>Payout Boost works one payout at a time. Your day count resets after each payout, so you need the 4 extra days again to get 90% on the next one.</p>
+              <p>Payout Boost is available on funded accounts from evaluations and on Instant accounts with the standard 80% split. It doesn't apply to KnifeFunded $1 or Instant Daily. If you bought the 100% profit split add-on, every payout is already paid at 100%, so Payout Boost doesn't apply.</p>
+            </section>
+            <section class="rewards-subsection" id="rewards-profit-1-step">
+              <div class="rewards-heading"><h3>1-Step Model</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-profit-1-step">Copy link</button></div>
+              <p>Traders receive 80% of their profits. Example: If a trader earns a profit of $5,000, they will receive $4,000 as their total reward.</p>
+              <div class="rewards-green-callout">Upon checkout, you have the option to upgrade with an add-on to:<br />• <strong>100% PROFIT SPLIT</strong></div>
+            </section>
+            <section class="rewards-subsection" id="rewards-profit-2-step">
+              <div class="rewards-heading"><h3>2-Step Model</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-profit-2-step">Copy link</button></div>
+              <section class="rewards-subsection" id="rewards-profit-standard">
+                <div class="rewards-heading"><h3>Standard Model</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-profit-standard">Copy link</button></div>
+                <p>No longer available for new purchases. Existing accounts keep these terms, except that resets are no longer available.</p>
+                <p>Traders receive 80% of their profits. Example: If a trader earns a profit of $5,000, they will receive $4,000 as their total reward.</p>
+                <div class="rewards-green-callout">Upon checkout, you have the option to upgrade with an add-on to:<br />• <strong>100% PROFIT SPLIT</strong><br />• <strong>ON-DEMAND REWARD</strong></div>
+              </section>
+              <section class="rewards-subsection" id="rewards-profit-pro">
+                <div class="rewards-heading"><h3>PRO Model</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-profit-pro">Copy link</button></div>
+                <p>Traders receive 80% of their profits. Example: If a trader earns a profit of $5,000, they will receive $4,000 as their total reward.</p>
+                <div class="rewards-green-callout">Upon checkout, you have the option to upgrade with an add-on to:<br />• <strong>100% PROFIT SPLIT</strong><br />• <strong>ON-DEMAND REWARD</strong></div>
+              </section>
+              <section class="rewards-subsection" id="rewards-profit-knifefunded">
+                <div class="rewards-heading"><h3>KnifeFunded Model</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-profit-knifefunded">Copy link</button></div>
+                <p>Traders receive 80% of their profits. Example: If a trader earns a profit of $5,000, they will receive $4,000 as their total reward.</p>
+                <p>On-Demand Reward Option (first reward only)</p>
+                <p>If traders choose this option, they will receive a 40% profit split for that specific reward.</p>
+                <div class="rewards-green-callout">Upon checkout, you have the option to upgrade with an add-on to:<br />• <strong>100% PROFIT SPLIT</strong></div>
+              </section>
+              <section class="rewards-subsection" id="rewards-profit-premium">
+                <div class="rewards-heading"><h3>Premium Model</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-profit-premium">Copy link</button></div>
+                <p>Traders receive 85% of their profits. Example: If a trader earns a profit of $5,000, they will receive $4,250 as their total reward.</p>
+                <div class="rewards-green-callout">Upon checkout, you have the option to upgrade with an add-on to:<br />• <strong>100% PROFIT SPLIT</strong></div>
+              </section>
+            </section>
+          </section>
+        </section>
+
+        <section class="rewards-section" id="rewards-on-demand-eligibility">
+          <div class="rewards-heading"><h2>Reward on Demand Eligibility Criteria</h2><button class="guard-copy-link" type="button" data-copy-link="rewards-on-demand-eligibility">Copy link</button></div>
+          <p>First Reward on Demand is available as an add-on for all our 1-Step, 2-Steps and KnifeFunded Blitz challenges. It is not available on 2-Step Premium.</p>
+          <p>To qualify for a Reward on Demand while trading on a funded account, traders must meet the following criteria:</p>
+          <ol class="guard-article-list">
+            <li>Minimum Profit &amp; Profitable Days: Traders must have a minimum profit of 3% in their account and complete the same number of minimum profitable days their model needs for a normal payout. On 2-Step accounts purchased from 25 July 2026 that is 4 days, and 3 days for accounts purchased before that date.</li>
+            <li>Minimum Daily Profit: Each of those days needs at least 0.5% profit on the initial account balance, net of fees and commissions.</li>
+          </ol>
+          <p>For the first Reward on Demand, a 40% profit split will be applied. After this, traders become eligible for subsequent rewards every 14 or 30 days, at the usual full 80% profit split.</p>
+          <p>Please note that failing to meet any of the above criteria will result in ineligibility for Reward on Demand. Ensure compliance with these requirements to take advantage of expedited reward processing.</p>
+          <p>Please note that The 100% Profit Split add-on does not change the Reward on Demand profit split from 40% on first payout. Regardless of add-ons purchased, the first Reward on Demand will always be paid at a 40% profit split.</p>
+        </section>
+
+        <section class="rewards-section" id="rewards-triple-payday">
+          <div class="rewards-heading"><h2>What is the "Triple Payday" reward schedule?</h2><button class="guard-copy-link" type="button" data-copy-link="rewards-triple-payday">Copy link</button></div>
+          <details class="rule-answer rewards-accordion">
+            <summary>Show answer</summary>
+            <p>The "Triple Payday" reward schedule is the standard payout schedule for our Instant Funding Standard Account. This allows traders to request a reward on the 1st, 10th, and 20th of every month, providing more frequent access to earnings.</p>
+            <p>To be eligible for a reward under this schedule, traders must meet the following conditions:</p>
+            <ul class="guard-article-list">
+              <li>The first reward can be requested after the account has been active for a minimum of 10 days.</li>
+              <li>For each subsequent reward, traders must accumulate at least 7 trading days.</li>
+            </ul>
+            <p>This schedule is automatically applied to all Instant Funding Standard Accounts and cannot be changed.</p>
+          </details>
+        </section>
+
+        <section class="rewards-section" id="rewards-monthly-competitions">
+          <div class="rewards-heading"><h2>KnifeFunded Monthly Competitions: how they work</h2><button class="guard-copy-link" type="button" data-copy-link="rewards-monthly-competitions">Copy link</button></div>
+          <p>Every month KnifeFunded runs a free trading competition on a demo account. You trade against other participants, the ranking is based on profit, and the top 50 win a prize.</p>
+          <section class="rewards-subsection" id="rewards-competition-who-can-join">
+            <div class="rewards-heading"><h3>WHO CAN JOIN?</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-competition-who-can-join">Copy link</button></div>
+            <ul class="guard-article-list">
+              <li>The monthly competition is free to join.</li>
+              <li>Traders in the USA cannot take part.</li>
+              <li>Only one competition account per person is permitted.</li>
+              <li>No password is needed for the monthly competition.</li>
+            </ul>
+          </section>
+          <section class="rewards-subsection" id="rewards-competition-how-to-join">
+            <div class="rewards-heading"><h3>HOW DO I JOIN?</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-competition-how-to-join">Copy link</button></div>
+            <ul class="guard-article-list">
+              <li>Log in to your KnifeFunded dashboard and open the Competitions tab.</li>
+              <li>Select the monthly competition and join it.</li>
+              <li>Your competition account credentials appear in the same tab, under Credentials.</li>
+            </ul>
+            <p>You can register before the competition begins. Trading is enabled on the start date of the competition, not before.</p>
+          </section>
+          <section class="rewards-subsection" id="rewards-competition-account">
+            <div class="rewards-heading"><h3>THE COMPETITION ACCOUNT</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-competition-account">Copy link</button></div>
+            <div class="rewards-table-scroll" role="region" aria-label="Monthly competition account details" tabindex="0">
+              <table class="rewards-table">
+                <thead><tr><th scope="col">ENTRY</th><th scope="col">FREE</th></tr></thead>
+                <tbody>
+                  <tr><td>Account size</td><td>$100,000 demo account</td></tr>
+                  <tr><td>Platform</td><td>MT5</td></tr>
+                  <tr><td>Profit target</td><td>None. You aim for the highest profit you can make.</td></tr>
+                  <tr><td>Maximum daily loss</td><td>5%</td></tr>
+                  <tr><td>Maximum overall loss</td><td>12%</td></tr>
+                  <tr><td>News trading</td><td>Allowed</td></tr>
+                  <tr><td>Overnight and weekend holding</td><td>Allowed</td></tr>
+                  <tr><td>Expert Advisors (EAs)</td><td>Not allowed</td></tr>
+                  <tr><td>Accounts per person</td><td>One</td></tr>
+                  <tr><td>Withdrawals</td><td>None. Profit on a competition account cannot be withdrawn.</td></tr>
+                  <tr><td>Password</td><td>Not needed</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section class="rewards-subsection" id="rewards-competition-start-end">
+            <div class="rewards-heading"><h3>WHEN DOES IT START AND END?</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-competition-start-end">Copy link</button></div>
+            <p>The monthly competition starts on the 1st of the month at 00:00 UTC and runs until the last day of that month. The exact dates are shown on the competition page in your dashboard.</p>
+            <p>When the competition ends, trading on the competition account is disabled. This is not a breach. It only means the competition is over.</p>
+          </section>
+          <section class="rewards-subsection" id="rewards-competition-rules">
+            <div class="rewards-heading"><h3>WHAT ARE THE RULES?</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-competition-rules">Copy link</button></div>
+            <ul class="guard-article-list">
+              <li>Maximum daily loss: 5%. It is calculated from the higher of your balance or equity, recorded at the 5 PM EST reset.</li>
+              <li>Maximum overall loss: 12%. It is fixed from the starting balance, so on a $100,000 account your equity must stay above $88,000.</li>
+              <li>News trading is allowed.</li>
+              <li>Holding trades overnight and over the weekend is permitted.</li>
+              <li>Expert Advisors (EAs) are not allowed.</li>
+              <li>One account per person. Multiple competition accounts for the same person are not permitted.</li>
+            </ul>
+            <p>If a loss limit is breached, the competition account is closed and can no longer take part in that competition.</p>
+          </section>
+          <section class="rewards-subsection" id="rewards-competition-ranking">
+            <div class="rewards-heading"><h3>HOW IS THE RANKING DECIDED?</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-competition-ranking">Copy link</button></div>
+            <p>There is no profit target. Participants are ranked by the profit on their competition account, and the final ranking is the one on the leaderboard when the competition ends.</p>
+            <p>You can follow your position on the leaderboard in the Competitions tab of your dashboard.</p>
+          </section>
+          <section class="rewards-subsection" id="rewards-competition-prizes">
+            <div class="rewards-heading"><h3>HOW DO PRIZES WORK?</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-competition-prizes">Copy link</button></div>
+            <ul class="guard-article-list">
+              <li>The top 50 participants are eligible for a prize each month.</li>
+              <li>Prizes change from month to month. They can include cash for the top 5 or top 10, physical prizes such as iPhones, Samsung phones, tablets, MacBooks and smartwatches, and Instant KnifeFunded, Instant Hero or 2-Step accounts.</li>
+              <li>The prize for each position is listed on the competition page in your dashboard.</li>
+              <li>After the competition ends, our team reviews the accounts of the top-ranked traders.</li>
+              <li>The top 5 winners are asked to attend a short interview with our marketing team before their prize is issued. The interview may be used in our public content.</li>
+              <li>No KYC is required to receive a prize.</li>
+              <li>Winners are contacted by email. You do not need to open a request to claim a prize.</li>
+            </ul>
+            <p>All prizes are sent out within 10 days of the end of the competition month.</p>
+          </section>
+          <section class="rewards-subsection" id="rewards-competition-common-questions">
+            <div class="rewards-heading"><h3>COMMON QUESTIONS</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-competition-common-questions">Copy link</button></div>
+            <section class="rewards-subsection" id="rewards-competition-password">
+              <div class="rewards-heading"><h3>The competition asks me for a password. Where do I get it?</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-competition-password">Copy link</button></div>
+              <p>The monthly competition never needs a password. Only the weekly live stream competition and competitions run together with partners are password-protected. That password is shared by the host during the live stream or on their social channels. Support cannot provide competition passwords.</p>
+            </section>
+            <section class="rewards-subsection" id="rewards-competition-read-only">
+              <div class="rewards-heading"><h3>I can log in, my account is read only</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-competition-read-only">Copy link</button></div>
+              <p>Use the MT5 login, the trading password and the exact server shown under Credentials in the Competitions tab. Read-only mode usually means you logged in with the investor password. Also check that the competition has started, because trading is only enabled from the start date.</p>
+            </section>
+            <section class="rewards-subsection" id="rewards-competition-disabled">
+              <div class="rewards-heading"><h3>My account was in profit and trading is disabled</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-competition-disabled">Copy link</button></div>
+              <p>The competition has ended. Competition accounts are disabled at the end of the competition, whatever their result.</p>
+            </section>
+            <section class="rewards-subsection" id="rewards-competition-withdraw-profit">
+              <div class="rewards-heading"><h3>Can I withdraw the profit from my competition account?</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-competition-withdraw-profit">Copy link</button></div>
+              <p>No. Competition accounts have no withdrawals. Only the prizes listed for the competition are awarded.</p>
+            </section>
+            <section class="rewards-subsection" id="rewards-competition-winning-position">
+              <div class="rewards-heading"><h3>I finished in a winning position and have not heard back</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-competition-winning-position">Copy link</button></div>
+              <p>Prizes are sent within 10 days of the end of the competition month. If that time has passed and you have not been contacted, write to support with your full name, email address, competition account number, the name of the competition, your final position and a screenshot of the leaderboard showing your name.</p>
+            </section>
+          </section>
+        </section>
+
+        <section class="rewards-section" id="rewards-own-payment-method">
+          <div class="rewards-heading"><h2>Do I need to pay with a payment method in my own name?</h2><button class="guard-copy-link" type="button" data-copy-link="rewards-own-payment-method">Copy link</button></div>
+          <p>Yes. Every payment for a KnifeFunded account must come from a payment method in your own name. That name must match the name on your KnifeFunded account and the name on the ID you use for identity verification (KYC).</p>
+          <section class="rewards-subsection" id="rewards-own-name-which-payments">
+            <div class="rewards-heading"><h3>Which payments this covers</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-own-name-which-payments">Copy link</button></div>
+            <p>The rule covers every payment you make to us, including resets, add-ons, and Pay Later payments. We check the name on payment methods that show one, such as credit and debit cards, Apple Pay, Google Pay, PayPal and Skrill.</p>
+          </section>
+          <section class="rewards-subsection" id="rewards-own-name-not-allowed">
+            <div class="rewards-heading"><h3>What isn't allowed</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-own-name-not-allowed">Copy link</button></div>
+            <ul class="guard-article-list">
+              <li>Paying with a card or account that belongs to someone else, including a family member, partner or friend, even with their permission.</li>
+              <li>Buying an account for someone else with your own card or account.</li>
+              <li>Paying with a company or business card.</li>
+            </ul>
+          </section>
+          <section class="rewards-subsection" id="rewards-own-name-when-we-check">
+            <div class="rewards-heading"><h3>When we check</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-own-name-when-we-check">Copy link</button></div>
+            <p>We check when you pass your evaluation and again when you request a payout. Instant accounts have no evaluation, so the check happens when you request a payout.</p>
+          </section>
+          <section class="rewards-subsection" id="rewards-own-name-mismatch">
+            <div class="rewards-heading"><h3>If the names don't match</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-own-name-mismatch">Copy link</button></div>
+            <p>The account bought with that payment is breached and closed. The fee isn't refunded, and any profit or pending payout on that account is lost.</p>
+          </section>
+          <section class="rewards-subsection" id="rewards-own-name-small-differences">
+            <div class="rewards-heading"><h3>Small differences</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-own-name-small-differences">Copy link</button></div>
+            <p>A missing middle name, names written in a different order, or accents and special characters don't count as a mismatch. If we can't tell whether it's the same person, our team reviews it before any decision.</p>
+          </section>
+          <section class="rewards-subsection" id="rewards-own-name-before-you-pay">
+            <div class="rewards-heading"><h3>Before you pay</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-own-name-before-you-pay">Copy link</button></div>
+            <ol class="guard-article-list">
+              <li>Make sure the name on your KnifeFunded profile is your full legal name, as it appears on your ID.</li>
+              <li>Pay with a personal account in that same name.</li>
+              <li>Not sure? Contact support before you pay, not after.</li>
+            </ol>
+          </section>
+        </section>
+
+        <section class="rewards-section" id="rewards-change-account-name">
+          <div class="rewards-heading"><h2>Can I change the name on my account?</h2><button class="guard-copy-link" type="button" data-copy-link="rewards-change-account-name">Copy link</button></div>
+          <p>No. Sign up with your full legal name, exactly as it appears on your ID. We can correct a typo later, but we can't change it to a different name.</p>
+          <section class="rewards-subsection" id="rewards-name-has-to-match">
+            <div class="rewards-heading"><h3>What your name has to match</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-name-has-to-match">Copy link</button></div>
+            <p>The name on your KnifeFunded account must match the name on:</p>
+            <ul class="guard-article-list">
+              <li>The ID you use for identity verification (KYC)</li>
+              <li>Your payout account</li>
+              <li>The card or account you pay with</li>
+            </ul>
+          </section>
+          <section class="rewards-subsection" id="rewards-name-change-examples">
+            <div class="rewards-heading"><h3>What we can and can't change</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-name-change-examples">Copy link</button></div>
+            <p>These names are made up, to show the difference.</p>
+            <div class="rewards-table-scroll" role="region" aria-label="Examples of account name corrections" tabindex="0">
+              <table class="rewards-table rewards-table-small">
+                <thead><tr><th scope="col">NAME ON YOUR ACCOUNT</th><th scope="col">NAME ON YOUR ID</th><th scope="col">CAN WE CHANGE IT?</th></tr></thead>
+                <tbody>
+                  <tr><td>Jonh Smith</td><td>John Smith</td><td>Yes. Two letters are swapped.</td></tr>
+                  <tr><td>Maria Gonzales</td><td>Maria Gonzalez</td><td>Yes. One letter is wrong.</td></tr>
+                  <tr><td>John Smith</td><td>Peter Smith</td><td>No. It's a different person, even with the same last name.</td></tr>
+                  <tr><td>John Smith</td><td>David Brown</td><td>No. It's a completely different name.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section class="rewards-subsection" id="rewards-how-to-fix-typo">
+            <div class="rewards-heading"><h3>How to fix a typo</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-how-to-fix-typo">Copy link</button></div>
+            <p>Contact our support team from the live chat on your dashboard before you verify your identity or request your first payout. Send us:</p>
+            <ul class="guard-article-list">
+              <li>Your trading account number, if you have one</li>
+              <li>The correct spelling of your name</li>
+              <li>A photo of your ID showing that spelling</li>
+            </ul>
+            <p>We can correct it if your other details still match your ID.</p>
+          </section>
+          <section class="rewards-subsection" id="rewards-why-name-cannot-change">
+            <div class="rewards-heading"><h3>Why we can't change it to a different name</h3><button class="guard-copy-link" type="button" data-copy-link="rewards-why-name-cannot-change">Copy link</button></div>
+            <p>Your profile is tied to the identity and payment details it was created with.</p>
+            <p>For the payment rule, see <a class="article-anchor" href="#rewards-own-payment-method">"Do I need to pay with a payment method in my own name?"</a> For the identity check, see "Identity Verification (KYC): what to expect".</p>
+          </section>
+        </section>
+        <p class="copy-status rewards-copy-status" data-copy-status role="status" aria-live="polite"></p>
+      </section>
+      <section class="rewards-panel" id="rewardsPanelRequest" role="tabpanel" aria-labelledby="rewardsTabRequest" data-rewards-panel="request" hidden>
+        <p class="growth-updating">Request and timeline information is covered in the Profit split and eligibility article sections above.</p>
+      </section>
+      <section class="rewards-panel" id="rewardsPanelCaps" role="tabpanel" aria-labelledby="rewardsTabCaps" data-rewards-panel="caps" hidden>
+        <p class="growth-updating">Caps, limits and fees information is covered in the Profit split and eligibility article sections above.</p>
+      </section>
+      <section class="rewards-panel" id="rewardsPanelKyc" role="tabpanel" aria-labelledby="rewardsTabKyc" data-rewards-panel="kyc" hidden>
+        <p class="growth-updating">KYC and payout details are covered in the Profit split and eligibility article sections above.</p>
+      </section>
+      <a class="article-back-link" href="#faqHome" data-rewards-back>← Back to Help Center</a>
+    </article>
+    <section class="support-card editorial-support-card" aria-labelledby="rewardsSupportTitle">
+      <p class="eyebrow">SUPPORT</p>
+      <h2 id="rewardsSupportTitle">Still need help?</h2>
+      <div class="support-options">
+        <article class="support-option">
+          <span class="card-kicker">FASTEST</span>
+          <h3>Live chat</h3>
+          <p>Open the chat and talk to the KnifeFunded support team.</p>
+          <button class="support-action" type="button" data-placeholder="Live chat">Open live chat →</button>
+        </article>
+        <article class="support-option">
+          <span class="card-kicker">EMAIL</span>
+          <h3><a href="mailto:support@knifefunded.com">support@knifefunded.com</a></h3>
+          <p>For anything that needs documents or a longer explanation.</p>
+        </article>
+      </div>
+    </section>
+    <footer class="footer minimal-footer">KnifeFunded Help Center</footer>
+  </main>
+
   <div class="article-modal" id="articleModal" aria-hidden="true">
     <section class="article-dialog" role="dialog" aria-modal="true" aria-labelledby="articleTitle">
       <div class="article-dialog-head"><h2 id="articleTitle">KnifeFunded help article</h2><button class="close-button" id="closeArticle" type="button" aria-label="Close article">×</button></div>
@@ -1150,6 +1559,7 @@
       const tradingRulesView = $("#tradingRulesView");
       const knifeGuardView = $("#knifeGuardView");
       const growthArticleView = $("#growthArticleView");
+      const rewardsArticleView = $("#rewardsArticleView");
       let lastFocused = null;
 
       function selectRuleTab(tabName, focusTab = false) {
@@ -1167,6 +1577,7 @@
         faqHome.hidden = true;
         knifeGuardView.hidden = true;
         growthArticleView.hidden = true;
+        rewardsArticleView.hidden = true;
         tradingRulesView.hidden = false;
         document.body.classList.add("article-mode");
         selectRuleTab(tabName);
@@ -1176,6 +1587,7 @@
         faqHome.hidden = true;
         tradingRulesView.hidden = true;
         growthArticleView.hidden = true;
+        rewardsArticleView.hidden = true;
         knifeGuardView.hidden = false;
         document.body.classList.add("article-mode");
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1195,9 +1607,31 @@
         faqHome.hidden = true;
         tradingRulesView.hidden = true;
         knifeGuardView.hidden = true;
+        rewardsArticleView.hidden = true;
         growthArticleView.hidden = false;
         document.body.classList.add("article-mode");
         selectGrowthTab(tabName);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      function selectRewardsTab(tabName, focusTab = false) {
+        $$("[data-rewards-tab]").forEach(tab => {
+          const selected = tab.dataset.rewardsTab === tabName;
+          tab.setAttribute("aria-selected", String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          if (selected && focusTab) tab.focus();
+        });
+        $$("[data-rewards-panel]").forEach(panel => {
+          panel.hidden = panel.dataset.rewardsPanel !== tabName;
+        });
+      }
+      function openRewardsArticle(tabName = "profit") {
+        faqHome.hidden = true;
+        tradingRulesView.hidden = true;
+        knifeGuardView.hidden = true;
+        growthArticleView.hidden = true;
+        rewardsArticleView.hidden = false;
+        document.body.classList.add("article-mode");
+        selectRewardsTab(tabName);
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
       function openArticleRoute(route) {
@@ -1219,12 +1653,17 @@
           openGrowthArticle("resets");
           return true;
         }
+        if (route === "payouts") {
+          openRewardsArticle();
+          return true;
+        }
         return false;
       }
       function showFaqHome() {
         tradingRulesView.hidden = true;
         knifeGuardView.hidden = true;
         growthArticleView.hidden = true;
+        rewardsArticleView.hidden = true;
         faqHome.hidden = false;
         document.body.classList.remove("article-mode");
       }
@@ -1267,7 +1706,7 @@
         }
       });
       $("#menuSupport").addEventListener("click", event => {
-        const activeArticle = [tradingRulesView, knifeGuardView, growthArticleView].find(view => !view.hidden);
+        const activeArticle = [tradingRulesView, knifeGuardView, growthArticleView, rewardsArticleView].find(view => !view.hidden);
         if (activeArticle) {
           event.preventDefault();
           activeArticle.querySelector(".editorial-support-card")?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -1332,6 +1771,17 @@
             : (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
           selectGrowthTab(tabs[nextIndex].dataset.growthTab, true);
         });
+        $$("[data-rewards-tab]").forEach((tab, index, tabs) => {
+          tab.addEventListener("click", () => selectRewardsTab(tab.dataset.rewardsTab));
+          tab.addEventListener("keydown", event => {
+            if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+            event.preventDefault();
+            const nextIndex = event.key === "Home" ? 0
+              : event.key === "End" ? tabs.length - 1
+              : (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+            selectRewardsTab(tabs[nextIndex].dataset.rewardsTab, true);
+          });
+        });
       });
       $("#browseTopics").addEventListener("click", () => {
         showFaqHome();
@@ -1347,6 +1797,11 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
       $$("[data-growth-back]").forEach(link => link.addEventListener("click", event => {
+        event.preventDefault();
+        showFaqHome();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }));
+      $$("[data-rewards-back]").forEach(link => link.addEventListener("click", event => {
         event.preventDefault();
         showFaqHome();
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1412,6 +1867,27 @@
       ];
       if (resetAnchorIds.includes(initialAnchor)) {
         openGrowthArticle("resets");
+        requestAnimationFrame(() => document.getElementById(initialAnchor).scrollIntoView());
+      }
+      const rewardsAnchorIds = [
+        "rewards-all-about", "rewards-reward", "rewards-1-step-model", "rewards-2-step-model", "rewards-2-step-standard",
+        "rewards-2-step-knifefunded", "rewards-2-step-pro", "rewards-2-step-premium", "rewards-instant-funding",
+        "rewards-standard-instant-funding", "rewards-knifefunded-instant-funding", "rewards-blitz-model",
+        "rewards-general-conditions", "rewards-profit-split", "rewards-payout-boost", "rewards-profit-1-step",
+        "rewards-profit-2-step", "rewards-profit-standard", "rewards-profit-pro", "rewards-profit-knifefunded",
+        "rewards-profit-premium", "rewards-on-demand-eligibility", "rewards-triple-payday",
+        "rewards-monthly-competitions", "rewards-competition-who-can-join", "rewards-competition-how-to-join",
+        "rewards-competition-account", "rewards-competition-start-end", "rewards-competition-rules",
+        "rewards-competition-ranking", "rewards-competition-prizes", "rewards-competition-common-questions",
+        "rewards-competition-password", "rewards-competition-read-only", "rewards-competition-disabled",
+        "rewards-competition-withdraw-profit", "rewards-competition-winning-position",
+        "rewards-own-payment-method", "rewards-own-name-which-payments", "rewards-own-name-not-allowed",
+        "rewards-own-name-when-we-check", "rewards-own-name-mismatch", "rewards-own-name-small-differences",
+        "rewards-own-name-before-you-pay", "rewards-change-account-name", "rewards-name-has-to-match",
+        "rewards-name-change-examples", "rewards-how-to-fix-typo", "rewards-why-name-cannot-change"
+      ];
+      if (rewardsAnchorIds.includes(initialAnchor)) {
+        openRewardsArticle("profit");
         requestAnimationFrame(() => document.getElementById(initialAnchor).scrollIntoView());
       }
       $$("[data-placeholder]").forEach(button => button.addEventListener("click", () => openArticle(button.dataset.placeholder)));
