@@ -7,12 +7,12 @@
   <title>Help Center | KnifeFunded</title>
   <link rel="icon" href="./logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root { color-scheme: dark; --bg: #070709; --card: #121318; --gold: #f5c84c; --muted: #989aa4; --border: rgba(255,255,255,.09); }
+    :root { color-scheme: dark; --bg: #070709; --card: #121318; --gold: #d4a644; --muted: #989aa4; --border: rgba(255,255,255,.09); }
     *, *::before, *::after { box-sizing: border-box; }
     html { overflow-x: hidden; scroll-behavior: smooth; scroll-padding-top: 88px; }
-    body { min-width: 320px; margin: 0; overflow-x: hidden; background: var(--bg); color: #f8f8fa; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { min-width: 320px; margin: 0; overflow-x: hidden; background: var(--bg); color: #f8f8fa; font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     img { max-width: 100%; height: auto; }
     a { color: inherit; text-decoration: none; }
     button, input { font: inherit; }
@@ -30,28 +30,26 @@
     .menu-popover a { padding: 10px; border-radius: 8px; color: #c7c8ce; font-size: 11px; }
     .menu-popover a:hover { background: rgba(245,200,76,.09); color: var(--gold); }
     .page { width: min(100% - 36px, 1040px); margin: 0 auto; }
-    .hero { padding: clamp(52px,9vw,84px) 0 43px; text-align: center; }
-    .eyebrow { margin: 0 0 12px; color: var(--gold); font-size: 10px; font-weight: 800; letter-spacing: .14em; }
-    .hero h1 { margin: 0; font-size: clamp(29px,6vw,43px); font-weight: 800; letter-spacing: -.05em; line-height: 1.12; }
+    .hero { padding: clamp(52px,9vw,84px) 0 36px; background: radial-gradient(ellipse at 50% 0%,rgba(212,166,68,.15),transparent 70%); text-align: center; }
+    .eyebrow { margin: 0 0 12px; color: var(--gold); font-size: 11px; font-weight: 600; letter-spacing: .1em; }
+    .hero h1 { margin: 0; color: #fff; font-size: clamp(32px,8vw,36px); font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
     .search-wrap { position: relative; width: min(100%,560px); margin: 24px auto 15px; }
-    .search-wrap svg { position: absolute; top: 50%; left: 16px; width: 18px; height: 18px; color: #898b95; transform: translateY(-50%); }
-    .search { width: 100%; height: 51px; padding: 0 16px 0 45px; border: 1px solid rgba(255,255,255,.12); border-radius: 15px; outline: none; background: #121318; color: #f4f4f6; font-size: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.2); }
-    .search::placeholder { color: #82848e; }
-    .search:focus { border-color: rgba(245,200,76,.62); box-shadow: 0 0 0 3px rgba(245,200,76,.08); }
-    .popular { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 7px; color: #858793; font-size: 10px; }
-    .filter-pill { min-height: 29px; padding: 0 10px; border: 1px solid rgba(245,200,76,.25); border-radius: 999px; background: rgba(245,200,76,.035); color: #c8c9ce; font-size: 9px; cursor: pointer; transition: background .17s ease,border-color .17s ease,color .17s ease; }
-    .filter-pill:hover, .filter-pill.active { border-color: rgba(245,200,76,.65); background: rgba(245,200,76,.11); color: var(--gold); }
+    .search-wrap svg { position: absolute; top: 50%; left: 16px; width: 18px; height: 18px; color: #55565b; transform: translateY(-50%); }
+    .search { width: 100%; height: 52px; padding: 0 16px 0 45px; border: 0; border-radius: 12px; outline: none; background: #fff; color: #17171a; font-size: 13px; box-shadow: none; }
+    .search::placeholder { color: #5c5d62; opacity: 1; }
+    .search:focus { box-shadow: 0 0 0 3px rgba(212,166,68,.35); }
+    .popular { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px; color: #989aa4; font-size: 12px; }
+    .filter-pill { min-height: 34px; padding: 0 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; background: transparent; color: #d4d5da; font-size: 11px; cursor: pointer; transition: background .17s ease,border-color .17s ease,color .17s ease; }
+    .filter-pill:hover, .filter-pill.active { border-color: rgba(212,166,68,.65); background: rgba(212,166,68,.1); color: var(--gold); }
     .help-section { padding: 25px 0; }
     .section-heading { margin-bottom: 13px; }
     .section-heading .eyebrow { margin-bottom: 7px; }
     .section-heading h2 { margin: 0; font-size: clamp(19px,4vw,24px); font-weight: 750; letter-spacing: -.035em; line-height: 1.25; }
-    .viewed-list { overflow: hidden; border: 1px solid var(--border); border-radius: 15px; background: var(--card); }
-    .viewed-item { display: grid; width: 100%; grid-template-columns: 35px minmax(0,1fr) 18px; align-items: center; gap: 10px; padding: 14px 15px; border: 0; background: transparent; text-align: left; cursor: pointer; }
-    .viewed-item + .viewed-item { border-top: 1px solid rgba(255,255,255,.07); }
-    .viewed-number { color: var(--gold); font-size: 11px; font-weight: 750; }
-    .viewed-question { color: #e8e8eb; font-size: 11px; font-weight: 600; line-height: 1.5; }
-    .viewed-arrow { color: #888a94; font-size: 15px; transition: transform .18s ease,color .18s ease; }
-    .viewed-item:hover .viewed-arrow { color: var(--gold); transform: translateX(3px); }
+    .viewed-list { overflow: visible; border: 0; border-radius: 0; background: transparent; }
+    .viewed-item { display: grid; width: 100%; grid-template-columns: 35px minmax(0,1fr); align-items: center; gap: 10px; padding: 14px 0; border: 0; border-bottom: 1px solid rgba(255,255,255,.1); background: transparent; text-align: left; cursor: pointer; }
+    .viewed-number { color: var(--gold); font-size: 12px; font-weight: 700; }
+    .viewed-question { color: #e8e8eb; font-size: 13px; font-weight: 500; line-height: 1.5; }
+    .viewed-item:hover .viewed-question { color: #fff; }
     .card-stack { display: grid; gap: 9px; }
     .help-card { display: flex; min-height: 80px; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); cursor: pointer; transition: transform .18s ease,border-color .18s ease,background .18s ease; }
     .help-card:hover { transform: translateY(-1px); border-color: rgba(245,200,76,.35); background: #15161c; }
@@ -101,7 +99,7 @@
       .page { width: min(100% - 30px,760px); }
       .hero { padding-top: 49px; }
       .help-section { padding: 20px 0; }
-      .viewed-item { grid-template-columns: 29px minmax(0,1fr) 15px; gap: 7px; padding: 13px 11px; }
+      .viewed-item { grid-template-columns: 29px minmax(0,1fr); gap: 7px; padding: 13px 0; }
       .help-card { gap: 10px; padding: 12px; }
       .card-icon { width: 31px; height: 31px; flex-basis: 31px; }
       .learn-more { font-size: 9px; }
@@ -109,9 +107,7 @@
       .chat-button { right: 15px; bottom: 15px; width: 50px; height: 50px; }
     }
     @media (max-width: 767px) {
-      .popular { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; padding: 2px 1px 6px; scrollbar-width: none; }
-      .popular::-webkit-scrollbar { display: none; }
-      .popular > span, .filter-pill { flex: 0 0 auto; }
+      .popular { justify-content: flex-start; flex-wrap: wrap; overflow: visible; padding: 2px 1px 6px; }
       .search-wrap, .search { width: 100%; }
       .card-stack { grid-template-columns: 1fr; }
       .support-options { grid-template-columns: 1fr; }
@@ -145,7 +141,7 @@
   <header class="topbar">
     <a class="brand" href="dashboard.html" aria-label="KnifeFunded Help Center">
       <img src="./logo.png" alt="KnifeFunded logo" />
-      <span>KnifeFunded</span><span class="brand-divider" aria-hidden="true"></span><span class="brand-section">Help Center</span>
+      <span>KF KnifeFunded</span><span class="brand-divider" aria-hidden="true"></span><span class="brand-section">Help Center</span>
     </a>
     <div class="menu-wrap">
       <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="menuPopover">Menu</button>
@@ -168,7 +164,7 @@
       <div class="popular" aria-label="Popular help topics">
         <span>Popular:</span>
         <button class="filter-pill" type="button" data-filter="news trading">News trading</button>
-        <button class="filter-pill" type="button" data-filter="drawdown rules">Drawdown rules</button>
+        <button class="filter-pill" type="button" data-filter="drawdown rules">Knife Guard</button>
         <button class="filter-pill" type="button" data-filter="payouts">Payouts</button>
         <button class="filter-pill" type="button" data-filter="consistency rule">Consistency rule</button>
         <button class="filter-pill" type="button" data-filter="resets">Resets</button>
@@ -176,14 +172,14 @@
     </section>
 
     <section class="help-section" id="mostViewed" data-filter-section>
-      <div class="section-heading"><p class="eyebrow">MOST VIEWED</p><h2>Popular questions</h2></div>
+      <div class="section-heading"><p class="eyebrow">MOST VIEWED</p></div>
       <div class="viewed-list">
-        <button class="viewed-item" type="button" data-search-item data-keywords="platforms trade knife funded"><span class="viewed-number">01</span><span class="viewed-question">Which platforms can I trade on with KnifeFunded?</span><span class="viewed-arrow">›</span></button>
-        <button class="viewed-item" type="button" data-search-item data-keywords="instruments trade knife funded"><span class="viewed-number">02</span><span class="viewed-question">What instruments can I trade?</span><span class="viewed-arrow">›</span></button>
-        <button class="viewed-item" type="button" data-search-item data-keywords="news trading allowed rules"><span class="viewed-number">03</span><span class="viewed-question">Is News Trading allowed?</span><span class="viewed-arrow">›</span></button>
-        <button class="viewed-item" type="button" data-search-item data-keywords="payout reward receive processing arrival"><span class="viewed-number">04</span><span class="viewed-question">How long does it take to receive my KnifeFunded reward?</span><span class="viewed-arrow">›</span></button>
-        <button class="viewed-item" type="button" data-search-item data-keywords="payouts eligibility request processing arrival"><span class="viewed-number">05</span><span class="viewed-question">How payouts work: eligibility, request, processing and arrival</span><span class="viewed-arrow">›</span></button>
-        <button class="viewed-item" type="button" data-search-item data-keywords="account leverage models"><span class="viewed-number">06</span><span class="viewed-question">What is the account leverage?</span><span class="viewed-arrow">›</span></button>
+        <button class="viewed-item" type="button" data-search-item data-keywords="platforms trade knife funded"><span class="viewed-number">01</span><span class="viewed-question">Which platforms can I trade on?</span></button>
+        <button class="viewed-item" type="button" data-search-item data-keywords="instruments trade knife funded"><span class="viewed-number">02</span><span class="viewed-question">What instruments can I trade?</span></button>
+        <button class="viewed-item" type="button" data-search-item data-keywords="news trading allowed rules"><span class="viewed-number">03</span><span class="viewed-question">Is News Trading allowed?</span></button>
+        <button class="viewed-item" type="button" data-search-item data-keywords="payout reward receive processing arrival"><span class="viewed-number">04</span><span class="viewed-question">How long does it take to receive my reward?</span></button>
+        <button class="viewed-item" type="button" data-search-item data-keywords="payouts eligibility request processing arrival"><span class="viewed-number">05</span><span class="viewed-question">How payouts work: eligibility, request, processing and arrival</span></button>
+        <button class="viewed-item" type="button" data-search-item data-keywords="account leverage models"><span class="viewed-number">06</span><span class="viewed-question">What is the account leverage?</span></button>
       </div>
     </section>
 
