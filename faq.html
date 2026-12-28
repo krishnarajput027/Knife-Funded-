@@ -65,6 +65,28 @@
     .model-pills { display: flex; flex-wrap: wrap; gap: 7px; }
     .model-pill { min-height: 34px; padding: 0 11px; border: 1px solid rgba(245,200,76,.25); border-radius: 999px; background: #111216; color: #d4d4d9; font-size: 9px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background .17s ease,border-color .17s ease,color .17s ease; }
     .model-pill:hover { border-color: var(--gold); background: rgba(245,200,76,.09); color: var(--gold); }
+    .editorial-section { position: relative; left: 50%; width: min(100vw,680px); margin: 0; padding: 40px 20px; transform: translateX(-50%); background: #f6f4ef; color: #111; }
+    .help-section.editorial-section { padding-top: 40px; padding-bottom: 40px; }
+    .editorial-section .section-heading { margin-bottom: 24px; }
+    .editorial-section .section-heading .eyebrow { margin-bottom: 8px; color: #d4a644; font-size: 11px; font-weight: 600; letter-spacing: .1em; }
+    .editorial-section .section-heading h2 { margin: 0; color: #111; font-size: 28px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
+    .onboarding-cards { display: grid; gap: 16px; }
+    .onboarding-card { display: block; min-height: 0; margin: 0; padding: 20px; border: 1px solid rgba(0,0,0,.06); border-radius: 16px; background: #fff; color: #111; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform .16s ease,box-shadow .16s ease; }
+    .onboarding-card:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(17,17,17,.06); }
+    .onboarding-card:active { transform: scale(.99); }
+    .onboarding-card:focus-visible, .model-pill:focus-visible { outline: 3px solid rgba(212,166,68,.45); outline-offset: 3px; }
+    .onboarding-card .card-kicker { margin-bottom: 0; color: #d4a644; font-size: 11px; font-weight: 600; letter-spacing: 0; }
+    .onboarding-card .card-title { margin: 4px 0 10px; color: #111; font-size: 17px; font-weight: 700; line-height: 1.35; }
+    .onboarding-card .card-desc { margin: 0 0 12px; color: #555; font-size: 13.5px; line-height: 1.45; }
+    .onboarding-card .learn-more { display: inline-flex; color: #d4a644; font-size: 14px; font-weight: 600; }
+    .help-section.models-section { margin-top: 40px; padding: 0; }
+    .models-section .model-group { margin: 0; }
+    .models-section .model-group + .model-group { margin-top: 24px; }
+    .models-section .group-label { margin: 0 0 12px; color: #d4a644; font-size: 11px; font-weight: 600; letter-spacing: .08em; }
+    .models-section .model-pills { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+    .models-section .model-pill { display: inline-flex; min-width: 0; min-height: 0; justify-content: center; align-items: center; padding: 12px 16px; border: 1px solid rgba(0,0,0,.08); border-radius: 999px; background: #fff; color: #111; font-size: 14px; font-weight: 600; text-align: center; white-space: normal; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform .16s ease,border-color .16s ease,box-shadow .16s ease; }
+    .models-section .model-pill:hover { transform: translateY(-1px); border-color: rgba(212,166,68,.45); background: #fff; color: #111; box-shadow: 0 6px 16px rgba(17,17,17,.06); }
+    .models-section .model-pill:active { transform: scale(.98); }
     .support-card { margin: 32px 0 30px; padding: clamp(20px,5vw,30px); border: 1px solid rgba(245,200,76,.3); border-radius: 18px; background: linear-gradient(145deg,rgba(245,200,76,.055),#121318 45%,#101115); }
     .support-card h2 { margin: 0 0 17px; font-size: 23px; letter-spacing: -.035em; }
     .support-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
@@ -100,7 +122,7 @@
       .hero { padding-top: 49px; }
       .help-section { padding: 20px 0; }
       .viewed-item { grid-template-columns: 29px minmax(0,1fr); gap: 7px; padding: 13px 0; }
-      .help-card { gap: 10px; padding: 12px; }
+      .help-card:not(.onboarding-card) { gap: 10px; padding: 12px; }
       .card-icon { width: 31px; height: 31px; flex-basis: 31px; }
       .learn-more { font-size: 9px; }
       .support-options { grid-template-columns: 1fr; }
@@ -183,37 +205,47 @@
       </div>
     </section>
 
-    <section class="help-section" data-filter-section>
-      <div class="section-heading"><p class="eyebrow">ONBOARDING</p><h2>How to get started with KnifeFunded</h2></div>
-      <div class="card-stack">
-        <article class="help-card" role="button" tabindex="0" data-search-item data-keywords="explore model evaluation instant choose">
-          <span class="card-icon">01</span><span class="card-copy"><span class="card-kicker">EXPLORE</span><span class="card-title">Pick your KnifeFunded model</span></span><span class="learn-more">Learn more →</span>
+    <section class="help-section editorial-section onboarding-section" data-filter-section>
+      <div class="section-heading"><p class="eyebrow">ONBOARDING</p><h2>How to get started</h2></div>
+      <div class="onboarding-cards">
+        <article class="help-card onboarding-card" role="button" tabindex="0" data-search-item data-keywords="explore model evaluation instant choose">
+          <span class="card-kicker">01 EXPLORE</span>
+          <span class="card-title">Pick your model</span>
+          <span class="learn-more">Learn more →</span>
         </article>
-        <article class="help-card" role="button" tabindex="0" data-search-item data-keywords="purchase secure crypto cards payment declined">
-          <span class="card-icon">02</span><span class="card-copy"><span class="card-kicker">PURCHASE</span><span class="card-title">Secure your account</span><span class="card-desc">Crypto, Cards, and more. Which to choose, and what to do if a payment is declined.</span></span><span class="learn-more">Learn more →</span>
+        <article class="help-card onboarding-card" role="button" tabindex="0" data-search-item data-keywords="purchase secure cards apple pay google pay paypal skrill crypto payment declined">
+          <span class="card-kicker">02 PURCHASE</span>
+          <span class="card-title">Secure your account</span>
+          <span class="card-desc">Cards, Apple Pay, Google Pay, PayPal, Skrill, crypto and more. Which to choose, and what to do if a payment is declined.</span>
+          <span class="learn-more">Learn more →</span>
         </article>
-        <article class="help-card" role="button" tabindex="0" data-search-item data-keywords="start trading credentials">
-          <span class="card-icon">03</span><span class="card-copy"><span class="card-kicker">START TRADING</span><span class="card-title">Get your credentials</span></span><span class="learn-more">Learn more →</span>
+        <article class="help-card onboarding-card" role="button" tabindex="0" data-search-item data-keywords="start trading credentials">
+          <span class="card-kicker">03 START TRADING</span>
+          <span class="card-title">Get your credentials</span>
+          <span class="learn-more">Learn more →</span>
         </article>
       </div>
     </section>
 
-    <section class="help-section" data-filter-section>
-      <div class="section-heading"><p class="eyebrow">MODELS</p><h2>Choose a KnifeFunded model</h2></div>
-      <div class="model-group">
-        <p class="group-label">EVALUATION MODELS</p>
-        <div class="model-pills">
-          <button class="model-pill" type="button" data-search-item data-keywords="knife funded 1-step 6% static apex evaluation">1-Step Apex (6% Static DD)</button>
-          <button class="model-pill" type="button" data-search-item data-keywords="knife funded 1-step 8% static apex max evaluation">1-Step Apex Max (8% Static DD)</button>
-          <button class="model-pill" type="button" data-search-item data-keywords="knife funded 2-step 10% 5% classic evaluation">2-Step Classic (10% / 5%)</button>
-          <button class="model-pill" type="button" data-search-item data-keywords="knife funded 2-step 8% 6% premium evaluation">2-Step Premium (8% / 6%)</button>
+    <section class="help-section models-section" data-filter-section>
+      <div class="editorial-section">
+        <div class="section-heading"><p class="eyebrow">MODELS</p><h2>Choose a model</h2></div>
+        <div class="model-group">
+          <p class="group-label">EVALUATION MODELS</p>
+          <div class="model-pills">
+            <button class="model-pill" type="button" data-search-item data-keywords="knife funded 1-step 6% static apex evaluation">1-Step Apex</button>
+            <button class="model-pill" type="button" data-search-item data-keywords="knife funded 1-step 8% static apex max evaluation">1-Step Apex Max</button>
+            <button class="model-pill" type="button" data-search-item data-keywords="knife funded 2-step 10% 5% classic evaluation">2-Step Classic</button>
+            <button class="model-pill" type="button" data-search-item data-keywords="knife funded 2-step 8% 6% premium evaluation">2-Step Premium</button>
+          </div>
         </div>
-      </div>
-      <div class="model-group">
-        <p class="group-label">INSTANT MODELS</p>
-        <div class="model-pills">
-          <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant 6% static">KnifeFunded Instant (6% Static)</button>
-          <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant 9% static">KnifeFunded Instant (9% Static)</button>
+        <div class="model-group">
+          <p class="group-label">INSTANT MODELS</p>
+          <div class="model-pills">
+            <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant razor 6% static">Instant Razor</button>
+            <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant edge 9% static">Instant Edge</button>
+            <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant katana">Instant Katana</button>
+          </div>
         </div>
       </div>
       <div class="card-stack">
