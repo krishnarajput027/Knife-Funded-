@@ -527,6 +527,11 @@
             <span class="card-title">Why KnifeFunded</span>
             <span class="learn-more">Learn more →</span>
           </article>
+          <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="payments refunds payment methods order id receipt bogo40" data-article-route="payments-refunds">
+            <span class="card-kicker">PAYMENTS</span>
+            <span class="card-title">Payments and refunds</span>
+            <span class="learn-more">Learn more →</span>
+          </article>
         </section>
         <div class="search-empty" id="searchEmpty">No help articles match your search. Try a different phrase or popular topic.</div>
         <section class="support-card editorial-support-card" id="support">
@@ -2497,6 +2502,113 @@
     <footer class="footer minimal-footer">KnifeFunded Help Center</footer>
   </main>
 
+  <main class="article-view" id="paymentsArticleView" aria-labelledby="paymentsArticleTitle" hidden>
+    <section class="article-tools" aria-label="Help center search">
+      <label class="article-search-wrap">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.8"/><path d="m13 13 4 4"/></svg>
+        <input class="article-search" type="search" placeholder="Search the help center..." aria-label="Search the help center" data-article-search />
+      </label>
+      <button class="browse-topics" type="button" data-browse-topics>Browse all topics</button>
+    </section>
+
+    <article class="guard-article-card model-comparison-card payments-article-card">
+      <p class="article-breadcrumb">Help Center <span>/</span> More <span>/</span> Payments and refunds</p>
+      <h1 id="paymentsArticleTitle">Payments and refunds</h1>
+      <div class="rule-tabs model-comparison-tabs payments-tabs" role="tablist" aria-label="Payments and refunds topics">
+        <button class="rule-tab" id="paymentsTabMethods" type="button" role="tab" aria-selected="true" aria-controls="paymentsPanelMethods" data-payments-tab="methods">Payment methods</button>
+        <button class="rule-tab" id="paymentsTabOrder" type="button" role="tab" aria-selected="false" aria-controls="paymentsPanelOrder" data-payments-tab="order" tabindex="-1">Order ID and receipt</button>
+        <button class="rule-tab" id="paymentsTabRefunds" type="button" role="tab" aria-selected="false" aria-controls="paymentsPanelRefunds" data-payments-tab="refunds" tabindex="-1">Refunds</button>
+        <button class="rule-tab" id="paymentsTabBogo40" type="button" role="tab" aria-selected="false" aria-controls="paymentsPanelBogo40" data-payments-tab="bogo40" tabindex="-1">BOGO40 promotion</button>
+      </div>
+
+      <section class="model-comparison-panel payments-panel" id="paymentsPanelMethods" role="tabpanel" aria-labelledby="paymentsTabMethods" data-payments-panel="methods">
+        <h2>Accepted Payment Methods</h2>
+        <p>KnifeFunded accepts payments via card, digital wallet, and cryptocurrency. At checkout, you can choose from:</p>
+        <ul class="guard-article-list">
+          <li><strong>Credit / Debit Card:</strong> Visa, Mastercard, American Express, Apple Pay, and Google Pay.</li>
+          <li><strong>Combined Digital Option:</strong> Crypto, Card, PayPal, Kora, Skrill, and AstroPay.</li>
+          <li><strong>Alternative Card Processor:</strong> A backup option for Visa, Mastercard, Apple Pay, and Google Pay if your primary attempt is declined (note: Amex is only supported on the primary card option).</li>
+          <li><strong>Crypto Only:</strong> Bitcoin, Ethereum, USDT, and USDC. Note that transfers involving MEXC Global are not supported.</li>
+        </ul>
+        <h2>Paying in Your Own Name</h2>
+        <p>All challenge purchases must be made using a card, wallet, or account registered in your own name, matching your KnifeFunded profile and KYC identity. Accounts funded with someone else's payment method may be closed without a refund.</p>
+        <h2>Troubleshooting Declined Payments</h2>
+        <p>Most payment declines come from the card issuer rather than KnifeFunded. Try these steps before reaching out:</p>
+        <ol class="guard-article-list">
+          <li>Switch to the alternative card processor.</li>
+          <li>Check with your bank to confirm they haven't flagged a first-time prop-firm or trading transaction.</li>
+          <li>Double-check that your billing address and postal code match your card exactly.</li>
+          <li>For American Express, make sure you're using the primary card option.</li>
+          <li>For crypto payments, send the exact amount on the correct network—underpayments or wrong-network transfers won't credit automatically.</li>
+        </ol>
+        <p>If it still fails, contact support with your Order ID (if generated), payment method, and the error message.</p>
+        <h2>After Checkout</h2>
+        <p>Once approved, your account appears in your KnifeFunded dashboard and login credentials are emailed to your registered address. Check your spam/promotions folder if you don't see it, and treat your dashboard as the primary source of truth.</p>
+      </section>
+
+      <section class="model-comparison-panel payments-panel" id="paymentsPanelOrder" role="tabpanel" aria-labelledby="paymentsTabOrder" data-payments-panel="order" hidden>
+        <h2>Finding Your Order ID</h2>
+        <p>An Order ID is generated automatically as soon as your purchase goes through:</p>
+        <ol class="guard-article-list">
+          <li>Open the Order Confirmation email sent to the address used at checkout.</li>
+          <li>Scroll down to the Order Summary section.</li>
+          <li>Your Order ID is listed right beneath the order summary.</li>
+        </ol>
+        <p>If you can't locate the email, check your Spam or Promotions folders. Still stuck? Reach out to KnifeFunded support with:</p>
+        <ul class="guard-article-list">
+          <li>The email address used at checkout</li>
+          <li>Approximate purchase date</li>
+          <li>Payment method used</li>
+          <li>A screenshot or proof of payment</li>
+        </ul>
+        <h2>Where to Find Your Receipt</h2>
+        <p>Your purchase receipt is emailed to you automatically after checkout completes.</p>
+      </section>
+
+      <section class="model-comparison-panel payments-panel" id="paymentsPanelRefunds" role="tabpanel" aria-labelledby="paymentsTabRefunds" data-payments-panel="refunds" hidden>
+        <h2>Refund Policy</h2>
+        <p>KnifeFunded evaluation challenges and accounts are digital services delivered immediately upon payment, so fees are generally non-refundable once a transaction is completed.</p>
+        <h2>Exceptions Where a Fee Is Refunded</h2>
+        <ul class="guard-article-list">
+          <li><strong>Fourth Payout:</strong> When you reach your fourth successful payout on a funded account, your original challenge fee is refunded.</li>
+          <li><strong>Trading Style Closure:</strong> If KnifeFunded ends a collaboration solely due to trading style without any policy violation, the account is closed and the fee is refunded in full.</li>
+        </ul>
+        <h2>Non-Refundable Violations</h2>
+        <p>If an account is closed for prohibited trading practices or paid for using a third-party payment method not in the account holder's name, no refund is issued and any profits or payouts are forfeited.</p>
+        <h2>Evaluation Fee Refund Eligibility</h2>
+        <p>Yes—for qualifying KnifeFunded accounts, your fee is refunded alongside your fourth payout. If an account is breached before the fourth payout, the fee is not refunded.</p>
+      </section>
+
+      <section class="model-comparison-panel payments-panel" id="paymentsPanelBogo40" role="tabpanel" aria-labelledby="paymentsTabBogo40" data-payments-panel="bogo40" hidden>
+        <h2>What Is BOGO40?</h2>
+        <p>BOGO40 is a limited-time promotion that gives you:</p>
+        <ul class="guard-article-list">
+          <li>40% off your challenge purchase at checkout.</li>
+          <li>1 bonus account of the same model and size after your first successful payout.</li>
+        </ul>
+        <h2>How It Works</h2>
+        <ol class="guard-article-list">
+          <li>Buy an eligible KnifeFunded account using the BOGO40 offer.</li>
+          <li>Receive 40% off immediately at checkout.</li>
+          <li>Your bonus account unlocks only after your first payout is successfully processed.</li>
+        </ol>
+        <h2>How to Claim Your Bonus Account</h2>
+        <p>After receiving your first payout, contact KnifeFunded support to have your matching bonus account issued.</p>
+      </section>
+
+      <a class="article-back-link" href="#faqHome" data-payments-back>← Back to Help Center</a>
+    </article>
+    <section class="support-card editorial-support-card" aria-labelledby="paymentsSupportTitle">
+      <p class="eyebrow">SUPPORT</p>
+      <h2 id="paymentsSupportTitle">Still need help?</h2>
+      <div class="support-options">
+        <article class="support-option"><span class="card-kicker">FASTEST</span><h3>Live chat</h3><p>Open the chat and talk to the KnifeFunded support team.</p><button class="support-action" type="button" data-placeholder="Live chat">Open live chat →</button></article>
+        <article class="support-option"><span class="card-kicker">EMAIL</span><h3><a href="mailto:support@knifefunded.com">support@knifefunded.com</a></h3><p>For anything that needs documents or a longer explanation.</p></article>
+      </div>
+    </section>
+    <footer class="footer minimal-footer">KnifeFunded Help Center</footer>
+  </main>
+
   <div class="article-modal" id="articleModal" aria-hidden="true">
     <section class="article-dialog" role="dialog" aria-modal="true" aria-labelledby="articleTitle">
       <div class="article-dialog-head"><h2 id="articleTitle">KnifeFunded help article</h2><button class="close-button" id="closeArticle" type="button" aria-label="Close article">×</button></div>
@@ -2521,6 +2633,7 @@
       const platformsArticleView = $("#platformsArticleView");
       const whyKnifeFundedView = $("#whyKnifeFundedView");
       const affiliateArticleView = $("#affiliateArticleView");
+      const paymentsArticleView = $("#paymentsArticleView");
       const modelComparisonView = $("#modelComparisonView");
       const premiumArticleView = $("#premiumArticleView");
       let lastFocused = null;
@@ -2544,6 +2657,7 @@
         platformsArticleView.hidden = true;
         whyKnifeFundedView.hidden = true;
         affiliateArticleView.hidden = true;
+        paymentsArticleView.hidden = true;
         modelComparisonView.hidden = true;
         premiumArticleView.hidden = true;
         tradingRulesView.hidden = false;
@@ -2559,6 +2673,7 @@
         platformsArticleView.hidden = true;
         whyKnifeFundedView.hidden = true;
         affiliateArticleView.hidden = true;
+        paymentsArticleView.hidden = true;
         modelComparisonView.hidden = true;
         premiumArticleView.hidden = true;
         knifeGuardView.hidden = false;
@@ -2584,6 +2699,7 @@
         platformsArticleView.hidden = true;
         whyKnifeFundedView.hidden = true;
         affiliateArticleView.hidden = true;
+        paymentsArticleView.hidden = true;
         modelComparisonView.hidden = true;
         premiumArticleView.hidden = true;
         growthArticleView.hidden = false;
@@ -2610,6 +2726,7 @@
         platformsArticleView.hidden = true;
         whyKnifeFundedView.hidden = true;
         affiliateArticleView.hidden = true;
+        paymentsArticleView.hidden = true;
         modelComparisonView.hidden = true;
         premiumArticleView.hidden = true;
         rewardsArticleView.hidden = false;
@@ -2636,6 +2753,7 @@
         rewardsArticleView.hidden = true;
         whyKnifeFundedView.hidden = true;
         affiliateArticleView.hidden = true;
+        paymentsArticleView.hidden = true;
         modelComparisonView.hidden = true;
         premiumArticleView.hidden = true;
         platformsArticleView.hidden = false;
@@ -2651,6 +2769,7 @@
         rewardsArticleView.hidden = true;
         platformsArticleView.hidden = true;
         affiliateArticleView.hidden = true;
+        paymentsArticleView.hidden = true;
         modelComparisonView.hidden = true;
         premiumArticleView.hidden = true;
         whyKnifeFundedView.hidden = false;
@@ -2700,6 +2819,7 @@
         platformsArticleView.hidden = true;
         whyKnifeFundedView.hidden = true;
         affiliateArticleView.hidden = true;
+        paymentsArticleView.hidden = true;
         premiumArticleView.hidden = true;
         modelComparisonView.hidden = false;
         document.body.classList.add("article-mode");
@@ -2732,6 +2852,7 @@
         platformsArticleView.hidden = true;
         whyKnifeFundedView.hidden = true;
         affiliateArticleView.hidden = true;
+        paymentsArticleView.hidden = true;
         modelComparisonView.hidden = true;
         premiumArticleView.hidden = false;
         document.body.classList.add("article-mode");
@@ -2746,11 +2867,45 @@
         rewardsArticleView.hidden = true;
         platformsArticleView.hidden = true;
         whyKnifeFundedView.hidden = true;
+        paymentsArticleView.hidden = true;
         modelComparisonView.hidden = true;
         premiumArticleView.hidden = true;
         affiliateArticleView.hidden = false;
         document.body.classList.add("article-mode");
         selectAffiliateTab(tabName);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      function selectPaymentsTab(tabName, focusTab = false) {
+        $$("[data-payments-tab]").forEach(tab => {
+          const selected = tab.dataset.paymentsTab === tabName;
+          tab.setAttribute("aria-selected", String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          if (selected && focusTab) tab.focus();
+        });
+        $$("[data-payments-panel]").forEach(panel => {
+          const selected = panel.dataset.paymentsPanel === tabName;
+          panel.hidden = !selected;
+          panel.classList.remove("is-entering");
+          if (selected) {
+            void panel.offsetWidth;
+            panel.classList.add("is-entering");
+          }
+        });
+      }
+      function openPaymentsArticle(tabName = "methods") {
+        faqHome.hidden = true;
+        tradingRulesView.hidden = true;
+        knifeGuardView.hidden = true;
+        growthArticleView.hidden = true;
+        rewardsArticleView.hidden = true;
+        platformsArticleView.hidden = true;
+        whyKnifeFundedView.hidden = true;
+        affiliateArticleView.hidden = true;
+        modelComparisonView.hidden = true;
+        premiumArticleView.hidden = true;
+        paymentsArticleView.hidden = false;
+        document.body.classList.add("article-mode");
+        selectPaymentsTab(tabName);
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
       function openArticleRoute(route) {
@@ -2803,6 +2958,10 @@
           openAffiliateArticle();
           return true;
         }
+        if (route === "payments-refunds") {
+          openPaymentsArticle();
+          return true;
+        }
         if (route === "compare-models") {
           openModelComparison();
           return true;
@@ -2837,6 +2996,7 @@
         platformsArticleView.hidden = true;
         whyKnifeFundedView.hidden = true;
         affiliateArticleView.hidden = true;
+        paymentsArticleView.hidden = true;
         modelComparisonView.hidden = true;
         premiumArticleView.hidden = true;
         faqHome.hidden = false;
@@ -2888,7 +3048,7 @@
         }
       });
       $("#menuSupport").addEventListener("click", event => {
-        const activeArticle = [tradingRulesView, knifeGuardView, growthArticleView, rewardsArticleView, platformsArticleView, whyKnifeFundedView, affiliateArticleView, modelComparisonView, premiumArticleView].find(view => !view.hidden);
+        const activeArticle = [tradingRulesView, knifeGuardView, growthArticleView, rewardsArticleView, platformsArticleView, whyKnifeFundedView, affiliateArticleView, paymentsArticleView, modelComparisonView, premiumArticleView].find(view => !view.hidden);
         if (activeArticle) {
           event.preventDefault();
           activeArticle.querySelector(".editorial-support-card")?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -2987,6 +3147,17 @@
           selectAffiliateTab(tabs[nextIndex].dataset.affiliateTab, true);
         });
       });
+      $$("[data-payments-tab]").forEach((tab, index, tabs) => {
+        tab.addEventListener("click", () => selectPaymentsTab(tab.dataset.paymentsTab));
+        tab.addEventListener("keydown", event => {
+          if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+          event.preventDefault();
+          const nextIndex = event.key === "Home" ? 0
+            : event.key === "End" ? tabs.length - 1
+            : (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+          selectPaymentsTab(tabs[nextIndex].dataset.paymentsTab, true);
+        });
+      });
       $$("[data-model-comparison-tab]").forEach((tab, index, tabs) => {
         tab.addEventListener("click", () => selectModelComparisonTab(tab.dataset.modelComparisonTab));
         tab.addEventListener("keydown", event => {
@@ -3055,6 +3226,11 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       }));
       $$("[data-affiliate-back]").forEach(link => link.addEventListener("click", event => {
+        event.preventDefault();
+        showFaqHome();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }));
+      $$("[data-payments-back]").forEach(link => link.addEventListener("click", event => {
         event.preventDefault();
         showFaqHome();
         window.scrollTo({ top: 0, behavior: "smooth" });
