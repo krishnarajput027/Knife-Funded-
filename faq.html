@@ -437,7 +437,7 @@
             </article>
           </div>
         </section>
-        <section class="editorial-rules" data-filter-section>
+        <section class="editorial-rules" id="rules" data-filter-section>
           <div class="section-heading"><p class="eyebrow">RULES</p><h2>Know what closes an account, and what does not</h2></div>
           <div class="editorial-rule-cards">
             <article class="help-card editorial-info-card editorial-rule-card" role="button" tabindex="0" data-search-item data-keywords="policy trading rules news trading" data-article-route="rules">
@@ -477,9 +477,14 @@
             <span class="card-title">Platforms and conditions</span>
             <span class="learn-more">Learn more →</span>
           </article>
-          <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="partnerships affiliate program">
+          <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="partnerships affiliate program referral commission" data-article-route="affiliate">
             <span class="card-kicker">PARTNERSHIPS</span>
             <span class="card-title">Affiliate program</span>
+            <span class="learn-more">Learn more →</span>
+          </article>
+          <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="about why knifefunded" data-article-route="why-knifefunded">
+            <span class="card-kicker">ABOUT</span>
+            <span class="card-title">Why KnifeFunded</span>
             <span class="learn-more">Learn more →</span>
           </article>
         </section>
@@ -838,7 +843,7 @@
         </section>
       </section>
       <p class="copy-status" id="tradingRulesCopyStatus" data-copy-status role="status" aria-live="polite"></p>
-      <a class="article-back-link" href="#faqHome" id="articleBackLink">← Back to Help Center</a>
+      <a class="article-back-link" href="#rules" id="articleBackLink">← Back to Rules</a>
     </article>
     <section class="support-card editorial-support-card" aria-labelledby="tradingSupportTitle">
       <p class="eyebrow">SUPPORT</p>
@@ -979,7 +984,7 @@
         <p>The 1% version applies to 1-Step Apex, 1-Step Apex Max, 2-Step Classic and 2-Step Premium accounts bought on or after 2 December 2026. Every other funded account with Knife Guard keeps the 2% version.</p>
       </section>
       <p class="copy-status" id="guardCopyStatus" data-copy-status role="status" aria-live="polite"></p>
-      <a class="article-back-link" href="#faqHome" data-guard-back>← Back to Help Center</a>
+      <a class="article-back-link" href="#rules" data-guard-back>← Back to Rules</a>
     </article>
     <section class="support-card editorial-support-card" aria-labelledby="guardSupportTitle">
       <p class="eyebrow">SUPPORT</p>
@@ -2147,6 +2152,139 @@
     <footer class="footer minimal-footer">KnifeFunded Help Center</footer>
   </main>
 
+  <main class="article-view" id="affiliateArticleView" aria-labelledby="affiliateArticleTitle" hidden>
+    <section class="article-tools" aria-label="Help center search">
+      <label class="article-search-wrap">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.8"/><path d="m13 13 4 4"/></svg>
+        <input class="article-search" type="search" placeholder="Search the help center..." aria-label="Search the help center" data-article-search />
+      </label>
+      <button class="browse-topics" type="button" data-browse-topics>Browse all topics</button>
+    </section>
+
+    <article class="guard-article-card affiliate-article-card">
+      <p class="article-breadcrumb">Help Center <span>/</span> More <span>/</span> Affiliate program</p>
+      <h1 id="affiliateArticleTitle">Affiliate program</h1>
+      <section class="guard-example affiliate-hero">
+        <p class="guard-example-label">REFER AND EARN</p>
+        <p>Refer and earn is your hub for everything related to our affiliate program, how it works, how to join, where to find your referral link, commission details, tracking, payouts, and common FAQs.</p>
+      </section>
+
+      <div class="rule-tabs affiliate-tabs" role="tablist" aria-label="Affiliate program categories">
+        <button class="rule-tab" id="affiliateTabJoin" type="button" role="tab" aria-selected="true" aria-controls="affiliatePanelJoin" data-affiliate-tab="join">How to join</button>
+        <button class="rule-tab" id="affiliateTabCommissions" type="button" role="tab" aria-selected="false" aria-controls="affiliatePanelCommissions" data-affiliate-tab="commissions" tabindex="-1">Commissions</button>
+        <button class="rule-tab" id="affiliateTabRules" type="button" role="tab" aria-selected="false" aria-controls="affiliatePanelRules" data-affiliate-tab="rules" tabindex="-1">Promotion rules</button>
+      </div>
+
+      <section class="rule-panel affiliate-panel" id="affiliatePanelJoin" role="tabpanel" aria-labelledby="affiliateTabJoin" data-affiliate-panel="join">
+        <section class="guard-section" id="affiliate-how-to-become">
+          <h2>How to Become an Affiliate?</h2>
+          <p>You apply to the affiliate program from your KnifeFunded dashboard.</p>
+          <h3>How to apply</h3>
+          <ol class="guard-article-list">
+            <li>Log in to your KnifeFunded dashboard. If you don't have an account yet, create one first.</li>
+            <li>Open the Affiliate section.</li>
+            <li>Fill in the application form with all the required details.</li>
+          </ol>
+          <p>Our team reviews every application. Once you're approved, you'll find your affiliate link and your invite link in the Affiliate section.</p>
+        </section>
+        <section class="guard-section" id="affiliate-invited">
+          <h2>If another affiliate invited you</h2>
+          <p>Apply through their invite link. That makes you their sub-affiliate, and it doesn't reduce your own commission. If you already joined without their link, you'd need to apply again through it to be linked to them.</p>
+        </section>
+        <section class="guard-section" id="affiliate-earnings">
+          <h2>What you earn</h2>
+          <p>15% on every new customer you refer, 10% on their later purchases, and 5% of the sales made by any affiliates you invite. See <a href="#affiliate-compensation" data-affiliate-tab-link="commissions">How does the compensation structure work in the Affiliate program?</a> for the details and an example.</p>
+        </section>
+      </section>
+
+      <section class="rule-panel affiliate-panel" id="affiliatePanelCommissions" role="tabpanel" aria-labelledby="affiliateTabCommissions" data-affiliate-panel="commissions" hidden>
+        <nav class="in-this-tab" aria-label="In this tab">
+          <p class="in-this-tab-label">IN THIS TAB:</p>
+          <div class="article-anchor-list">
+            <a class="article-anchor" href="#affiliate-compensation">How does the compensation structure work in the Affiliate program?</a>
+            <a class="article-anchor" href="#affiliate-withdrawal">When can I withdraw my affiliate commission?</a>
+          </div>
+        </nav>
+        <section class="guard-section" id="affiliate-compensation">
+          <h2>How does the compensation structure work in the Affiliate program?</h2>
+          <p>You earn commission on every sale made through your affiliate link. You also earn 5% of the sales made by affiliates you invite, called sub-affiliates.</p>
+          <h3>Your commission</h3>
+          <ul class="guard-article-list">
+            <li>15% commission on every new customer you refer.</li>
+            <li>10% commission on any later purchases these customers make. Example: you refer Anna. She buys a $100 account, then another $100 account. You earn $15 on her first purchase and $10 on her second.</li>
+            <li>Challenge purchases and add-ons earn commission. Resets don't. Commission is calculated on the price the customer paid, after any discount. Your own purchases don't earn commission.</li>
+          </ul>
+          <h3>Three ways to earn commission</h3>
+          <ul class="guard-article-list">
+            <li>Your referral link. A purchase counts if it's made within 30 days of clicking your link.</li>
+            <li>Your coupon code. Every purchase made with your coupon code counts, with no time limit, even if the customer never clicked your link.</li>
+            <li>Your giveaways. Everyone who joins one of your giveaways is linked to you for 14 days. Their purchases in those 14 days count, even if they create an account first.</li>
+          </ul>
+          <h3>Your coupon code</h3>
+          <p>Your coupon code stays the same, but its discount follows our current offer, so the % off can change. Every Monday, check the discount in the Coupons tab of your affiliate dashboard and make sure your content shows the right one.</p>
+          <h3>Giveaways</h3>
+          <p>You can run giveaways from the Giveaways tab in the Affiliate section of your dashboard. Every sale from someone who joined your giveaway earns commission, the same as a sale through link.</p>
+          <h3>Sub-affiliate commission</h3>
+          <p>Invite other creators, influencers or traders to apply to the affiliate program with your invite link. Everyone who is approved after applying through it becomes your sub-affiliate, and you earn 5% of the full amount of every sale they make. Your sub-affiliates still earn their own full 15% or 10% on those sales. Your 5% doesn't come out of their commission. You earn the 5% for as long as your sub-affiliate's account stays active. If their affiliate account is disabled for any reason, including fraud, the 5% stops. Someone only becomes your sub-affiliate by applying through your invite link. An affiliate who already joined without it can't be linked to you unless they apply again through your link. There is no limit on how many sub-affiliates you can invite. The 5% covers one level only, so you don't earn on affiliates that your sub-affiliates invite. Your invite link is in the Affiliate section of your dashboard.</p>
+          <h3>Example</h3>
+          <p>Say you invite 10 creators and each of them makes $2,000 in sales this month. That's $20,000 in total, and 5% of it is $1,000 for you, without selling anything extra yourself.</p>
+          <div class="guard-table-scroll" role="region" aria-label="Sub-affiliate commission examples" tabindex="0">
+            <table class="guard-table">
+              <thead><tr><th scope="col">SUB-AFFILIATES</th><th scope="col">SALES EACH PER MONTH</th><th scope="col">TOTAL SALES</th><th scope="col">YOUR 5%</th></tr></thead>
+              <tbody>
+                <tr><td>5</td><td>$2,000</td><td>$10,000</td><td>$500</td></tr>
+                <tr><td>10</td><td>$2,000</td><td>$20,000</td><td>$1,000</td></tr>
+                <tr><td>10</td><td>$10,000</td><td>$100,000</td><td>$5,000</td></tr>
+                <tr><td>20</td><td>$10,000</td><td>$200,000</td><td>$10,000</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>If your sub-affiliates grow and sell more, your 5% grows with them.</p>
+          <h3>When you can request your commission</h3>
+          <p>You can request a commission 30 days after it's credited to your account. Each commission has its own 30 days. For example, commission credited on 13 November can be requested from 13 December. The minimum payout request is $100, and you need to complete identity verification (KYC) before your first payout. For payout methods and more detail, see <a href="#affiliate-withdrawal">When can I withdraw my affiliate commission?</a></p>
+          <h3>Cookie tracking</h3>
+          <p>We use a 30-day cookie. If someone clicks your link and buys within 30 days, the sale counts toward your commission. Purchases after those 30 days don't count, unless the customer uses your coupon code. For example, if someone clicks your link and buys on day 29 and again on day 31, only the first purchase earns commission.</p>
+          <h3>Refunds and chargebacks</h3>
+          <p>If a sale you referred is refunded or charged back, the commission on it is removed, even if its 30 days have already passed. If it was already paid out, it's deducted from your balance. We may disable the affiliate account of affiliates with a high number of refunds or chargebacks.</p>
+          <h3>Paid ads</h3>
+          <p>Running paid ads to earn commission is not allowed. See <a href="#affiliate-paid-ads" data-affiliate-tab-link="rules">Can I use paid ads to earn affiliate commissions?</a></p>
+        </section>
+        <section class="guard-section" id="affiliate-withdrawal">
+          <h2>When can I withdraw my affiliate commission?</h2>
+          <p>You can request affiliate commission 30 days after it's credited to your account.</p>
+          <h3>The 30-day wait</h3>
+          <p>Each commission has its own 30 days, counted from the day it's credited.</p>
+          <ul class="guard-article-list">
+            <li>Credited on 13 November: you can request it from 13 December.</li>
+            <li>Credited on 20 November: you can request it from 20 December.</li>
+          </ul>
+          <p>If a sale is refunded or charged back, its commission is removed, even after its 30 days have passed.</p>
+          <h3>Minimum amount</h3>
+          <p>The minimum payout request is $100. Only commission that has passed its 30 days counts toward it.</p>
+          <h3>How to request</h3>
+          <p>Request your payout from the Affiliate section of your dashboard. You need to complete identity verification (KYC) before your first payout. Payouts are sent by crypto or Skrill and usually take 2 days to process. For commission rates and sub-affiliate commission, see <a href="#affiliate-compensation">How does the compensation structure work in the Affiliate program?</a></p>
+        </section>
+      </section>
+
+      <section class="rule-panel affiliate-panel" id="affiliatePanelRules" role="tabpanel" aria-labelledby="affiliateTabRules" data-affiliate-panel="rules" hidden>
+        <section class="guard-section" id="affiliate-paid-ads">
+          <h2>Can I use paid ads to earn affiliate commissions?</h2>
+          <p>No. Using paid ads (such as Google Ads, Facebook Ads, Bing Ads, or similar platforms) to generate affiliate commissions is strictly prohibited. Any affiliate found doing so may have their account suspended and commissions forfeited. We recommend promoting organically through content, community engagement, and social sharing in line with our affiliate guidelines.</p>
+        </section>
+      </section>
+      <a class="article-back-link" href="#faqHome" data-affiliate-back>← Back to Help Center</a>
+    </article>
+    <section class="support-card editorial-support-card" aria-labelledby="affiliateSupportTitle">
+      <p class="eyebrow">SUPPORT</p>
+      <h2 id="affiliateSupportTitle">Still need help?</h2>
+      <div class="support-options">
+        <article class="support-option"><span class="card-kicker">FASTEST</span><h3>Live chat</h3><p>Open the chat and talk to the KnifeFunded support team.</p><button class="support-action" type="button" data-placeholder="Live chat">Open live chat →</button></article>
+        <article class="support-option"><span class="card-kicker">EMAIL</span><h3><a href="mailto:support@knifefunded.com">support@knifefunded.com</a></h3><p>For anything that needs documents or a longer explanation.</p></article>
+      </div>
+    </section>
+    <footer class="footer minimal-footer">KnifeFunded Help Center</footer>
+  </main>
+
   <div class="article-modal" id="articleModal" aria-hidden="true">
     <section class="article-dialog" role="dialog" aria-modal="true" aria-labelledby="articleTitle">
       <div class="article-dialog-head"><h2 id="articleTitle">KnifeFunded help article</h2><button class="close-button" id="closeArticle" type="button" aria-label="Close article">×</button></div>
@@ -2170,6 +2308,7 @@
       const rewardsArticleView = $("#rewardsArticleView");
       const platformsArticleView = $("#platformsArticleView");
       const whyKnifeFundedView = $("#whyKnifeFundedView");
+      const affiliateArticleView = $("#affiliateArticleView");
       let lastFocused = null;
 
       function selectRuleTab(tabName, focusTab = false) {
@@ -2190,6 +2329,7 @@
         rewardsArticleView.hidden = true;
         platformsArticleView.hidden = true;
         whyKnifeFundedView.hidden = true;
+        affiliateArticleView.hidden = true;
         tradingRulesView.hidden = false;
         document.body.classList.add("article-mode");
         selectRuleTab(tabName);
@@ -2202,6 +2342,7 @@
         rewardsArticleView.hidden = true;
         platformsArticleView.hidden = true;
         whyKnifeFundedView.hidden = true;
+        affiliateArticleView.hidden = true;
         knifeGuardView.hidden = false;
         document.body.classList.add("article-mode");
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2224,6 +2365,7 @@
         rewardsArticleView.hidden = true;
         platformsArticleView.hidden = true;
         whyKnifeFundedView.hidden = true;
+        affiliateArticleView.hidden = true;
         growthArticleView.hidden = false;
         document.body.classList.add("article-mode");
         selectGrowthTab(tabName);
@@ -2247,6 +2389,7 @@
         growthArticleView.hidden = true;
         platformsArticleView.hidden = true;
         whyKnifeFundedView.hidden = true;
+        affiliateArticleView.hidden = true;
         rewardsArticleView.hidden = false;
         document.body.classList.add("article-mode");
         selectRewardsTab(tabName);
@@ -2270,6 +2413,7 @@
         growthArticleView.hidden = true;
         rewardsArticleView.hidden = true;
         whyKnifeFundedView.hidden = true;
+        affiliateArticleView.hidden = true;
         platformsArticleView.hidden = false;
         document.body.classList.add("article-mode");
         selectPlatformsTab(tabName);
@@ -2282,8 +2426,33 @@
         growthArticleView.hidden = true;
         rewardsArticleView.hidden = true;
         platformsArticleView.hidden = true;
+        affiliateArticleView.hidden = true;
         whyKnifeFundedView.hidden = false;
         document.body.classList.add("article-mode");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      function selectAffiliateTab(tabName, focusTab = false) {
+        $$("[data-affiliate-tab]").forEach(tab => {
+          const selected = tab.dataset.affiliateTab === tabName;
+          tab.setAttribute("aria-selected", String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          if (selected && focusTab) tab.focus();
+        });
+        $$("[data-affiliate-panel]").forEach(panel => {
+          panel.hidden = panel.dataset.affiliatePanel !== tabName;
+        });
+      }
+      function openAffiliateArticle(tabName = "join") {
+        faqHome.hidden = true;
+        tradingRulesView.hidden = true;
+        knifeGuardView.hidden = true;
+        growthArticleView.hidden = true;
+        rewardsArticleView.hidden = true;
+        platformsArticleView.hidden = true;
+        whyKnifeFundedView.hidden = true;
+        affiliateArticleView.hidden = false;
+        document.body.classList.add("article-mode");
+        selectAffiliateTab(tabName);
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
       function openArticleRoute(route) {
@@ -2331,6 +2500,10 @@
           openWhyKnifeFundedArticle();
           return true;
         }
+        if (route === "affiliate") {
+          openAffiliateArticle();
+          return true;
+        }
         const platformsRoutes = {
           platforms: "platforms",
           "platforms-instruments": "instruments"
@@ -2348,8 +2521,16 @@
         rewardsArticleView.hidden = true;
         platformsArticleView.hidden = true;
         whyKnifeFundedView.hidden = true;
+        affiliateArticleView.hidden = true;
         faqHome.hidden = false;
         document.body.classList.remove("article-mode");
+      }
+      function showRulesListing() {
+        showFaqHome();
+        search.value = "";
+        $$(".filter-pill").forEach(pill => pill.classList.remove("active"));
+        applySearch("");
+        $("#rules").scrollIntoView({ behavior: "smooth", block: "start" });
       }
       function openArticle(title) {
         lastFocused = document.activeElement;
@@ -2390,7 +2571,7 @@
         }
       });
       $("#menuSupport").addEventListener("click", event => {
-        const activeArticle = [tradingRulesView, knifeGuardView, growthArticleView, rewardsArticleView, platformsArticleView, whyKnifeFundedView].find(view => !view.hidden);
+        const activeArticle = [tradingRulesView, knifeGuardView, growthArticleView, rewardsArticleView, platformsArticleView, whyKnifeFundedView, affiliateArticleView].find(view => !view.hidden);
         if (activeArticle) {
           event.preventDefault();
           activeArticle.querySelector(".editorial-support-card")?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -2455,29 +2636,45 @@
             : (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
           selectGrowthTab(tabs[nextIndex].dataset.growthTab, true);
         });
-        $$("[data-rewards-tab]").forEach((tab, index, tabs) => {
-          tab.addEventListener("click", () => selectRewardsTab(tab.dataset.rewardsTab));
-          tab.addEventListener("keydown", event => {
-            if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-            event.preventDefault();
-            const nextIndex = event.key === "Home" ? 0
-              : event.key === "End" ? tabs.length - 1
-              : (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
-            selectRewardsTab(tabs[nextIndex].dataset.rewardsTab, true);
-          });
-        });
-        $$("[data-platforms-tab]").forEach((tab, index, tabs) => {
-          tab.addEventListener("click", () => selectPlatformsTab(tab.dataset.platformsTab));
-          tab.addEventListener("keydown", event => {
-            if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-            event.preventDefault();
-            const nextIndex = event.key === "Home" ? 0
-              : event.key === "End" ? tabs.length - 1
-              : (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
-            selectPlatformsTab(tabs[nextIndex].dataset.platformsTab, true);
-          });
+      });
+      $$("[data-rewards-tab]").forEach((tab, index, tabs) => {
+        tab.addEventListener("click", () => selectRewardsTab(tab.dataset.rewardsTab));
+        tab.addEventListener("keydown", event => {
+          if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+          event.preventDefault();
+          const nextIndex = event.key === "Home" ? 0
+            : event.key === "End" ? tabs.length - 1
+            : (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+          selectRewardsTab(tabs[nextIndex].dataset.rewardsTab, true);
         });
       });
+      $$("[data-platforms-tab]").forEach((tab, index, tabs) => {
+        tab.addEventListener("click", () => selectPlatformsTab(tab.dataset.platformsTab));
+        tab.addEventListener("keydown", event => {
+          if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+          event.preventDefault();
+          const nextIndex = event.key === "Home" ? 0
+            : event.key === "End" ? tabs.length - 1
+            : (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+          selectPlatformsTab(tabs[nextIndex].dataset.platformsTab, true);
+        });
+      });
+      $$("[data-affiliate-tab]").forEach((tab, index, tabs) => {
+        tab.addEventListener("click", () => selectAffiliateTab(tab.dataset.affiliateTab));
+        tab.addEventListener("keydown", event => {
+          if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+          event.preventDefault();
+          const nextIndex = event.key === "Home" ? 0
+            : event.key === "End" ? tabs.length - 1
+            : (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+          selectAffiliateTab(tabs[nextIndex].dataset.affiliateTab, true);
+        });
+      });
+      $$("[data-affiliate-tab-link]").forEach(link => link.addEventListener("click", event => {
+        event.preventDefault();
+        selectAffiliateTab(link.dataset.affiliateTabLink);
+        requestAnimationFrame(() => document.getElementById(link.hash.slice(1)).scrollIntoView({ behavior: "smooth", block: "start" }));
+      }));
       $("#browseTopics").addEventListener("click", () => {
         showFaqHome();
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2488,9 +2685,12 @@
       }));
       $("#articleBackLink").addEventListener("click", event => {
         event.preventDefault();
-        showFaqHome();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        showRulesListing();
       });
+      $$("[data-guard-back]").forEach(link => link.addEventListener("click", event => {
+        event.preventDefault();
+        showRulesListing();
+      }));
       $$("[data-growth-back]").forEach(link => link.addEventListener("click", event => {
         event.preventDefault();
         showFaqHome();
@@ -2507,6 +2707,11 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       }));
       $$("[data-why-back]").forEach(link => link.addEventListener("click", event => {
+        event.preventDefault();
+        showFaqHome();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }));
+      $$("[data-affiliate-back]").forEach(link => link.addEventListener("click", event => {
         event.preventDefault();
         showFaqHome();
         window.scrollTo({ top: 0, behavior: "smooth" });
