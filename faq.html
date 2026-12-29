@@ -2298,6 +2298,136 @@
     <footer class="footer minimal-footer">KnifeFunded Help Center</footer>
   </main>
 
+  <main class="article-view" id="oneStepApexArticleView" aria-labelledby="oneStepApexTitle" hidden>
+    <section class="article-tools" aria-label="Help center search">
+      <label class="article-search-wrap">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.8"/><path d="m13 13 4 4"/></svg>
+        <input class="article-search" type="search" placeholder="Search the help center..." aria-label="Search the help center" data-article-search />
+      </label>
+      <button class="browse-topics" type="button" data-browse-topics>Browse all topics</button>
+    </section>
+    <article class="model-comparison-card">
+      <p class="article-breadcrumb">Help Center <span>/</span> Models <span>/</span> 1-Step Apex</p>
+      <h1 id="oneStepApexTitle">1-Step Apex</h1>
+      <section class="premium-hero" aria-label="1-Step Apex model summary">
+        <p class="premium-hero-kicker">1-STEP APEX MODEL</p>
+        <h2>The 1-Step Apex model features a single evaluation phase, offering the fastest path to a simulated funded account.</h2>
+        <p>Achieve the profit target while staying within the risk parameters to become a Funded KnifeFunded Trader.</p>
+        <p>Values by phase: Step 1 (Evaluation) / Step 2 (Funded)</p>
+        <div class="model-comparison-table-scroll">
+          <table class="model-comparison-table premium-summary-table">
+            <tbody>
+              <tr><td>Profit Target</td><td>10% / None</td></tr>
+              <tr><td>Daily Drawdown</td><td>3% / 3%</td></tr>
+              <tr><td>Max Overall Loss</td><td>6% Static DD / 6% Static DD</td></tr>
+              <tr><td>Minimum Trading Days</td><td>3 Days / 4 Days (per payout)</td></tr>
+              <tr><td>Daily Profit Cap</td><td>No Limit / $4,000</td></tr>
+              <tr><td>Consistency Rule</td><td>None / None</td></tr>
+              <tr><td>Trading Period</td><td>Unlimited</td></tr>
+              <tr><td>Leverage</td><td>1:100</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <div class="rule-tabs model-comparison-tabs" role="tablist" aria-label="1-Step Apex topics">
+        <button class="rule-tab" id="oneStepApexTabEvaluation" type="button" role="tab" aria-selected="true" aria-controls="oneStepApexPanelEvaluation" data-apex-tab="evaluation">Evaluation to funded</button>
+        <button class="rule-tab" id="oneStepApexTabViolations" type="button" role="tab" aria-selected="false" aria-controls="oneStepApexPanelViolations" data-apex-tab="violations" tabindex="-1">Account violations</button>
+        <button class="rule-tab" id="oneStepApexTabRewards" type="button" role="tab" aria-selected="false" aria-controls="oneStepApexPanelRewards" data-apex-tab="rewards" tabindex="-1">Rewards</button>
+        <button class="rule-tab" id="oneStepApexTabConditions" type="button" role="tab" aria-selected="false" aria-controls="oneStepApexPanelConditions" data-apex-tab="conditions" tabindex="-1">Trading conditions</button>
+      </div>
+
+      <section class="model-comparison-panel" id="oneStepApexPanelEvaluation" role="tabpanel" aria-labelledby="oneStepApexTabEvaluation" data-apex-panel="evaluation">
+        <h2>Objective overview</h2>
+        <div class="model-comparison-table-scroll" role="region" aria-label="1-Step Apex objective overview" tabindex="0">
+          <table class="model-comparison-table">
+            <thead><tr><th scope="col">Objective</th><th scope="col">Step 1 (Evaluation)</th><th scope="col">Step 2 (Funded)</th></tr></thead>
+            <tbody>
+              <tr><td>Profit Target</td><td>10%</td><td>None</td></tr>
+              <tr><td>Daily Drawdown</td><td>3%</td><td>3%</td></tr>
+              <tr><td>Max Overall Loss</td><td>6% (Static DD)</td><td>6% (Static DD)</td></tr>
+              <tr><td>Minimum Profitable Days</td><td>3 Days</td><td>4 Days (per payout)</td></tr>
+              <tr><td>Daily Profit Cap</td><td>No Limit</td><td>$4,000</td></tr>
+              <tr><td>Consistency Rule</td><td>None</td><td>None</td></tr>
+              <tr><td>Knife Guard</td><td>No</td><td>Yes</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h2>Step 1 (Evaluation)</h2>
+        <ul class="guard-article-list">
+          <li>Achieve a 10% profit target.</li>
+          <li>Complete at least 3 minimum profitable days.</li>
+          <li>Follow all trading rules and loss limits. After passing Step 1, your entire evaluation is reviewed. If successful, you become a Funded KnifeFunded Trader.</li>
+        </ul>
+        <h2>Step 2 (Funded)</h2>
+        <ul class="guard-article-list">
+          <li>Complete at least 4 profitable days, each with a minimum of 0.5% profit, to be eligible for a payout (resets after each payout).</li>
+          <li>Follow all trading rules and loss limits, including Knife Guard.</li>
+          <li>Knife Guard triggers at a combined floating loss of 1% of your initial account size. Triggers 1–3 lower your profit split to 60%, 40%, then 20%. Trigger 4 breaches the account.</li>
+        </ul>
+        <h2>What is a Minimum Profitable Day?</h2>
+        <p>A day on which you close at least one position and your profit for that day is at least 0.5% of the initial account balance, net of fees and commissions.</p>
+      </section>
+
+      <section class="model-comparison-panel" id="oneStepApexPanelViolations" role="tabpanel" aria-labelledby="oneStepApexTabViolations" data-apex-panel="violations" hidden>
+        <h2>Account Violations (Hard Breach)</h2>
+        <p>Breaking either of these limits closes the account immediately.</p>
+        <h2>1. Daily Drawdown Limit — 3%</h2>
+        <p>Checked at 5:00 PM EST against the higher value between Account Balance and Account Equity. Subtract 3% of that value to set the next day's limit.</p>
+        <div class="guard-example">
+          <p class="guard-example-label">WORKED EXAMPLE</p>
+          <div class="guard-example-row"><span>Account Balance</span><strong>$105,000</strong></div>
+          <div class="guard-example-row"><span>Account Equity (Higher)</span><strong>$107,000</strong></div>
+          <div class="guard-example-row"><span>Deduction (3%)</span><strong>$107,000 × 3% = $3,210</strong></div>
+          <div class="guard-example-row"><span>Calculation</span><strong>$107,000 - $3,210 = $103,790</strong></div>
+          <p class="guard-example-footer">Your balance/equity must stay above $103,790 for that day.</p>
+        </div>
+        <h2>2. Maximum Loss Limit (Hard Breach) — 6% (Static DD)</h2>
+        <p>Absolute Floor: your account equity or balance must never drop below 94% of your starting capital. Does not move as your balance grows.</p>
+        <div class="guard-example">
+          <p class="guard-example-label">WORKED EXAMPLE</p>
+          <div class="guard-example-row"><span>Account Size</span><strong>$100,000</strong></div>
+          <div class="guard-example-row"><span>Deduction (6%)</span><strong>$100,000 × 6% = $6,000</strong></div>
+          <div class="guard-example-row"><span>Calculation</span><strong>$100,000 - $6,000 = $94,000</strong></div>
+          <p class="guard-example-footer">Your balance/equity must never drop below $94,000.</p>
+        </div>
+      </section>
+
+      <section class="model-comparison-panel" id="oneStepApexPanelRewards" role="tabpanel" aria-labelledby="oneStepApexTabRewards" data-apex-panel="rewards" hidden>
+        <h2>Rewards &amp; Profit Split</h2>
+        <ul class="guard-article-list">
+          <li><strong>Profit Split:</strong> 80% (traders keep 80% of their profit).</li>
+          <li><strong>Payout Cycle:</strong> Bi-weekly (every 14 days).</li>
+          <li><strong>Daily Profit Cap:</strong> $4,000 daily profit limit on funded accounts. Profits exceeding this are deducted, not a breach.</li>
+          <li><strong>Initial 2 Payout Caps:</strong> First two payouts are capped at 6% of the initial account size or $10,000 (whichever is lower). Removed after the 2nd successful payout.</li>
+        </ul>
+      </section>
+
+      <section class="model-comparison-panel" id="oneStepApexPanelConditions" role="tabpanel" aria-labelledby="oneStepApexTabConditions" data-apex-panel="conditions" hidden>
+        <h2>Optional Add-ons (Available at Checkout)</h2>
+        <ul class="guard-article-list">
+          <li>100% Profit Split</li>
+          <li>On-Demand First Reward: Receive a 40% split after only 3 days of trading on the funded account.</li>
+        </ul>
+        <h2>Trading &amp; Account Details</h2>
+        <ul class="guard-article-list">
+          <li>Account Sizes: $5K, $10K, $25K, $50K, $100K (Starting price: $59 for $5K, was $79).</li>
+          <li>Trading Period: Unlimited.</li>
+          <li>Leverage: 1:100.</li>
+        </ul>
+      </section>
+      <a class="article-back-link" href="#faqHome" data-apex-back>← Back to Help Center</a>
+    </article>
+    <section class="support-card editorial-support-card" aria-labelledby="oneStepApexSupportTitle">
+      <p class="eyebrow">SUPPORT</p>
+      <h2 id="oneStepApexSupportTitle">Still need help?</h2>
+      <div class="support-options">
+        <article class="support-option"><span class="card-kicker">FASTEST</span><h3>Live chat</h3><p>Open the chat and talk to the KnifeFunded support team.</p><button class="support-action" type="button" data-placeholder="Live chat">Open live chat →</button></article>
+        <article class="support-option"><span class="card-kicker">EMAIL</span><h3><a href="mailto:support@knifefunded.com">support@knifefunded.com</a></h3><p>For anything that needs documents or a longer explanation.</p></article>
+      </div>
+    </section>
+    <footer class="footer minimal-footer">KnifeFunded Help Center</footer>
+  </main>
+
   <main class="article-view" id="premiumArticleView" aria-labelledby="premiumArticleTitle" hidden>
     <section class="article-tools" aria-label="Help center search">
       <label class="article-search-wrap">
@@ -2748,6 +2878,7 @@
       const paymentsArticleView = $("#paymentsArticleView");
       const credentialsArticleView = $("#credentialsArticleView");
       const modelComparisonView = $("#modelComparisonView");
+      const oneStepApexArticleView = $("#oneStepApexArticleView");
       const premiumArticleView = $("#premiumArticleView");
       let lastFocused = null;
 
@@ -2944,6 +3075,31 @@
         modelComparisonView.hidden = false;
         document.body.classList.add("article-mode");
         selectModelComparisonTab(tabName);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      function selectOneStepApexTab(tabName, focusTab = false) {
+        $$("[data-apex-tab]", oneStepApexArticleView).forEach(tab => {
+          const selected = tab.dataset.apexTab === tabName;
+          tab.setAttribute("aria-selected", String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          if (selected && focusTab) tab.focus();
+        });
+        $$("[data-apex-panel]", oneStepApexArticleView).forEach(panel => {
+          const selected = panel.dataset.apexPanel === tabName;
+          panel.hidden = !selected;
+          panel.classList.remove("is-entering");
+          if (selected) {
+            void panel.offsetWidth;
+            panel.classList.add("is-entering");
+          }
+        });
+      }
+      function openOneStepApexArticle(tabName = "evaluation") {
+        faqHome.hidden = true;
+        $$(".article-view").forEach(view => { view.hidden = true; });
+        oneStepApexArticleView.hidden = false;
+        document.body.classList.add("article-mode");
+        selectOneStepApexTab(tabName);
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
       function selectPremiumTab(tabName, focusTab = false) {
@@ -3164,6 +3320,7 @@
         paymentsArticleView.hidden = true;
         credentialsArticleView.hidden = true;
         modelComparisonView.hidden = true;
+        oneStepApexArticleView.hidden = true;
         premiumArticleView.hidden = true;
         faqHome.hidden = false;
         document.body.classList.remove("article-mode");
@@ -3214,7 +3371,7 @@
         }
       });
       $("#menuSupport").addEventListener("click", event => {
-        const activeArticle = [tradingRulesView, knifeGuardView, growthArticleView, rewardsArticleView, platformsArticleView, whyKnifeFundedView, affiliateArticleView, paymentsArticleView, credentialsArticleView, modelComparisonView, premiumArticleView].find(view => !view.hidden);
+        const activeArticle = [tradingRulesView, knifeGuardView, growthArticleView, rewardsArticleView, platformsArticleView, whyKnifeFundedView, affiliateArticleView, paymentsArticleView, credentialsArticleView, modelComparisonView, oneStepApexArticleView, premiumArticleView].find(view => !view.hidden);
         if (activeArticle) {
           event.preventDefault();
           activeArticle.querySelector(".editorial-support-card")?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -3357,6 +3514,17 @@
           selectPremiumTab(tabs[nextIndex].dataset.premiumTab, true);
         });
       });
+      $$("[data-apex-tab]").forEach((tab, index, tabs) => {
+        tab.addEventListener("click", () => selectOneStepApexTab(tab.dataset.apexTab));
+        tab.addEventListener("keydown", event => {
+          if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+          event.preventDefault();
+          const nextIndex = event.key === "Home" ? 0
+            : event.key === "End" ? tabs.length - 1
+            : (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+          selectOneStepApexTab(tabs[nextIndex].dataset.apexTab, true);
+        });
+      });
       $$("[data-article-route-link]").forEach(link => link.addEventListener("click", event => {
         event.preventDefault();
         openArticleRoute(link.dataset.articleRouteLink);
@@ -3430,6 +3598,11 @@
         showFaqHome();
         window.scrollTo({ top: 0, behavior: "smooth" });
       }));
+      $$("[data-apex-back]").forEach(link => link.addEventListener("click", event => {
+        event.preventDefault();
+        showFaqHome();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }));
       function searchFromArticle(value) {
         showFaqHome();
         search.value = value;
@@ -3463,6 +3636,9 @@
         }
       }));
       const initialAnchor = decodeURIComponent(window.location.hash.slice(1));
+      if (initialAnchor === "one-step-apex") {
+        openOneStepApexArticle();
+      }
       const ruleAnchorTabs = {
         "rule-hedging": "allowed", "rule-eas": "allowed", "rule-copy-trading": "allowed",
         "rule-all-or-nothing": "allowed", "rule-minimum-holding": "allowed", "rule-stop-loss": "allowed",
