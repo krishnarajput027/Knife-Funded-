@@ -90,8 +90,8 @@
     .models-section .model-group + .model-group { margin-top: 24px; }
     .models-section .group-label { margin: 0 0 12px; color: #d4a644; font-size: 11px; font-weight: 600; letter-spacing: .08em; }
     .models-section .model-pills { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
-    .models-section .model-pill { display: inline-flex; min-width: 0; min-height: 0; justify-content: center; align-items: center; padding: 12px 16px; border: 1px solid rgba(0,0,0,.08); border-radius: 999px; background: #fff; color: #111; font-size: 14px; font-weight: 600; text-align: center; white-space: normal; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform .16s ease,border-color .16s ease,box-shadow .16s ease; }
-    .models-section .model-pill:hover { transform: translateY(-1px); border-color: rgba(212,166,68,.45); background: #fff; color: #111; box-shadow: 0 6px 16px rgba(17,17,17,.06); }
+    .models-section .model-pill { display: inline-flex; min-width: 0; min-height: 0; justify-content: center; align-items: center; padding: 12px 16px; border: 1px solid #E5DFD3; border-radius: 999px; background: #FFFFFF; color: #111; font-size: 14px; font-weight: 600; text-align: center; white-space: normal; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform .16s ease,border-color .16s ease,background .16s ease,color .16s ease,box-shadow .16s ease; }
+    .models-section .model-pill:hover { transform: translateY(-1px); border-color: #111111; background: #111111; color: #FFFFFF; box-shadow: 0 6px 16px rgba(17,17,17,.12); }
     .models-section .model-pill:active { transform: scale(.98); }
     .editorial-info-cards { margin-top: 24px; }
     .editorial-info-card { display: block; min-height: 0; margin: 0 0 12px; padding: 20px; border: 1px solid rgba(0,0,0,.06); border-radius: 16px; background: #fff; color: #111; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
@@ -440,7 +440,6 @@
             <p class="group-label">EVALUATION MODELS</p>
             <div class="model-pills">
               <button class="model-pill" type="button" data-search-item data-keywords="knife funded 1-step 6% static apex evaluation" data-article-route="compare-evaluation">1-Step Apex</button>
-              <button class="model-pill" type="button" data-search-item data-keywords="knife funded 1-step 8% static apex max evaluation" data-article-route="compare-evaluation">1-Step Apex Max</button>
               <button class="model-pill" type="button" data-search-item data-keywords="knife funded 2-step 10% 5% classic evaluation" data-article-route="compare-evaluation">2-Step Classic</button>
               <button class="model-pill" type="button" data-search-item data-keywords="knife funded 2-step 8% 6% premium evaluation" data-article-route="premium">2-Step Premium</button>
             </div>
@@ -451,7 +450,13 @@
               <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant razor 6% static" data-article-route="compare-instant">Instant Razor</button>
               <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant edge 9% static" data-article-route="compare-instant">Instant Edge</button>
               <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant katana 6% drawdown" data-article-route="compare-instant">Instant Katana (6% DD)</button>
-              <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant katana 9% drawdown" data-article-route="compare-instant">Instant Katana (9% DD)</button>
+            </div>
+          </div>
+          <div class="model-group">
+            <p class="group-label">SPECIAL MODELS</p>
+            <div class="model-pills">
+              <button class="model-pill" type="button" data-search-item data-keywords="knife funded 1-step 8% static apex max evaluation special" data-article-route="compare-special">1-Step Apex Max (8% DD)</button>
+              <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant katana 9% drawdown special" data-article-route="compare-special">Instant Katana (9% DD)</button>
             </div>
           </div>
           <div class="editorial-info-cards">
@@ -2211,23 +2216,24 @@
       <div class="rule-tabs model-comparison-tabs" role="tablist" aria-label="Compare KnifeFunded models">
         <button class="rule-tab" id="modelComparisonTabEvaluation" type="button" role="tab" aria-selected="true" aria-controls="modelComparisonPanelEvaluation" data-model-comparison-tab="evaluation">Evaluation models</button>
         <button class="rule-tab" id="modelComparisonTabInstant" type="button" role="tab" aria-selected="false" aria-controls="modelComparisonPanelInstant" data-model-comparison-tab="instant" tabindex="-1">Instant models</button>
+        <button class="rule-tab" id="modelComparisonTabSpecial" type="button" role="tab" aria-selected="false" aria-controls="modelComparisonPanelSpecial" data-model-comparison-tab="special" tabindex="-1">Special models</button>
       </div>
 
       <section class="model-comparison-panel" id="modelComparisonPanelEvaluation" role="tabpanel" aria-labelledby="modelComparisonTabEvaluation" data-model-comparison-panel="evaluation">
         <div class="model-comparison-table-scroll" role="region" aria-label="Evaluation model comparison" tabindex="0">
           <table class="model-comparison-table">
-            <thead><tr><th scope="col">Metric</th><th scope="col">1-Step Apex</th><th scope="col">1-Step Apex Max</th><th scope="col">2-Step Classic</th><th scope="col">2-Step Premium</th></tr></thead>
+            <thead><tr><th scope="col">Metric</th><th scope="col">1-Step Apex</th><th scope="col">2-Step Classic</th><th scope="col">2-Step Premium</th></tr></thead>
             <tbody>
-              <tr><td>Starting Price ($5K)</td><td>$59 (was $79)</td><td>$79 (was $99)</td><td>$29 (was $39)</td><td>$39 (was $49)</td></tr>
-              <tr><td>Account Sizes</td><td>$5K, $10K, $25K, $50K, $100K</td><td>$5K, $10K, $25K, $50K, $100K</td><td>$5K, $10K, $25K, $50K, $100K</td><td>$5K, $10K, $25K, $50K, $100K</td></tr>
-              <tr><td>Profit Target</td><td>10%</td><td>12%</td><td>Phase 1: 10% / Phase 2: 5%</td><td>Phase 1: 8% / Phase 2: 6%</td></tr>
-              <tr><td>Max Daily Loss</td><td>3%</td><td>4%</td><td>5%</td><td>5%</td></tr>
-              <tr><td>Max Overall Loss</td><td>6% Static DD</td><td>8% Static DD</td><td>10% Static DD</td><td>10% Static DD</td></tr>
-              <tr><td>Trading Period</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td></tr>
-              <tr><td>Leverage</td><td>1:100</td><td>1:100</td><td>1:100</td><td>1:100</td></tr>
-              <tr><td>Rewards</td><td>80% Bi-weekly</td><td>80% Bi-weekly</td><td>80% Bi-weekly</td><td>80% Bi-weekly</td></tr>
-              <tr><td>Minimum Trading Days</td><td>3 Days</td><td>3 Days</td><td>3 Days</td><td>3 Days</td></tr>
-              <tr><td>Consistency Rule</td><td>None</td><td>None</td><td>None</td><td>None</td></tr>
+              <tr><td>Starting Price ($5K)</td><td>$59 (was $79)</td><td>$29 (was $39)</td><td>$39 (was $49)</td></tr>
+              <tr><td>Account Sizes</td><td>$5K, $10K, $25K, $50K, $100K</td><td>$5K, $10K, $25K, $50K, $100K</td><td>$5K, $10K, $25K, $50K, $100K</td></tr>
+              <tr><td>Profit Target</td><td>10%</td><td>Phase 1: 10% / Phase 2: 5%</td><td>Phase 1: 8% / Phase 2: 6%</td></tr>
+              <tr><td>Max Daily Loss</td><td>3%</td><td>5%</td><td>5%</td></tr>
+              <tr><td>Max Overall Loss</td><td>6% Static DD</td><td>10% Static DD</td><td>10% Static DD</td></tr>
+              <tr><td>Trading Period</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td></tr>
+              <tr><td>Leverage</td><td>1:100</td><td>1:100</td><td>1:100</td></tr>
+              <tr><td>Rewards</td><td>80% Bi-weekly</td><td>80% Bi-weekly</td><td>80% Bi-weekly</td></tr>
+              <tr><td>Minimum Trading Days</td><td>3 Days</td><td>3 Days</td><td>3 Days</td></tr>
+              <tr><td>Consistency Rule</td><td>None</td><td>None</td><td>None</td></tr>
             </tbody>
           </table>
         </div>
@@ -2235,45 +2241,48 @@
       </section>
 
       <section class="model-comparison-panel" id="modelComparisonPanelInstant" role="tabpanel" aria-labelledby="modelComparisonTabInstant" data-model-comparison-panel="instant" hidden>
-        <h2>Table 1 of 2</h2>
-        <div class="model-comparison-table-scroll" role="region" aria-label="Instant model comparison table 1 of 2" tabindex="0">
+        <div class="model-comparison-table-scroll" role="region" aria-label="Instant model comparison" tabindex="0">
           <table class="model-comparison-table">
-            <thead><tr><th scope="col">Metric</th><th scope="col">Instant Razor (Starter)</th><th scope="col">Instant Edge (Most Popular)</th></tr></thead>
+            <thead><tr><th scope="col">Metric</th><th scope="col">Instant Razor (Starter)</th><th scope="col">Instant Edge (Most Popular)</th><th scope="col">Instant Katana (6% DD)</th></tr></thead>
             <tbody>
-              <tr><td>Access Type</td><td>Immediate Funded</td><td>Immediate Funded</td></tr>
-              <tr><td>Starting Price ($5K)</td><td>$29 (was $39)</td><td>$49 (was $65)</td></tr>
-              <tr><td>Account Sizes</td><td>$5K, $10K, $25K, $50K, $100K</td><td>$5K, $10K, $25K, $50K, $100K</td></tr>
-              <tr><td>Profit Target</td><td>None</td><td>None</td></tr>
-              <tr><td>Max Daily Loss</td><td>3%</td><td>3%</td></tr>
-              <tr><td>Max Overall Loss</td><td>5% Trailing</td><td>6% Trailing</td></tr>
-              <tr><td>Trading Period</td><td>Unlimited</td><td>Unlimited</td></tr>
-              <tr><td>Leverage</td><td>1:100</td><td>1:100</td></tr>
-              <tr><td>Consistency Rule</td><td>15% Rule</td><td>15% Rule</td></tr>
-              <tr><td>Rewards</td><td>90% Bi-weekly</td><td>90% Bi-weekly</td></tr>
-              <tr><td>News Trading</td><td>Allowed</td><td>Allowed</td></tr>
+              <tr><td>Access Type</td><td>Immediate Funded</td><td>Immediate Funded</td><td>Immediate Funded</td></tr>
+              <tr><td>Starting Price ($5K)</td><td>$29 (was $39)</td><td>$49 (was $65)</td><td>$109 (was $149)</td></tr>
+              <tr><td>Account Sizes</td><td>$5K, $10K, $25K, $50K, $100K</td><td>$5K, $10K, $25K, $50K, $100K</td><td>$5K, $10K, $25K, $50K, $100K</td></tr>
+              <tr><td>Profit Target</td><td>None</td><td>None</td><td>None</td></tr>
+              <tr><td>Max Daily Loss</td><td>3%</td><td>3%</td><td>3%</td></tr>
+              <tr><td>Max Overall Loss</td><td>5% Trailing</td><td>6% Trailing</td><td>6% Static DD</td></tr>
+              <tr><td>Trading Period</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td></tr>
+              <tr><td>Leverage</td><td>1:100</td><td>1:100</td><td>1:100</td></tr>
+              <tr><td>Consistency Rule</td><td>15% Rule</td><td>15% Rule</td><td>None</td></tr>
+              <tr><td>Rewards</td><td>90% Bi-weekly</td><td>90% Bi-weekly</td><td>80% Bi-weekly</td></tr>
+              <tr><td>News Trading</td><td>Allowed</td><td>Allowed</td><td>Allowed</td></tr>
             </tbody>
           </table>
         </div>
-        <h2>Table 2 of 2</h2>
-        <div class="model-comparison-table-scroll" role="region" aria-label="Instant model comparison table 2 of 2" tabindex="0">
+        <p class="model-comparison-footnote">Instant Funding models offer Immediate Funded access and an Unlimited Trading Period.</p>
+      </section>
+
+      <section class="model-comparison-panel" id="modelComparisonPanelSpecial" role="tabpanel" aria-labelledby="modelComparisonTabSpecial" data-model-comparison-panel="special" hidden>
+        <div class="model-comparison-table-scroll" role="region" aria-label="Special model comparison" tabindex="0">
           <table class="model-comparison-table">
-            <thead><tr><th scope="col">Metric</th><th scope="col">Instant Katana (6% DD)</th><th scope="col">Instant Katana (9% DD)</th></tr></thead>
+            <thead><tr><th scope="col">Metric</th><th scope="col">1-Step Apex Max (8% DD)</th><th scope="col">Instant Katana (9% DD)</th></tr></thead>
             <tbody>
-              <tr><td>Access Type</td><td>Immediate Funded</td><td>Immediate Funded</td></tr>
-              <tr><td>Starting Price ($5K)</td><td>$109 (was $149)</td><td>$139 (was $189)</td></tr>
+              <tr><td>Access Type</td><td>1-Step Evaluation</td><td>Immediate Funded</td></tr>
+              <tr><td>Starting Price ($5K)</td><td>$79 (was $99)</td><td>$139 (was $189)</td></tr>
               <tr><td>Account Sizes</td><td>$5K, $10K, $25K, $50K, $100K</td><td>$5K, $10K, $25K, $50K, $100K</td></tr>
-              <tr><td>Profit Target</td><td>None</td><td>None</td></tr>
-              <tr><td>Max Daily Loss</td><td>3%</td><td>3%</td></tr>
-              <tr><td>Max Overall Loss</td><td>6% Static DD</td><td>9% Static DD</td></tr>
+              <tr><td>Profit Target</td><td>12%</td><td>None</td></tr>
+              <tr><td>Max Daily Loss</td><td>4%</td><td>3%</td></tr>
+              <tr><td>Max Overall Loss</td><td>8% Static DD</td><td>9% Static DD</td></tr>
               <tr><td>Trading Period</td><td>Unlimited</td><td>Unlimited</td></tr>
               <tr><td>Leverage</td><td>1:100</td><td>1:100</td></tr>
+              <tr><td>Minimum Trading Days</td><td>3 Days</td><td>-</td></tr>
               <tr><td>Consistency Rule</td><td>None</td><td>None</td></tr>
               <tr><td>Rewards</td><td>80% Bi-weekly</td><td>80% Bi-weekly</td></tr>
               <tr><td>News Trading</td><td>Allowed</td><td>Allowed</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="model-comparison-footnote">A dash means this model has no such requirement. All Instant Funding models offer Immediate Funded access, News Trading, and an Unlimited Trading Period.</p>
+        <p class="model-comparison-footnote">Special models feature our extended static drawdown variants (8% Static DD on 1-Step Apex Max and 9% Static DD on Instant Katana).</p>
       </section>
 
       <a class="article-back-link" href="#faqHome" data-model-comparison-back>← Back to Help Center</a>
@@ -3126,6 +3135,10 @@
           openModelComparison("instant");
           return true;
         }
+        if (route === "compare-special") {
+          openModelComparison("special");
+          return true;
+        }
         if (route === "premium") {
           openPremiumArticle();
           return true;
@@ -3354,12 +3367,15 @@
         requestAnimationFrame(() => document.getElementById(link.hash.slice(1)).scrollIntoView({ behavior: "smooth", block: "start" }));
       }));
       $("#browseTopics").addEventListener("click", () => {
-        showFaqHome();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        showRulesListing();
       });
       $$("[data-browse-topics]").forEach(button => button.addEventListener("click", () => {
-        showFaqHome();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (button.closest("#knifeGuardView")) {
+          showRulesListing();
+        } else {
+          showFaqHome();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
       }));
       $("#articleBackLink").addEventListener("click", event => {
         event.preventDefault();
