@@ -274,8 +274,10 @@
     .premium-hero .premium-summary-table td:first-child { color: #e9d79e; }
     .premium-panel[hidden] { display: none; }
     .premium-panel.is-entering { animation: model-comparison-enter .25s ease both; }
+    .affiliate-panel.is-entering { animation: model-comparison-enter .25s ease both; }
     @media (prefers-reduced-motion: reduce) { .model-comparison-panel.is-entering { animation: none; } }
     @media (prefers-reduced-motion: reduce) { .premium-panel.is-entering { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .affiliate-panel.is-entering { animation: none; } }
     .support-card { margin: 32px 0 30px; padding: clamp(20px,5vw,30px); border: 1px solid rgba(245,200,76,.3); border-radius: 18px; background: linear-gradient(145deg,rgba(245,200,76,.055),#121318 45%,#101115); }
     .support-card h2 { margin: 0 0 17px; font-size: 23px; letter-spacing: -.035em; }
     .support-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
@@ -437,19 +439,19 @@
           <div class="model-group">
             <p class="group-label">EVALUATION MODELS</p>
             <div class="model-pills">
-              <button class="model-pill" type="button" data-search-item data-keywords="knife funded 1-step 6% static apex evaluation">1-Step Apex</button>
-              <button class="model-pill" type="button" data-search-item data-keywords="knife funded 1-step 8% static apex max evaluation">1-Step Apex Max</button>
-              <button class="model-pill" type="button" data-search-item data-keywords="knife funded 2-step 10% 5% classic evaluation">2-Step Classic</button>
+              <button class="model-pill" type="button" data-search-item data-keywords="knife funded 1-step 6% static apex evaluation" data-article-route="compare-evaluation">1-Step Apex</button>
+              <button class="model-pill" type="button" data-search-item data-keywords="knife funded 1-step 8% static apex max evaluation" data-article-route="compare-evaluation">1-Step Apex Max</button>
+              <button class="model-pill" type="button" data-search-item data-keywords="knife funded 2-step 10% 5% classic evaluation" data-article-route="compare-evaluation">2-Step Classic</button>
               <button class="model-pill" type="button" data-search-item data-keywords="knife funded 2-step 8% 6% premium evaluation" data-article-route="premium">2-Step Premium</button>
             </div>
           </div>
           <div class="model-group">
             <p class="group-label">INSTANT MODELS</p>
             <div class="model-pills">
-              <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant razor 6% static">Instant Razor</button>
-              <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant edge 9% static">Instant Edge</button>
-              <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant katana 6% drawdown">Instant Katana (6% DD)</button>
-              <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant katana 9% drawdown">Instant Katana (9% DD)</button>
+              <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant razor 6% static" data-article-route="compare-instant">Instant Razor</button>
+              <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant edge 9% static" data-article-route="compare-instant">Instant Edge</button>
+              <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant katana 6% drawdown" data-article-route="compare-instant">Instant Katana (6% DD)</button>
+              <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant katana 9% drawdown" data-article-route="compare-instant">Instant Katana (9% DD)</button>
             </div>
           </div>
           <div class="editorial-info-cards">
@@ -2204,7 +2206,6 @@
       <div class="rule-tabs model-comparison-tabs" role="tablist" aria-label="Compare KnifeFunded models">
         <button class="rule-tab" id="modelComparisonTabEvaluation" type="button" role="tab" aria-selected="true" aria-controls="modelComparisonPanelEvaluation" data-model-comparison-tab="evaluation">Evaluation models</button>
         <button class="rule-tab" id="modelComparisonTabInstant" type="button" role="tab" aria-selected="false" aria-controls="modelComparisonPanelInstant" data-model-comparison-tab="instant" tabindex="-1">Instant models</button>
-        <button class="rule-tab" id="modelComparisonTabSpecial" type="button" role="tab" aria-selected="false" aria-controls="modelComparisonPanelSpecial" data-model-comparison-tab="special" tabindex="-1">Special models</button>
       </div>
 
       <section class="model-comparison-panel" id="modelComparisonPanelEvaluation" role="tabpanel" aria-labelledby="modelComparisonTabEvaluation" data-model-comparison-panel="evaluation">
@@ -2212,65 +2213,64 @@
           <table class="model-comparison-table">
             <thead><tr><th scope="col">Metric</th><th scope="col">1-Step Apex</th><th scope="col">1-Step Apex Max</th><th scope="col">2-Step Classic</th><th scope="col">2-Step Premium</th></tr></thead>
             <tbody>
-              <tr><td>Profit Target</td><td>10%</td><td>12%</td><td>10% Phase 1 / 5% Phase 2</td><td>8% Phase 1 / 6% Phase 2</td></tr>
-              <tr><td>Daily Drawdown</td><td>3%</td><td>4%</td><td>5%</td><td>5%</td></tr>
+              <tr><td>Starting Price ($5K)</td><td>$59 (was $79)</td><td>$79 (was $99)</td><td>$29 (was $39)</td><td>$39 (was $49)</td></tr>
+              <tr><td>Account Sizes</td><td>$5K, $10K, $25K, $50K, $100K</td><td>$5K, $10K, $25K, $50K, $100K</td><td>$5K, $10K, $25K, $50K, $100K</td><td>$5K, $10K, $25K, $50K, $100K</td></tr>
+              <tr><td>Profit Target</td><td>10%</td><td>12%</td><td>Phase 1: 10% / Phase 2: 5%</td><td>Phase 1: 8% / Phase 2: 6%</td></tr>
+              <tr><td>Max Daily Loss</td><td>3%</td><td>4%</td><td>5%</td><td>5%</td></tr>
               <tr><td>Max Overall Loss</td><td>6% Static DD</td><td>8% Static DD</td><td>10% Static DD</td><td>10% Static DD</td></tr>
-              <tr><td>Minimum Trading Days</td><td>3 Days</td><td>3 Days</td><td>3 Days</td><td>3 Days</td></tr>
               <tr><td>Trading Period</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td></tr>
               <tr><td>Leverage</td><td>1:100</td><td>1:100</td><td>1:100</td><td>1:100</td></tr>
               <tr><td>Rewards</td><td>80% Bi-weekly</td><td>80% Bi-weekly</td><td>80% Bi-weekly</td><td>80% Bi-weekly</td></tr>
+              <tr><td>Minimum Trading Days</td><td>3 Days</td><td>3 Days</td><td>3 Days</td><td>3 Days</td></tr>
               <tr><td>Consistency Rule</td><td>None</td><td>None</td><td>None</td><td>None</td></tr>
-              <tr><td>Knife Guard</td><td>No / Yes</td><td>No / Yes</td><td>No / No</td><td>No / Yes</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="model-comparison-footnote">Values are listed by phase. 1-Step: Step 1 (Evaluation) / Step 2 (Funded). 2-Step: Step 1 (Evaluation) / Step 2 (Evaluation) / Step 3 (Funded).</p>
+        <p class="model-comparison-footnote">Values are listed by phase where applicable. All evaluation accounts include unlimited trading time.</p>
       </section>
 
       <section class="model-comparison-panel" id="modelComparisonPanelInstant" role="tabpanel" aria-labelledby="modelComparisonTabInstant" data-model-comparison-panel="instant" hidden>
         <h2>Table 1 of 2</h2>
         <div class="model-comparison-table-scroll" role="region" aria-label="Instant model comparison table 1 of 2" tabindex="0">
           <table class="model-comparison-table">
-            <thead><tr><th scope="col">Metric</th><th scope="col">Instant Razor</th><th scope="col">Instant Edge</th><th scope="col">Instant Katana (6% DD)</th></tr></thead>
+            <thead><tr><th scope="col">Metric</th><th scope="col">Instant Razor (Starter)</th><th scope="col">Instant Edge (Most Popular)</th></tr></thead>
             <tbody>
-              <tr><td>Access Type</td><td>Immediate Funded</td><td>Immediate Funded</td><td>Immediate Funded</td></tr>
-              <tr><td>Daily Drawdown</td><td>3% (resets daily)</td><td>3% (resets daily)</td><td>3%</td></tr>
-              <tr><td>Max Overall Loss</td><td>5% Trailing</td><td>6% Trailing</td><td>6% Static DD</td></tr>
-              <tr><td>Maximum Loss Rule</td><td>1% Floating Loss</td><td>1% Floating Loss</td><td>1% Floating Loss</td></tr>
-              <tr><td>Consistency Rule</td><td>15% Rule</td><td>15% Rule</td><td>None</td></tr>
-              <tr><td>Drawdown Reset After Payout</td><td>Yes</td><td>-</td><td>-</td></tr>
-              <tr><td>Minimum Profitable Days</td><td>5 Profitable Days</td><td>-</td><td>5 (at 0.5%)</td></tr>
-              <tr><td>Profit Split</td><td>90%</td><td>90%</td><td>80%</td></tr>
-              <tr><td>Reward Cycle</td><td>Bi-weekly (every 14 days)</td><td>Bi-weekly (every 14 days)</td><td>Bi-weekly (every 14 days)</td></tr>
-              <tr><td>Account Size</td><td>$5,000</td><td>$5,000</td><td>$5,000</td></tr>
-              <tr><td>Profit Target</td><td>None</td><td>None</td><td>None</td></tr>
-              <tr><td>Minimum Trading Days</td><td>-</td><td>6 Valid Trading Days (at 0.5% profit each)</td><td>-</td></tr>
+              <tr><td>Access Type</td><td>Immediate Funded</td><td>Immediate Funded</td></tr>
+              <tr><td>Starting Price ($5K)</td><td>$29 (was $39)</td><td>$49 (was $65)</td></tr>
+              <tr><td>Account Sizes</td><td>$5K, $10K, $25K, $50K, $100K</td><td>$5K, $10K, $25K, $50K, $100K</td></tr>
+              <tr><td>Profit Target</td><td>None</td><td>None</td></tr>
+              <tr><td>Max Daily Loss</td><td>3%</td><td>3%</td></tr>
+              <tr><td>Max Overall Loss</td><td>5% Trailing</td><td>6% Trailing</td></tr>
+              <tr><td>Trading Period</td><td>Unlimited</td><td>Unlimited</td></tr>
+              <tr><td>Leverage</td><td>1:100</td><td>1:100</td></tr>
+              <tr><td>Consistency Rule</td><td>15% Rule</td><td>15% Rule</td></tr>
+              <tr><td>Rewards</td><td>90% Bi-weekly</td><td>90% Bi-weekly</td></tr>
+              <tr><td>News Trading</td><td>Allowed</td><td>Allowed</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="model-comparison-footnote">A dash means this model's overview table has no such row. See the model page.</p>
         <h2>Table 2 of 2</h2>
         <div class="model-comparison-table-scroll" role="region" aria-label="Instant model comparison table 2 of 2" tabindex="0">
           <table class="model-comparison-table">
-            <thead><tr><th scope="col">Metric</th><th scope="col">Instant Katana (9% DD)</th><th scope="col">Instant Premium (Reference)</th></tr></thead>
+            <thead><tr><th scope="col">Metric</th><th scope="col">Instant Katana (6% DD)</th><th scope="col">Instant Katana (9% DD)</th></tr></thead>
             <tbody>
               <tr><td>Access Type</td><td>Immediate Funded</td><td>Immediate Funded</td></tr>
-              <tr><td>Daily Drawdown</td><td>3%</td><td>3%</td></tr>
-              <tr><td>Max Overall Loss</td><td>9% Static DD</td><td>6% (Intraday Trailing)</td></tr>
-              <tr><td>Minimum Profitable Days</td><td>None</td><td>5 (at 0.5%)</td></tr>
-              <tr><td>Maximum Loss Rule</td><td>-</td><td>1% Floating Loss</td></tr>
-              <tr><td>Consistency Rule</td><td>None</td><td>No</td></tr>
-              <tr><td>Profit Split</td><td>80%</td><td>80%</td></tr>
-              <tr><td>Reward Cycle</td><td>Bi-weekly (every 14 days)</td><td>Bi-weekly (every 14 days)</td></tr>
+              <tr><td>Starting Price ($5K)</td><td>$109 (was $149)</td><td>$139 (was $189)</td></tr>
+              <tr><td>Account Sizes</td><td>$5K, $10K, $25K, $50K, $100K</td><td>$5K, $10K, $25K, $50K, $100K</td></tr>
+              <tr><td>Profit Target</td><td>None</td><td>None</td></tr>
+              <tr><td>Max Daily Loss</td><td>3%</td><td>3%</td></tr>
+              <tr><td>Max Overall Loss</td><td>6% Static DD</td><td>9% Static DD</td></tr>
+              <tr><td>Trading Period</td><td>Unlimited</td><td>Unlimited</td></tr>
+              <tr><td>Leverage</td><td>1:100</td><td>1:100</td></tr>
+              <tr><td>Consistency Rule</td><td>None</td><td>None</td></tr>
+              <tr><td>Rewards</td><td>80% Bi-weekly</td><td>80% Bi-weekly</td></tr>
+              <tr><td>News Trading</td><td>Allowed</td><td>Allowed</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="model-comparison-footnote">A dash means this model's overview table has no such row. See the model page.</p>
+        <p class="model-comparison-footnote">A dash means this model has no such requirement. All Instant Funding models offer Immediate Funded access, News Trading, and an Unlimited Trading Period.</p>
       </section>
 
-      <section class="model-comparison-panel" id="modelComparisonPanelSpecial" role="tabpanel" aria-labelledby="modelComparisonTabSpecial" data-model-comparison-panel="special" hidden>
-        <p>Special model comparisons are not available here. Choose Evaluation models or Instant models to compare KnifeFunded accounts.</p>
-      </section>
       <a class="article-back-link" href="#faqHome" data-model-comparison-back>← Back to Help Center</a>
     </article>
     <section class="support-card editorial-support-card" aria-labelledby="modelComparisonSupportTitle">
@@ -2297,7 +2297,7 @@
       <h1 id="premiumArticleTitle">2-Step Premium</h1>
       <section class="premium-hero" aria-label="2-Step Premium model summary">
         <p class="premium-hero-kicker">2-STEP PREMIUM MODEL</p>
-        <h2>2-Step Premium: a two-step challenge with an 85% profit split.</h2>
+        <h2>2-Step Premium: a two-step challenge with an 80% profit split (bi-weekly).</h2>
         <p>Profit targets, loss limits and payout rules for both evaluation steps and the funded account.</p>
         <p>Values by phase: Step 1 (Evaluation) / Step 2 (Evaluation) / Step 3 (Funded)</p>
         <div class="model-comparison-table-scroll">
@@ -2305,7 +2305,7 @@
             <tbody>
               <tr><td>Profit Target</td><td>8% / 6% / None</td></tr>
               <tr><td>Daily Drawdown</td><td>5% / 5% / 5%</td></tr>
-              <tr><td>Max Overall Loss</td><td>10% Static DD / 10% Static DD / 10% Static DD</td></tr>
+              <tr><td>Max Overall Loss</td><td>10% (Static DD) / 10% (Static DD) / 10% (Static DD)</td></tr>
               <tr><td>Minimum Profitable Days</td><td>3 Days / 3 Days / 7 Days (per payout)</td></tr>
               <tr><td>Max Daily Profit</td><td>No Limit / No Limit / $4,000</td></tr>
               <tr><td>Consistency Rule</td><td>None / None / None</td></tr>
@@ -2322,16 +2322,8 @@
       </div>
 
       <section class="model-comparison-panel premium-panel" id="premiumPanelEvaluation" role="tabpanel" aria-labelledby="premiumTabEvaluation" data-premium-panel="evaluation">
-        <p>2-Step Premium is a two-step challenge with an 85% profit split.</p>
-        <p><strong>Account sizes:</strong> $5,000, $10,000, $25,000, $50,000, $100,000 and $200,000.</p>
-        <h2>Step 1</h2>
-        <ul class="guard-article-list">
-          <li>8% Profit Target, 3 profitable days.</li>
-        </ul>
-        <h2>Step 2</h2>
-        <ul class="guard-article-list"><li>6% Profit Target, 3 profitable days.</li></ul>
-        <h2>Step 3 (Funded)</h2>
-        <ul class="guard-article-list"><li>7 minimum profitable days (at least 0.5% profit each), Knife Guard active.</li></ul>
+        <p>2-Step Premium is a two-step challenge. You pass two evaluation steps, then trade a simulated funded account and request payouts under the rules below.</p>
+        <p><strong>Account sizes:</strong> $5,000, $10,000, $25,000, $50,000 and $100,000.</p>
         <h2>Model overview</h2>
         <div class="model-comparison-table-scroll" role="region" aria-label="2-Step Premium model overview" tabindex="0">
           <table class="model-comparison-table">
@@ -2339,7 +2331,7 @@
             <tbody>
               <tr><td>Profit Target</td><td>8%</td><td>6%</td><td>None</td></tr>
               <tr><td>Daily Drawdown</td><td>5%</td><td>5%</td><td>5%</td></tr>
-              <tr><td>Max Overall Loss</td><td>10% Static DD</td><td>10% Static DD</td><td>10% Static DD</td></tr>
+              <tr><td>Max Overall Loss</td><td>10% (Static DD)</td><td>10% (Static DD)</td><td>10% (Static DD)</td></tr>
               <tr><td>Minimum Profitable Days</td><td>3 Days</td><td>3 Days</td><td>7 Days (per payout)</td></tr>
               <tr><td>Max Daily Profit</td><td>No Limit</td><td>No Limit</td><td>$4,000</td></tr>
               <tr><td>Consistency Rule</td><td>None</td><td>None</td><td>None</td></tr>
@@ -2347,40 +2339,54 @@
             </tbody>
           </table>
         </div>
+        <h2>Step 1 (Evaluation)</h2>
+        <p>Achieve an 8% profit target. Complete at least 3 profitable days. Follow all trading rules and loss limits.</p>
+        <h2>Step 2 (Evaluation)</h2>
+        <p>Achieve a 6% profit target. Complete at least 3 profitable days. Follow all trading rules and loss limits.</p>
+        <h2>Step 3 (Funded)</h2>
+        <p>Complete at least 7 profitable days, each with a minimum of 0.5% profit, to be eligible for a payout. The count resets after each payout. Follow all trading rules and loss limits, including Knife Guard.</p>
+        <p><strong>What is a minimum profitable day?</strong> A minimum profitable day is a day on which you close at least one position and your profit for that day is at least 0.5% of the initial account balance, net of fees and commissions.</p>
       </section>
 
       <section class="model-comparison-panel premium-panel" id="premiumPanelViolations" role="tabpanel" aria-labelledby="premiumTabViolations" data-premium-panel="violations" hidden>
-        <h2>1. Daily Drawdown Limit</h2>
-        <p>5% checked against higher of balance or equity at 5:00 PM EST.</p>
-        <h2>2. Maximum Loss Limit</h2>
-        <p>10% Static DD (equity/balance must never drop below 90% of initial size).</p>
-        <h2>Knife Guard</h2>
-        <p>Triggers if floating loss of open trades reaches 1% ($1,000 on $100K). First trigger drops profit split to 60%, second to 40%, third to 20%, fourth breaches account.</p>
-        <p>For the full rule, see <a href="#" data-article-route-link="guard">What is Knife Guard?</a></p>
+        <h2>Account violations (hard breach)</h2>
+        <p>Breaking either of these limits closes the account immediately.</p>
+        <ol class="guard-article-list">
+          <li><strong>Daily Drawdown Limit, 5%:</strong> At 5:00 PM EST, we check the higher value between your account balance and account equity. We subtract 5% from that value to set your limit for the next trading day.<br />Example: Account balance $105,000; Account equity $107,000 (the higher value). At 5%: $107,000 x 5% = $5,350, so your balance and equity must stay above $101,650 for that day.</li>
+          <li><strong>Maximum Loss Limit, 10% (Static DD):</strong> Your account balance or equity must never drop below 90% of your initial account size. The limit does not move as your balance grows.<br />Example: Account size $100,000. $100,000 x 10% = $10,000. Your balance and equity must never drop below $90,000.</li>
+        </ol>
+        <h2>Knife Guard (funded account only)</h2>
+        <p>Knife Guard does not apply in Step 1 or Step 2. On the funded account, it triggers when the combined floating loss of your open positions reaches 1% of your initial account size ($1,000 on a $100,000 account).</p>
+        <ul class="guard-article-list">
+          <li>First trigger: you receive an email and your profit split drops to 60%. Your account stays active.</li>
+          <li>Second trigger: your profit split drops to 40%. Your account stays active.</li>
+          <li>Third trigger: your profit split drops to 20%. Your account stays active.</li>
+          <li>Fourth trigger: your open positions are closed and your account is breached.</li>
+        </ul>
       </section>
 
       <section class="model-comparison-panel premium-panel" id="premiumPanelRules" role="tabpanel" aria-labelledby="premiumTabRules" data-premium-panel="rules" hidden>
-        <h2>Other rules</h2>
-        <p>All other trading rules apply. No consistency rule. For leverage, see <a href="#" data-article-route-link="platforms-leverage">What is account leverage (1:100).</a></p>
+        <h2>Rules and consistency</h2>
+        <p>All other trading and risk management rules apply, including the margin rule in "All or Nothing" trading strategies. There is no consistency rule. Leverage is 1:100.</p>
       </section>
 
       <section class="model-comparison-panel premium-panel" id="premiumPanelRewards" role="tabpanel" aria-labelledby="premiumTabRewards" data-premium-panel="rewards" hidden>
         <h2>Rewards and profit split</h2>
         <ul class="guard-article-list">
-          <li>Profit split: 85%.</li>
-          <li>Payouts after 7 minimum profitable days (each with 0.5% profit).</li>
-          <li>Daily profit cap: $4,000.</li>
+          <li>Profit split: 80% bi-weekly.</li>
+          <li>Payouts: once you have completed 7 minimum profitable days, each with at least 0.5% profit. The 7 days reset after each payout.</li>
+          <li>Daily profit cap: funded accounts have a $4,000 daily profit limit. Profit above this is deducted, but it is not a breach.</li>
+          <li>Best trade vs worst trade: your largest winning trade must be at least as big as your largest losing trade, so a tie passes.</li>
+          <li>Fee refund: your evaluation fee is refunded with your fourth payout on the account.</li>
+          <li>Scaling: available on this model.</li>
         </ul>
       </section>
 
       <section class="model-comparison-panel premium-panel" id="premiumPanelConditions" role="tabpanel" aria-labelledby="premiumTabConditions" data-premium-panel="conditions" hidden>
-        <h2>Optional add-on at checkout</h2>
-        <ul class="guard-article-list"><li>100% Profit Split</li></ul>
-        <h2>BOGO40 and free Pay Later account</h2>
-        <ul class="guard-article-list">
-          <li>BOGO40: your free account has the same size, model and checkout options as the account you bought. See BOGO40 Promotion.</li>
-          <li>Free Pay Later account: your purchase also comes with a free Pay Later account. See Pay Later Model.</li>
-        </ul>
+        <h2>Optional add-on</h2>
+        <p>Optional add-on at checkout: 100% Profit Split.</p>
+        <h2>Trading period</h2>
+        <p>Unlimited.</p>
       </section>
       <a class="article-back-link" href="#faqHome" data-premium-back>← Back to Help Center</a>
     </article>
@@ -2404,15 +2410,15 @@
       <button class="browse-topics" type="button" data-browse-topics>Browse all topics</button>
     </section>
 
-    <article class="guard-article-card affiliate-article-card">
+    <article class="guard-article-card model-comparison-card affiliate-article-card">
       <p class="article-breadcrumb">Help Center <span>/</span> More <span>/</span> Affiliate program</p>
       <h1 id="affiliateArticleTitle">Affiliate program</h1>
-      <section class="guard-example affiliate-hero">
-        <p class="guard-example-label">REFER AND EARN</p>
+      <section class="premium-hero affiliate-hero">
+        <p class="premium-hero-kicker">REFER AND EARN</p>
         <p>Refer and earn is your hub for everything related to our affiliate program, how it works, how to join, where to find your referral link, commission details, tracking, payouts, and common FAQs.</p>
       </section>
 
-      <div class="rule-tabs affiliate-tabs" role="tablist" aria-label="Affiliate program categories">
+      <div class="rule-tabs model-comparison-tabs affiliate-tabs" role="tablist" aria-label="Affiliate program categories">
         <button class="rule-tab" id="affiliateTabJoin" type="button" role="tab" aria-selected="true" aria-controls="affiliatePanelJoin" data-affiliate-tab="join">How to join</button>
         <button class="rule-tab" id="affiliateTabCommissions" type="button" role="tab" aria-selected="false" aria-controls="affiliatePanelCommissions" data-affiliate-tab="commissions" tabindex="-1">Commissions</button>
         <button class="rule-tab" id="affiliateTabRules" type="button" role="tab" aria-selected="false" aria-controls="affiliatePanelRules" data-affiliate-tab="rules" tabindex="-1">Promotion rules</button>
@@ -2429,48 +2435,31 @@
             <li>Fill in the application form with all the required details.</li>
           </ol>
           <p>Our team reviews every application. Once you're approved, you'll find your affiliate link and your invite link in the Affiliate section.</p>
-        </section>
-        <section class="guard-section" id="affiliate-invited">
-          <h2>If another affiliate invited you</h2>
+          <h3>If another affiliate invited you</h3>
           <p>Apply through their invite link. That makes you their sub-affiliate, and it doesn't reduce your own commission. If you already joined without their link, you'd need to apply again through it to be linked to them.</p>
-        </section>
-        <section class="guard-section" id="affiliate-earnings">
-          <h2>What you earn</h2>
-          <p>15% on every new customer you refer, 10% on their later purchases, and 5% of the sales made by any affiliates you invite. See <a href="#affiliate-compensation" data-affiliate-tab-link="commissions">How does the compensation structure work in the Affiliate program?</a> for the details and an example.</p>
+          <h3>What you earn</h3>
+          <p>15% on every new customer you refer, 10% on their later purchases, and 5% of the sales made by any affiliates you invite.</p>
         </section>
       </section>
 
       <section class="rule-panel affiliate-panel" id="affiliatePanelCommissions" role="tabpanel" aria-labelledby="affiliateTabCommissions" data-affiliate-panel="commissions" hidden>
-        <nav class="in-this-tab" aria-label="In this tab">
-          <p class="in-this-tab-label">IN THIS TAB:</p>
-          <div class="article-anchor-list">
-            <a class="article-anchor" href="#affiliate-compensation">How does the compensation structure work in the Affiliate program?</a>
-            <a class="article-anchor" href="#affiliate-withdrawal">When can I withdraw my affiliate commission?</a>
-          </div>
-        </nav>
         <section class="guard-section" id="affiliate-compensation">
           <h2>How does the compensation structure work in the Affiliate program?</h2>
           <p>You earn commission on every sale made through your affiliate link. You also earn 5% of the sales made by affiliates you invite, called sub-affiliates.</p>
           <h3>Your commission</h3>
           <ul class="guard-article-list">
             <li>15% commission on every new customer you refer.</li>
-            <li>10% commission on any later purchases these customers make. Example: you refer Anna. She buys a $100 account, then another $100 account. You earn $15 on her first purchase and $10 on her second.</li>
+            <li>10% commission on any later purchases these customers make.</li>
             <li>Challenge purchases and add-ons earn commission. Resets don't. Commission is calculated on the price the customer paid, after any discount. Your own purchases don't earn commission.</li>
           </ul>
           <h3>Three ways to earn commission</h3>
           <ul class="guard-article-list">
-            <li>Your referral link. A purchase counts if it's made within 30 days of clicking your link.</li>
-            <li>Your coupon code. Every purchase made with your coupon code counts, with no time limit, even if the customer never clicked your link.</li>
-            <li>Your giveaways. Everyone who joins one of your giveaways is linked to you for 14 days. Their purchases in those 14 days count, even if they create an account first.</li>
+            <li>Your referral link (30-day cookie).</li>
+            <li>Your coupon code (no time limit, even if the customer never clicked your link).</li>
+            <li>Your giveaways (linked for 14 days).</li>
           </ul>
-          <h3>Your coupon code</h3>
-          <p>Your coupon code stays the same, but its discount follows our current offer, so the % off can change. Every Monday, check the discount in the Coupons tab of your affiliate dashboard and make sure your content shows the right one.</p>
-          <h3>Giveaways</h3>
-          <p>You can run giveaways from the Giveaways tab in the Affiliate section of your dashboard. Every sale from someone who joined your giveaway earns commission, the same as a sale through link.</p>
           <h3>Sub-affiliate commission</h3>
-          <p>Invite other creators, influencers or traders to apply to the affiliate program with your invite link. Everyone who is approved after applying through it becomes your sub-affiliate, and you earn 5% of the full amount of every sale they make. Your sub-affiliates still earn their own full 15% or 10% on those sales. Your 5% doesn't come out of their commission. You earn the 5% for as long as your sub-affiliate's account stays active. If their affiliate account is disabled for any reason, including fraud, the 5% stops. Someone only becomes your sub-affiliate by applying through your invite link. An affiliate who already joined without it can't be linked to you unless they apply again through your link. There is no limit on how many sub-affiliates you can invite. The 5% covers one level only, so you don't earn on affiliates that your sub-affiliates invite. Your invite link is in the Affiliate section of your dashboard.</p>
-          <h3>Example</h3>
-          <p>Say you invite 10 creators and each of them makes $2,000 in sales this month. That's $20,000 in total, and 5% of it is $1,000 for you, without selling anything extra yourself.</p>
+          <p>Invite other creators, influencers or traders to apply with your invite link and earn 5% of the full amount of every sale they make (one level only, does not come out of their commission).</p>
           <div class="guard-table-scroll" role="region" aria-label="Sub-affiliate commission examples" tabindex="0">
             <table class="guard-table">
               <thead><tr><th scope="col">SUB-AFFILIATES</th><th scope="col">SALES EACH PER MONTH</th><th scope="col">TOTAL SALES</th><th scope="col">YOUR 5%</th></tr></thead>
@@ -2482,30 +2471,10 @@
               </tbody>
             </table>
           </div>
-          <p>If your sub-affiliates grow and sell more, your 5% grows with them.</p>
-          <h3>When you can request your commission</h3>
-          <p>You can request a commission 30 days after it's credited to your account. Each commission has its own 30 days. For example, commission credited on 13 November can be requested from 13 December. The minimum payout request is $100, and you need to complete identity verification (KYC) before your first payout. For payout methods and more detail, see <a href="#affiliate-withdrawal">When can I withdraw my affiliate commission?</a></p>
-          <h3>Cookie tracking</h3>
-          <p>We use a 30-day cookie. If someone clicks your link and buys within 30 days, the sale counts toward your commission. Purchases after those 30 days don't count, unless the customer uses your coupon code. For example, if someone clicks your link and buys on day 29 and again on day 31, only the first purchase earns commission.</p>
-          <h3>Refunds and chargebacks</h3>
-          <p>If a sale you referred is refunded or charged back, the commission on it is removed, even if its 30 days have already passed. If it was already paid out, it's deducted from your balance. We may disable the affiliate account of affiliates with a high number of refunds or chargebacks.</p>
-          <h3>Paid ads</h3>
-          <p>Running paid ads to earn commission is not allowed. See <a href="#affiliate-paid-ads" data-affiliate-tab-link="rules">Can I use paid ads to earn affiliate commissions?</a></p>
         </section>
         <section class="guard-section" id="affiliate-withdrawal">
           <h2>When can I withdraw my affiliate commission?</h2>
-          <p>You can request affiliate commission 30 days after it's credited to your account.</p>
-          <h3>The 30-day wait</h3>
-          <p>Each commission has its own 30 days, counted from the day it's credited.</p>
-          <ul class="guard-article-list">
-            <li>Credited on 13 November: you can request it from 13 December.</li>
-            <li>Credited on 20 November: you can request it from 20 December.</li>
-          </ul>
-          <p>If a sale is refunded or charged back, its commission is removed, even after its 30 days have passed.</p>
-          <h3>Minimum amount</h3>
-          <p>The minimum payout request is $100. Only commission that has passed its 30 days counts toward it.</p>
-          <h3>How to request</h3>
-          <p>Request your payout from the Affiliate section of your dashboard. You need to complete identity verification (KYC) before your first payout. Payouts are sent by crypto or Skrill and usually take 2 days to process. For commission rates and sub-affiliate commission, see <a href="#affiliate-compensation">How does the compensation structure work in the Affiliate program?</a></p>
+          <p>You can request affiliate commission 30 days after it's credited to your account. Minimum payout request is $100. You need to complete identity verification (KYC) before your first payout. Payouts are sent by crypto or Skrill and usually take 2 days to process. Refunds and chargebacks deduct the commission from your balance.</p>
         </section>
       </section>
 
@@ -2531,7 +2500,7 @@
   <div class="article-modal" id="articleModal" aria-hidden="true">
     <section class="article-dialog" role="dialog" aria-modal="true" aria-labelledby="articleTitle">
       <div class="article-dialog-head"><h2 id="articleTitle">KnifeFunded help article</h2><button class="close-button" id="closeArticle" type="button" aria-label="Close article">×</button></div>
-      <p id="articleMessage">Full KnifeFunded rule article coming soon.</p>
+      <p id="articleMessage">This topic does not have a full article in the Help Center. Contact support@knifefunded.com for help.</p>
       <button class="dialog-done" id="doneArticle" type="button">Got it</button>
     </section>
   </div>
@@ -2696,7 +2665,13 @@
           if (selected && focusTab) tab.focus();
         });
         $$("[data-affiliate-panel]").forEach(panel => {
-          panel.hidden = panel.dataset.affiliatePanel !== tabName;
+          const selected = panel.dataset.affiliatePanel === tabName;
+          panel.hidden = !selected;
+          panel.classList.remove("is-entering");
+          if (selected) {
+            void panel.offsetWidth;
+            panel.classList.add("is-entering");
+          }
         });
       }
       function selectModelComparisonTab(tabName, focusTab = false) {
@@ -2716,7 +2691,7 @@
           }
         });
       }
-      function openModelComparison() {
+      function openModelComparison(tabName = "evaluation") {
         faqHome.hidden = true;
         tradingRulesView.hidden = true;
         knifeGuardView.hidden = true;
@@ -2728,7 +2703,7 @@
         premiumArticleView.hidden = true;
         modelComparisonView.hidden = false;
         document.body.classList.add("article-mode");
-        selectModelComparisonTab("evaluation");
+        selectModelComparisonTab(tabName);
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
       function selectPremiumTab(tabName, focusTab = false) {
@@ -2832,6 +2807,14 @@
           openModelComparison();
           return true;
         }
+        if (route === "compare-evaluation") {
+          openModelComparison("evaluation");
+          return true;
+        }
+        if (route === "compare-instant") {
+          openModelComparison("instant");
+          return true;
+        }
         if (route === "premium") {
           openPremiumArticle();
           return true;
@@ -2869,7 +2852,7 @@
       function openArticle(title) {
         lastFocused = document.activeElement;
         $("#articleTitle").textContent = title;
-        $("#articleMessage").textContent = "Full KnifeFunded rule article coming soon.";
+        $("#articleMessage").textContent = "This topic does not have a full article in the Help Center. Contact support@knifefunded.com for help.";
         modal.classList.add("open");
         modal.setAttribute("aria-hidden", "false");
         $("#closeArticle").focus();
