@@ -448,7 +448,8 @@
             <div class="model-pills">
               <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant razor 6% static">Instant Razor</button>
               <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant edge 9% static">Instant Edge</button>
-              <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant katana">Instant Katana</button>
+              <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant katana 6% drawdown">Instant Katana (6% DD)</button>
+              <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant katana 9% drawdown">Instant Katana (9% DD)</button>
             </div>
           </div>
           <div class="editorial-info-cards">
@@ -2209,40 +2210,41 @@
       <section class="model-comparison-panel" id="modelComparisonPanelEvaluation" role="tabpanel" aria-labelledby="modelComparisonTabEvaluation" data-model-comparison-panel="evaluation">
         <div class="model-comparison-table-scroll" role="region" aria-label="Evaluation model comparison" tabindex="0">
           <table class="model-comparison-table">
-            <thead><tr><th scope="col">Metric</th><th scope="col">1 Step Apex</th><th scope="col">1 Step Apex Max</th><th scope="col">2-Step Basic Classic</th><th scope="col">2-Step Premium</th></tr></thead>
+            <thead><tr><th scope="col">Metric</th><th scope="col">1-Step Apex</th><th scope="col">1-Step Apex Max</th><th scope="col">2-Step Classic</th><th scope="col">2-Step Premium</th></tr></thead>
             <tbody>
-              <tr><td>Profit Target</td><td>10% / None</td><td>12% / None</td><td>10% / 5% / None</td><td>8% / 6% / None</td></tr>
-              <tr><td>Daily Drawdown</td><td>3%; 2% if chosen at checkout</td><td>3%; 2% if chosen at checkout</td><td>3%, 4% or 5% / 3%, 4% or 5% / 3%, 4% or 5%</td><td>4% / 4% / 4%</td></tr>
-              <tr><td>Max Overall Loss</td><td>6% (Static) / 6% (Static)</td><td>6% (Static) / 6% (Static)</td><td>10% (Static) / 10% (Static) / 10% (Static)</td><td>10% (Static) / 10% (Static) / 10% (Static)</td></tr>
-              <tr><td>Minimum Profitable Days</td><td>3 Days / 4 Days (per payout)</td><td>3 Days / 4 Days (per payout)</td><td>3 Days / 3 Days / 7 Days (per payout)</td><td>3 Days / 3 Days / 3 Days (per payout); 4 Days (per payout) for accounts purchased from 25 July 2026</td></tr>
-              <tr><td>Daily Profit Cap</td><td>No Limit / $4,000</td><td>No Limit / $4,000</td><td>No Limit / No Limit / $4,000</td><td>No Limit / No Limit / $4,000</td></tr>
-              <tr><td>Consistency Rule</td><td>No / No</td><td>No / No</td><td>No / No / No</td><td>No / No / No</td></tr>
-              <tr><td>Knife Guard</td><td>No / Yes</td><td>No / Yes</td><td>No / No / Yes</td><td>No / No / Yes</td></tr>
+              <tr><td>Profit Target</td><td>10%</td><td>12%</td><td>10% Phase 1 / 5% Phase 2</td><td>8% Phase 1 / 6% Phase 2</td></tr>
+              <tr><td>Daily Drawdown</td><td>3%</td><td>4%</td><td>5%</td><td>5%</td></tr>
+              <tr><td>Max Overall Loss</td><td>6% Static DD</td><td>8% Static DD</td><td>10% Static DD</td><td>10% Static DD</td></tr>
+              <tr><td>Minimum Trading Days</td><td>3 Days</td><td>3 Days</td><td>3 Days</td><td>3 Days</td></tr>
+              <tr><td>Trading Period</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td></tr>
+              <tr><td>Leverage</td><td>1:100</td><td>1:100</td><td>1:100</td><td>1:100</td></tr>
+              <tr><td>Rewards</td><td>80% Bi-weekly</td><td>80% Bi-weekly</td><td>80% Bi-weekly</td><td>80% Bi-weekly</td></tr>
+              <tr><td>Consistency Rule</td><td>None</td><td>None</td><td>None</td><td>None</td></tr>
+              <tr><td>Knife Guard</td><td>No / Yes</td><td>No / Yes</td><td>No / No</td><td>No / Yes</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="model-comparison-footnote">Values are listed by phase (Evaluation / Funded).</p>
+        <p class="model-comparison-footnote">Values are listed by phase. 1-Step: Step 1 (Evaluation) / Step 2 (Funded). 2-Step: Step 1 (Evaluation) / Step 2 (Evaluation) / Step 3 (Funded).</p>
       </section>
 
       <section class="model-comparison-panel" id="modelComparisonPanelInstant" role="tabpanel" aria-labelledby="modelComparisonTabInstant" data-model-comparison-panel="instant" hidden>
         <h2>Table 1 of 2</h2>
         <div class="model-comparison-table-scroll" role="region" aria-label="Instant model comparison table 1 of 2" tabindex="0">
           <table class="model-comparison-table">
-            <thead><tr><th scope="col">Metric</th><th scope="col">Instant Knife</th><th scope="col">Knife Stride</th><th scope="col">Instant Premium</th></tr></thead>
+            <thead><tr><th scope="col">Metric</th><th scope="col">Instant Razor</th><th scope="col">Instant Edge</th><th scope="col">Instant Katana (6% DD)</th></tr></thead>
             <tbody>
               <tr><td>Access Type</td><td>Immediate Funded</td><td>Immediate Funded</td><td>Immediate Funded</td></tr>
               <tr><td>Daily Drawdown</td><td>3% (resets daily)</td><td>3% (resets daily)</td><td>3%</td></tr>
-              <tr><td>Max Overall Loss</td><td>6% (Trailing)</td><td>5% (Trailing)</td><td>6% (Intraday Trailing)</td></tr>
-              <tr><td>Maximum Loss Rule</td><td>1% Floating Loss (all open trades combined). 2% if bought before 2 December 2026</td><td>1% Floating Loss</td><td>1% Floating Loss</td></tr>
-              <tr><td>Consistency Rule</td><td>Yes - 15%</td><td>Yes, 15%</td><td>NO</td></tr>
+              <tr><td>Max Overall Loss</td><td>5% Trailing</td><td>6% Trailing</td><td>6% Static DD</td></tr>
+              <tr><td>Maximum Loss Rule</td><td>1% Floating Loss</td><td>1% Floating Loss</td><td>1% Floating Loss</td></tr>
+              <tr><td>Consistency Rule</td><td>15% Rule</td><td>15% Rule</td><td>None</td></tr>
               <tr><td>Drawdown Reset After Payout</td><td>Yes</td><td>-</td><td>-</td></tr>
               <tr><td>Minimum Profitable Days</td><td>5 Profitable Days</td><td>-</td><td>5 (at 0.5%)</td></tr>
-              <tr><td>Profit Split</td><td>80%</td><td>90%</td><td>80%</td></tr>
-              <tr><td>Reward Cycle</td><td>Every 14 Days</td><td>Every 14 Days</td><td>Bi-weekly (every 14 days)</td></tr>
-              <tr><td>Account Size</td><td>-</td><td>$2,500</td><td>-</td></tr>
-              <tr><td>Profit Target</td><td>-</td><td>None</td><td>-</td></tr>
+              <tr><td>Profit Split</td><td>90%</td><td>90%</td><td>80%</td></tr>
+              <tr><td>Reward Cycle</td><td>Bi-weekly (every 14 days)</td><td>Bi-weekly (every 14 days)</td><td>Bi-weekly (every 14 days)</td></tr>
+              <tr><td>Account Size</td><td>$5,000</td><td>$5,000</td><td>$5,000</td></tr>
+              <tr><td>Profit Target</td><td>None</td><td>None</td><td>None</td></tr>
               <tr><td>Minimum Trading Days</td><td>-</td><td>6 Valid Trading Days (at 0.5% profit each)</td><td>-</td></tr>
-              <tr><td>Optional Add-On</td><td>-</td><td>100% Profit Split</td><td>-</td></tr>
             </tbody>
           </table>
         </div>
@@ -2250,24 +2252,16 @@
         <h2>Table 2 of 2</h2>
         <div class="model-comparison-table-scroll" role="region" aria-label="Instant model comparison table 2 of 2" tabindex="0">
           <table class="model-comparison-table">
-            <thead><tr><th scope="col">Metric</th><th scope="col">Instant Hero</th><th scope="col">Instant Daily</th></tr></thead>
+            <thead><tr><th scope="col">Metric</th><th scope="col">Instant Katana (9% DD)</th><th scope="col">Instant Premium (Reference)</th></tr></thead>
             <tbody>
               <tr><td>Access Type</td><td>Immediate Funded</td><td>Immediate Funded</td></tr>
-              <tr><td>Daily Drawdown</td><td>3% (resets daily)</td><td>None</td></tr>
-              <tr><td>Max Overall Loss</td><td>5% (Trailing)</td><td>Trailing: 3%, locks at initial balance; Static: 3%, never moves</td></tr>
-              <tr><td>Minimum Profitable Days</td><td>6 Profitable Days (at 0.5% profit each)</td><td>None</td></tr>
-              <tr><td>Maximum Loss Rule</td><td>1% Floating Loss</td><td>-</td></tr>
-              <tr><td>Consistency Rule</td><td>Yes - 15%</td><td>No</td></tr>
-              <tr><td>Profit Split</td><td>90%</td><td>80% rising to 90%</td></tr>
-              <tr><td>Optional Add-On</td><td>100% Profit Split</td><td>-</td></tr>
-              <tr><td>Reward Cycle</td><td>Every 14 Days</td><td>Daily</td></tr>
-              <tr><td>Account Sizes</td><td>-</td><td>$1K, $2.5K, $5K, $10K, $25K, $50K</td></tr>
-              <tr><td>Profit Target</td><td>-</td><td>None</td></tr>
-              <tr><td>Floating Loss Limit</td><td>-</td><td>1% (all open trades combined)</td></tr>
-              <tr><td>Best Trade vs Worst Trade</td><td>-</td><td>Yes</td></tr>
-              <tr><td>Payout Amount</td><td>-</td><td>Trailing: 1% to 3% of initial balance per payout; Static: 1% to 2% of initial balance per payout</td></tr>
-              <tr><td>Profit Buffer</td><td>-</td><td>None required</td></tr>
-              <tr><td>Account Validity</td><td>-</td><td>30 days</td></tr>
+              <tr><td>Daily Drawdown</td><td>3%</td><td>3%</td></tr>
+              <tr><td>Max Overall Loss</td><td>9% Static DD</td><td>6% (Intraday Trailing)</td></tr>
+              <tr><td>Minimum Profitable Days</td><td>None</td><td>5 (at 0.5%)</td></tr>
+              <tr><td>Maximum Loss Rule</td><td>-</td><td>1% Floating Loss</td></tr>
+              <tr><td>Consistency Rule</td><td>None</td><td>No</td></tr>
+              <tr><td>Profit Split</td><td>80%</td><td>80%</td></tr>
+              <tr><td>Reward Cycle</td><td>Bi-weekly (every 14 days)</td><td>Bi-weekly (every 14 days)</td></tr>
             </tbody>
           </table>
         </div>
@@ -2275,27 +2269,7 @@
       </section>
 
       <section class="model-comparison-panel" id="modelComparisonPanelSpecial" role="tabpanel" aria-labelledby="modelComparisonTabSpecial" data-model-comparison-panel="special" hidden>
-        <div class="model-comparison-table-scroll" role="region" aria-label="Special model comparison" tabindex="0">
-          <table class="model-comparison-table">
-            <thead><tr><th scope="col">Metric</th><th scope="col">Knife Blitz</th><th scope="col">Pay Later</th><th scope="col">2 Step Promo $100K</th></tr></thead>
-            <tbody>
-              <tr><td>Profit Target</td><td>3% / None</td><td>3% / None</td><td>10% / 5% / None</td></tr>
-              <tr><td>Daily Drawdown</td><td>3% / 3%</td><td>None / 3%</td><td>3% / 3% / 3%</td></tr>
-              <tr><td>Max Overall Loss</td><td>5% (Trailing) / 5% (Trailing)</td><td>6% (Trailing) / 6% (Trailing)</td><td>6% (Static) / 6% (Static) / 6% (Static until first payout)</td></tr>
-              <tr><td>Minimum Profitable Days</td><td>5 Days / 5 Days (per payout)</td><td>-</td><td>3 Days / 3 Days / 4 Days (per payout)</td></tr>
-              <tr><td>Maximum Loss Rule</td><td>2% Floating Loss (all open trades combined) / 2% Floating Loss (all open trades combined)</td><td>-</td><td>-</td></tr>
-              <tr><td>Consistency Rule</td><td>No / Yes - 15%</td><td>No / 20%</td><td>No / No / Yes, 40%</td></tr>
-              <tr><td>Min. Profitable Days</td><td>-</td><td>1 Day / 5 Days (per payout)</td><td>-</td></tr>
-              <tr><td>Floating Loss Limit</td><td>-</td><td>- / 2% (all open trades combined)</td><td>No / No / 1% (all open trades combined)</td></tr>
-              <tr><td>Best Trade vs Worst Trade</td><td>-</td><td>-</td><td>No / No / Yes</td></tr>
-              <tr><td>Max Daily Profit</td><td>-</td><td>-</td><td>No Limit / No Limit / $4,000</td></tr>
-              <tr><td>Payout Cap</td><td>-</td><td>-</td><td>N/A / N/A / $2,000 per payout</td></tr>
-              <tr><td>Profit Split</td><td>-</td><td>-</td><td>N/A / N/A / 80%</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="model-comparison-footnote">Values are listed by phase. Knife Blitz: Step 1 (Evaluation) / Step 2 (Funded). Pay Later: Step 1 (Evaluation) / Step 2 (Funded). 2 Step Promo $100K: Step 1 (Evaluation) / Step 2 (Evaluation) / Step 3 (Funded).</p>
-        <p class="model-comparison-footnote">A dash means this model's overview table has no such row. See the model page.</p>
+        <p>Special model comparisons are not available here. Choose Evaluation models or Instant models to compare KnifeFunded accounts.</p>
       </section>
       <a class="article-back-link" href="#faqHome" data-model-comparison-back>← Back to Help Center</a>
     </article>
@@ -2329,12 +2303,12 @@
         <div class="model-comparison-table-scroll">
           <table class="model-comparison-table premium-summary-table">
             <tbody>
-              <tr><td>Profit Target</td><td>10% / 5% or 6% / None</td></tr>
-              <tr><td>Daily Drawdown</td><td>3%, 4% or 5% / 3%, 4% or 5% / 3%, 4% or 5%</td></tr>
-              <tr><td>Max Overall Loss</td><td>10% (Static) / 10% (Static) / 10% (Static)</td></tr>
+              <tr><td>Profit Target</td><td>8% / 6% / None</td></tr>
+              <tr><td>Daily Drawdown</td><td>5% / 5% / 5%</td></tr>
+              <tr><td>Max Overall Loss</td><td>10% Static DD / 10% Static DD / 10% Static DD</td></tr>
               <tr><td>Minimum Profitable Days</td><td>3 Days / 3 Days / 7 Days (per payout)</td></tr>
               <tr><td>Max Daily Profit</td><td>No Limit / No Limit / $4,000</td></tr>
-              <tr><td>Consistency Rule</td><td>No / No / No</td></tr>
+              <tr><td>Consistency Rule</td><td>None / None / None</td></tr>
             </tbody>
           </table>
         </div>
@@ -2348,101 +2322,54 @@
       </div>
 
       <section class="model-comparison-panel premium-panel" id="premiumPanelEvaluation" role="tabpanel" aria-labelledby="premiumTabEvaluation" data-premium-panel="evaluation">
-        <p>2-Step Premium is a two-step challenge with an 85% profit split. You pass two evaluation steps, then trade a simulated funded account and request payouts under the rules below. It is a different model from Instant Premium, which is an instant funding model.</p>
+        <p>2-Step Premium is a two-step challenge with an 85% profit split.</p>
         <p><strong>Account sizes:</strong> $5,000, $10,000, $25,000, $50,000, $100,000 and $200,000.</p>
-        <h2>Options you choose at checkout</h2>
+        <h2>Step 1</h2>
         <ul class="guard-article-list">
-          <li>Step 2 profit target: 5% or 6%.</li>
-          <li>Daily drawdown: 3%, 4% or 5%. Your choice applies in every step, including the funded account.</li>
+          <li>8% Profit Target, 3 profitable days.</li>
         </ul>
+        <h2>Step 2</h2>
+        <ul class="guard-article-list"><li>6% Profit Target, 3 profitable days.</li></ul>
+        <h2>Step 3 (Funded)</h2>
+        <ul class="guard-article-list"><li>7 minimum profitable days (at least 0.5% profit each), Knife Guard active.</li></ul>
         <h2>Model overview</h2>
         <div class="model-comparison-table-scroll" role="region" aria-label="2-Step Premium model overview" tabindex="0">
           <table class="model-comparison-table">
             <thead><tr><th scope="col">Model overview</th><th scope="col">Step 1 (Evaluation)</th><th scope="col">Step 2 (Evaluation)</th><th scope="col">Step 3 (Funded)</th></tr></thead>
             <tbody>
-              <tr><td>Profit Target</td><td>10%</td><td>5% or 6%</td><td>None</td></tr>
-              <tr><td>Daily Drawdown</td><td>3%, 4% or 5%</td><td>3%, 4% or 5%</td><td>3%, 4% or 5%</td></tr>
-              <tr><td>Max Overall Loss</td><td>10% (Static)</td><td>10% (Static)</td><td>10% (Static)</td></tr>
+              <tr><td>Profit Target</td><td>8%</td><td>6%</td><td>None</td></tr>
+              <tr><td>Daily Drawdown</td><td>5%</td><td>5%</td><td>5%</td></tr>
+              <tr><td>Max Overall Loss</td><td>10% Static DD</td><td>10% Static DD</td><td>10% Static DD</td></tr>
               <tr><td>Minimum Profitable Days</td><td>3 Days</td><td>3 Days</td><td>7 Days (per payout)</td></tr>
               <tr><td>Max Daily Profit</td><td>No Limit</td><td>No Limit</td><td>$4,000</td></tr>
-              <tr><td>Consistency Rule</td><td>No</td><td>No</td><td>No</td></tr>
+              <tr><td>Consistency Rule</td><td>None</td><td>None</td><td>None</td></tr>
               <tr><td>Knife Guard</td><td>No</td><td>No</td><td>Yes</td></tr>
             </tbody>
           </table>
         </div>
-        <h2>Step 1 (Evaluation)</h2>
-        <p>To pass Step 1, you must:</p>
-        <ul class="guard-article-list">
-          <li>Achieve a 10% profit target.</li>
-          <li>Complete at least 3 profitable days.</li>
-          <li>Follow all trading rules and loss limits.</li>
-        </ul>
-        <p>After passing Step 1, you automatically proceed to Step 2.</p>
-        <h2>Step 2 (Evaluation)</h2>
-        <p>To pass Step 2, you must:</p>
-        <ul class="guard-article-list">
-          <li>Achieve the profit target you chose at checkout, 5% or 6%.</li>
-          <li>Complete at least 3 profitable days.</li>
-          <li>Follow all trading rules and loss limits.</li>
-        </ul>
-        <p>After passing Step 2, your entire evaluation is reviewed. If successful, you receive your funded account.</p>
-        <h2>Step 3 (Funded)</h2>
-        <ul class="guard-article-list">
-          <li>Complete at least 7 profitable days, each with a minimum of 0.5% profit, to be eligible for a payout. The count resets after each payout.</li>
-          <li>Follow all trading rules and loss limits, including Knife Guard.</li>
-        </ul>
-        <h2>What is a minimum profitable day?</h2>
-        <p>A minimum profitable day is a day on which you close at least one position and your profit for that day is at least 0.5% of the initial account balance, net of fees and commissions.</p>
       </section>
 
       <section class="model-comparison-panel premium-panel" id="premiumPanelViolations" role="tabpanel" aria-labelledby="premiumTabViolations" data-premium-panel="violations" hidden>
-        <h2>Account violations (hard breach)</h2>
-        <p>Breaking either of these limits closes the account immediately.</p>
-        <h2>1. Daily Drawdown Limit, 3%, 4% or 5%</h2>
-        <p>At 5:00 PM EST, we check the higher value between your account balance and account equity. We subtract your daily drawdown percentage from that value to set your limit for the next trading day.</p>
-        <h3>Example</h3>
-        <ul class="guard-article-list">
-          <li>Account balance: $105,000</li>
-          <li>Account equity: $107,000 (the higher value)</li>
-          <li>At 4%: $107,000 x 4% = $4,280, so your balance and equity must stay above $102,720 for that day.</li>
-          <li>At 3%: $107,000 x 3% = $3,210, so your balance and equity must stay above $103,790 for that day.</li>
-          <li>At 5%: $107,000 x 5% = $5,350, so your balance and equity must stay above $101,650 for that day.</li>
-        </ul>
-        <h2>2. Maximum Loss Limit, 10% (Static)</h2>
-        <p>Your account balance or equity must never drop below 90% of your initial account size. The limit does not move as your balance grows.</p>
-        <h3>Example</h3>
-        <ul class="guard-article-list">
-          <li>Account size: $100,000</li>
-          <li>$100,000 x 10% = $10,000</li>
-          <li>Your balance and equity must never drop below $90,000.</li>
-        </ul>
-        <h2>Knife Guard (funded account only)</h2>
-        <p>Knife Guard does not apply in Step 1 or Step 2. On the funded account, it triggers when the combined floating loss of your open positions reaches 1% of your initial account size. On a $100,000 account that is $1,000.</p>
-        <ul class="guard-article-list">
-          <li>First trigger: you receive an email and your profit split drops to 60%. Your account stays active.</li>
-          <li>Second trigger: your profit split drops to 40%. Your account stays active.</li>
-          <li>Third trigger: your profit split drops to 20%. Your account stays active.</li>
-          <li>Fourth trigger: your open positions are closed and your account is breached.</li>
-        </ul>
-        <p>If you bought your account before 2 December 2026, Knife Guard triggers at 2% ($2,000 on a $100,000 account). The first trigger drops your profit split to 50% and the second trigger breaches the account.</p>
+        <h2>1. Daily Drawdown Limit</h2>
+        <p>5% checked against higher of balance or equity at 5:00 PM EST.</p>
+        <h2>2. Maximum Loss Limit</h2>
+        <p>10% Static DD (equity/balance must never drop below 90% of initial size).</p>
+        <h2>Knife Guard</h2>
+        <p>Triggers if floating loss of open trades reaches 1% ($1,000 on $100K). First trigger drops profit split to 60%, second to 40%, third to 20%, fourth breaches account.</p>
         <p>For the full rule, see <a href="#" data-article-route-link="guard">What is Knife Guard?</a></p>
       </section>
 
       <section class="model-comparison-panel premium-panel" id="premiumPanelRules" role="tabpanel" aria-labelledby="premiumTabRules" data-premium-panel="rules" hidden>
         <h2>Other rules</h2>
-        <p>All other trading and risk management rules apply, including the margin rule in "All or Nothing" trading strategies. For leverage, see <a href="#" data-article-route-link="platforms-leverage">What is the account leverage?</a>. For how to request a payout, see <a href="#" data-article-route-link="payout-how-it-works">How payouts work</a>.</p>
+        <p>All other trading rules apply. No consistency rule. For leverage, see <a href="#" data-article-route-link="platforms-leverage">What is account leverage (1:100).</a></p>
       </section>
 
       <section class="model-comparison-panel premium-panel" id="premiumPanelRewards" role="tabpanel" aria-labelledby="premiumTabRewards" data-premium-panel="rewards" hidden>
         <h2>Rewards and profit split</h2>
         <ul class="guard-article-list">
-          <li>Profit split: 85%. You keep 85% of your profit.</li>
-          <li>Payouts: anytime, once you have completed 7 minimum profitable days, each with at least 0.5% profit. The 7 days reset after each payout, so you need 7 more before your next request.</li>
-          <li>Daily profit cap: funded accounts have a $4,000 daily profit limit. Profit above this is deducted, but it is not a breach.</li>
-          <li>First two payouts: a cap applies. See <a href="#" data-article-route-link="payout-guidelines">Funded Account Reward Guidelines</a>.</li>
-          <li>Best trade vs worst trade: your largest winning trade must be at least as big as your largest losing trade, so a tie passes. See <a href="#" data-article-route-link="payout-how-it-works">How payouts work</a>.</li>
-          <li>Fee refund: your evaluation fee is refunded with your fourth payout on the account. See Is the Evaluation Fee refundable?</li>
-          <li>Scaling: available on this model. See <a href="#" data-article-route-link="growth">How does the scaling plan work?</a></li>
+          <li>Profit split: 85%.</li>
+          <li>Payouts after 7 minimum profitable days (each with 0.5% profit).</li>
+          <li>Daily profit cap: $4,000.</li>
         </ul>
       </section>
 
