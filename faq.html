@@ -419,7 +419,7 @@
           <span class="card-desc">Cards, Apple Pay, Google Pay, PayPal, Skrill, crypto and more. Which to choose, and what to do if a payment is declined.</span>
           <span class="learn-more">Learn more →</span>
         </article>
-        <article class="help-card onboarding-card" role="button" tabindex="0" data-search-item data-keywords="start trading credentials">
+        <article class="help-card onboarding-card" role="button" tabindex="0" data-search-item data-keywords="get started trading credentials evaluation phase simulated funded account" data-article-route="get-credentials">
           <span class="card-kicker">03 START TRADING</span>
           <span class="card-title">Get your credentials</span>
           <span class="learn-more">Learn more →</span>
@@ -2609,6 +2609,109 @@
     <footer class="footer minimal-footer">KnifeFunded Help Center</footer>
   </main>
 
+  <main class="article-view" id="credentialsArticleView" aria-labelledby="credentialsArticleTitle" hidden>
+    <section class="article-tools" aria-label="Help center search">
+      <label class="article-search-wrap">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.8"/><path d="m13 13 4 4"/></svg>
+        <input class="article-search" type="search" placeholder="Search the help center..." aria-label="Search the help center" data-article-search />
+      </label>
+      <button class="browse-topics" type="button" data-browse-topics>Browse all topics</button>
+    </section>
+
+    <article class="guard-article-card model-comparison-card credentials-article-card">
+      <p class="article-breadcrumb">Help Center <span>/</span> Get started <span>/</span> Get your credentials</p>
+      <h1 id="credentialsArticleTitle">Get your credentials</h1>
+      <div class="rule-tabs model-comparison-tabs credentials-tabs" role="tablist" aria-label="Get started topics">
+        <button class="rule-tab" id="credentialsTabDelivery" type="button" role="tab" aria-selected="true" aria-controls="credentialsPanelDelivery" data-credentials-tab="delivery">Credentials</button>
+        <button class="rule-tab" id="credentialsTabSimulated" type="button" role="tab" aria-selected="false" aria-controls="credentialsPanelSimulated" data-credentials-tab="simulated" tabindex="-1">Simulated accounts</button>
+        <button class="rule-tab" id="credentialsTabCountries" type="button" role="tab" aria-selected="false" aria-controls="credentialsPanelCountries" data-credentials-tab="countries" tabindex="-1">Countries and limits</button>
+        <button class="rule-tab" id="credentialsTabFail" type="button" role="tab" aria-selected="false" aria-controls="credentialsPanelFail" data-credentials-tab="fail" tabindex="-1">If you fail</button>
+      </div>
+
+      <section class="model-comparison-panel credentials-panel" id="credentialsPanelDelivery" role="tabpanel" aria-labelledby="credentialsTabDelivery" data-credentials-panel="delivery">
+        <h2>When will I receive my credentials?</h2>
+        <p>Right after your purchase is completed, your account login credentials are emailed to you and appear inside your KnifeFunded dashboard.</p>
+        <p>When you pass an evaluation phase, your next phase account is generated automatically without needing to send a request.</p>
+        <ul class="guard-article-list">
+          <li>Intermediate phases (such as passing Phase 1 on a 2-Step model) issue your next credentials right away.</li>
+          <li>Final evaluation phase passes go through a brief review (typically up to 2 business days). You'll receive a confirmation email while it runs, and once approved, your funded credentials appear in your dashboard and email.</li>
+        </ul>
+        <p>KYC verification and signing the Trader Agreement are not required just to receive credentials—those happen later before your first payout.</p>
+
+        <h2>What happens when you pass an evaluation phase?</h2>
+        <ol class="guard-article-list">
+          <li>Trading pauses on that account as soon as the profit target is hit.</li>
+          <li>After your final evaluation phase, the account is reviewed (usually up to 2 business days) and you receive a confirmation email. Intermediate phases skip this review.</li>
+          <li>Your next account is created automatically.</li>
+          <li>Login details are emailed to you and displayed in your dashboard.</li>
+        </ol>
+
+        <h2>Progression by model</h2>
+        <div class="model-comparison-table-scroll" role="region" aria-label="Evaluation progression by model" tabindex="0">
+          <table class="model-comparison-table">
+            <thead><tr><th scope="col">Model</th><th scope="col">What happens after each pass</th></tr></thead>
+            <tbody>
+              <tr><td>1-Step Apex / 1-Step Apex Max</td><td>Pass Step 1, full review, then funded</td></tr>
+              <tr><td>2-Step Classic / 2-Step Premium</td><td>Pass Step 1, straight to Step 2. Pass Step 2, full review, then funded</td></tr>
+              <tr><td>All Instant Models (Razor, Edge, Katana)</td><td>No evaluation. Funded immediately on purchase</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Where to find your credentials</h2>
+        <ol class="guard-article-list">
+          <li>Your KnifeFunded dashboard—log in and open your account. This is the fastest method and doesn't depend on email delivery.</li>
+          <li>Your registered email—if it isn't in your inbox, check your spam or promotions folder first, then verify inside the dashboard.</li>
+        </ol>
+
+        <h2>Common questions</h2>
+        <ul class="guard-article-list">
+          <li><strong>Passed but haven't received credentials?</strong> Check your dashboard first. For intermediate phases, the next account should appear immediately. For final phases, allow up to 2 business days for review before contacting support.</li>
+          <li><strong>Do I need to request my next phase account?</strong> No, it is created automatically.</li>
+          <li><strong>Credentials not working?</strong> Confirm you selected the exact platform and server assigned to that specific account. Using an older account's server is the most common cause.</li>
+          <li><strong>Can I keep trading after passing?</strong> No, trading stops on that account the moment you hit the target.</li>
+        </ul>
+      </section>
+
+      <section class="model-comparison-panel credentials-panel" id="credentialsPanelSimulated" role="tabpanel" aria-labelledby="credentialsTabSimulated" data-credentials-panel="simulated" hidden>
+        <h2>What is a KnifeFunded simulated funded account?</h2>
+        <p>After completing the required evaluation phases and receiving your certificate, you are given credentials to a simulated funded account loaded with virtual funds. It mirrors live market conditions and pricing data, allowing your trading activity to be tracked and evaluated by our risk team. KnifeFunded does not issue real broker-funded live accounts; traders pay for an educational evaluation with the opportunity to earn performance-based rewards as independent contractors.</p>
+        <h2>Is KnifeFunded a broker?</h2>
+        <p>No. KnifeFunded is not a broker. We provide simulated demo accounts to traders who pass our 1-Step, 2-Step, or Instant Funding models.</p>
+      </section>
+
+      <section class="model-comparison-panel credentials-panel" id="credentialsPanelCountries" role="tabpanel" aria-labelledby="credentialsTabCountries" data-credentials-panel="countries" hidden>
+        <h2>Which countries are restricted?</h2>
+        <p>Due to compliance and regulatory policies, KnifeFunded cannot accept sign-ups or trading activity from restricted jurisdictions (including Afghanistan, Belarus, Bolivia, Bosnia, Central African Republic, Chile, Cuba, Democratic Republic of the Congo, Hong Kong, Iran, Israel, Iraq/Syria conflict regions, Jordan, Laos, Lebanon, Libya, Mali, Myanmar, North Korea, Papua New Guinea, Russia, Senegal, Singapore, Somalia, South Korea, South Sudan, Sudan, Syria, Togo, Ukraine, Venezuela, Yemen, and Zimbabwe).</p>
+        <h2>What is the maximum simulated capital allowed?</h2>
+        <p>Traders can hold up to $400,000 in maximum simulated capital across KnifeFunded accounts.</p>
+      </section>
+
+      <section class="model-comparison-panel credentials-panel" id="credentialsPanelFail" role="tabpanel" aria-labelledby="credentialsTabFail" data-credentials-panel="fail" hidden>
+        <h2>What happens if I breach my challenge or funded account?</h2>
+        <p>If an account is breached at any stage, that account is closed and can no longer be traded. However, on eligible models you can purchase a Reset instead of starting completely over:</p>
+        <ul class="guard-article-list">
+          <li><strong>Phase 1 breach:</strong> A Reset restarts you from Phase 1.</li>
+          <li><strong>Phase 2 breach (after passing Phase 1):</strong> A Reset restarts you from Phase 2, keeping your Phase 1 pass intact.</li>
+          <li><strong>1-Step or 2-Step Funded Account breach:</strong> Cannot be reset; a new challenge must be purchased.</li>
+          <li><strong>Instant Funding breach:</strong> A Reset issues a fresh Instant account as long as the breached account has not yet received a payout. Once a payout has been taken, it cannot be reset.</li>
+        </ul>
+        <p>Resets must be purchased within 14 calendar days of the breach, and each phase can only be reset once. If you miss the 14-day window or breach again after resetting, you will need to purchase a new account.</p>
+      </section>
+
+      <a class="article-back-link" href="#faqHome" data-credentials-back>← Back to Help Center</a>
+    </article>
+    <section class="support-card editorial-support-card" aria-labelledby="credentialsSupportTitle">
+      <p class="eyebrow">SUPPORT</p>
+      <h2 id="credentialsSupportTitle">Still need help?</h2>
+      <div class="support-options">
+        <article class="support-option"><span class="card-kicker">FASTEST</span><h3>Live chat</h3><p>Open the chat and talk to the KnifeFunded support team.</p><button class="support-action" type="button" data-placeholder="Live chat">Open live chat →</button></article>
+        <article class="support-option"><span class="card-kicker">EMAIL</span><h3><a href="mailto:support@knifefunded.com">support@knifefunded.com</a></h3><p>For anything that needs documents or a longer explanation.</p></article>
+      </div>
+    </section>
+    <footer class="footer minimal-footer">KnifeFunded Help Center</footer>
+  </main>
+
   <div class="article-modal" id="articleModal" aria-hidden="true">
     <section class="article-dialog" role="dialog" aria-modal="true" aria-labelledby="articleTitle">
       <div class="article-dialog-head"><h2 id="articleTitle">KnifeFunded help article</h2><button class="close-button" id="closeArticle" type="button" aria-label="Close article">×</button></div>
@@ -2634,6 +2737,7 @@
       const whyKnifeFundedView = $("#whyKnifeFundedView");
       const affiliateArticleView = $("#affiliateArticleView");
       const paymentsArticleView = $("#paymentsArticleView");
+      const credentialsArticleView = $("#credentialsArticleView");
       const modelComparisonView = $("#modelComparisonView");
       const premiumArticleView = $("#premiumArticleView");
       let lastFocused = null;
@@ -2658,6 +2762,7 @@
         whyKnifeFundedView.hidden = true;
         affiliateArticleView.hidden = true;
         paymentsArticleView.hidden = true;
+        credentialsArticleView.hidden = true;
         modelComparisonView.hidden = true;
         premiumArticleView.hidden = true;
         tradingRulesView.hidden = false;
@@ -2674,6 +2779,7 @@
         whyKnifeFundedView.hidden = true;
         affiliateArticleView.hidden = true;
         paymentsArticleView.hidden = true;
+        credentialsArticleView.hidden = true;
         modelComparisonView.hidden = true;
         premiumArticleView.hidden = true;
         knifeGuardView.hidden = false;
@@ -2700,6 +2806,7 @@
         whyKnifeFundedView.hidden = true;
         affiliateArticleView.hidden = true;
         paymentsArticleView.hidden = true;
+        credentialsArticleView.hidden = true;
         modelComparisonView.hidden = true;
         premiumArticleView.hidden = true;
         growthArticleView.hidden = false;
@@ -2727,6 +2834,7 @@
         whyKnifeFundedView.hidden = true;
         affiliateArticleView.hidden = true;
         paymentsArticleView.hidden = true;
+        credentialsArticleView.hidden = true;
         modelComparisonView.hidden = true;
         premiumArticleView.hidden = true;
         rewardsArticleView.hidden = false;
@@ -2754,6 +2862,7 @@
         whyKnifeFundedView.hidden = true;
         affiliateArticleView.hidden = true;
         paymentsArticleView.hidden = true;
+        credentialsArticleView.hidden = true;
         modelComparisonView.hidden = true;
         premiumArticleView.hidden = true;
         platformsArticleView.hidden = false;
@@ -2770,6 +2879,7 @@
         platformsArticleView.hidden = true;
         affiliateArticleView.hidden = true;
         paymentsArticleView.hidden = true;
+        credentialsArticleView.hidden = true;
         modelComparisonView.hidden = true;
         premiumArticleView.hidden = true;
         whyKnifeFundedView.hidden = false;
@@ -2820,6 +2930,7 @@
         whyKnifeFundedView.hidden = true;
         affiliateArticleView.hidden = true;
         paymentsArticleView.hidden = true;
+        credentialsArticleView.hidden = true;
         premiumArticleView.hidden = true;
         modelComparisonView.hidden = false;
         document.body.classList.add("article-mode");
@@ -2853,6 +2964,7 @@
         whyKnifeFundedView.hidden = true;
         affiliateArticleView.hidden = true;
         paymentsArticleView.hidden = true;
+        credentialsArticleView.hidden = true;
         modelComparisonView.hidden = true;
         premiumArticleView.hidden = false;
         document.body.classList.add("article-mode");
@@ -2868,6 +2980,7 @@
         platformsArticleView.hidden = true;
         whyKnifeFundedView.hidden = true;
         paymentsArticleView.hidden = true;
+        credentialsArticleView.hidden = true;
         modelComparisonView.hidden = true;
         premiumArticleView.hidden = true;
         affiliateArticleView.hidden = false;
@@ -2903,9 +3016,44 @@
         affiliateArticleView.hidden = true;
         modelComparisonView.hidden = true;
         premiumArticleView.hidden = true;
+        credentialsArticleView.hidden = true;
         paymentsArticleView.hidden = false;
         document.body.classList.add("article-mode");
         selectPaymentsTab(tabName);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      function selectCredentialsTab(tabName, focusTab = false) {
+        $$("[data-credentials-tab]").forEach(tab => {
+          const selected = tab.dataset.credentialsTab === tabName;
+          tab.setAttribute("aria-selected", String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          if (selected && focusTab) tab.focus();
+        });
+        $$("[data-credentials-panel]").forEach(panel => {
+          const selected = panel.dataset.credentialsPanel === tabName;
+          panel.hidden = !selected;
+          panel.classList.remove("is-entering");
+          if (selected) {
+            void panel.offsetWidth;
+            panel.classList.add("is-entering");
+          }
+        });
+      }
+      function openCredentialsArticle(tabName = "delivery") {
+        faqHome.hidden = true;
+        tradingRulesView.hidden = true;
+        knifeGuardView.hidden = true;
+        growthArticleView.hidden = true;
+        rewardsArticleView.hidden = true;
+        platformsArticleView.hidden = true;
+        whyKnifeFundedView.hidden = true;
+        affiliateArticleView.hidden = true;
+        paymentsArticleView.hidden = true;
+        modelComparisonView.hidden = true;
+        premiumArticleView.hidden = true;
+        credentialsArticleView.hidden = false;
+        document.body.classList.add("article-mode");
+        selectCredentialsTab(tabName);
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
       function openArticleRoute(route) {
@@ -2962,6 +3110,10 @@
           openPaymentsArticle();
           return true;
         }
+        if (route === "get-credentials") {
+          openCredentialsArticle();
+          return true;
+        }
         if (route === "compare-models") {
           openModelComparison();
           return true;
@@ -2997,6 +3149,7 @@
         whyKnifeFundedView.hidden = true;
         affiliateArticleView.hidden = true;
         paymentsArticleView.hidden = true;
+        credentialsArticleView.hidden = true;
         modelComparisonView.hidden = true;
         premiumArticleView.hidden = true;
         faqHome.hidden = false;
@@ -3048,7 +3201,7 @@
         }
       });
       $("#menuSupport").addEventListener("click", event => {
-        const activeArticle = [tradingRulesView, knifeGuardView, growthArticleView, rewardsArticleView, platformsArticleView, whyKnifeFundedView, affiliateArticleView, paymentsArticleView, modelComparisonView, premiumArticleView].find(view => !view.hidden);
+        const activeArticle = [tradingRulesView, knifeGuardView, growthArticleView, rewardsArticleView, platformsArticleView, whyKnifeFundedView, affiliateArticleView, paymentsArticleView, credentialsArticleView, modelComparisonView, premiumArticleView].find(view => !view.hidden);
         if (activeArticle) {
           event.preventDefault();
           activeArticle.querySelector(".editorial-support-card")?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -3158,6 +3311,17 @@
           selectPaymentsTab(tabs[nextIndex].dataset.paymentsTab, true);
         });
       });
+      $$("[data-credentials-tab]").forEach((tab, index, tabs) => {
+        tab.addEventListener("click", () => selectCredentialsTab(tab.dataset.credentialsTab));
+        tab.addEventListener("keydown", event => {
+          if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+          event.preventDefault();
+          const nextIndex = event.key === "Home" ? 0
+            : event.key === "End" ? tabs.length - 1
+            : (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+          selectCredentialsTab(tabs[nextIndex].dataset.credentialsTab, true);
+        });
+      });
       $$("[data-model-comparison-tab]").forEach((tab, index, tabs) => {
         tab.addEventListener("click", () => selectModelComparisonTab(tab.dataset.modelComparisonTab));
         tab.addEventListener("keydown", event => {
@@ -3231,6 +3395,11 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       }));
       $$("[data-payments-back]").forEach(link => link.addEventListener("click", event => {
+        event.preventDefault();
+        showFaqHome();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }));
+      $$("[data-credentials-back]").forEach(link => link.addEventListener("click", event => {
         event.preventDefault();
         showFaqHome();
         window.scrollTo({ top: 0, behavior: "smooth" });
