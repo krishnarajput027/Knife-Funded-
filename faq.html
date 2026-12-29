@@ -2428,6 +2428,120 @@
     <footer class="footer minimal-footer">KnifeFunded Help Center</footer>
   </main>
 
+  <main class="article-view" id="classicArticleView" aria-labelledby="classicArticleTitle" hidden>
+    <section class="article-tools" aria-label="Help center search">
+      <label class="article-search-wrap">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.8"/><path d="m13 13 4 4"/></svg>
+        <input class="article-search" type="search" placeholder="Search the help center..." aria-label="Search the help center" data-article-search />
+      </label>
+      <button class="browse-topics" type="button" data-browse-topics>Browse all topics</button>
+    </section>
+    <article class="model-comparison-card">
+      <p class="article-breadcrumb">Help Center <span>/</span> Models <span>/</span> 2-Step Classic</p>
+      <h1 id="classicArticleTitle">2-Step Classic</h1>
+      <section class="premium-hero" aria-label="2-Step Classic model summary">
+        <p class="premium-hero-kicker">2-STEP CLASSIC MODEL</p>
+        <h2>2-Step Classic: a two-step challenge with an 80% bi-weekly profit split. Profit targets, loss limits and payout rules for both evaluation steps and the funded account.</h2>
+        <p>Values by phase: Step 1 (Evaluation) / Step 2 (Evaluation) / Step 3 (Funded)</p>
+        <div class="model-comparison-table-scroll">
+          <table class="model-comparison-table premium-summary-table">
+            <tbody>
+              <tr><td>Profit Target</td><td>10% / 5% / None</td></tr>
+              <tr><td>Daily Drawdown</td><td>5% / 5% / 5%</td></tr>
+              <tr><td>Max Overall Loss</td><td>10% (Static DD) / 10% (Static DD) / 10% (Static DD)</td></tr>
+              <tr><td>Minimum Profitable Days</td><td>3 Days / 3 Days / 7 Days (per payout)</td></tr>
+              <tr><td>Max Daily Profit</td><td>No Limit / No Limit / $4,000</td></tr>
+              <tr><td>Consistency Rule</td><td>None / None / None</td></tr>
+              <tr><td>Trading Period</td><td>Unlimited</td></tr>
+              <tr><td>Leverage</td><td>1:100</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <div class="rule-tabs model-comparison-tabs" role="tablist" aria-label="2-Step Classic topics">
+        <button class="rule-tab" id="classicTabEvaluation" type="button" role="tab" aria-selected="true" aria-controls="classicPanelEvaluation" data-classic-tab="evaluation">Evaluation to funded</button>
+        <button class="rule-tab" id="classicTabViolations" type="button" role="tab" aria-selected="false" aria-controls="classicPanelViolations" data-classic-tab="violations" tabindex="-1">Account violations</button>
+        <button class="rule-tab" id="classicTabRules" type="button" role="tab" aria-selected="false" aria-controls="classicPanelRules" data-classic-tab="rules" tabindex="-1">Rules and consistency</button>
+        <button class="rule-tab" id="classicTabRewards" type="button" role="tab" aria-selected="false" aria-controls="classicPanelRewards" data-classic-tab="rewards" tabindex="-1">Rewards</button>
+        <button class="rule-tab" id="classicTabConditions" type="button" role="tab" aria-selected="false" aria-controls="classicPanelConditions" data-classic-tab="conditions" tabindex="-1">Trading conditions</button>
+      </div>
+
+      <section class="model-comparison-panel" id="classicPanelEvaluation" role="tabpanel" aria-labelledby="classicTabEvaluation" data-classic-panel="evaluation">
+        <p><strong>Account sizes:</strong> $5,000, $10,000, $25,000, $50,000 and $100,000 (Starting price: $29 for $5K, was $39).</p>
+        <h2>Model overview</h2>
+        <div class="model-comparison-table-scroll" role="region" aria-label="2-Step Classic model overview" tabindex="0">
+          <table class="model-comparison-table">
+            <thead><tr><th scope="col">Model overview</th><th scope="col">Step 1 (Evaluation)</th><th scope="col">Step 2 (Evaluation)</th><th scope="col">Step 3 (Funded)</th></tr></thead>
+            <tbody>
+              <tr><td>Profit Target</td><td>10%</td><td>5%</td><td>None</td></tr>
+              <tr><td>Daily Drawdown</td><td>5%</td><td>5%</td><td>5%</td></tr>
+              <tr><td>Max Overall Loss</td><td>10% (Static DD)</td><td>10% (Static DD)</td><td>10% (Static DD)</td></tr>
+              <tr><td>Minimum Profitable Days</td><td>3 Days</td><td>3 Days</td><td>7 Days (per payout)</td></tr>
+              <tr><td>Max Daily Profit</td><td>No Limit</td><td>No Limit</td><td>$4,000</td></tr>
+              <tr><td>Consistency Rule</td><td>None</td><td>None</td><td>None</td></tr>
+              <tr><td>Knife Guard</td><td>No</td><td>No</td><td>Yes</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h2>Step 1 (Evaluation)</h2>
+        <p>Achieve a 10% profit target, complete at least 3 profitable days, and follow all trading rules. Automatically proceeds to Step 2 upon passing.</p>
+        <h2>Step 2 (Evaluation)</h2>
+        <p>Achieve a 5% profit target, complete at least 3 profitable days, and follow all trading rules. Full review upon passing.</p>
+        <h2>Step 3 (Funded)</h2>
+        <p>Complete at least 7 profitable days (minimum 0.5% profit each) per payout. Knife Guard active.</p>
+        <p><strong>Minimum profitable day:</strong> A day on which you close at least one position and your profit for that day is at least 0.5% of the initial account balance, net of fees and commissions.</p>
+      </section>
+
+      <section class="model-comparison-panel" id="classicPanelViolations" role="tabpanel" aria-labelledby="classicTabViolations" data-classic-panel="violations" hidden>
+        <h2>Account violations</h2>
+        <h3>1. Daily Drawdown Limit — 5%</h3>
+        <p>Checked at 5:00 PM EST against the higher value between account balance and account equity. Subtract 5% for the next day's limit.</p>
+        <div class="guard-example">
+          <p class="guard-example-label">WORKED EXAMPLE</p>
+          <div class="guard-example-row"><span>Balance</span><strong>$105,000</strong></div>
+          <div class="guard-example-row"><span>Equity (Higher)</span><strong>$107,000</strong></div>
+          <div class="guard-example-row"><span>Deduction (5%)</span><strong>$5,350</strong></div>
+          <div class="guard-example-row"><span>Next Day Limit</span><strong>$101,650</strong></div>
+        </div>
+        <h3>2. Maximum Loss Limit — 10% (Static DD)</h3>
+        <p>Account balance or equity must never drop below 90% of initial account size ($90,000 on $100,000). The limit does not move as balance grows.</p>
+        <h2>Knife Guard (funded account only)</h2>
+        <p>Knife Guard does not apply in Step 1 or Step 2. It triggers when the combined floating loss of open positions reaches 1% of initial account size ($1,000 on $100,000).</p>
+        <ul class="guard-article-list">
+          <li>1st trigger: Email sent, profit split drops to 60%.</li>
+          <li>2nd trigger: Profit split drops to 40%.</li>
+          <li>3rd trigger: Profit split drops to 20%.</li>
+          <li>4th trigger: Open positions closed and account breached.</li>
+        </ul>
+      </section>
+
+      <section class="model-comparison-panel" id="classicPanelRules" role="tabpanel" aria-labelledby="classicTabRules" data-classic-panel="rules" hidden>
+        <h2>Rules and consistency</h2>
+        <p>All other trading and risk management rules apply, including the margin rule in "All or Nothing" trading strategies. Leverage is 1:100.</p>
+      </section>
+
+      <section class="model-comparison-panel" id="classicPanelRewards" role="tabpanel" aria-labelledby="classicTabRewards" data-classic-panel="rewards" hidden>
+        <h2>Rewards</h2>
+        <p>Profit split: 80% bi-weekly. Payouts after 7 minimum profitable days (0.5% each, resets after each payout). Daily profit cap: $4,000 (excess deducted, not a breach). Best trade &gt;= worst trade. Fee refunded with fourth payout. Scaling available.</p>
+      </section>
+
+      <section class="model-comparison-panel" id="classicPanelConditions" role="tabpanel" aria-labelledby="classicTabConditions" data-classic-panel="conditions" hidden>
+        <h2>Trading conditions</h2>
+        <p>Optional add-on at checkout: 100% Profit Split. Trading Period: Unlimited. Leverage: 1:100.</p>
+      </section>
+      <a class="article-back-link" href="#faqHome" data-classic-back>← Back to Help Center</a>
+    </article>
+    <section class="support-card editorial-support-card" aria-labelledby="classicSupportTitle">
+      <p class="eyebrow">SUPPORT</p>
+      <h2 id="classicSupportTitle">Still need help?</h2>
+      <div class="support-options">
+        <article class="support-option"><span class="card-kicker">FASTEST</span><h3>Live chat</h3><p>Open the chat and talk to the KnifeFunded support team.</p><button class="support-action" type="button" data-placeholder="Live chat">Open live chat →</button></article>
+        <article class="support-option"><span class="card-kicker">EMAIL</span><h3><a href="mailto:support@knifefunded.com">support@knifefunded.com</a></h3><p>For anything that needs documents or a longer explanation.</p></article>
+      </div>
+    </section>
+    <footer class="footer minimal-footer">KnifeFunded Help Center</footer>
+  </main>
+
   <main class="article-view" id="premiumArticleView" aria-labelledby="premiumArticleTitle" hidden>
     <section class="article-tools" aria-label="Help center search">
       <label class="article-search-wrap">
@@ -2441,8 +2555,7 @@
       <h1 id="premiumArticleTitle">2-Step Premium</h1>
       <section class="premium-hero" aria-label="2-Step Premium model summary">
         <p class="premium-hero-kicker">2-STEP PREMIUM MODEL</p>
-        <h2>2-Step Premium: a two-step challenge with an 80% profit split (bi-weekly).</h2>
-        <p>Profit targets, loss limits and payout rules for both evaluation steps and the funded account.</p>
+        <h2>2-Step Premium: a two-step challenge with an 80% bi-weekly profit split. Profit targets, loss limits and payout rules for both evaluation steps and the funded account.</h2>
         <p>Values by phase: Step 1 (Evaluation) / Step 2 (Evaluation) / Step 3 (Funded)</p>
         <div class="model-comparison-table-scroll">
           <table class="model-comparison-table premium-summary-table">
@@ -2453,6 +2566,8 @@
               <tr><td>Minimum Profitable Days</td><td>3 Days / 3 Days / 7 Days (per payout)</td></tr>
               <tr><td>Max Daily Profit</td><td>No Limit / No Limit / $4,000</td></tr>
               <tr><td>Consistency Rule</td><td>None / None / None</td></tr>
+              <tr><td>Trading Period</td><td>Unlimited</td></tr>
+              <tr><td>Leverage</td><td>1:100</td></tr>
             </tbody>
           </table>
         </div>
@@ -2467,7 +2582,7 @@
 
       <section class="model-comparison-panel premium-panel" id="premiumPanelEvaluation" role="tabpanel" aria-labelledby="premiumTabEvaluation" data-premium-panel="evaluation">
         <p>2-Step Premium is a two-step challenge. You pass two evaluation steps, then trade a simulated funded account and request payouts under the rules below.</p>
-        <p><strong>Account sizes:</strong> $5,000, $10,000, $25,000, $50,000 and $100,000.</p>
+        <p><strong>Account sizes:</strong> $5,000, $10,000, $25,000, $50,000 and $100,000 (Starting price: $39 for $5K, was $49).</p>
         <h2>Model overview</h2>
         <div class="model-comparison-table-scroll" role="region" aria-label="2-Step Premium model overview" tabindex="0">
           <table class="model-comparison-table">
@@ -2484,28 +2599,34 @@
           </table>
         </div>
         <h2>Step 1 (Evaluation)</h2>
-        <p>Achieve an 8% profit target. Complete at least 3 profitable days. Follow all trading rules and loss limits.</p>
+        <p>Achieve an 8% profit target, complete at least 3 profitable days, and follow all trading rules. Automatically proceeds to Step 2 upon passing.</p>
         <h2>Step 2 (Evaluation)</h2>
-        <p>Achieve a 6% profit target. Complete at least 3 profitable days. Follow all trading rules and loss limits.</p>
+        <p>Achieve a 6% profit target, complete at least 3 profitable days, and follow all trading rules. Full review upon passing.</p>
         <h2>Step 3 (Funded)</h2>
-        <p>Complete at least 7 profitable days, each with a minimum of 0.5% profit, to be eligible for a payout. The count resets after each payout. Follow all trading rules and loss limits, including Knife Guard.</p>
+        <p>Complete at least 7 profitable days (minimum 0.5% profit each) per payout. Knife Guard active.</p>
         <p><strong>What is a minimum profitable day?</strong> A minimum profitable day is a day on which you close at least one position and your profit for that day is at least 0.5% of the initial account balance, net of fees and commissions.</p>
       </section>
 
       <section class="model-comparison-panel premium-panel" id="premiumPanelViolations" role="tabpanel" aria-labelledby="premiumTabViolations" data-premium-panel="violations" hidden>
-        <h2>Account violations (hard breach)</h2>
-        <p>Breaking either of these limits closes the account immediately.</p>
-        <ol class="guard-article-list">
-          <li><strong>Daily Drawdown Limit, 5%:</strong> At 5:00 PM EST, we check the higher value between your account balance and account equity. We subtract 5% from that value to set your limit for the next trading day.<br />Example: Account balance $105,000; Account equity $107,000 (the higher value). At 5%: $107,000 x 5% = $5,350, so your balance and equity must stay above $101,650 for that day.</li>
-          <li><strong>Maximum Loss Limit, 10% (Static DD):</strong> Your account balance or equity must never drop below 90% of your initial account size. The limit does not move as your balance grows.<br />Example: Account size $100,000. $100,000 x 10% = $10,000. Your balance and equity must never drop below $90,000.</li>
-        </ol>
+        <h2>Account violations</h2>
+        <h3>1. Daily Drawdown Limit — 5%</h3>
+        <p>Checked at 5:00 PM EST against the higher value between account balance and account equity. Subtract 5% for the next day's limit.</p>
+        <div class="guard-example">
+          <p class="guard-example-label">WORKED EXAMPLE</p>
+          <div class="guard-example-row"><span>Balance</span><strong>$105,000</strong></div>
+          <div class="guard-example-row"><span>Equity (Higher)</span><strong>$107,000</strong></div>
+          <div class="guard-example-row"><span>Deduction (5%)</span><strong>$5,350</strong></div>
+          <div class="guard-example-row"><span>Next Day Limit</span><strong>$101,650</strong></div>
+        </div>
+        <h3>2. Maximum Loss Limit — 10% (Static DD)</h3>
+        <p>Account balance or equity must never drop below 90% of initial account size ($90,000 on $100,000). The limit does not move as balance grows.</p>
         <h2>Knife Guard (funded account only)</h2>
-        <p>Knife Guard does not apply in Step 1 or Step 2. On the funded account, it triggers when the combined floating loss of your open positions reaches 1% of your initial account size ($1,000 on a $100,000 account).</p>
+        <p>Knife Guard does not apply in Step 1 or Step 2. It triggers when the combined floating loss of open positions reaches 1% of initial account size ($1,000 on $100,000).</p>
         <ul class="guard-article-list">
-          <li>First trigger: you receive an email and your profit split drops to 60%. Your account stays active.</li>
-          <li>Second trigger: your profit split drops to 40%. Your account stays active.</li>
-          <li>Third trigger: your profit split drops to 20%. Your account stays active.</li>
-          <li>Fourth trigger: your open positions are closed and your account is breached.</li>
+          <li>1st trigger: Email sent, profit split drops to 60%.</li>
+          <li>2nd trigger: Profit split drops to 40%.</li>
+          <li>3rd trigger: Profit split drops to 20%.</li>
+          <li>4th trigger: Open positions closed and account breached.</li>
         </ul>
       </section>
 
@@ -2515,22 +2636,13 @@
       </section>
 
       <section class="model-comparison-panel premium-panel" id="premiumPanelRewards" role="tabpanel" aria-labelledby="premiumTabRewards" data-premium-panel="rewards" hidden>
-        <h2>Rewards and profit split</h2>
-        <ul class="guard-article-list">
-          <li>Profit split: 80% bi-weekly.</li>
-          <li>Payouts: once you have completed 7 minimum profitable days, each with at least 0.5% profit. The 7 days reset after each payout.</li>
-          <li>Daily profit cap: funded accounts have a $4,000 daily profit limit. Profit above this is deducted, but it is not a breach.</li>
-          <li>Best trade vs worst trade: your largest winning trade must be at least as big as your largest losing trade, so a tie passes.</li>
-          <li>Fee refund: your evaluation fee is refunded with your fourth payout on the account.</li>
-          <li>Scaling: available on this model.</li>
-        </ul>
+        <h2>Rewards</h2>
+        <p>Profit split: 80% bi-weekly. Payouts after 7 minimum profitable days (0.5% each, resets after each payout). Daily profit cap: $4,000 (excess deducted, not a breach). Best trade &gt;= worst trade. Fee refunded with fourth payout. Scaling available.</p>
       </section>
 
       <section class="model-comparison-panel premium-panel" id="premiumPanelConditions" role="tabpanel" aria-labelledby="premiumTabConditions" data-premium-panel="conditions" hidden>
-        <h2>Optional add-on</h2>
-        <p>Optional add-on at checkout: 100% Profit Split.</p>
-        <h2>Trading period</h2>
-        <p>Unlimited.</p>
+        <h2>Trading conditions</h2>
+        <p>Optional add-on at checkout: 100% Profit Split. Trading Period: Unlimited. Leverage: 1:100.</p>
       </section>
       <a class="article-back-link" href="#faqHome" data-premium-back>← Back to Help Center</a>
     </article>
@@ -2879,6 +2991,7 @@
       const credentialsArticleView = $("#credentialsArticleView");
       const modelComparisonView = $("#modelComparisonView");
       const oneStepApexArticleView = $("#oneStepApexArticleView");
+      const classicArticleView = $("#classicArticleView");
       const premiumArticleView = $("#premiumArticleView");
       let lastFocused = null;
 
@@ -3102,6 +3215,31 @@
         selectOneStepApexTab(tabName);
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
+      function selectClassicTab(tabName, focusTab = false) {
+        $$("[data-classic-tab]", classicArticleView).forEach(tab => {
+          const selected = tab.dataset.classicTab === tabName;
+          tab.setAttribute("aria-selected", String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          if (selected && focusTab) tab.focus();
+        });
+        $$("[data-classic-panel]", classicArticleView).forEach(panel => {
+          const selected = panel.dataset.classicPanel === tabName;
+          panel.hidden = !selected;
+          panel.classList.remove("is-entering");
+          if (selected) {
+            void panel.offsetWidth;
+            panel.classList.add("is-entering");
+          }
+        });
+      }
+      function openClassicArticle(tabName = "evaluation") {
+        faqHome.hidden = true;
+        $$(".article-view").forEach(view => { view.hidden = true; });
+        classicArticleView.hidden = false;
+        document.body.classList.add("article-mode");
+        selectClassicTab(tabName);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
       function selectPremiumTab(tabName, focusTab = false) {
         $$("[data-premium-tab]").forEach(tab => {
           const selected = tab.dataset.premiumTab === tabName;
@@ -3321,6 +3459,7 @@
         credentialsArticleView.hidden = true;
         modelComparisonView.hidden = true;
         oneStepApexArticleView.hidden = true;
+        classicArticleView.hidden = true;
         premiumArticleView.hidden = true;
         faqHome.hidden = false;
         document.body.classList.remove("article-mode");
@@ -3371,7 +3510,7 @@
         }
       });
       $("#menuSupport").addEventListener("click", event => {
-        const activeArticle = [tradingRulesView, knifeGuardView, growthArticleView, rewardsArticleView, platformsArticleView, whyKnifeFundedView, affiliateArticleView, paymentsArticleView, credentialsArticleView, modelComparisonView, oneStepApexArticleView, premiumArticleView].find(view => !view.hidden);
+        const activeArticle = [tradingRulesView, knifeGuardView, growthArticleView, rewardsArticleView, platformsArticleView, whyKnifeFundedView, affiliateArticleView, paymentsArticleView, credentialsArticleView, modelComparisonView, oneStepApexArticleView, classicArticleView, premiumArticleView].find(view => !view.hidden);
         if (activeArticle) {
           event.preventDefault();
           activeArticle.querySelector(".editorial-support-card")?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -3525,6 +3664,17 @@
           selectOneStepApexTab(tabs[nextIndex].dataset.apexTab, true);
         });
       });
+      $$("[data-classic-tab]").forEach((tab, index, tabs) => {
+        tab.addEventListener("click", () => selectClassicTab(tab.dataset.classicTab));
+        tab.addEventListener("keydown", event => {
+          if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+          event.preventDefault();
+          const nextIndex = event.key === "Home" ? 0
+            : event.key === "End" ? tabs.length - 1
+            : (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+          selectClassicTab(tabs[nextIndex].dataset.classicTab, true);
+        });
+      });
       $$("[data-article-route-link]").forEach(link => link.addEventListener("click", event => {
         event.preventDefault();
         openArticleRoute(link.dataset.articleRouteLink);
@@ -3603,6 +3753,11 @@
         showFaqHome();
         window.scrollTo({ top: 0, behavior: "smooth" });
       }));
+      $$("[data-classic-back]").forEach(link => link.addEventListener("click", event => {
+        event.preventDefault();
+        showFaqHome();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }));
       function searchFromArticle(value) {
         showFaqHome();
         search.value = value;
@@ -3636,6 +3791,9 @@
         }
       }));
       const initialAnchor = decodeURIComponent(window.location.hash.slice(1));
+      if (initialAnchor === "two-step-classic") {
+        openClassicArticle();
+      }
       if (initialAnchor === "one-step-apex") {
         openOneStepApexArticle();
       }
