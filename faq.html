@@ -261,7 +261,21 @@
     .model-comparison-table tbody tr:last-child td { border-bottom: 0; }
     .model-comparison-footnote { margin: 10px 0 24px !important; color: #6b6b6b !important; font-size: 11px !important; line-height: 1.6 !important; }
     .model-comparison-panel .model-comparison-footnote:last-child { margin-bottom: 0 !important; }
+    .premium-hero { margin: 0 0 22px; padding: 22px; border: 1px solid rgba(212,166,68,.24); border-radius: 14px; background: radial-gradient(ellipse at 50% -20%,rgba(212,166,68,.22),transparent 62%),linear-gradient(135deg,#0e0e0e,#1e1a12); color: #f8f5ec; }
+    .premium-hero-kicker { margin: 0 0 9px !important; color: #e0c77f !important; font-size: 10px !important; font-weight: 750 !important; letter-spacing: .1em; }
+    .premium-hero h2 { margin: 0 0 8px; color: #fff; font-size: 19px; font-weight: 750; line-height: 1.4; }
+    .premium-hero p { margin: 0 0 12px; color: #eee9db; font-size: 13px; line-height: 1.65; }
+    .premium-hero p:last-child { margin-bottom: 0; }
+    .premium-summary-table-scroll { margin-top: 14px; border: 0; background: transparent; }
+    .premium-summary-table { min-width: 0; margin-top: 0; }
+    .premium-summary-table td { min-width: 0; padding: 9px 10px; }
+    .premium-summary-table td:first-child { min-width: 0; width: 38%; }
+    .premium-hero .premium-summary-table tbody td { border-bottom-color: rgba(255,255,255,.13); background: transparent !important; color: #f8f5ec; }
+    .premium-hero .premium-summary-table td:first-child { color: #e9d79e; }
+    .premium-panel[hidden] { display: none; }
+    .premium-panel.is-entering { animation: model-comparison-enter .25s ease both; }
     @media (prefers-reduced-motion: reduce) { .model-comparison-panel.is-entering { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .premium-panel.is-entering { animation: none; } }
     .support-card { margin: 32px 0 30px; padding: clamp(20px,5vw,30px); border: 1px solid rgba(245,200,76,.3); border-radius: 18px; background: linear-gradient(145deg,rgba(245,200,76,.055),#121318 45%,#101115); }
     .support-card h2 { margin: 0 0 17px; font-size: 23px; letter-spacing: -.035em; }
     .support-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
@@ -426,7 +440,7 @@
               <button class="model-pill" type="button" data-search-item data-keywords="knife funded 1-step 6% static apex evaluation">1-Step Apex</button>
               <button class="model-pill" type="button" data-search-item data-keywords="knife funded 1-step 8% static apex max evaluation">1-Step Apex Max</button>
               <button class="model-pill" type="button" data-search-item data-keywords="knife funded 2-step 10% 5% classic evaluation">2-Step Classic</button>
-              <button class="model-pill" type="button" data-search-item data-keywords="knife funded 2-step 8% 6% premium evaluation">2-Step Premium</button>
+              <button class="model-pill" type="button" data-search-item data-keywords="knife funded 2-step 8% 6% premium evaluation" data-article-route="premium">2-Step Premium</button>
             </div>
           </div>
           <div class="model-group">
@@ -2296,6 +2310,164 @@
     <footer class="footer minimal-footer">KnifeFunded Help Center</footer>
   </main>
 
+  <main class="article-view" id="premiumArticleView" aria-labelledby="premiumArticleTitle" hidden>
+    <section class="article-tools" aria-label="Help center search">
+      <label class="article-search-wrap">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.8"/><path d="m13 13 4 4"/></svg>
+        <input class="article-search" type="search" placeholder="Search the help center..." aria-label="Search the help center" data-article-search />
+      </label>
+      <button class="browse-topics" type="button" data-browse-topics>Browse all topics</button>
+    </section>
+    <article class="model-comparison-card premium-article-card">
+      <p class="article-breadcrumb">Help Center <span>/</span> Models <span>/</span> 2-Step Premium</p>
+      <h1 id="premiumArticleTitle">2-Step Premium</h1>
+      <section class="premium-hero" aria-label="2-Step Premium model summary">
+        <p class="premium-hero-kicker">2-STEP PREMIUM MODEL</p>
+        <h2>2-Step Premium: a two-step challenge with an 85% profit split.</h2>
+        <p>Profit targets, loss limits and payout rules for both evaluation steps and the funded account.</p>
+        <p>Values by phase: Step 1 (Evaluation) / Step 2 (Evaluation) / Step 3 (Funded)</p>
+        <div class="model-comparison-table-scroll">
+          <table class="model-comparison-table premium-summary-table">
+            <tbody>
+              <tr><td>Profit Target</td><td>10% / 5% or 6% / None</td></tr>
+              <tr><td>Daily Drawdown</td><td>3%, 4% or 5% / 3%, 4% or 5% / 3%, 4% or 5%</td></tr>
+              <tr><td>Max Overall Loss</td><td>10% (Static) / 10% (Static) / 10% (Static)</td></tr>
+              <tr><td>Minimum Profitable Days</td><td>3 Days / 3 Days / 7 Days (per payout)</td></tr>
+              <tr><td>Max Daily Profit</td><td>No Limit / No Limit / $4,000</td></tr>
+              <tr><td>Consistency Rule</td><td>No / No / No</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <div class="rule-tabs model-comparison-tabs premium-tabs" role="tablist" aria-label="2-Step Premium topics">
+        <button class="rule-tab" id="premiumTabEvaluation" type="button" role="tab" aria-selected="true" aria-controls="premiumPanelEvaluation" data-premium-tab="evaluation">Evaluation to funded</button>
+        <button class="rule-tab" id="premiumTabViolations" type="button" role="tab" aria-selected="false" aria-controls="premiumPanelViolations" data-premium-tab="violations" tabindex="-1">Account violations</button>
+        <button class="rule-tab" id="premiumTabRules" type="button" role="tab" aria-selected="false" aria-controls="premiumPanelRules" data-premium-tab="rules" tabindex="-1">Rules and consistency</button>
+        <button class="rule-tab" id="premiumTabRewards" type="button" role="tab" aria-selected="false" aria-controls="premiumPanelRewards" data-premium-tab="rewards" tabindex="-1">Rewards</button>
+        <button class="rule-tab" id="premiumTabConditions" type="button" role="tab" aria-selected="false" aria-controls="premiumPanelConditions" data-premium-tab="conditions" tabindex="-1">Trading conditions</button>
+      </div>
+
+      <section class="model-comparison-panel premium-panel" id="premiumPanelEvaluation" role="tabpanel" aria-labelledby="premiumTabEvaluation" data-premium-panel="evaluation">
+        <p>2-Step Premium is a two-step challenge with an 85% profit split. You pass two evaluation steps, then trade a simulated funded account and request payouts under the rules below. It is a different model from Instant Premium, which is an instant funding model.</p>
+        <p><strong>Account sizes:</strong> $5,000, $10,000, $25,000, $50,000, $100,000 and $200,000.</p>
+        <h2>Options you choose at checkout</h2>
+        <ul class="guard-article-list">
+          <li>Step 2 profit target: 5% or 6%.</li>
+          <li>Daily drawdown: 3%, 4% or 5%. Your choice applies in every step, including the funded account.</li>
+        </ul>
+        <h2>Model overview</h2>
+        <div class="model-comparison-table-scroll" role="region" aria-label="2-Step Premium model overview" tabindex="0">
+          <table class="model-comparison-table">
+            <thead><tr><th scope="col">Model overview</th><th scope="col">Step 1 (Evaluation)</th><th scope="col">Step 2 (Evaluation)</th><th scope="col">Step 3 (Funded)</th></tr></thead>
+            <tbody>
+              <tr><td>Profit Target</td><td>10%</td><td>5% or 6%</td><td>None</td></tr>
+              <tr><td>Daily Drawdown</td><td>3%, 4% or 5%</td><td>3%, 4% or 5%</td><td>3%, 4% or 5%</td></tr>
+              <tr><td>Max Overall Loss</td><td>10% (Static)</td><td>10% (Static)</td><td>10% (Static)</td></tr>
+              <tr><td>Minimum Profitable Days</td><td>3 Days</td><td>3 Days</td><td>7 Days (per payout)</td></tr>
+              <tr><td>Max Daily Profit</td><td>No Limit</td><td>No Limit</td><td>$4,000</td></tr>
+              <tr><td>Consistency Rule</td><td>No</td><td>No</td><td>No</td></tr>
+              <tr><td>Knife Guard</td><td>No</td><td>No</td><td>Yes</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h2>Step 1 (Evaluation)</h2>
+        <p>To pass Step 1, you must:</p>
+        <ul class="guard-article-list">
+          <li>Achieve a 10% profit target.</li>
+          <li>Complete at least 3 profitable days.</li>
+          <li>Follow all trading rules and loss limits.</li>
+        </ul>
+        <p>After passing Step 1, you automatically proceed to Step 2.</p>
+        <h2>Step 2 (Evaluation)</h2>
+        <p>To pass Step 2, you must:</p>
+        <ul class="guard-article-list">
+          <li>Achieve the profit target you chose at checkout, 5% or 6%.</li>
+          <li>Complete at least 3 profitable days.</li>
+          <li>Follow all trading rules and loss limits.</li>
+        </ul>
+        <p>After passing Step 2, your entire evaluation is reviewed. If successful, you receive your funded account.</p>
+        <h2>Step 3 (Funded)</h2>
+        <ul class="guard-article-list">
+          <li>Complete at least 7 profitable days, each with a minimum of 0.5% profit, to be eligible for a payout. The count resets after each payout.</li>
+          <li>Follow all trading rules and loss limits, including Knife Guard.</li>
+        </ul>
+        <h2>What is a minimum profitable day?</h2>
+        <p>A minimum profitable day is a day on which you close at least one position and your profit for that day is at least 0.5% of the initial account balance, net of fees and commissions.</p>
+      </section>
+
+      <section class="model-comparison-panel premium-panel" id="premiumPanelViolations" role="tabpanel" aria-labelledby="premiumTabViolations" data-premium-panel="violations" hidden>
+        <h2>Account violations (hard breach)</h2>
+        <p>Breaking either of these limits closes the account immediately.</p>
+        <h2>1. Daily Drawdown Limit, 3%, 4% or 5%</h2>
+        <p>At 5:00 PM EST, we check the higher value between your account balance and account equity. We subtract your daily drawdown percentage from that value to set your limit for the next trading day.</p>
+        <h3>Example</h3>
+        <ul class="guard-article-list">
+          <li>Account balance: $105,000</li>
+          <li>Account equity: $107,000 (the higher value)</li>
+          <li>At 4%: $107,000 x 4% = $4,280, so your balance and equity must stay above $102,720 for that day.</li>
+          <li>At 3%: $107,000 x 3% = $3,210, so your balance and equity must stay above $103,790 for that day.</li>
+          <li>At 5%: $107,000 x 5% = $5,350, so your balance and equity must stay above $101,650 for that day.</li>
+        </ul>
+        <h2>2. Maximum Loss Limit, 10% (Static)</h2>
+        <p>Your account balance or equity must never drop below 90% of your initial account size. The limit does not move as your balance grows.</p>
+        <h3>Example</h3>
+        <ul class="guard-article-list">
+          <li>Account size: $100,000</li>
+          <li>$100,000 x 10% = $10,000</li>
+          <li>Your balance and equity must never drop below $90,000.</li>
+        </ul>
+        <h2>Knife Guard (funded account only)</h2>
+        <p>Knife Guard does not apply in Step 1 or Step 2. On the funded account, it triggers when the combined floating loss of your open positions reaches 1% of your initial account size. On a $100,000 account that is $1,000.</p>
+        <ul class="guard-article-list">
+          <li>First trigger: you receive an email and your profit split drops to 60%. Your account stays active.</li>
+          <li>Second trigger: your profit split drops to 40%. Your account stays active.</li>
+          <li>Third trigger: your profit split drops to 20%. Your account stays active.</li>
+          <li>Fourth trigger: your open positions are closed and your account is breached.</li>
+        </ul>
+        <p>If you bought your account before 2 December 2026, Knife Guard triggers at 2% ($2,000 on a $100,000 account). The first trigger drops your profit split to 50% and the second trigger breaches the account.</p>
+        <p>For the full rule, see <a href="#" data-article-route-link="guard">What is Knife Guard?</a></p>
+      </section>
+
+      <section class="model-comparison-panel premium-panel" id="premiumPanelRules" role="tabpanel" aria-labelledby="premiumTabRules" data-premium-panel="rules" hidden>
+        <h2>Other rules</h2>
+        <p>All other trading and risk management rules apply, including the margin rule in "All or Nothing" trading strategies. For leverage, see <a href="#" data-article-route-link="platforms-leverage">What is the account leverage?</a>. For how to request a payout, see <a href="#" data-article-route-link="payout-how-it-works">How payouts work</a>.</p>
+      </section>
+
+      <section class="model-comparison-panel premium-panel" id="premiumPanelRewards" role="tabpanel" aria-labelledby="premiumTabRewards" data-premium-panel="rewards" hidden>
+        <h2>Rewards and profit split</h2>
+        <ul class="guard-article-list">
+          <li>Profit split: 85%. You keep 85% of your profit.</li>
+          <li>Payouts: anytime, once you have completed 7 minimum profitable days, each with at least 0.5% profit. The 7 days reset after each payout, so you need 7 more before your next request.</li>
+          <li>Daily profit cap: funded accounts have a $4,000 daily profit limit. Profit above this is deducted, but it is not a breach.</li>
+          <li>First two payouts: a cap applies. See <a href="#" data-article-route-link="payout-guidelines">Funded Account Reward Guidelines</a>.</li>
+          <li>Best trade vs worst trade: your largest winning trade must be at least as big as your largest losing trade, so a tie passes. See <a href="#" data-article-route-link="payout-how-it-works">How payouts work</a>.</li>
+          <li>Fee refund: your evaluation fee is refunded with your fourth payout on the account. See Is the Evaluation Fee refundable?</li>
+          <li>Scaling: available on this model. See <a href="#" data-article-route-link="growth">How does the scaling plan work?</a></li>
+        </ul>
+      </section>
+
+      <section class="model-comparison-panel premium-panel" id="premiumPanelConditions" role="tabpanel" aria-labelledby="premiumTabConditions" data-premium-panel="conditions" hidden>
+        <h2>Optional add-on at checkout</h2>
+        <ul class="guard-article-list"><li>100% Profit Split</li></ul>
+        <h2>BOGO40 and free Pay Later account</h2>
+        <ul class="guard-article-list">
+          <li>BOGO40: your free account has the same size, model and checkout options as the account you bought. See BOGO40 Promotion.</li>
+          <li>Free Pay Later account: your purchase also comes with a free Pay Later account. See Pay Later Model.</li>
+        </ul>
+      </section>
+      <a class="article-back-link" href="#faqHome" data-premium-back>← Back to Help Center</a>
+    </article>
+    <section class="support-card editorial-support-card" aria-labelledby="premiumSupportTitle">
+      <p class="eyebrow">SUPPORT</p>
+      <h2 id="premiumSupportTitle">Still need help?</h2>
+      <div class="support-options">
+        <article class="support-option"><span class="card-kicker">FASTEST</span><h3>Live chat</h3><p>Open the chat and talk to the KnifeFunded support team.</p><button class="support-action" type="button" data-placeholder="Live chat">Open live chat →</button></article>
+        <article class="support-option"><span class="card-kicker">EMAIL</span><h3><a href="mailto:support@knifefunded.com">support@knifefunded.com</a></h3><p>For anything that needs documents or a longer explanation.</p></article>
+      </div>
+    </section>
+    <footer class="footer minimal-footer">KnifeFunded Help Center</footer>
+  </main>
+
   <main class="article-view" id="affiliateArticleView" aria-labelledby="affiliateArticleTitle" hidden>
     <section class="article-tools" aria-label="Help center search">
       <label class="article-search-wrap">
@@ -2454,6 +2626,7 @@
       const whyKnifeFundedView = $("#whyKnifeFundedView");
       const affiliateArticleView = $("#affiliateArticleView");
       const modelComparisonView = $("#modelComparisonView");
+      const premiumArticleView = $("#premiumArticleView");
       let lastFocused = null;
 
       function selectRuleTab(tabName, focusTab = false) {
@@ -2476,6 +2649,7 @@
         whyKnifeFundedView.hidden = true;
         affiliateArticleView.hidden = true;
         modelComparisonView.hidden = true;
+        premiumArticleView.hidden = true;
         tradingRulesView.hidden = false;
         document.body.classList.add("article-mode");
         selectRuleTab(tabName);
@@ -2490,6 +2664,7 @@
         whyKnifeFundedView.hidden = true;
         affiliateArticleView.hidden = true;
         modelComparisonView.hidden = true;
+        premiumArticleView.hidden = true;
         knifeGuardView.hidden = false;
         document.body.classList.add("article-mode");
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2514,6 +2689,7 @@
         whyKnifeFundedView.hidden = true;
         affiliateArticleView.hidden = true;
         modelComparisonView.hidden = true;
+        premiumArticleView.hidden = true;
         growthArticleView.hidden = false;
         document.body.classList.add("article-mode");
         selectGrowthTab(tabName);
@@ -2539,6 +2715,7 @@
         whyKnifeFundedView.hidden = true;
         affiliateArticleView.hidden = true;
         modelComparisonView.hidden = true;
+        premiumArticleView.hidden = true;
         rewardsArticleView.hidden = false;
         document.body.classList.add("article-mode");
         selectRewardsTab(tabName);
@@ -2564,6 +2741,7 @@
         whyKnifeFundedView.hidden = true;
         affiliateArticleView.hidden = true;
         modelComparisonView.hidden = true;
+        premiumArticleView.hidden = true;
         platformsArticleView.hidden = false;
         document.body.classList.add("article-mode");
         selectPlatformsTab(tabName);
@@ -2578,6 +2756,7 @@
         platformsArticleView.hidden = true;
         affiliateArticleView.hidden = true;
         modelComparisonView.hidden = true;
+        premiumArticleView.hidden = true;
         whyKnifeFundedView.hidden = false;
         document.body.classList.add("article-mode");
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2619,9 +2798,42 @@
         platformsArticleView.hidden = true;
         whyKnifeFundedView.hidden = true;
         affiliateArticleView.hidden = true;
+        premiumArticleView.hidden = true;
         modelComparisonView.hidden = false;
         document.body.classList.add("article-mode");
         selectModelComparisonTab("evaluation");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      function selectPremiumTab(tabName, focusTab = false) {
+        $$("[data-premium-tab]").forEach(tab => {
+          const selected = tab.dataset.premiumTab === tabName;
+          tab.setAttribute("aria-selected", String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          if (selected && focusTab) tab.focus();
+        });
+        $$("[data-premium-panel]").forEach(panel => {
+          const selected = panel.dataset.premiumPanel === tabName;
+          panel.hidden = !selected;
+          panel.classList.remove("is-entering");
+          if (selected) {
+            void panel.offsetWidth;
+            panel.classList.add("is-entering");
+          }
+        });
+      }
+      function openPremiumArticle(tabName = "evaluation") {
+        faqHome.hidden = true;
+        tradingRulesView.hidden = true;
+        knifeGuardView.hidden = true;
+        growthArticleView.hidden = true;
+        rewardsArticleView.hidden = true;
+        platformsArticleView.hidden = true;
+        whyKnifeFundedView.hidden = true;
+        affiliateArticleView.hidden = true;
+        modelComparisonView.hidden = true;
+        premiumArticleView.hidden = false;
+        document.body.classList.add("article-mode");
+        selectPremiumTab(tabName);
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
       function openAffiliateArticle(tabName = "join") {
@@ -2633,6 +2845,7 @@
         platformsArticleView.hidden = true;
         whyKnifeFundedView.hidden = true;
         modelComparisonView.hidden = true;
+        premiumArticleView.hidden = true;
         affiliateArticleView.hidden = false;
         document.body.classList.add("article-mode");
         selectAffiliateTab(tabName);
@@ -2643,6 +2856,7 @@
           "news-trading": { open: () => openTradingRules("news"), target: "rule-news-trading" },
           "payout-how-long": { open: () => openRewardsArticle("request"), target: "payout-how-long" },
           "payout-how-it-works": { open: () => openRewardsArticle("request"), target: "payout-how-it-works" },
+          "payout-guidelines": { open: () => openRewardsArticle("caps"), target: "caps-funded-account-guidelines" },
           "platforms-leverage": { open: () => openPlatformsArticle("leverage"), target: "platforms-account-leverage" }
         };
         if (sectionRoutes[route]) {
@@ -2691,6 +2905,10 @@
           openModelComparison();
           return true;
         }
+        if (route === "premium") {
+          openPremiumArticle();
+          return true;
+        }
         const platformsRoutes = {
           platforms: "platforms",
           "platforms-instruments": "instruments"
@@ -2710,6 +2928,7 @@
         whyKnifeFundedView.hidden = true;
         affiliateArticleView.hidden = true;
         modelComparisonView.hidden = true;
+        premiumArticleView.hidden = true;
         faqHome.hidden = false;
         document.body.classList.remove("article-mode");
       }
@@ -2759,7 +2978,7 @@
         }
       });
       $("#menuSupport").addEventListener("click", event => {
-        const activeArticle = [tradingRulesView, knifeGuardView, growthArticleView, rewardsArticleView, platformsArticleView, whyKnifeFundedView, affiliateArticleView, modelComparisonView].find(view => !view.hidden);
+        const activeArticle = [tradingRulesView, knifeGuardView, growthArticleView, rewardsArticleView, platformsArticleView, whyKnifeFundedView, affiliateArticleView, modelComparisonView, premiumArticleView].find(view => !view.hidden);
         if (activeArticle) {
           event.preventDefault();
           activeArticle.querySelector(".editorial-support-card")?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -2869,6 +3088,21 @@
           selectModelComparisonTab(tabs[nextIndex].dataset.modelComparisonTab, true);
         });
       });
+      $$("[data-premium-tab]").forEach((tab, index, tabs) => {
+        tab.addEventListener("click", () => selectPremiumTab(tab.dataset.premiumTab));
+        tab.addEventListener("keydown", event => {
+          if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+          event.preventDefault();
+          const nextIndex = event.key === "Home" ? 0
+            : event.key === "End" ? tabs.length - 1
+            : (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+          selectPremiumTab(tabs[nextIndex].dataset.premiumTab, true);
+        });
+      });
+      $$("[data-article-route-link]").forEach(link => link.addEventListener("click", event => {
+        event.preventDefault();
+        openArticleRoute(link.dataset.articleRouteLink);
+      }));
       $$("[data-affiliate-tab-link]").forEach(link => link.addEventListener("click", event => {
         event.preventDefault();
         selectAffiliateTab(link.dataset.affiliateTabLink);
@@ -2916,6 +3150,11 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       }));
       $$("[data-model-comparison-back]").forEach(link => link.addEventListener("click", event => {
+        event.preventDefault();
+        showFaqHome();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }));
+      $$("[data-premium-back]").forEach(link => link.addEventListener("click", event => {
         event.preventDefault();
         showFaqHome();
         window.scrollTo({ top: 0, behavior: "smooth" });
