@@ -239,6 +239,29 @@
     .platforms-tabs .rule-tab { background: #fff; }
     .platforms-tabs .rule-tab[aria-selected="true"] { background: #0d0e11; }
     .platforms-panel[hidden] { display: none; }
+    .model-comparison-card { padding: clamp(20px,5vw,32px); border: 1px solid #ece7da; border-radius: 16px; background: #fff; box-shadow: 0 8px 26px rgba(17,17,17,.06); color: #111; font-family: Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    .model-comparison-card h1 { margin: 0 0 22px; color: #111; font-size: 28px; font-weight: 750; letter-spacing: -.025em; line-height: 1.2; }
+    .model-comparison-tabs { display: flex; flex-wrap: wrap; gap: 9px; margin: 0 0 24px; }
+    .model-comparison-tabs .rule-tab { border-color: #e5dfd3; background: #fff; color: #1f1f1f; font-size: 13px; font-weight: 600; transition: background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease; }
+    .model-comparison-tabs .rule-tab:hover { border-color: #77736b; }
+    .model-comparison-tabs .rule-tab[aria-selected="true"] { border-color: #111; background: #111; color: #fff; font-weight: 700; }
+    .model-comparison-panel[hidden] { display: none; }
+    .model-comparison-panel.is-entering { animation: model-comparison-enter .25s ease both; }
+    @keyframes model-comparison-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .model-comparison-panel h2 { margin: 0 0 14px; color: #111; font-size: 17px; font-weight: 700; }
+    .model-comparison-table-scroll { overflow-x: auto; margin: 0 0 10px; border: 1px solid #ece7da; border-radius: 12px; background: #fff; -webkit-overflow-scrolling: touch; }
+    .model-comparison-table { width: 100%; min-width: 760px; border-collapse: separate; border-spacing: 0; text-align: left; }
+    .model-comparison-table th { padding: 13px 14px; background: #111; color: #e9d79e; font-size: 10px; font-weight: 750; letter-spacing: .07em; line-height: 1.45; text-transform: uppercase; white-space: nowrap; }
+    .model-comparison-table th:first-child { border-top-left-radius: 11px; }
+    .model-comparison-table th:last-child { border-top-right-radius: 11px; }
+    .model-comparison-table td { min-width: 135px; padding: 12px 14px; border-bottom: 1px solid #efeadf; color: #1f1f1f; font-size: 12px; line-height: 1.55; vertical-align: top; }
+    .model-comparison-table tbody tr:nth-child(even) td { background: #fcfbf8; }
+    .model-comparison-table tbody tr:nth-child(odd) td { background: #fff; }
+    .model-comparison-table td:first-child { min-width: 160px; background: #faf8f3 !important; font-weight: 700; }
+    .model-comparison-table tbody tr:last-child td { border-bottom: 0; }
+    .model-comparison-footnote { margin: 10px 0 24px !important; color: #6b6b6b !important; font-size: 11px !important; line-height: 1.6 !important; }
+    .model-comparison-panel .model-comparison-footnote:last-child { margin-bottom: 0 !important; }
+    @media (prefers-reduced-motion: reduce) { .model-comparison-panel.is-entering { animation: none; } }
     .support-card { margin: 32px 0 30px; padding: clamp(20px,5vw,30px); border: 1px solid rgba(245,200,76,.3); border-radius: 18px; background: linear-gradient(145deg,rgba(245,200,76,.055),#121318 45%,#101115); }
     .support-card h2 { margin: 0 0 17px; font-size: 23px; letter-spacing: -.035em; }
     .support-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
@@ -430,7 +453,7 @@
               <span class="card-title">Rewards</span>
               <span class="learn-more">Learn more →</span>
             </article>
-            <article class="help-card editorial-info-card editorial-info-card-dark" role="button" tabindex="0" data-search-item data-keywords="not sure compare all knife funded models consistency rule resets">
+            <article class="help-card editorial-info-card editorial-info-card-dark" role="button" tabindex="0" data-search-item data-keywords="not sure compare all knife funded models consistency rule resets" data-article-route="compare-models">
               <span class="card-kicker">NOT SURE YET?</span>
               <span class="card-title">Compare all models</span>
               <span class="learn-more">Learn more →</span>
@@ -2152,6 +2175,127 @@
     <footer class="footer minimal-footer">KnifeFunded Help Center</footer>
   </main>
 
+  <main class="article-view" id="modelComparisonView" aria-labelledby="modelComparisonTitle" hidden>
+    <section class="article-tools" aria-label="Help center search">
+      <label class="article-search-wrap">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.8"/><path d="m13 13 4 4"/></svg>
+        <input class="article-search" type="search" placeholder="Search the help center..." aria-label="Search the help center" data-article-search />
+      </label>
+      <button class="browse-topics" type="button" data-browse-topics>Browse all topics</button>
+    </section>
+    <article class="model-comparison-card">
+      <p class="article-breadcrumb">Help Center <span>/</span> Models</p>
+      <h1 id="modelComparisonTitle">Compare all models</h1>
+      <div class="rule-tabs model-comparison-tabs" role="tablist" aria-label="Compare KnifeFunded models">
+        <button class="rule-tab" id="modelComparisonTabEvaluation" type="button" role="tab" aria-selected="true" aria-controls="modelComparisonPanelEvaluation" data-model-comparison-tab="evaluation">Evaluation models</button>
+        <button class="rule-tab" id="modelComparisonTabInstant" type="button" role="tab" aria-selected="false" aria-controls="modelComparisonPanelInstant" data-model-comparison-tab="instant" tabindex="-1">Instant models</button>
+        <button class="rule-tab" id="modelComparisonTabSpecial" type="button" role="tab" aria-selected="false" aria-controls="modelComparisonPanelSpecial" data-model-comparison-tab="special" tabindex="-1">Special models</button>
+      </div>
+
+      <section class="model-comparison-panel" id="modelComparisonPanelEvaluation" role="tabpanel" aria-labelledby="modelComparisonTabEvaluation" data-model-comparison-panel="evaluation">
+        <div class="model-comparison-table-scroll" role="region" aria-label="Evaluation model comparison" tabindex="0">
+          <table class="model-comparison-table">
+            <thead><tr><th scope="col">Metric</th><th scope="col">1 Step Apex</th><th scope="col">1 Step Apex Max</th><th scope="col">2-Step Basic Classic</th><th scope="col">2-Step Premium</th></tr></thead>
+            <tbody>
+              <tr><td>Profit Target</td><td>10% / None</td><td>12% / None</td><td>10% / 5% / None</td><td>8% / 6% / None</td></tr>
+              <tr><td>Daily Drawdown</td><td>3%; 2% if chosen at checkout</td><td>3%; 2% if chosen at checkout</td><td>3%, 4% or 5% / 3%, 4% or 5% / 3%, 4% or 5%</td><td>4% / 4% / 4%</td></tr>
+              <tr><td>Max Overall Loss</td><td>6% (Static) / 6% (Static)</td><td>6% (Static) / 6% (Static)</td><td>10% (Static) / 10% (Static) / 10% (Static)</td><td>10% (Static) / 10% (Static) / 10% (Static)</td></tr>
+              <tr><td>Minimum Profitable Days</td><td>3 Days / 4 Days (per payout)</td><td>3 Days / 4 Days (per payout)</td><td>3 Days / 3 Days / 7 Days (per payout)</td><td>3 Days / 3 Days / 3 Days (per payout); 4 Days (per payout) for accounts purchased from 25 July 2026</td></tr>
+              <tr><td>Daily Profit Cap</td><td>No Limit / $4,000</td><td>No Limit / $4,000</td><td>No Limit / No Limit / $4,000</td><td>No Limit / No Limit / $4,000</td></tr>
+              <tr><td>Consistency Rule</td><td>No / No</td><td>No / No</td><td>No / No / No</td><td>No / No / No</td></tr>
+              <tr><td>Knife Guard</td><td>No / Yes</td><td>No / Yes</td><td>No / No / Yes</td><td>No / No / Yes</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="model-comparison-footnote">Values are listed by phase (Evaluation / Funded).</p>
+      </section>
+
+      <section class="model-comparison-panel" id="modelComparisonPanelInstant" role="tabpanel" aria-labelledby="modelComparisonTabInstant" data-model-comparison-panel="instant" hidden>
+        <h2>Table 1 of 2</h2>
+        <div class="model-comparison-table-scroll" role="region" aria-label="Instant model comparison table 1 of 2" tabindex="0">
+          <table class="model-comparison-table">
+            <thead><tr><th scope="col">Metric</th><th scope="col">Instant Knife</th><th scope="col">Knife Stride</th><th scope="col">Instant Premium</th></tr></thead>
+            <tbody>
+              <tr><td>Access Type</td><td>Immediate Funded</td><td>Immediate Funded</td><td>Immediate Funded</td></tr>
+              <tr><td>Daily Drawdown</td><td>3% (resets daily)</td><td>3% (resets daily)</td><td>3%</td></tr>
+              <tr><td>Max Overall Loss</td><td>6% (Trailing)</td><td>5% (Trailing)</td><td>6% (Intraday Trailing)</td></tr>
+              <tr><td>Maximum Loss Rule</td><td>1% Floating Loss (all open trades combined). 2% if bought before 2 December 2026</td><td>1% Floating Loss</td><td>1% Floating Loss</td></tr>
+              <tr><td>Consistency Rule</td><td>Yes - 15%</td><td>Yes, 15%</td><td>NO</td></tr>
+              <tr><td>Drawdown Reset After Payout</td><td>Yes</td><td>-</td><td>-</td></tr>
+              <tr><td>Minimum Profitable Days</td><td>5 Profitable Days</td><td>-</td><td>5 (at 0.5%)</td></tr>
+              <tr><td>Profit Split</td><td>80%</td><td>90%</td><td>80%</td></tr>
+              <tr><td>Reward Cycle</td><td>Every 14 Days</td><td>Every 14 Days</td><td>Bi-weekly (every 14 days)</td></tr>
+              <tr><td>Account Size</td><td>-</td><td>$2,500</td><td>-</td></tr>
+              <tr><td>Profit Target</td><td>-</td><td>None</td><td>-</td></tr>
+              <tr><td>Minimum Trading Days</td><td>-</td><td>6 Valid Trading Days (at 0.5% profit each)</td><td>-</td></tr>
+              <tr><td>Optional Add-On</td><td>-</td><td>100% Profit Split</td><td>-</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="model-comparison-footnote">A dash means this model's overview table has no such row. See the model page.</p>
+        <h2>Table 2 of 2</h2>
+        <div class="model-comparison-table-scroll" role="region" aria-label="Instant model comparison table 2 of 2" tabindex="0">
+          <table class="model-comparison-table">
+            <thead><tr><th scope="col">Metric</th><th scope="col">Instant Hero</th><th scope="col">Instant Daily</th></tr></thead>
+            <tbody>
+              <tr><td>Access Type</td><td>Immediate Funded</td><td>Immediate Funded</td></tr>
+              <tr><td>Daily Drawdown</td><td>3% (resets daily)</td><td>None</td></tr>
+              <tr><td>Max Overall Loss</td><td>5% (Trailing)</td><td>Trailing: 3%, locks at initial balance; Static: 3%, never moves</td></tr>
+              <tr><td>Minimum Profitable Days</td><td>6 Profitable Days (at 0.5% profit each)</td><td>None</td></tr>
+              <tr><td>Maximum Loss Rule</td><td>1% Floating Loss</td><td>-</td></tr>
+              <tr><td>Consistency Rule</td><td>Yes - 15%</td><td>No</td></tr>
+              <tr><td>Profit Split</td><td>90%</td><td>80% rising to 90%</td></tr>
+              <tr><td>Optional Add-On</td><td>100% Profit Split</td><td>-</td></tr>
+              <tr><td>Reward Cycle</td><td>Every 14 Days</td><td>Daily</td></tr>
+              <tr><td>Account Sizes</td><td>-</td><td>$1K, $2.5K, $5K, $10K, $25K, $50K</td></tr>
+              <tr><td>Profit Target</td><td>-</td><td>None</td></tr>
+              <tr><td>Floating Loss Limit</td><td>-</td><td>1% (all open trades combined)</td></tr>
+              <tr><td>Best Trade vs Worst Trade</td><td>-</td><td>Yes</td></tr>
+              <tr><td>Payout Amount</td><td>-</td><td>Trailing: 1% to 3% of initial balance per payout; Static: 1% to 2% of initial balance per payout</td></tr>
+              <tr><td>Profit Buffer</td><td>-</td><td>None required</td></tr>
+              <tr><td>Account Validity</td><td>-</td><td>30 days</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="model-comparison-footnote">A dash means this model's overview table has no such row. See the model page.</p>
+      </section>
+
+      <section class="model-comparison-panel" id="modelComparisonPanelSpecial" role="tabpanel" aria-labelledby="modelComparisonTabSpecial" data-model-comparison-panel="special" hidden>
+        <div class="model-comparison-table-scroll" role="region" aria-label="Special model comparison" tabindex="0">
+          <table class="model-comparison-table">
+            <thead><tr><th scope="col">Metric</th><th scope="col">Knife Blitz</th><th scope="col">Pay Later</th><th scope="col">2 Step Promo $100K</th></tr></thead>
+            <tbody>
+              <tr><td>Profit Target</td><td>3% / None</td><td>3% / None</td><td>10% / 5% / None</td></tr>
+              <tr><td>Daily Drawdown</td><td>3% / 3%</td><td>None / 3%</td><td>3% / 3% / 3%</td></tr>
+              <tr><td>Max Overall Loss</td><td>5% (Trailing) / 5% (Trailing)</td><td>6% (Trailing) / 6% (Trailing)</td><td>6% (Static) / 6% (Static) / 6% (Static until first payout)</td></tr>
+              <tr><td>Minimum Profitable Days</td><td>5 Days / 5 Days (per payout)</td><td>-</td><td>3 Days / 3 Days / 4 Days (per payout)</td></tr>
+              <tr><td>Maximum Loss Rule</td><td>2% Floating Loss (all open trades combined) / 2% Floating Loss (all open trades combined)</td><td>-</td><td>-</td></tr>
+              <tr><td>Consistency Rule</td><td>No / Yes - 15%</td><td>No / 20%</td><td>No / No / Yes, 40%</td></tr>
+              <tr><td>Min. Profitable Days</td><td>-</td><td>1 Day / 5 Days (per payout)</td><td>-</td></tr>
+              <tr><td>Floating Loss Limit</td><td>-</td><td>- / 2% (all open trades combined)</td><td>No / No / 1% (all open trades combined)</td></tr>
+              <tr><td>Best Trade vs Worst Trade</td><td>-</td><td>-</td><td>No / No / Yes</td></tr>
+              <tr><td>Max Daily Profit</td><td>-</td><td>-</td><td>No Limit / No Limit / $4,000</td></tr>
+              <tr><td>Payout Cap</td><td>-</td><td>-</td><td>N/A / N/A / $2,000 per payout</td></tr>
+              <tr><td>Profit Split</td><td>-</td><td>-</td><td>N/A / N/A / 80%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="model-comparison-footnote">Values are listed by phase. Knife Blitz: Step 1 (Evaluation) / Step 2 (Funded). Pay Later: Step 1 (Evaluation) / Step 2 (Funded). 2 Step Promo $100K: Step 1 (Evaluation) / Step 2 (Evaluation) / Step 3 (Funded).</p>
+        <p class="model-comparison-footnote">A dash means this model's overview table has no such row. See the model page.</p>
+      </section>
+      <a class="article-back-link" href="#faqHome" data-model-comparison-back>← Back to Help Center</a>
+    </article>
+    <section class="support-card editorial-support-card" aria-labelledby="modelComparisonSupportTitle">
+      <p class="eyebrow">SUPPORT</p>
+      <h2 id="modelComparisonSupportTitle">Still need help?</h2>
+      <div class="support-options">
+        <article class="support-option"><span class="card-kicker">FASTEST</span><h3>Live chat</h3><p>Open the chat and talk to the KnifeFunded support team.</p><button class="support-action" type="button" data-placeholder="Live chat">Open live chat →</button></article>
+        <article class="support-option"><span class="card-kicker">EMAIL</span><h3><a href="mailto:support@knifefunded.com">support@knifefunded.com</a></h3><p>For anything that needs documents or a longer explanation.</p></article>
+      </div>
+    </section>
+    <footer class="footer minimal-footer">KnifeFunded Help Center</footer>
+  </main>
+
   <main class="article-view" id="affiliateArticleView" aria-labelledby="affiliateArticleTitle" hidden>
     <section class="article-tools" aria-label="Help center search">
       <label class="article-search-wrap">
@@ -2309,6 +2453,7 @@
       const platformsArticleView = $("#platformsArticleView");
       const whyKnifeFundedView = $("#whyKnifeFundedView");
       const affiliateArticleView = $("#affiliateArticleView");
+      const modelComparisonView = $("#modelComparisonView");
       let lastFocused = null;
 
       function selectRuleTab(tabName, focusTab = false) {
@@ -2330,6 +2475,7 @@
         platformsArticleView.hidden = true;
         whyKnifeFundedView.hidden = true;
         affiliateArticleView.hidden = true;
+        modelComparisonView.hidden = true;
         tradingRulesView.hidden = false;
         document.body.classList.add("article-mode");
         selectRuleTab(tabName);
@@ -2343,6 +2489,7 @@
         platformsArticleView.hidden = true;
         whyKnifeFundedView.hidden = true;
         affiliateArticleView.hidden = true;
+        modelComparisonView.hidden = true;
         knifeGuardView.hidden = false;
         document.body.classList.add("article-mode");
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2366,6 +2513,7 @@
         platformsArticleView.hidden = true;
         whyKnifeFundedView.hidden = true;
         affiliateArticleView.hidden = true;
+        modelComparisonView.hidden = true;
         growthArticleView.hidden = false;
         document.body.classList.add("article-mode");
         selectGrowthTab(tabName);
@@ -2390,6 +2538,7 @@
         platformsArticleView.hidden = true;
         whyKnifeFundedView.hidden = true;
         affiliateArticleView.hidden = true;
+        modelComparisonView.hidden = true;
         rewardsArticleView.hidden = false;
         document.body.classList.add("article-mode");
         selectRewardsTab(tabName);
@@ -2414,6 +2563,7 @@
         rewardsArticleView.hidden = true;
         whyKnifeFundedView.hidden = true;
         affiliateArticleView.hidden = true;
+        modelComparisonView.hidden = true;
         platformsArticleView.hidden = false;
         document.body.classList.add("article-mode");
         selectPlatformsTab(tabName);
@@ -2427,6 +2577,7 @@
         rewardsArticleView.hidden = true;
         platformsArticleView.hidden = true;
         affiliateArticleView.hidden = true;
+        modelComparisonView.hidden = true;
         whyKnifeFundedView.hidden = false;
         document.body.classList.add("article-mode");
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2442,6 +2593,37 @@
           panel.hidden = panel.dataset.affiliatePanel !== tabName;
         });
       }
+      function selectModelComparisonTab(tabName, focusTab = false) {
+        $$("[data-model-comparison-tab]").forEach(tab => {
+          const selected = tab.dataset.modelComparisonTab === tabName;
+          tab.setAttribute("aria-selected", String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          if (selected && focusTab) tab.focus();
+        });
+        $$("[data-model-comparison-panel]").forEach(panel => {
+          const selected = panel.dataset.modelComparisonPanel === tabName;
+          panel.hidden = !selected;
+          panel.classList.remove("is-entering");
+          if (selected) {
+            void panel.offsetWidth;
+            panel.classList.add("is-entering");
+          }
+        });
+      }
+      function openModelComparison() {
+        faqHome.hidden = true;
+        tradingRulesView.hidden = true;
+        knifeGuardView.hidden = true;
+        growthArticleView.hidden = true;
+        rewardsArticleView.hidden = true;
+        platformsArticleView.hidden = true;
+        whyKnifeFundedView.hidden = true;
+        affiliateArticleView.hidden = true;
+        modelComparisonView.hidden = false;
+        document.body.classList.add("article-mode");
+        selectModelComparisonTab("evaluation");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
       function openAffiliateArticle(tabName = "join") {
         faqHome.hidden = true;
         tradingRulesView.hidden = true;
@@ -2450,6 +2632,7 @@
         rewardsArticleView.hidden = true;
         platformsArticleView.hidden = true;
         whyKnifeFundedView.hidden = true;
+        modelComparisonView.hidden = true;
         affiliateArticleView.hidden = false;
         document.body.classList.add("article-mode");
         selectAffiliateTab(tabName);
@@ -2504,6 +2687,10 @@
           openAffiliateArticle();
           return true;
         }
+        if (route === "compare-models") {
+          openModelComparison();
+          return true;
+        }
         const platformsRoutes = {
           platforms: "platforms",
           "platforms-instruments": "instruments"
@@ -2522,6 +2709,7 @@
         platformsArticleView.hidden = true;
         whyKnifeFundedView.hidden = true;
         affiliateArticleView.hidden = true;
+        modelComparisonView.hidden = true;
         faqHome.hidden = false;
         document.body.classList.remove("article-mode");
       }
@@ -2571,7 +2759,7 @@
         }
       });
       $("#menuSupport").addEventListener("click", event => {
-        const activeArticle = [tradingRulesView, knifeGuardView, growthArticleView, rewardsArticleView, platformsArticleView, whyKnifeFundedView, affiliateArticleView].find(view => !view.hidden);
+        const activeArticle = [tradingRulesView, knifeGuardView, growthArticleView, rewardsArticleView, platformsArticleView, whyKnifeFundedView, affiliateArticleView, modelComparisonView].find(view => !view.hidden);
         if (activeArticle) {
           event.preventDefault();
           activeArticle.querySelector(".editorial-support-card")?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -2670,6 +2858,17 @@
           selectAffiliateTab(tabs[nextIndex].dataset.affiliateTab, true);
         });
       });
+      $$("[data-model-comparison-tab]").forEach((tab, index, tabs) => {
+        tab.addEventListener("click", () => selectModelComparisonTab(tab.dataset.modelComparisonTab));
+        tab.addEventListener("keydown", event => {
+          if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+          event.preventDefault();
+          const nextIndex = event.key === "Home" ? 0
+            : event.key === "End" ? tabs.length - 1
+            : (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+          selectModelComparisonTab(tabs[nextIndex].dataset.modelComparisonTab, true);
+        });
+      });
       $$("[data-affiliate-tab-link]").forEach(link => link.addEventListener("click", event => {
         event.preventDefault();
         selectAffiliateTab(link.dataset.affiliateTabLink);
@@ -2712,6 +2911,11 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       }));
       $$("[data-affiliate-back]").forEach(link => link.addEventListener("click", event => {
+        event.preventDefault();
+        showFaqHome();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }));
+      $$("[data-model-comparison-back]").forEach(link => link.addEventListener("click", event => {
         event.preventDefault();
         showFaqHome();
         window.scrollTo({ top: 0, behavior: "smooth" });
