@@ -375,6 +375,7 @@
     </div>
   </header>
 
+  <div id="faqApp">
   <main class="page" id="faqHome">
     <section class="hero" aria-labelledby="heroTitle">
       <p class="eyebrow">KNIFEFUNDED SUPPORT</p>
@@ -413,12 +414,12 @@
     <section class="help-section editorial-section onboarding-section" data-filter-section>
       <div class="section-heading"><p class="eyebrow">START HERE</p><h2>How to get started</h2></div>
       <div class="onboarding-cards">
-        <article class="help-card onboarding-card" role="button" tabindex="0" data-search-item data-keywords="explore model evaluation instant choose">
+        <article class="help-card onboarding-card" role="button" tabindex="0" data-search-item data-keywords="explore model evaluation instant choose" data-article-route="compare-models">
           <span class="card-kicker">01 EXPLORE</span>
           <span class="card-title">Pick your model</span>
           <span class="learn-more">Learn more →</span>
         </article>
-        <article class="help-card onboarding-card" role="button" tabindex="0" data-search-item data-keywords="purchase secure cards apple pay google pay paypal skrill crypto payment declined">
+        <article class="help-card onboarding-card" role="button" tabindex="0" data-search-item data-keywords="purchase secure cards apple pay google pay paypal skrill crypto payment declined" data-article-route="payments-refunds">
           <span class="card-kicker">02 PURCHASE</span>
           <span class="card-title">Secure your account</span>
           <span class="card-desc">Cards, Apple Pay, Google Pay, PayPal, Skrill, crypto and more. Which to choose, and what to do if a payment is declined.</span>
@@ -444,15 +445,15 @@
           <div class="model-group">
             <p class="group-label">EVALUATION MODELS</p>
             <div class="model-pills">
-              <button class="model-pill" type="button" data-search-item data-keywords="knife funded 1-step 6% static apex evaluation" data-article-route="compare-evaluation">1-Step Apex</button>
-              <button class="model-pill" type="button" data-search-item data-keywords="knife funded 2-step 10% 5% classic evaluation" data-article-route="compare-evaluation">2-Step Classic</button>
+              <button class="model-pill" type="button" data-search-item data-keywords="knife funded 1-step 6% static apex evaluation" data-article-route="one-step-apex">1-Step Apex</button>
+              <button class="model-pill" type="button" data-search-item data-keywords="knife funded 2-step 10% 5% classic evaluation" data-article-route="two-step-classic">2-Step Classic</button>
               <button class="model-pill" type="button" data-search-item data-keywords="knife funded 2-step 8% 6% premium evaluation" data-article-route="premium">2-Step Premium</button>
             </div>
           </div>
           <div class="model-group">
             <p class="group-label">INSTANT MODELS</p>
             <div class="model-pills">
-              <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant razor 6% static" data-article-route="compare-instant">Instant Razor</button>
+              <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant razor 6% static" data-article-route="instant-razor">Instant Razor</button>
               <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant edge 9% static" data-article-route="compare-instant">Instant Edge</button>
               <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant katana 6% drawdown" data-article-route="compare-instant">Instant Katana (6% DD)</button>
             </div>
@@ -465,17 +466,17 @@
             </div>
           </div>
           <div class="editorial-info-cards">
-            <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="step by step evaluation funded model">
+            <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="step by step evaluation funded model" data-article-route="get-credentials">
               <span class="card-kicker">STEP BY STEP</span>
               <span class="card-title">Evaluation to funded</span>
               <span class="learn-more">Learn more →</span>
             </article>
-            <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="hard breaches account violations drawdown rules">
+            <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="hard breaches account violations drawdown rules" data-article-route="rules-prohibited">
               <span class="card-kicker">HARD BREACHES</span>
               <span class="card-title">Account violations</span>
               <span class="learn-more">Learn more →</span>
             </article>
-            <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="getting paid knife funded rewards payouts">
+            <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="getting paid knife funded rewards payouts" data-article-route="payouts">
               <span class="card-kicker">GETTING PAID</span>
               <span class="card-title">Rewards</span>
               <span class="learn-more">Learn more →</span>
@@ -500,7 +501,7 @@
               <span class="card-title">Knife Guard</span>
               <span class="learn-more">Learn more →</span>
             </article>
-            <article class="help-card editorial-info-card editorial-rule-card" role="button" tabindex="0" data-search-item data-keywords="compliance ip devices accounts">
+            <article class="help-card editorial-info-card editorial-rule-card" role="button" tabindex="0" data-search-item data-keywords="compliance ip devices accounts" data-article-route="rules-prohibited">
               <span class="card-kicker">COMPLIANCE</span>
               <span class="card-title">IP, devices and accounts</span>
               <span class="learn-more">Learn more →</span>
@@ -3131,6 +3132,7 @@
     </section>
     <footer class="footer minimal-footer">KnifeFunded Help Center</footer>
   </main>
+  </div>
 
   <div class="article-modal" id="articleModal" aria-hidden="true">
     <section class="article-dialog" role="dialog" aria-modal="true" aria-labelledby="articleTitle">
@@ -3163,7 +3165,14 @@
       const classicArticleView = $("#classicArticleView");
       const premiumArticleView = $("#premiumArticleView");
       const instantRazorArticleView = $("#instantRazorArticleView");
+      const articleViews = $$(".article-view", $("#faqApp"));
       let lastFocused = null;
+
+      function showView(viewId) {
+        faqHome.hidden = viewId !== faqHome.id;
+        articleViews.forEach(view => { view.hidden = view.id !== viewId; });
+        document.body.classList.toggle("article-mode", viewId !== faqHome.id);
+      }
 
       function selectRuleTab(tabName, focusTab = false) {
         $$("[data-rule-tab]").forEach(tab => {
@@ -3177,37 +3186,11 @@
         });
       }
       function openTradingRules(tabName = "allowed") {
-        faqHome.hidden = true;
-        knifeGuardView.hidden = true;
-        growthArticleView.hidden = true;
-        rewardsArticleView.hidden = true;
-        platformsArticleView.hidden = true;
-        whyKnifeFundedView.hidden = true;
-        affiliateArticleView.hidden = true;
-        paymentsArticleView.hidden = true;
-        credentialsArticleView.hidden = true;
-        modelComparisonView.hidden = true;
-        premiumArticleView.hidden = true;
-        tradingRulesView.hidden = false;
-        document.body.classList.add("article-mode");
+        showView("tradingRulesView");
         selectRuleTab(tabName);
-        window.scrollTo({ top: 0, behavior: "smooth" });
       }
       function openKnifeGuard() {
-        faqHome.hidden = true;
-        tradingRulesView.hidden = true;
-        growthArticleView.hidden = true;
-        rewardsArticleView.hidden = true;
-        platformsArticleView.hidden = true;
-        whyKnifeFundedView.hidden = true;
-        affiliateArticleView.hidden = true;
-        paymentsArticleView.hidden = true;
-        credentialsArticleView.hidden = true;
-        modelComparisonView.hidden = true;
-        premiumArticleView.hidden = true;
-        knifeGuardView.hidden = false;
-        document.body.classList.add("article-mode");
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        showView("knifeGuardView");
       }
       function selectGrowthTab(tabName, focusTab = false) {
         $$("[data-growth-tab]").forEach(tab => {
@@ -3221,21 +3204,8 @@
         });
       }
       function openGrowthArticle(tabName = "resets") {
-        faqHome.hidden = true;
-        tradingRulesView.hidden = true;
-        knifeGuardView.hidden = true;
-        rewardsArticleView.hidden = true;
-        platformsArticleView.hidden = true;
-        whyKnifeFundedView.hidden = true;
-        affiliateArticleView.hidden = true;
-        paymentsArticleView.hidden = true;
-        credentialsArticleView.hidden = true;
-        modelComparisonView.hidden = true;
-        premiumArticleView.hidden = true;
-        growthArticleView.hidden = false;
-        document.body.classList.add("article-mode");
+        showView("growthArticleView");
         selectGrowthTab(tabName);
-        window.scrollTo({ top: 0, behavior: "smooth" });
       }
       function selectRewardsTab(tabName, focusTab = false) {
         $$("[data-rewards-tab]").forEach(tab => {
@@ -3249,21 +3219,8 @@
         });
       }
       function openRewardsArticle(tabName = "profit") {
-        faqHome.hidden = true;
-        tradingRulesView.hidden = true;
-        knifeGuardView.hidden = true;
-        growthArticleView.hidden = true;
-        platformsArticleView.hidden = true;
-        whyKnifeFundedView.hidden = true;
-        affiliateArticleView.hidden = true;
-        paymentsArticleView.hidden = true;
-        credentialsArticleView.hidden = true;
-        modelComparisonView.hidden = true;
-        premiumArticleView.hidden = true;
-        rewardsArticleView.hidden = false;
-        document.body.classList.add("article-mode");
+        showView("rewardsArticleView");
         selectRewardsTab(tabName);
-        window.scrollTo({ top: 0, behavior: "smooth" });
       }
       function selectPlatformsTab(tabName, focusTab = false) {
         $$("[data-platforms-tab]").forEach(tab => {
@@ -3277,37 +3234,11 @@
         });
       }
       function openPlatformsArticle(tabName = "platforms") {
-        faqHome.hidden = true;
-        tradingRulesView.hidden = true;
-        knifeGuardView.hidden = true;
-        growthArticleView.hidden = true;
-        rewardsArticleView.hidden = true;
-        whyKnifeFundedView.hidden = true;
-        affiliateArticleView.hidden = true;
-        paymentsArticleView.hidden = true;
-        credentialsArticleView.hidden = true;
-        modelComparisonView.hidden = true;
-        premiumArticleView.hidden = true;
-        platformsArticleView.hidden = false;
-        document.body.classList.add("article-mode");
+        showView("platformsArticleView");
         selectPlatformsTab(tabName);
-        window.scrollTo({ top: 0, behavior: "smooth" });
       }
       function openWhyKnifeFundedArticle() {
-        faqHome.hidden = true;
-        tradingRulesView.hidden = true;
-        knifeGuardView.hidden = true;
-        growthArticleView.hidden = true;
-        rewardsArticleView.hidden = true;
-        platformsArticleView.hidden = true;
-        affiliateArticleView.hidden = true;
-        paymentsArticleView.hidden = true;
-        credentialsArticleView.hidden = true;
-        modelComparisonView.hidden = true;
-        premiumArticleView.hidden = true;
-        whyKnifeFundedView.hidden = false;
-        document.body.classList.add("article-mode");
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        showView("whyKnifeFundedView");
       }
       function selectAffiliateTab(tabName, focusTab = false) {
         $$("[data-affiliate-tab]").forEach(tab => {
@@ -3344,21 +3275,8 @@
         });
       }
       function openModelComparison(tabName = "evaluation") {
-        faqHome.hidden = true;
-        tradingRulesView.hidden = true;
-        knifeGuardView.hidden = true;
-        growthArticleView.hidden = true;
-        rewardsArticleView.hidden = true;
-        platformsArticleView.hidden = true;
-        whyKnifeFundedView.hidden = true;
-        affiliateArticleView.hidden = true;
-        paymentsArticleView.hidden = true;
-        credentialsArticleView.hidden = true;
-        premiumArticleView.hidden = true;
-        modelComparisonView.hidden = false;
-        document.body.classList.add("article-mode");
+        showView("modelComparisonView");
         selectModelComparisonTab(tabName);
-        window.scrollTo({ top: 0, behavior: "smooth" });
       }
       function selectOneStepApexTab(tabName, focusTab = false) {
         $$("[data-apex-tab]", oneStepApexArticleView).forEach(tab => {
@@ -3378,12 +3296,8 @@
         });
       }
       function openOneStepApexArticle(tabName = "evaluation") {
-        faqHome.hidden = true;
-        $$(".article-view").forEach(view => { view.hidden = true; });
-        oneStepApexArticleView.hidden = false;
-        document.body.classList.add("article-mode");
+        showView("oneStepApexArticleView");
         selectOneStepApexTab(tabName);
-        window.scrollTo({ top: 0, behavior: "smooth" });
       }
       function selectClassicTab(tabName, focusTab = false) {
         $$("[data-classic-tab]", classicArticleView).forEach(tab => {
@@ -3403,12 +3317,8 @@
         });
       }
       function openClassicArticle(tabName = "evaluation") {
-        faqHome.hidden = true;
-        $$(".article-view").forEach(view => { view.hidden = true; });
-        classicArticleView.hidden = false;
-        document.body.classList.add("article-mode");
+        showView("classicArticleView");
         selectClassicTab(tabName);
-        window.scrollTo({ top: 0, behavior: "smooth" });
       }
       function selectPremiumTab(tabName, focusTab = false) {
         $$("[data-premium-tab]").forEach(tab => {
@@ -3428,21 +3338,8 @@
         });
       }
       function openPremiumArticle(tabName = "evaluation") {
-        faqHome.hidden = true;
-        tradingRulesView.hidden = true;
-        knifeGuardView.hidden = true;
-        growthArticleView.hidden = true;
-        rewardsArticleView.hidden = true;
-        platformsArticleView.hidden = true;
-        whyKnifeFundedView.hidden = true;
-        affiliateArticleView.hidden = true;
-        paymentsArticleView.hidden = true;
-        credentialsArticleView.hidden = true;
-        modelComparisonView.hidden = true;
-        premiumArticleView.hidden = false;
-        document.body.classList.add("article-mode");
+        showView("premiumArticleView");
         selectPremiumTab(tabName);
-        window.scrollTo({ top: 0, behavior: "smooth" });
       }
       function selectInstantRazorTab(tabName, focusTab = false) {
         $$("[data-instant-razor-tab]", instantRazorArticleView).forEach(tab => {
@@ -3462,29 +3359,12 @@
         });
       }
       function openInstantRazorArticle(tabName = "overview") {
-        faqHome.hidden = true;
-        $$(".article-view").forEach(view => { view.hidden = true; });
-        instantRazorArticleView.hidden = false;
-        document.body.classList.add("article-mode");
+        showView("instantRazorArticleView");
         selectInstantRazorTab(tabName);
-        window.scrollTo({ top: 0, behavior: "smooth" });
       }
       function openAffiliateArticle(tabName = "join") {
-        faqHome.hidden = true;
-        tradingRulesView.hidden = true;
-        knifeGuardView.hidden = true;
-        growthArticleView.hidden = true;
-        rewardsArticleView.hidden = true;
-        platformsArticleView.hidden = true;
-        whyKnifeFundedView.hidden = true;
-        paymentsArticleView.hidden = true;
-        credentialsArticleView.hidden = true;
-        modelComparisonView.hidden = true;
-        premiumArticleView.hidden = true;
-        affiliateArticleView.hidden = false;
-        document.body.classList.add("article-mode");
+        showView("affiliateArticleView");
         selectAffiliateTab(tabName);
-        window.scrollTo({ top: 0, behavior: "smooth" });
       }
       function selectPaymentsTab(tabName, focusTab = false) {
         $$("[data-payments-tab]").forEach(tab => {
@@ -3504,21 +3384,8 @@
         });
       }
       function openPaymentsArticle(tabName = "methods") {
-        faqHome.hidden = true;
-        tradingRulesView.hidden = true;
-        knifeGuardView.hidden = true;
-        growthArticleView.hidden = true;
-        rewardsArticleView.hidden = true;
-        platformsArticleView.hidden = true;
-        whyKnifeFundedView.hidden = true;
-        affiliateArticleView.hidden = true;
-        modelComparisonView.hidden = true;
-        premiumArticleView.hidden = true;
-        credentialsArticleView.hidden = true;
-        paymentsArticleView.hidden = false;
-        document.body.classList.add("article-mode");
+        showView("paymentsArticleView");
         selectPaymentsTab(tabName);
-        window.scrollTo({ top: 0, behavior: "smooth" });
       }
       function selectCredentialsTab(tabName, focusTab = false) {
         $$("[data-credentials-tab]").forEach(tab => {
@@ -3538,36 +3405,19 @@
         });
       }
       function openCredentialsArticle(tabName = "delivery") {
-        faqHome.hidden = true;
-        tradingRulesView.hidden = true;
-        knifeGuardView.hidden = true;
-        growthArticleView.hidden = true;
-        rewardsArticleView.hidden = true;
-        platformsArticleView.hidden = true;
-        whyKnifeFundedView.hidden = true;
-        affiliateArticleView.hidden = true;
-        paymentsArticleView.hidden = true;
-        modelComparisonView.hidden = true;
-        premiumArticleView.hidden = true;
-        credentialsArticleView.hidden = false;
-        document.body.classList.add("article-mode");
+        showView("credentialsArticleView");
         selectCredentialsTab(tabName);
-        window.scrollTo({ top: 0, behavior: "smooth" });
       }
       function openArticleRoute(route) {
         const sectionRoutes = {
-          "news-trading": { open: () => openTradingRules("news"), target: "rule-news-trading" },
-          "payout-how-long": { open: () => openRewardsArticle("request"), target: "payout-how-long" },
-          "payout-how-it-works": { open: () => openRewardsArticle("request"), target: "payout-how-it-works" },
-          "payout-guidelines": { open: () => openRewardsArticle("caps"), target: "caps-funded-account-guidelines" },
-          "platforms-leverage": { open: () => openPlatformsArticle("leverage"), target: "platforms-account-leverage" }
+          "news-trading": () => openTradingRules("news"),
+          "payout-how-long": () => openRewardsArticle("request"),
+          "payout-how-it-works": () => openRewardsArticle("request"),
+          "payout-guidelines": () => openRewardsArticle("caps"),
+          "platforms-leverage": () => openPlatformsArticle("leverage")
         };
         if (sectionRoutes[route]) {
-          const sectionRoute = sectionRoutes[route];
-          sectionRoute.open();
-          requestAnimationFrame(() => {
-            document.getElementById(sectionRoute.target).scrollIntoView({ behavior: "smooth", block: "start" });
-          });
+          sectionRoutes[route]();
           return true;
         }
         const ruleTabs = {
@@ -3632,6 +3482,14 @@
           openPremiumArticle();
           return true;
         }
+        if (route === "one-step-apex") {
+          openOneStepApexArticle();
+          return true;
+        }
+        if (route === "two-step-classic") {
+          openClassicArticle();
+          return true;
+        }
         if (route === "instant-razor") {
           openInstantRazorArticle();
           return true;
@@ -3646,7 +3504,20 @@
         }
         return false;
       }
+      function navigateToArticleRoute(route) {
+        if (!openArticleRoute(route)) return false;
+        const activeView = articleViews.find(view => !view.hidden);
+        if (activeView) {
+          const viewId = activeView.id;
+          const selectedTab = activeView.querySelector('[role="tab"][aria-selected="true"]');
+          const tabName = selectedTab && Object.entries(selectedTab.dataset)
+            .find(([key]) => key.endsWith("Tab"))?.[1];
+          window.history.pushState({ viewId, tabName }, "", "#" + viewId);
+        }
+        return true;
+      }
       function showFaqHome() {
+        showView(faqHome.id);
         tradingRulesView.hidden = true;
         knifeGuardView.hidden = true;
         growthArticleView.hidden = true;
@@ -3664,12 +3535,42 @@
         faqHome.hidden = false;
         document.body.classList.remove("article-mode");
       }
+      const historyViewRenderers = {
+        tradingRulesView: tabName => openTradingRules(tabName || "allowed"),
+        knifeGuardView: () => openKnifeGuard(),
+        growthArticleView: tabName => openGrowthArticle(tabName || "resets"),
+        rewardsArticleView: tabName => openRewardsArticle(tabName || "profit"),
+        platformsArticleView: tabName => openPlatformsArticle(tabName || "platforms"),
+        whyKnifeFundedView: () => openWhyKnifeFundedArticle(),
+        affiliateArticleView: tabName => openAffiliateArticle(tabName || "join"),
+        paymentsArticleView: tabName => openPaymentsArticle(tabName || "methods"),
+        credentialsArticleView: tabName => openCredentialsArticle(tabName || "delivery"),
+        modelComparisonView: tabName => openModelComparison(tabName || "evaluation"),
+        oneStepApexArticleView: tabName => openOneStepApexArticle(tabName || "evaluation"),
+        classicArticleView: tabName => openClassicArticle(tabName || "evaluation"),
+        premiumArticleView: tabName => openPremiumArticle(tabName || "evaluation"),
+        instantRazorArticleView: tabName => openInstantRazorArticle(tabName || "overview")
+      };
+      window.addEventListener("popstate", event => {
+        const renderViewForHistory = historyViewRenderers[event.state?.viewId];
+        if (renderViewForHistory) {
+          renderViewForHistory(event.state.tabName);
+        } else {
+          showFaqHome();
+        }
+      });
+      function goBack() {
+        if (historyViewRenderers[window.history.state?.viewId]) {
+          window.history.back();
+        } else {
+          showFaqHome();
+        }
+      }
       function showRulesListing() {
         showFaqHome();
         search.value = "";
         $$(".filter-pill").forEach(pill => pill.classList.remove("active"));
         applySearch("");
-        $("#rules").scrollIntoView({ behavior: "smooth", block: "start" });
       }
       function openArticle(title) {
         lastFocused = document.activeElement;
@@ -3710,9 +3611,9 @@
         }
       });
       $("#menuSupport").addEventListener("click", event => {
+        event.preventDefault();
         const activeArticle = [tradingRulesView, knifeGuardView, growthArticleView, rewardsArticleView, platformsArticleView, whyKnifeFundedView, affiliateArticleView, paymentsArticleView, credentialsArticleView, modelComparisonView, oneStepApexArticleView, classicArticleView, premiumArticleView, instantRazorArticleView].find(view => !view.hidden);
         if (activeArticle) {
-          event.preventDefault();
           activeArticle.querySelector(".editorial-support-card")?.scrollIntoView({ behavior: "smooth", block: "center" });
         } else {
           $("#support").scrollIntoView({ behavior: "smooth", block: "center" });
@@ -3729,8 +3630,9 @@
         $$(".filter-pill").forEach(pill => pill.classList.remove("active"));
         applySearch(search.value);
       });
-      $$(".filter-pill").forEach(pill => pill.addEventListener("click", () => {
-        if (openArticleRoute(pill.dataset.articleRoute)) return;
+      $$(".filter-pill").forEach(pill => pill.addEventListener("click", event => {
+        event.preventDefault();
+        if (navigateToArticleRoute(pill.dataset.articleRoute)) return;
         const wasActive = pill.classList.contains("active");
         $$(".filter-pill").forEach(item => item.classList.remove("active"));
         if (wasActive) {
@@ -3742,8 +3644,9 @@
         applySearch(search.value);
       }));
       $$("[data-search-item]").forEach(item => {
-        item.addEventListener("click", () => {
-          if (openArticleRoute(item.dataset.articleRoute)) return;
+        item.addEventListener("click", event => {
+          event.preventDefault();
+          if (navigateToArticleRoute(item.dataset.articleRoute)) return;
           openArticle(item.querySelector(".viewed-question, .card-title")?.textContent || item.textContent.trim());
         });
         item.addEventListener("keydown", event => {
@@ -3888,7 +3791,7 @@
       });
       $$("[data-article-route-link]").forEach(link => link.addEventListener("click", event => {
         event.preventDefault();
-        openArticleRoute(link.dataset.articleRouteLink);
+        navigateToArticleRoute(link.dataset.articleRouteLink);
       }));
       $$("[data-affiliate-tab-link]").forEach(link => link.addEventListener("click", event => {
         event.preventDefault();
@@ -3906,73 +3809,9 @@
           window.scrollTo({ top: 0, behavior: "smooth" });
         }
       }));
-      $("#articleBackLink").addEventListener("click", event => {
+      $$(".article-back-link").forEach(link => link.addEventListener("click", event => {
         event.preventDefault();
-        showRulesListing();
-      });
-      $$("[data-guard-back]").forEach(link => link.addEventListener("click", event => {
-        event.preventDefault();
-        showRulesListing();
-      }));
-      $$("[data-growth-back]").forEach(link => link.addEventListener("click", event => {
-        event.preventDefault();
-        showFaqHome();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }));
-      $$("[data-rewards-back]").forEach(link => link.addEventListener("click", event => {
-        event.preventDefault();
-        showFaqHome();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }));
-      $$("[data-platforms-back]").forEach(link => link.addEventListener("click", event => {
-        event.preventDefault();
-        showFaqHome();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }));
-      $$("[data-why-back]").forEach(link => link.addEventListener("click", event => {
-        event.preventDefault();
-        showFaqHome();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }));
-      $$("[data-affiliate-back]").forEach(link => link.addEventListener("click", event => {
-        event.preventDefault();
-        showFaqHome();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }));
-      $$("[data-payments-back]").forEach(link => link.addEventListener("click", event => {
-        event.preventDefault();
-        showFaqHome();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }));
-      $$("[data-credentials-back]").forEach(link => link.addEventListener("click", event => {
-        event.preventDefault();
-        showFaqHome();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }));
-      $$("[data-model-comparison-back]").forEach(link => link.addEventListener("click", event => {
-        event.preventDefault();
-        showFaqHome();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }));
-      $$("[data-premium-back]").forEach(link => link.addEventListener("click", event => {
-        event.preventDefault();
-        showFaqHome();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }));
-      $$("[data-apex-back]").forEach(link => link.addEventListener("click", event => {
-        event.preventDefault();
-        showFaqHome();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }));
-      $$("[data-classic-back]").forEach(link => link.addEventListener("click", event => {
-        event.preventDefault();
-        showFaqHome();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }));
-      $$("[data-instant-razor-back]").forEach(link => link.addEventListener("click", event => {
-        event.preventDefault();
-        showFaqHome();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        goBack();
       }));
       function searchFromArticle(value) {
         showFaqHome();
@@ -4007,6 +3846,10 @@
         }
       }));
       const initialAnchor = decodeURIComponent(window.location.hash.slice(1));
+      const initialHistoryRenderer = historyViewRenderers[window.history.state?.viewId];
+      if (initialHistoryRenderer) {
+        initialHistoryRenderer(window.history.state.tabName);
+      }
       if (initialAnchor === "two-step-classic") {
         openClassicArticle();
       }
