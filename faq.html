@@ -76,8 +76,8 @@
     .editorial-section .section-heading { margin-bottom: 24px; }
     .editorial-section .section-heading .eyebrow { margin-bottom: 8px; color: #d4a644; font-size: 11px; font-weight: 600; letter-spacing: .1em; }
     .editorial-section .section-heading h2 { margin: 0; color: #111; font-size: 28px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
-    .onboarding-cards { display: grid; gap: 16px; }
-    .onboarding-card { display: block; min-height: 0; margin: 0; padding: 20px; border: 1px solid rgba(0,0,0,.06); border-radius: 16px; background: #fff; color: #111; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform .16s ease,box-shadow .16s ease; }
+    .onboarding-cards, .editorial-rule-cards, .editorial-rewards-cards, .editorial-more-cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+    .onboarding-card { display: block; min-height: 0; margin: 0; padding: 20px; border: 1px solid #ECE7DA; border-radius: 16px; background: #FFFFFF; color: #111; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform .16s ease,box-shadow .16s ease; }
     .onboarding-card:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(17,17,17,.06); }
     .onboarding-card:active { transform: scale(.99); }
     .onboarding-card:focus-visible, .model-pill:focus-visible { outline: 3px solid rgba(212,166,68,.45); outline-offset: 3px; }
@@ -93,25 +93,21 @@
     .models-section .model-pill { display: inline-flex; min-width: 0; min-height: 0; justify-content: center; align-items: center; padding: 12px 16px; border: 1px solid #E5DFD3; border-radius: 999px; background: #FFFFFF; color: #111; font-size: 14px; font-weight: 600; text-align: center; white-space: normal; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform .16s ease,border-color .16s ease,background .16s ease,color .16s ease,box-shadow .16s ease; }
     .models-section .model-pill:hover { transform: translateY(-1px); border-color: #111111; background: #111111; color: #FFFFFF; box-shadow: 0 6px 16px rgba(17,17,17,.12); }
     .models-section .model-pill:active { transform: scale(.98); }
-    .editorial-info-cards { margin-top: 24px; }
-    .editorial-info-card { display: block; min-height: 0; margin: 0 0 12px; padding: 20px; border: 1px solid rgba(0,0,0,.06); border-radius: 16px; background: #fff; color: #111; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-    .editorial-info-card:hover { border-color: rgba(0,0,0,.06); background: #fff; box-shadow: 0 7px 18px rgba(17,17,17,.06); }
+    .editorial-info-card { display: block; min-height: 0; margin: 0; padding: 20px; border: 1px solid #ECE7DA; border-radius: 16px; background: #FFFFFF; color: #111; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    .editorial-info-card:hover { border-color: #ECE7DA; background: #FFFFFF; box-shadow: 0 7px 18px rgba(17,17,17,.06); }
     .editorial-info-card:active { transform: scale(.99); }
     .editorial-info-card .card-kicker { margin-bottom: 0; color: #d4a644; font-size: 11px; font-weight: 600; letter-spacing: .08em; }
     .editorial-info-card .card-title { margin: 4px 0 10px; color: #111; font-size: 17px; font-weight: 700; line-height: 1.35; }
     .editorial-info-card .learn-more { display: inline-flex; color: #d4a644; font-size: 14px; font-weight: 600; }
-    .editorial-info-card-dark { margin-bottom: 40px; background: #0d0e11; }
-    .editorial-info-card-dark:hover { border-color: rgba(0,0,0,.06); background: #0d0e11; }
+    .editorial-info-card-dark { background: #111111; }
+    .editorial-info-card-dark:hover { border-color: #ECE7DA; background: #111111; }
     .editorial-info-card-dark .card-title { color: #fff; }
     .editorial-rules .section-heading { margin-bottom: 24px; }
     .editorial-rules .section-heading .eyebrow { margin-bottom: 6px; letter-spacing: .1em; }
     .editorial-rules .section-heading h2 { line-height: 1.15; }
-    .editorial-rule-card:last-child { margin-bottom: 36px; }
     .editorial-lower-section .section-heading { margin-bottom: 20px; }
     .editorial-lower-section .section-heading .eyebrow { margin-bottom: 6px; letter-spacing: .1em; }
     .editorial-lower-section .section-heading h2 { line-height: 1.15; }
-    .editorial-payout-card { margin-bottom: 12px; }
-    .editorial-last-card { margin-bottom: 40px; }
     .editorial-support-card.support-card { margin: 0 0 28px; padding: 28px 20px; border: 0; border-radius: 20px; background: #0d0e11; color: #fff; }
     .editorial-support-card .eyebrow { margin-bottom: 6px; color: #d4a644; font-size: 11px; font-weight: 600; letter-spacing: .1em; }
     .editorial-support-card.support-card h2 { margin: 0 0 20px; color: #fff; font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
@@ -331,7 +327,9 @@
     @media (max-width: 767px) {
       .popular { justify-content: flex-start; flex-wrap: wrap; overflow: visible; padding: 2px 1px 6px; }
       .search-wrap, .search { width: 100%; }
+      .onboarding-section { padding-right: 16px; padding-left: 16px; }
       .models-section .model-pills { grid-template-columns: 1fr; }
+      .onboarding-cards, .editorial-rule-cards, .editorial-rewards-cards, .editorial-more-cards { grid-template-columns: 1fr; }
       .card-stack { grid-template-columns: 1fr; }
       .support-options { grid-template-columns: 1fr; }
     }
@@ -351,6 +349,8 @@
       .article-view > .article-back-link, .article-view > .support-card { grid-column: 1; }
       .article-view > .footer { grid-column: 1 / -1; }
       .page { max-width: 1280px; }
+      .onboarding-cards, .editorial-rule-cards, .editorial-more-cards { grid-template-columns: repeat(3,minmax(0,1fr)); }
+      .editorial-rewards-cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
       .card-stack { grid-template-columns: repeat(2,minmax(0,1fr)); }
       .support-options { grid-template-columns: repeat(2,minmax(0,1fr)); }
       .editorial-support-card .support-options { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -443,11 +443,6 @@
           <span class="card-title">Get your credentials</span>
           <span class="learn-more">Learn more →</span>
         </article>
-        <article class="help-card onboarding-card" role="button" tabindex="0" data-search-item data-keywords="why knifefunded start here about" data-article-route="why-knifefunded">
-          <span class="card-kicker">START HERE</span>
-          <span class="card-title">Why KnifeFunded</span>
-          <span class="learn-more">Learn more →</span>
-        </article>
       </div>
     </section>
 
@@ -478,28 +473,6 @@
               <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant katana 9% drawdown special" data-article-route="compare-special">Instant Katana (9% DD)</button>
             </div>
           </div>
-          <div class="editorial-info-cards">
-            <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="step by step evaluation funded model" data-article-route="get-credentials">
-              <span class="card-kicker">STEP BY STEP</span>
-              <span class="card-title">Evaluation to funded</span>
-              <span class="learn-more">Learn more →</span>
-            </article>
-            <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="hard breaches account violations drawdown rules" data-article-route="rules-prohibited">
-              <span class="card-kicker">HARD BREACHES</span>
-              <span class="card-title">Account violations</span>
-              <span class="learn-more">Learn more →</span>
-            </article>
-            <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="getting paid knife funded rewards payouts" data-article-route="payouts">
-              <span class="card-kicker">GETTING PAID</span>
-              <span class="card-title">Rewards</span>
-              <span class="learn-more">Learn more →</span>
-            </article>
-            <article class="help-card editorial-info-card editorial-info-card-dark" role="button" tabindex="0" data-search-item data-keywords="not sure compare all knife funded models consistency rule resets" data-article-route="compare-models">
-              <span class="card-kicker">NOT SURE YET?</span>
-              <span class="card-title">Compare all models</span>
-              <span class="learn-more">Learn more →</span>
-            </article>
-          </div>
         </section>
         <section class="editorial-rules" id="rules" data-filter-section>
           <div class="section-heading"><p class="eyebrow">RULES</p><h2>Know what closes an account, and what does not</h2></div>
@@ -523,39 +496,38 @@
         </section>
         <section class="editorial-lower-section" data-filter-section>
           <div class="section-heading"><p class="eyebrow">REWARDS</p><h2>Your rewards, start to finish</h2></div>
-          <article class="help-card editorial-info-card editorial-info-card-dark editorial-payout-card" role="button" tabindex="0" data-search-item data-keywords="payouts rewards payout eligibility request processing" data-article-route="payouts">
-            <span class="card-kicker">PAYOUTS</span>
-            <span class="card-title">Rewards and payouts</span>
-            <span class="learn-more">Learn more →</span>
-          </article>
-          <article class="help-card editorial-info-card editorial-last-card" role="button" tabindex="0" data-search-item data-keywords="growth scaling resets knife points consistency rule" data-article-route="growth">
-            <span class="card-kicker">GROWTH</span>
-            <span class="card-title">Scaling, resets and Knife Points</span>
-            <span class="learn-more">Learn more →</span>
-          </article>
+          <div class="editorial-rewards-cards">
+            <article class="help-card editorial-info-card editorial-info-card-dark" role="button" tabindex="0" data-search-item data-keywords="payouts rewards payout eligibility request processing" data-article-route="payouts">
+              <span class="card-kicker">PAYOUTS</span>
+              <span class="card-title">Rewards and payouts</span>
+              <span class="learn-more">Learn more →</span>
+            </article>
+            <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="growth scaling resets knife points consistency rule" data-article-route="growth">
+              <span class="card-kicker">GROWTH</span>
+              <span class="card-title">Scaling, resets and Knife Points</span>
+              <span class="learn-more">Learn more →</span>
+            </article>
+          </div>
         </section>
         <section class="editorial-lower-section" data-filter-section>
           <div class="section-heading"><p class="eyebrow">MORE</p><h2>Everything else</h2></div>
-          <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="toolkit platforms conditions instruments trade leverage commissions" data-article-route="platforms">
-            <span class="card-kicker">TOOLKIT</span>
-            <span class="card-title">Platforms and conditions</span>
-            <span class="learn-more">Learn more →</span>
-          </article>
-          <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="partnerships affiliate program referral commission" data-article-route="affiliate">
-            <span class="card-kicker">PARTNERSHIPS</span>
-            <span class="card-title">Affiliate program</span>
-            <span class="learn-more">Learn more →</span>
-          </article>
-          <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="about why knifefunded" data-article-route="why-knifefunded">
-            <span class="card-kicker">ABOUT</span>
-            <span class="card-title">Why KnifeFunded</span>
-            <span class="learn-more">Learn more →</span>
-          </article>
-          <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="payments refunds payment methods order id receipt bogo40" data-article-route="payments-refunds">
-            <span class="card-kicker">PAYMENTS</span>
-            <span class="card-title">Payments and refunds</span>
-            <span class="learn-more">Learn more →</span>
-          </article>
+          <div class="editorial-more-cards">
+            <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="toolkit platforms conditions instruments trade leverage commissions" data-article-route="platforms">
+              <span class="card-kicker">TOOLKIT</span>
+              <span class="card-title">Platforms and conditions</span>
+              <span class="learn-more">Learn more →</span>
+            </article>
+            <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="partnerships affiliate program referral commission" data-article-route="affiliate">
+              <span class="card-kicker">PARTNERSHIPS</span>
+              <span class="card-title">Affiliate program</span>
+              <span class="learn-more">Learn more →</span>
+            </article>
+            <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="about why knifefunded" data-article-route="why-knifefunded">
+              <span class="card-kicker">ABOUT</span>
+              <span class="card-title">Why KnifeFunded</span>
+              <span class="learn-more">Learn more →</span>
+            </article>
+          </div>
         </section>
         <div class="search-empty" id="searchEmpty">No help articles match your search. Try a different phrase or popular topic.</div>
         <section class="support-card editorial-support-card" id="support">
