@@ -15,8 +15,8 @@
     :root { color-scheme: dark; --bg: #070709; --panel: #121318; --panel-2: #0d0e12; --gold: #f5c84c; --muted: #9698a3; --border: rgba(255,255,255,.09); --green: #56d68b; --red: #ff7272; }
     *, *::before, *::after { box-sizing: border-box; }
     html, body { overflow-x: hidden; }
-    img { max-width: 100%; height: auto; }
-    body { min-width: 320px; min-height: 100vh; margin: 0; background: var(--bg); color: #f8f8fa; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    img, svg { max-width: 100%; height: auto; }
+    body { min-height: 100vh; margin: 0; background: var(--bg); color: #f8f8fa; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     body.drawer-open, body.modal-open { overflow: hidden; }
     button, input, select, textarea { font: inherit; }
     button, a, select { -webkit-tap-highlight-color: transparent; }
@@ -132,8 +132,8 @@
     .modal-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 22px 14px; }
     .modal-header h2 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: .08em; }
     .modal-close { width: 36px; height: 36px; border: 1px solid var(--border); border-radius: 11px; background: #17181d; color: #e7e7e9; font-size: 19px; cursor: pointer; }
-    .modal-tabs { display: flex; gap: 5px; margin: 0 22px 14px; padding: 4px; border: 1px solid var(--border); border-radius: 13px; background: #0a0b0e; }
-    .modal-tab { flex: 1; min-height: 37px; padding: 0 8px; border: 0; border-radius: 9px; background: transparent; color: #a5a6af; font-size: 11px; font-weight: 650; cursor: pointer; }
+    .modal-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 22px 14px; padding: 4px; border: 1px solid var(--border); border-radius: 13px; background: #0a0b0e; }
+    .modal-tab { flex: 1 1 120px; min-width: 0; min-height: 37px; padding: 0 8px; border: 0; border-radius: 9px; background: transparent; color: #a5a6af; font-size: 11px; font-weight: 650; cursor: pointer; }
     .modal-tab.active { background: var(--gold); color: #111114; font-weight: 800; }
     .modal-body { min-height: 0; flex: 1 1 auto; overflow-y: auto; padding: 0 22px 19px; }
     .settings-panel[hidden] { display: none; }
@@ -202,9 +202,10 @@
     .competitions-intro { margin-bottom: 19px; }
     .competitions-intro h1 { margin: 0; font-size: clamp(24px,4vw,32px); letter-spacing: -.04em; }
     .competitions-intro p { margin: 7px 0 0; color: var(--muted); font-size: 12px; }
-    .competition-tabs { display: flex; gap: 5px; width: fit-content; max-width: 100%; margin-bottom: 18px; padding: 4px; border: 1px solid var(--border); border-radius: 13px; background: #0d0e12; }
+    .competition-tabs { display: flex; flex-wrap: wrap; gap: 8px; width: fit-content; max-width: 100%; margin-bottom: 18px; padding: 4px; border: 1px solid var(--border); border-radius: 13px; background: #0d0e12; }
     .competition-tab { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; gap: 8px; padding: 0 13px; border: 0; border-radius: 10px; background: transparent; color: #aaabb4; font-size: 11px; font-weight: 700; white-space: nowrap; cursor: pointer; }
     .competition-tab.active { background: var(--gold); color: #111114; }
+    .competition-tab { flex: 1 1 auto; min-width: 0; }
     .competition-count { display: inline-grid; min-width: 19px; height: 19px; place-items: center; padding: 0 5px; border-radius: 999px; background: rgba(255,255,255,.12); font-size: 9px; }
     .competition-tab.active .competition-count { background: rgba(0,0,0,.12); }
     .competition-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; }
@@ -261,7 +262,7 @@
     @media (min-width: 1440px) {
       .competition-list { grid-template-columns: repeat(3,minmax(0,1fr)); }
     }
-    @media (min-width: 980px) and (max-width: 1100px) {
+    @media (min-width: 1024px) and (max-width: 1100px) {
       .main-layout { display: grid; grid-template-columns: 220px minmax(0,1fr); }
       .sidebar {
         position: sticky; top: 68px; width: 220px; height: calc(100vh - 68px); min-height: 600px;
@@ -269,7 +270,7 @@
       }
       .sidebar.open { transform: none; }
       .drawer-backdrop, .menu-button, #menuButton, .sidebar-brand-row .drawer-close { display: none; }
-      .content { width: 100%; max-width: 1000px; padding-right: clamp(16px,2.5vw,28px); padding-left: clamp(16px,2.5vw,28px); }
+      .content { width: 100%; max-width: 1280px; padding-right: 24px; padding-left: 24px; }
       .kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
       .kpi-card, .panel, .account-card, .competition-card { min-width: 0; }
       .account-list, .competition-list { grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); }
@@ -280,6 +281,8 @@
     }
     @media (max-width: 767px) {
       .account-list, .competition-list { grid-template-columns: 1fr; }
+      .kpi-grid, .field-grid, .public-choices, .competition-meta { grid-template-columns: 1fr; }
+      .competition-tabs, .modal-tabs { justify-content: center; }
       .modal-backdrop { padding: 8px; }
       .settings-modal { width: 100%; max-height: calc(100dvh - 16px); }
     }
