@@ -481,8 +481,8 @@
           <div class="model-group">
             <p class="group-label">SPECIAL MODELS</p>
             <div class="model-pills">
-              <button class="model-pill" type="button" data-search-item data-keywords="knife funded 1-step 8% static apex max evaluation special" data-article-route="compare-special">1-Step Apex Max (8% DD)</button>
-              <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant katana 9% drawdown special" data-article-route="compare-special">Instant Katana (9% DD)</button>
+              <button class="model-pill" type="button" data-search-item data-keywords="knife funded 1-step 8% static apex max evaluation special" data-article-route="one-step-apex-max">1-Step Apex Max (8% DD)</button>
+              <button class="model-pill" type="button" data-search-item data-keywords="knife funded instant katana 9% drawdown special" data-article-route="instant-katana-9">Instant Katana (9% DD)</button>
             </div>
           </div>
         </section>
@@ -2431,6 +2431,8 @@
     <footer class="footer minimal-footer">KnifeFunded Help Center</footer>
   </main>
 
+  <main class="article-view" id="oneStepApexMaxArticleView" aria-label="1-Step Apex Max (8% DD)" hidden></main>
+
   <main class="article-view" id="classicArticleView" aria-labelledby="classicArticleTitle" hidden>
     <section class="article-tools" aria-label="Help center search">
       <label class="article-search-wrap">
@@ -3001,6 +3003,7 @@
       const credentialsArticleView = $("#credentialsArticleView");
       const modelComparisonView = $("#modelComparisonView");
       const oneStepApexArticleView = $("#oneStepApexArticleView");
+      const oneStepApexMaxArticleView = $("#oneStepApexMaxArticleView");
       const classicArticleView = $("#classicArticleView");
       const premiumArticleView = $("#premiumArticleView");
       const instantRazorArticleView = $("#instantRazorArticleView");
@@ -3120,14 +3123,14 @@
         showView("modelComparisonView");
         selectModelComparisonTab(tabName);
       }
-      function selectOneStepApexTab(tabName, focusTab = false) {
-        $$("[data-apex-tab]", oneStepApexArticleView).forEach(tab => {
+      function selectOneStepApexTab(view, tabName, focusTab = false) {
+        $$("[data-apex-tab]", view).forEach(tab => {
           const selected = tab.dataset.apexTab === tabName;
           tab.setAttribute("aria-selected", String(selected));
           tab.tabIndex = selected ? 0 : -1;
           if (selected && focusTab) tab.focus();
         });
-        $$("[data-apex-panel]", oneStepApexArticleView).forEach(panel => {
+        $$("[data-apex-panel]", view).forEach(panel => {
           const selected = panel.dataset.apexPanel === tabName;
           panel.hidden = !selected;
           panel.classList.remove("is-entering");
@@ -3139,7 +3142,70 @@
       }
       function openOneStepApexArticle(tabName = "evaluation") {
         showView("oneStepApexArticleView");
-        selectOneStepApexTab(tabName);
+        selectOneStepApexTab(oneStepApexArticleView, tabName);
+      }
+      function openOneStepApexMaxArticle(tabName = "evaluation") {
+        const view = oneStepApexMaxArticleView;
+        view.innerHTML = oneStepApexArticleView.innerHTML;
+        const ids = new Map($$("[id]", view).map(element => [element.id, `apexMax_${element.id}`]));
+        $$("[id]", view).forEach(element => { element.id = ids.get(element.id); });
+        $$("*", view).forEach(element => {
+          ["aria-labelledby", "aria-controls", "aria-describedby", "for", "data-copy-link"].forEach(attribute => {
+            const value = element.getAttribute(attribute);
+            if (value) {
+              element.setAttribute(attribute, value.split(/\s+/).map(id => ids.get(id) || id).join(" "));
+            }
+          });
+          ["aria-label", "title"].forEach(attribute => {
+            const value = element.getAttribute(attribute);
+            if (value) element.setAttribute(attribute, value.replaceAll("1-Step Apex", "1-Step Apex Max (8% DD)"));
+          });
+          const href = element.getAttribute("href");
+          if (href?.startsWith("#")) element.setAttribute("href", `#${ids.get(href.slice(1)) || href.slice(1)}`);
+        });
+        const walker = document.createTreeWalker(view, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          walker.currentNode.nodeValue = walker.currentNode.nodeValue
+            .replaceAll("1-STEP APEX MODEL", "1-STEP APEX MAX (8% DD) MODEL")
+            .replaceAll("1-Step Apex", "1-Step Apex Max (8% DD)")
+            .replaceAll("6% Static DD", "8% Static DD")
+            .replaceAll("6% (Static DD)", "8% (Static DD)")
+            .replaceAll("94%", "92%")
+            .replaceAll("Deduction (6%)", "Deduction (8%)")
+            .replaceAll("$100,000 × 6% = $6,000", "$100,000 × 8% = $8,000")
+            .replaceAll("$100,000 - $6,000 = $94,000", "$100,000 - $8,000 = $92,000")
+            .replaceAll("$94,000.", "$92,000.");
+        }
+        view.setAttribute("aria-labelledby", "apexMax_oneStepApexTitle");
+        $$("[data-apex-panel]", view).forEach(panel => {
+          panel.insertAdjacentHTML("beforeend", '<p class="instant-funding-updated">Updated 30 December 2026</p>');
+        });
+        showView(view.id);
+        selectOneStepApexTab(view, tabName);
+        view.querySelector(".article-back-link").addEventListener("click", event => {
+          event.preventDefault();
+          goBack();
+        });
+        view.querySelector("[data-browse-topics]").addEventListener("click", showRulesListing);
+        view.querySelector("[data-placeholder]")?.addEventListener("click", event => openArticle(event.currentTarget.dataset.placeholder));
+        const input = view.querySelector("[data-article-search]");
+        input.addEventListener("change", () => searchFromArticle(input.value));
+        input.addEventListener("keydown", event => {
+          if (event.key !== "Enter") return;
+          event.preventDefault();
+          searchFromArticle(input.value);
+        });
+        $$("[data-apex-tab]", view).forEach((tab, index, tabs) => {
+          tab.addEventListener("click", () => selectOneStepApexTab(view, tab.dataset.apexTab));
+          tab.addEventListener("keydown", event => {
+            if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+            event.preventDefault();
+            const nextIndex = event.key === "Home" ? 0
+              : event.key === "End" ? tabs.length - 1
+              : (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+            selectOneStepApexTab(view, tabs[nextIndex].dataset.apexTab, true);
+          });
+        });
       }
       function selectClassicTab(tabName, focusTab = false) {
         $$("[data-classic-tab]", classicArticleView).forEach(tab => {
@@ -3203,7 +3269,7 @@
           type: "static", percent: "6%", amount: "$6,000", initialLimit: "$94,000", highTwo: "$106,000", room: "$12,000"
         },
         katana9: {
-          view: instantKatana9ArticleView, title: "Instant Katana (9% DD)", maxLoss: "9% (Static)", reset: "No",
+          key: "katana9", view: instantKatana9ArticleView, title: "Instant Katana (9% DD)", maxLoss: "9% (Static)", reset: "No",
           type: "static", percent: "9%", amount: "$9,000", initialLimit: "$91,000", highTwo: "$106,000", room: "$15,000"
         }
       };
@@ -3292,25 +3358,44 @@
           </div>`;
       }
       function renderInstantFundingViolations(model) {
+        const katana9 = model.key === "katana9";
+        const dailyDetails = katana9
+          ? `<h2>1. Max Daily Drawdown — 3% (resets daily)</h2>
+            <p>Reset every day at 5 PM EST from the higher of your balance and equity minus 3%.</p>
+            <div class="guard-example"><p class="guard-example-label">WORKED EXAMPLE</p><p>For a $100,000 account, Day 1 limit is $3,000 (stay above $97,000). If Day 2 starts at $104,000, your daily limit is $100,880 (3% below $104,000).</p></div>`
+          : `<h2>1. Max Daily Drawdown — 3% (resets daily)</h2>
+            <p><strong>What does this mean?</strong></p>
+            <ul class="guard-article-list"><li>The maximum daily loss limit is 3% of your daily starting balance.</li></ul>
+            <p><strong>How is it calculated?</strong></p>
+            <ul class="guard-article-list"><li>The daily drawdown is reset every day at 5 PM EST. At the reset, we take the higher of your balance and equity and set your daily limit 3% below it. The limit stays the same until the next reset.</li></ul>
+            <div class="guard-example"><p class="guard-example-label">WORKED EXAMPLE</p><p>For a $100,000 account, the daily drawdown limit on the first day is $3,000, so your balance or equity must stay above $97,000. If your account starts the next day at $104,000, your daily limit for that day is $100,880 (3% below $104,000).</p></div>`;
+        const floatingLossDetails = katana9
+          ? `<h2>Floating Loss Limit (1%)</h2>
+            <p>If the combined floating (unrealised) loss of all your open trades reaches -1% of your initial account balance at any moment, the account is permanently closed (-$500 on a $50,000 account).</p>`
+          : `<h2>Floating Loss Limit (1%)</h2>
+            <p>If the combined floating (unrealised) loss of all your open trades reaches -1% of your initial account balance at any moment, the account is permanently closed. This is not a per-trade limit. Every open position counts toward the 1%, so the account can close even when no single trade is down 1%.</p>
+            <p>For example, on a $50,000 account, if your combined open trade losses reach -$500 (-1%), the account will be immediately closed.</p>`;
         return `<h2>Account Violations (Hard Breach)</h2>
           <div class="instant-funding-violation-summary" aria-label="Drawdown limits">
             <div class="instant-funding-violation-card"><p>MAX DAILY DRAWDOWN</p><strong>3% (resets daily)</strong></div>
             <div class="instant-funding-violation-card"><p>MAX TOTAL DRAWDOWN</p><strong>${model.maxLoss}</strong></div>
           </div>
           <p>Hard breach are serious violations to our established rules. A hard breach happens when a trader exceeds the maximum daily loss or total drawdown limit, resulting in the immediate closure of the account.</p>
-          <h2>1. Max Daily Drawdown — 3% (resets daily)</h2>
-          <p><strong>What does this mean?</strong></p>
-          <ul class="guard-article-list"><li>The maximum daily loss limit is 3% of your daily starting balance.</li></ul>
-          <p><strong>How is it calculated?</strong></p>
-          <ul class="guard-article-list"><li>The daily drawdown is reset every day at 5 PM EST. At the reset, we take the higher of your balance and equity and set your daily limit 3% below it. The limit stays the same until the next reset.</li></ul>
-          <div class="guard-example"><p class="guard-example-label">WORKED EXAMPLE</p><p>For a $100,000 account, the daily drawdown limit on the first day is $3,000, so your balance or equity must stay above $97,000. If your account starts the next day at $104,000, your daily limit for that day is $100,880 (3% below $104,000).</p></div>
+          ${dailyDetails}
           ${renderInstantFundingDrawdown(model)}
-          <h2>Floating Loss Limit (1%)</h2>
-          <p>If the combined floating (unrealised) loss of all your open trades reaches -1% of your initial account balance at any moment, the account is permanently closed. This is not a per-trade limit. Every open position counts toward the 1%, so the account can close even when no single trade is down 1%.</p>
-          <p>For example, on a $50,000 account, if your combined open trade losses reach -$500 (-1%), the account will be immediately closed.</p>
+          ${floatingLossDetails}
           ${instantFundingUpdated()}`;
       }
       function renderInstantFundingRules(model) {
+        if (model.key === "katana9") {
+          return `<h2>Minimum profitable day requirement</h2>
+            <p>Complete 5 profitable days before requesting a reward. The days need not be consecutive, and each must close with at least 0.5% profit net of fees and commissions.</p>
+            <h2>Consistency Rule</h2>
+            <p>No single trading day can account for more than 15% of total profits during a payout period.</p>
+            <div class="guard-example"><p class="guard-example-label">WORKED EXAMPLE</p><p>If you make $1,500 in one trading day, your total profits must reach at least $10,000 to be eligible to request a payout.</p></div>
+            <p>Violating the 15% rule will not result in account termination. Continue trading until your highest profit day is at or below 15% of total profits.</p>
+            ${instantFundingUpdated()}`;
+        }
         return `<h2>Minimum profitable day requirement for ${model.title} accounts</h2>
           <p>Traders on ${model.title} accounts must complete at least 5 profitable days before requesting a reward. These days do not have to be consecutive. To count as a minimum profitable day, the day must close with a profit of at least 0.5% of the initial balance, net of fees and commissions.</p>
           <h2>Consistency Rule</h2>
@@ -3335,7 +3420,19 @@
             </li>
           </ul>${instantFundingUpdated()}`;
       }
-      function renderInstantFundingConditions() {
+      function renderInstantFundingConditions(model) {
+        if (model.key === "katana9") {
+          return `<h2>Trading</h2>
+            <h3>Leverage Settings</h3>
+            <ul class="guard-article-list">
+              <li>Evaluation Phases: Forex (1:100), Indices/Commodities (1:20), Crypto (1:2).</li>
+              <li>Funded Phase: Forex (1:50), Indices/Commodities (1:10), Crypto (1:2).</li>
+            </ul>
+            <ul class="guard-article-list">
+              <li>All calculations include closed trade profits/losses, floating positions, swap fees, and commissions.</li>
+              <li>Instant Funding accounts cannot be merged with other Instant accounts or accounts from any other model.</li>
+            </ul>${instantFundingUpdated()}`;
+        }
         return `<h2>Trading</h2>
           <h3>Leverage Settings</h3>
           <p>To maintain a professional risk environment, leverage is adjusted between phases:</p>
@@ -3357,7 +3454,7 @@
           violations: renderInstantFundingViolations(model),
           rules: renderInstantFundingRules(model),
           rewards: renderInstantFundingRewards(),
-          conditions: renderInstantFundingConditions()
+          conditions: renderInstantFundingConditions(model)
         };
         const tabs = instantFundingTabs.map(([key, title], index) =>
           `<button class="rule-tab" id="${prefix}Tab${key}" type="button" role="tab" aria-selected="${index === 0}" aria-controls="${prefix}Panel${key}" data-instant-funding-tab="${key}"${index ? ' tabindex="-1"' : ""}>${title}</button>`
@@ -3564,6 +3661,10 @@
           openOneStepApexArticle();
           return true;
         }
+        if (route === "one-step-apex-max") {
+          openOneStepApexMaxArticle();
+          return true;
+        }
         if (route === "two-step-classic") {
           openClassicArticle();
           return true;
@@ -3588,7 +3689,8 @@
             "Instant Razor": "instant-razor",
             "Instant Edge": "instant-edge",
             "Instant Katana (6% DD)": "instant-katana-6",
-            "Instant Katana (9% DD)": "instant-katana-9"
+            "Instant Katana (9% DD)": "instant-katana-9",
+            "1-Step Apex Max (8% DD)": "one-step-apex-max"
           };
           route = instantModelRoutes[source.textContent.trim()] || route;
         }
@@ -3616,6 +3718,7 @@
         credentialsArticleView.hidden = true;
         modelComparisonView.hidden = true;
         oneStepApexArticleView.hidden = true;
+        oneStepApexMaxArticleView.hidden = true;
         classicArticleView.hidden = true;
         premiumArticleView.hidden = true;
         instantRazorArticleView.hidden = true;
@@ -3637,6 +3740,7 @@
         credentialsArticleView: tabName => openCredentialsArticle(tabName || "delivery"),
         modelComparisonView: tabName => openModelComparison(tabName || "evaluation"),
         oneStepApexArticleView: tabName => openOneStepApexArticle(tabName || "evaluation"),
+        oneStepApexMaxArticleView: tabName => openOneStepApexMaxArticle(tabName || "evaluation"),
         classicArticleView: tabName => openClassicArticle(tabName || "evaluation"),
         premiumArticleView: tabName => openPremiumArticle(tabName || "evaluation"),
         instantRazorArticleView: tabName => openInstantFundingArticle("razor", tabName || "overview"),
@@ -3705,7 +3809,7 @@
       });
       $("#menuSupport").addEventListener("click", event => {
         event.preventDefault();
-        const activeArticle = [tradingRulesView, knifeGuardView, growthArticleView, rewardsArticleView, platformsArticleView, whyKnifeFundedView, affiliateArticleView, paymentsArticleView, credentialsArticleView, modelComparisonView, oneStepApexArticleView, classicArticleView, premiumArticleView, instantRazorArticleView, instantEdgeArticleView, instantKatana6ArticleView, instantKatana9ArticleView].find(view => !view.hidden);
+        const activeArticle = [tradingRulesView, knifeGuardView, growthArticleView, rewardsArticleView, platformsArticleView, whyKnifeFundedView, affiliateArticleView, paymentsArticleView, credentialsArticleView, modelComparisonView, oneStepApexArticleView, oneStepApexMaxArticleView, classicArticleView, premiumArticleView, instantRazorArticleView, instantEdgeArticleView, instantKatana6ArticleView, instantKatana9ArticleView].find(view => !view.hidden);
         if (activeArticle) {
           activeArticle.querySelector(".editorial-support-card")?.scrollIntoView({ behavior: "smooth", block: "center" });
         } else {
@@ -3850,14 +3954,14 @@
         });
       });
       $$("[data-apex-tab]").forEach((tab, index, tabs) => {
-        tab.addEventListener("click", () => selectOneStepApexTab(tab.dataset.apexTab));
+        tab.addEventListener("click", () => selectOneStepApexTab(oneStepApexArticleView, tab.dataset.apexTab));
         tab.addEventListener("keydown", event => {
           if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
           event.preventDefault();
           const nextIndex = event.key === "Home" ? 0
             : event.key === "End" ? tabs.length - 1
             : (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
-          selectOneStepApexTab(tabs[nextIndex].dataset.apexTab, true);
+          selectOneStepApexTab(oneStepApexArticleView, tabs[nextIndex].dataset.apexTab, true);
         });
       });
       $$("[data-classic-tab]").forEach((tab, index, tabs) => {
@@ -3937,6 +4041,9 @@
       }
       if (initialAnchor === "one-step-apex") {
         openOneStepApexArticle();
+      }
+      if (initialAnchor === "one-step-apex-max" || initialAnchor === "oneStepApexMaxArticleView") {
+        openOneStepApexMaxArticle();
       }
       const instantFundingAnchors = {
         "instant-razor": "razor",
