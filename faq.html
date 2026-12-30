@@ -270,15 +270,27 @@
     .premium-hero .premium-summary-table td:first-child { color: #e9d79e; }
     .premium-panel[hidden] { display: none; }
     .premium-panel.is-entering { animation: model-comparison-enter .25s ease both; }
-    .instant-razor-violation-summary { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 14px 0 20px; }
-    .instant-razor-violation-card { padding: 16px; border: 1px solid #ece7da; border-radius: 14px; background: #fff; }
-    .instant-razor-violation-card p { margin: 0 0 6px; color: #6b6b6b; font-size: 11px; font-weight: 700; letter-spacing: .07em; }
-    .instant-razor-violation-card strong { color: #111; font-size: 18px; line-height: 1.4; }
-    @media (max-width: 560px) { .instant-razor-violation-summary { grid-template-columns: 1fr; } }
+    .instant-funding-hero { margin: 0 0 22px; padding: 22px; border-radius: 16px; background: #111111; color: #fff; }
+    .instant-funding-hero-kicker { margin: 0 0 10px !important; color: #e0c77f !important; font-size: 11px !important; font-weight: 750 !important; letter-spacing: .1em; }
+    .instant-funding-hero h2 { margin: 0 0 18px; color: #fff; font-size: 19px; font-weight: 750; line-height: 1.45; }
+    .instant-funding-hero ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .instant-funding-hero li { color: #f8f5ec; font-size: 13px; line-height: 1.55; }
+    .instant-funding-hero li strong { color: #e9d79e; }
+    .instant-funding-panel[hidden] { display: none; }
+    .instant-funding-panel.is-entering { animation: model-comparison-enter .25s ease both; }
+    .instant-funding-panel > h2 { margin: 0 0 14px; color: #111; font-size: 17px; font-weight: 700; }
+    .instant-funding-updated { margin: 24px 0 0 !important; padding-top: 12px; border-top: 1px solid #ECE7DA; color: #777 !important; font-size: 11px !important; }
+    .instant-funding-tabs .rule-tab { padding: 9px 13px; border-radius: 999px; }
+    .instant-funding-violation-summary { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 14px 0 20px; }
+    .instant-funding-violation-card { padding: 16px; border: 1px solid #ECE7DA; border-radius: 16px; background: #FFFFFF; }
+    .instant-funding-violation-card p { margin: 0 0 6px; color: #6b6b6b; font-size: 11px; font-weight: 700; letter-spacing: .07em; }
+    .instant-funding-violation-card strong { color: #111; font-size: 18px; line-height: 1.4; }
+    @media (max-width: 560px) { .instant-funding-violation-summary { grid-template-columns: 1fr; } }
     .affiliate-panel.is-entering { animation: model-comparison-enter .25s ease both; }
     @media (prefers-reduced-motion: reduce) { .model-comparison-panel.is-entering { animation: none; } }
     @media (prefers-reduced-motion: reduce) { .premium-panel.is-entering { animation: none; } }
     @media (prefers-reduced-motion: reduce) { .affiliate-panel.is-entering { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .instant-funding-panel.is-entering { animation: none; } }
     .support-card { margin: 32px 0 30px; padding: clamp(20px,5vw,30px); border: 1px solid rgba(245,200,76,.3); border-radius: 18px; background: linear-gradient(145deg,rgba(245,200,76,.055),#121318 45%,#101115); }
     .support-card h2 { margin: 0 0 17px; font-size: 23px; letter-spacing: -.035em; }
     .support-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
@@ -2648,169 +2660,11 @@
     <footer class="footer minimal-footer">KnifeFunded Help Center</footer>
   </main>
 
-  <main class="article-view" id="instantRazorArticleView" aria-labelledby="instantRazorArticleTitle" hidden>
-    <section class="article-tools" aria-label="Help center search">
-      <label class="article-search-wrap">
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.8"/><path d="m13 13 4 4"/></svg>
-        <input class="article-search" type="search" placeholder="Search the help center..." aria-label="Search the help center" data-article-search />
-      </label>
-      <button class="browse-topics" type="button" data-browse-topics>Browse all topics</button>
-    </section>
-    <article class="model-comparison-card instant-razor-article-card">
-      <p class="article-breadcrumb">Help Center <span>/</span> Models <span>/</span> Instant Razor</p>
-      <h1 id="instantRazorArticleTitle">Instant Razor</h1>
-      <section class="premium-hero" aria-label="Instant Razor model summary">
-        <p class="premium-hero-kicker">INSTANT RAZOR MODEL</p>
-        <h2>The Instant Razor model offers immediate access to a simulated funded account with specific rules for managing your trading risks and profits.</h2>
-        <div class="model-comparison-table-scroll">
-          <table class="model-comparison-table premium-summary-table">
-            <tbody>
-              <tr><td>Access Type</td><td>Immediate Funded</td></tr>
-              <tr><td>Daily Drawdown</td><td>3% (resets daily)</td></tr>
-              <tr><td>Max Overall Loss</td><td>5% (Trailing)</td></tr>
-              <tr><td>Maximum Loss Rule</td><td>1% Floating Loss (all open trades combined)</td></tr>
-              <tr><td>Consistency Rule</td><td>Yes – 15%</td></tr>
-              <tr><td>Drawdown Reset After Payout</td><td>Yes</td></tr>
-              <tr><td>Profit Split</td><td>90% (Bi-weekly)</td></tr>
-              <tr><td>Leverage</td><td>1:100</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-      <div class="rule-tabs model-comparison-tabs" role="tablist" aria-label="Instant Razor topics">
-        <button class="rule-tab" id="instantRazorTabOverview" type="button" role="tab" aria-selected="true" aria-controls="instantRazorPanelOverview" data-instant-razor-tab="overview">Account overview</button>
-        <button class="rule-tab" id="instantRazorTabViolations" type="button" role="tab" aria-selected="false" aria-controls="instantRazorPanelViolations" data-instant-razor-tab="violations" tabindex="-1">Account violations</button>
-        <button class="rule-tab" id="instantRazorTabRules" type="button" role="tab" aria-selected="false" aria-controls="instantRazorPanelRules" data-instant-razor-tab="rules" tabindex="-1">Rules and consistency</button>
-        <button class="rule-tab" id="instantRazorTabRewards" type="button" role="tab" aria-selected="false" aria-controls="instantRazorPanelRewards" data-instant-razor-tab="rewards" tabindex="-1">Rewards</button>
-        <button class="rule-tab" id="instantRazorTabConditions" type="button" role="tab" aria-selected="false" aria-controls="instantRazorPanelConditions" data-instant-razor-tab="conditions" tabindex="-1">Trading conditions</button>
-      </div>
+  <main class="article-view" id="instantRazorArticleView" aria-label="Instant Razor" hidden></main>
 
-      <section class="model-comparison-panel instant-razor-panel" id="instantRazorPanelOverview" role="tabpanel" aria-labelledby="instantRazorTabOverview" data-instant-razor-panel="overview">
-        <h2>Model overview</h2>
-        <div class="model-comparison-table-scroll" role="region" aria-label="Instant Razor model overview" tabindex="0">
-          <table class="model-comparison-table">
-            <thead><tr><th scope="col">Model overview</th><th scope="col">Funded account</th></tr></thead>
-            <tbody>
-              <tr><td>Access Type</td><td>Immediate Funded</td></tr>
-              <tr><td>Starting Price ($5K)</td><td>$29 (was $39)</td></tr>
-              <tr><td>Account Sizes</td><td>$5K, $10K, $25K, $50K, $100K</td></tr>
-              <tr><td>Daily Drawdown</td><td>3% (resets daily)</td></tr>
-              <tr><td>Max Overall Loss</td><td>5% (Trailing)</td></tr>
-              <tr><td>Maximum Loss Rule</td><td>1% Floating Loss (all open trades combined)</td></tr>
-              <tr><td>Consistency Rule</td><td>Yes – 15%</td></tr>
-              <tr><td>Drawdown Reset After Payout</td><td>Yes</td></tr>
-              <tr><td>Minimum Profitable Days</td><td>5 Profitable Days</td></tr>
-              <tr><td>Profit Split</td><td>90%</td></tr>
-              <tr><td>Reward Cycle</td><td>Every 14 Days</td></tr>
-              <tr><td>News Trading</td><td>Allowed</td></tr>
-              <tr><td>Trading Period</td><td>Unlimited</td></tr>
-              <tr><td>Leverage</td><td>1:100</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="model-comparison-panel instant-razor-panel" id="instantRazorPanelViolations" role="tabpanel" aria-labelledby="instantRazorTabViolations" data-instant-razor-panel="violations" hidden>
-        <h2>Account Violations (Hard Breach)</h2>
-        <div class="instant-razor-violation-summary" aria-label="Drawdown limits">
-          <div class="instant-razor-violation-card"><p>MAX DAILY DRAWDOWN</p><strong>3% (resets daily)</strong></div>
-          <div class="instant-razor-violation-card"><p>MAX TOTAL DRAWDOWN</p><strong>5% (Trailing)</strong></div>
-        </div>
-        <p>Hard breaches are serious violations of our established rules. A hard breach happens when a trader exceeds the maximum daily loss or total drawdown limit, resulting in the immediate closure of the account.</p>
-
-        <h2>1. Max Daily Drawdown — 3% (resets daily)</h2>
-        <p><strong>What does this mean?</strong></p>
-        <ul class="guard-article-list"><li>The maximum daily loss limit is 3% of your daily starting balance.</li></ul>
-        <p><strong>How is it calculated?</strong></p>
-        <ul class="guard-article-list"><li>The daily drawdown is reset every day at 5 PM EST. At the reset, we take the higher of your balance and equity and set your daily limit 3% below it. The limit stays the same until the next reset.</li></ul>
-        <div class="guard-example">
-          <p class="guard-example-label">WORKED EXAMPLE</p>
-          <p>For a $100,000 account, the daily drawdown limit on the first day is $3,000, so your balance or equity must stay above $97,000. If your account starts the next day at $104,000, your daily limit for that day is $100,880 (3% below $104,000).</p>
-        </div>
-
-        <h2>2. Max Total Drawdown — 5% (Trailing)</h2>
-        <p><strong>What does this mean?</strong></p>
-        <p>The maximum total drawdown of Instant Razor accounts is a fixed amount equal to 5% of your initial balance. On a $100,000 account that is $5,000, so your limit starts at $95,000. When your balance or equity reaches a new high, the limit moves up so it stays $5,000 below that high. This happens during the trading day, as soon as the new high is reached. The limit never moves down, and it stops moving once it reaches your initial balance.</p>
-        <div class="guard-example">
-          <p class="guard-example-label">WORKED EXAMPLE</p>
-          <p>For a $100,000 account:</p>
-          <ul class="guard-article-list">
-            <li>If your account reaches $103,000, your trailing drawdown limit becomes $98,000 ($5,000 below your highest equity).</li>
-            <li>If your account then drops to $102,000, your trailing drawdown limit stays at $98,000.</li>
-            <li>If your account later reaches $106,000, the limit would be $101,000, but it stops at $100,000, your initial balance, and stays there.</li>
-          </ul>
-        </div>
-        <p><strong>N.B. – The Maximum Loss Limit resets after each payout.</strong></p>
-        <p>Once your payout is approved, your balance goes back to your initial balance and your limit is set again, $5,000 below it. From there it trails up the same way as before. Your daily drawdown limit is also set again from the new balance.</p>
-        <div class="guard-example">
-          <p class="guard-example-label">WORKED EXAMPLE</p>
-          <p>For a $100,000 account:</p>
-          <ul class="guard-article-list">
-            <li>Your account is at $106,000 and your limit has reached $100,000.</li>
-            <li>You request a payout. Once it is approved, your balance is back to $100,000 and your limit resets to $95,000, so you have $5,000 of room again.</li>
-            <li>Your daily limit for the rest of that day is $97,000 (3% below $100,000).</li>
-            <li>If your account then reaches $102,000, your limit becomes $97,000.</li>
-          </ul>
-        </div>
-        <h2>Floating Loss Limit (1%)</h2>
-        <p>If the combined floating (unrealised) loss of all your open trades reaches -1% of your initial account balance at any moment, the account is permanently closed. This is not a per-trade limit. Every open position counts toward the 1%, so the account can close even when no single trade is down 1%.</p>
-        <p>For example, on a $50,000 account, if your combined open trade losses reach -$500 (-1%), the account will be immediately closed.</p>
-      </section>
-
-      <section class="model-comparison-panel instant-razor-panel" id="instantRazorPanelRules" role="tabpanel" aria-labelledby="instantRazorTabRules" data-instant-razor-panel="rules" hidden>
-        <h2>Minimum profitable day requirement for Instant Razor accounts</h2>
-        <p>Traders on Instant Razor accounts must complete at least 5 profitable days before requesting a reward. These days do not have to be consecutive. To count as a minimum profitable day, the day must close with a profit of at least 0.5% of the initial balance, net of fees and commissions.</p>
-        <h2>Consistency Rule</h2>
-        <p><strong>What is the consistency rule?</strong></p>
-        <p>The consistency rule ensures steady and sustainable profits over time. It states that no single trading day can account for more than 15% of your total profits during a payout period.</p>
-        <div class="guard-example">
-          <p class="guard-example-label">WORKED EXAMPLE</p>
-          <p>If you make $1,500 in one trading day, your total profits must reach at least $10,000 to be eligible to request a payout. You cannot request a payout until the highest profit day is no more than 15% of the total profits for the period.</p>
-        </div>
-        <h2>What Happens if I Violate the 15% Rule?</h2>
-        <p><strong>Will my account be terminated?</strong></p>
-        <p>No, violating the 15% rule will not result in account termination. However, you will be unable to request a payout until your highest profit trading day is no more than 15% of your total profits.</p>
-        <p><strong>What should I do next?</strong></p>
-        <p>Continue trading and generating profits until your highest profit day is at or below the 15% threshold. Once this happens, you will be eligible to request a payout again.</p>
-      </section>
-
-      <section class="model-comparison-panel instant-razor-panel" id="instantRazorPanelRewards" role="tabpanel" aria-labelledby="instantRazorTabRewards" data-instant-razor-panel="rewards" hidden>
-        <h2>Rewards &amp; Profit Split</h2>
-        <p>Once you are a Funded KnifeFunded Trader, the following rules apply:</p>
-        <ul class="guard-article-list">
-          <li><strong>Profit Split:</strong> 90% (traders keep 90% of their profit).</li>
-          <li><strong>Payout Cycle:</strong> Bi-weekly (every 14 days).</li>
-          <li><strong>Optional Add-ons (Available at Checkout):</strong> 100% Profit Split.</li>
-        </ul>
-      </section>
-
-      <section class="model-comparison-panel instant-razor-panel" id="instantRazorPanelConditions" role="tabpanel" aria-labelledby="instantRazorTabConditions" data-instant-razor-panel="conditions" hidden>
-        <h2>Trading</h2>
-        <h2>Leverage Settings</h2>
-        <ul class="guard-article-list">
-          <li>Leverage: 1:100</li>
-          <li>News Trading: Allowed</li>
-          <li>Trading Period: Unlimited</li>
-        </ul>
-        <h2>Additional Details</h2>
-        <ul class="guard-article-list">
-          <li><strong>Important Updates:</strong> Please monitor our website or Discord for announcements regarding trading parameters, updates, or system changes.</li>
-          <li>All calculations include closed trade profits/losses, floating positions, swap fees, and commissions.</li>
-          <li>Instant Funding accounts cannot be merged. This applies to merges with other Instant accounts and to merges with accounts from any other model, whether the account is new, traded, or freshly reset after a reward.</li>
-        </ul>
-      </section>
-      <a class="article-back-link" href="#faqHome" data-instant-razor-back>← Back to Help Center</a>
-    </article>
-    <section class="support-card editorial-support-card" aria-labelledby="instantRazorSupportTitle">
-      <p class="eyebrow">SUPPORT</p>
-      <h2 id="instantRazorSupportTitle">Still need help?</h2>
-      <div class="support-options">
-        <article class="support-option"><span class="card-kicker">FASTEST</span><h3>Live chat</h3><p>Open the chat and talk to the KnifeFunded support team.</p><button class="support-action" type="button" data-placeholder="Live chat">Open live chat →</button></article>
-        <article class="support-option"><span class="card-kicker">EMAIL</span><h3><a href="mailto:support@knifefunded.com">support@knifefunded.com</a></h3><p>For anything that needs documents or a longer explanation.</p></article>
-      </div>
-    </section>
-    <footer class="footer minimal-footer">KnifeFunded Help Center</footer>
-  </main>
+  <main class="article-view" id="instantEdgeArticleView" aria-label="Instant Edge" hidden></main>
+  <main class="article-view" id="instantKatana6ArticleView" aria-label="Instant Katana 6% DD" hidden></main>
+  <main class="article-view" id="instantKatana9ArticleView" aria-label="Instant Katana 9% DD" hidden></main>
 
   <main class="article-view" id="affiliateArticleView" aria-labelledby="affiliateArticleTitle" hidden>
     <section class="article-tools" aria-label="Help center search">
@@ -3150,6 +3004,9 @@
       const classicArticleView = $("#classicArticleView");
       const premiumArticleView = $("#premiumArticleView");
       const instantRazorArticleView = $("#instantRazorArticleView");
+      const instantEdgeArticleView = $("#instantEdgeArticleView");
+      const instantKatana6ArticleView = $("#instantKatana6ArticleView");
+      const instantKatana9ArticleView = $("#instantKatana9ArticleView");
       const articleViews = $$(".article-view", $("#faqApp"));
       let lastFocused = null;
 
@@ -3326,15 +3183,46 @@
         showView("premiumArticleView");
         selectPremiumTab(tabName);
       }
-      function selectInstantRazorTab(tabName, focusTab = false) {
-        $$("[data-instant-razor-tab]", instantRazorArticleView).forEach(tab => {
-          const selected = tab.dataset.instantRazorTab === tabName;
+      const instantFundingModels = {
+        razor: {
+          view: instantRazorArticleView, title: "Instant Razor", maxLoss: "5% (Trailing)", reset: "Yes",
+          type: "trailing", percent: "5%", amount: "$5,000", initialLimit: "$95,000",
+          highOne: "$103,000", limitOne: "$98,000", dropOne: "$102,000",
+          highTwo: "$106,000", limitTwo: "$101,000", payoutLimit: "$95,000",
+          payoutRoom: "$5,000", payoutHigh: "$102,000", payoutHighLimit: "$97,000"
+        },
+        edge: {
+          view: instantEdgeArticleView, title: "Instant Edge", maxLoss: "6% (Trailing)", reset: "Yes",
+          type: "trailing", percent: "6%", amount: "$6,000", initialLimit: "$94,000",
+          highOne: "$104,000", limitOne: "$98,000", dropOne: "$103,000",
+          highTwo: "$107,000", limitTwo: "$101,000", payoutLimit: "$94,000",
+          payoutRoom: "$6,000", payoutHigh: "$102,000", payoutHighLimit: "$96,000"
+        },
+        katana6: {
+          view: instantKatana6ArticleView, title: "Instant Katana (6% DD)", maxLoss: "6% (Static)", reset: "No",
+          type: "static", percent: "6%", amount: "$6,000", initialLimit: "$94,000", highTwo: "$106,000", room: "$12,000"
+        },
+        katana9: {
+          view: instantKatana9ArticleView, title: "Instant Katana (9% DD)", maxLoss: "9% (Static)", reset: "No",
+          type: "static", percent: "9%", amount: "$9,000", initialLimit: "$91,000", highTwo: "$106,000", room: "$15,000"
+        }
+      };
+      const instantFundingTabs = [
+        ["overview", "Account overview"],
+        ["violations", "Account violations"],
+        ["rules", "Rules and consistency"],
+        ["rewards", "Rewards"],
+        ["conditions", "Trading conditions"]
+      ];
+      function selectInstantFundingTab(view, tabName, focusTab = false) {
+        $$("[data-instant-funding-tab]", view).forEach(tab => {
+          const selected = tab.dataset.instantFundingTab === tabName;
           tab.setAttribute("aria-selected", String(selected));
           tab.tabIndex = selected ? 0 : -1;
           if (selected && focusTab) tab.focus();
         });
-        $$("[data-instant-razor-panel]", instantRazorArticleView).forEach(panel => {
-          const selected = panel.dataset.instantRazorPanel === tabName;
+        $$("[data-instant-funding-panel]", view).forEach(panel => {
+          const selected = panel.dataset.instantFundingPanel === tabName;
           panel.hidden = !selected;
           panel.classList.remove("is-entering");
           if (selected) {
@@ -3343,9 +3231,202 @@
           }
         });
       }
-      function openInstantRazorArticle(tabName = "overview") {
-        showView("instantRazorArticleView");
-        selectInstantRazorTab(tabName);
+      function instantFundingUpdated() {
+        return '<p class="instant-funding-updated">Updated 30 December 2026</p>';
+      }
+      function renderInstantFundingOverview(model) {
+        return `<div class="model-comparison-table-scroll" role="region" aria-label="${model.title} model overview" tabindex="0">
+          <table class="model-comparison-table">
+            <thead><tr><th scope="col">MODEL OVERVIEW</th><th scope="col">FUNDED ACCOUNT</th></tr></thead>
+            <tbody>
+              <tr><td>Access Type</td><td>Immediate Funded</td></tr>
+              <tr><td>Daily Drawdown</td><td>3% (resets daily)</td></tr>
+              <tr><td>Max Overall Loss</td><td>${model.maxLoss}</td></tr>
+              <tr><td>Max Open Risk Limit</td><td>1% Floating Loss (all open trades combined).</td></tr>
+              <tr><td>Consistency Rule</td><td>Yes – 15%</td></tr>
+              <tr><td>Drawdown Reset After Payout</td><td>${model.reset}</td></tr>
+              <tr><td>Minimum Profitable Days</td><td>5 Profitable Days</td></tr>
+              <tr><td>Profit Split</td><td>90%</td></tr>
+              <tr><td>Reward Cycle</td><td>Every 14 Days</td></tr>
+            </tbody>
+          </table>
+        </div>${instantFundingUpdated()}`;
+      }
+      function renderInstantFundingDrawdown(model) {
+        if (model.type === "static") {
+          return `<h2>2. Max Total Drawdown — ${model.maxLoss}</h2>
+          <p><strong>What does this mean?</strong></p>
+          <p>The maximum total drawdown of ${model.title} accounts is a static amount equal to ${model.percent} of your initial balance. On a $100,000 account that is ${model.amount}, so your limit is permanently fixed at ${model.initialLimit}. It never moves up with your balance or equity highs.</p>
+          <div class="guard-example">
+            <p class="guard-example-label">WORKED EXAMPLE</p>
+            <p>For a $100,000 account:</p>
+            <ul class="guard-article-list">
+              <li>Your static drawdown limit starts at ${model.initialLimit} and stays at ${model.initialLimit}.</li>
+              <li>If your account reaches ${model.highTwo}, your limit remains ${model.initialLimit}, giving you ${model.room} of total drawdown room.</li>
+            </ul>
+          </div>`;
+        }
+        return `<h2>2. Max Total Drawdown — ${model.maxLoss}</h2>
+          <p><strong>What does this mean?</strong></p>
+          <p>The maximum total drawdown of ${model.title} accounts is a fixed amount equal to ${model.percent} of your initial balance. On a $100,000 account that is ${model.amount}, so your limit starts at ${model.initialLimit}. When your balance or equity reaches a new high, the limit moves up so it stays ${model.amount} below that high. This happens during the trading day, as soon as the new high is reached. The limit never moves down, and it stops moving once it reaches your initial balance.</p>
+          <div class="guard-example">
+            <p class="guard-example-label">WORKED EXAMPLE</p>
+            <p>For a $100,000 account:</p>
+            <ul class="guard-article-list">
+              <li>If your account reaches ${model.highOne}, your trailing drawdown limit becomes ${model.limitOne} (${model.amount} below your highest equity).</li>
+              <li>If your account then drops to ${model.dropOne}, your trailing drawdown limit stays at ${model.limitOne}.</li>
+              <li>If your account later reaches ${model.highTwo}, the limit would be ${model.limitTwo}, but it stops at $100,000, your initial balance, and stays there.</li>
+            </ul>
+          </div>
+          <p>N.B – The Maximum Loss Limit resets after each payout.</p>
+          <p>Once your payout is approved, your balance goes back to your initial balance and your limit is set again, ${model.amount} below it. From there it trails up the same way as before. Your daily drawdown limit is also set again from the new balance.</p>
+          <div class="guard-example">
+            <p class="guard-example-label">WORKED EXAMPLE</p>
+            <p>For a $100,000 account:</p>
+            <ul class="guard-article-list">
+              <li>Your account is at $106,000 and your limit has reached $100,000.</li>
+              <li>You request a payout. Once it is approved, your balance is back to $100,000 and your limit resets to ${model.payoutLimit}, so you have ${model.payoutRoom} of room again.</li>
+              <li>Your daily limit for the rest of that day is $97,000 (3% below $100,000).</li>
+              <li>If your account then reaches ${model.payoutHigh}, your limit becomes ${model.payoutHighLimit}.</li>
+            </ul>
+          </div>`;
+      }
+      function renderInstantFundingViolations(model) {
+        return `<h2>Account Violations (Hard Breach)</h2>
+          <div class="instant-funding-violation-summary" aria-label="Drawdown limits">
+            <div class="instant-funding-violation-card"><p>MAX DAILY DRAWDOWN</p><strong>3% (resets daily)</strong></div>
+            <div class="instant-funding-violation-card"><p>MAX TOTAL DRAWDOWN</p><strong>${model.maxLoss}</strong></div>
+          </div>
+          <p>Hard breach are serious violations to our established rules. A hard breach happens when a trader exceeds the maximum daily loss or total drawdown limit, resulting in the immediate closure of the account.</p>
+          <h2>1. Max Daily Drawdown — 3% (resets daily)</h2>
+          <p><strong>What does this mean?</strong></p>
+          <ul class="guard-article-list"><li>The maximum daily loss limit is 3% of your daily starting balance.</li></ul>
+          <p><strong>How is it calculated?</strong></p>
+          <ul class="guard-article-list"><li>The daily drawdown is reset every day at 5 PM EST. At the reset, we take the higher of your balance and equity and set your daily limit 3% below it. The limit stays the same until the next reset.</li></ul>
+          <div class="guard-example"><p class="guard-example-label">WORKED EXAMPLE</p><p>For a $100,000 account, the daily drawdown limit on the first day is $3,000, so your balance or equity must stay above $97,000. If your account starts the next day at $104,000, your daily limit for that day is $100,880 (3% below $104,000).</p></div>
+          ${renderInstantFundingDrawdown(model)}
+          <h2>Floating Loss Limit (1%)</h2>
+          <p>If the combined floating (unrealised) loss of all your open trades reaches -1% of your initial account balance at any moment, the account is permanently closed. This is not a per-trade limit. Every open position counts toward the 1%, so the account can close even when no single trade is down 1%.</p>
+          <p>For example, on a $50,000 account, if your combined open trade losses reach -$500 (-1%), the account will be immediately closed.</p>
+          ${instantFundingUpdated()}`;
+      }
+      function renderInstantFundingRules(model) {
+        return `<h2>Minimum profitable day requirement for ${model.title} accounts</h2>
+          <p>Traders on ${model.title} accounts must complete at least 5 profitable days before requesting a reward. These days do not have to be consecutive. To count as a minimum profitable day, the day must close with a profit of at least 0.5% of the initial balance, net of fees and commissions.</p>
+          <h2>Consistency Rule</h2>
+          <p><strong>What is the consistency rule?</strong></p>
+          <p>The consistency rule ensures steady and sustainable profits over time. It states that no single trading day can account for more than 15% of your total profits during a payout period.</p>
+          <div class="guard-example"><p class="guard-example-label">WORKED EXAMPLE</p><p>If you make $1,500 in one trading day, your total profits must reach at least $10,000 to be eligible to request a payout. You cannot request a payout until the highest profit day is no more than 15% of the total profits for the period.</p></div>
+          <h2>What Happens if I Violate the 15% Rule?</h2>
+          <p><strong>Will my account be terminated?</strong></p>
+          <ul class="guard-article-list"><li>No, violating the 15% rule will not result in account termination. However, you will be unable to request a payout until your highest profit trading day is no more than 15% of your total profits.</li></ul>
+          <p><strong>What should I do next?</strong></p>
+          <ul class="guard-article-list"><li>Continue trading and generating profits until your highest profit day is at or below the 15% threshold. Once this happens, you will be eligible to request a payout again.</li></ul>
+          ${instantFundingUpdated()}`;
+      }
+      function renderInstantFundingRewards() {
+        return `<h2>Rewards &amp; Profit Split</h2>
+          <p>Once you are a Funded KnifeFunded Trader, the following rules apply:</p>
+          <ul class="guard-article-list">
+            <li>Profit Split: 90% (Traders keep 90% of their profit).</li>
+            <li>Payout Cycle: Bi-weekly (Every 14 days).</li>
+            <li>Optional Add-ons (Available At Checkout)
+              <ul><li>100% Profit Split</li></ul>
+            </li>
+          </ul>${instantFundingUpdated()}`;
+      }
+      function renderInstantFundingConditions() {
+        return `<h2>Trading</h2>
+          <h3>Leverage Settings</h3>
+          <p>To maintain a professional risk environment, leverage is adjusted between phases:</p>
+          <ul class="guard-article-list">
+            <li>Evaluation Phases: Forex (1:100), Indices/Commodities (1:20), Crypto (1:2).</li>
+            <li>Funded Phase: Forex (1:50), Indices/Commodities (1:10), Crypto (1:2).</li>
+          </ul>
+          <h3>Additional Details</h3>
+          <ul class="guard-article-list">
+            <li>Important Updates: Please monitor our website or Discord for announcements regarding trading parameters, updates, or system changes.</li>
+            <li>All calculations include closed trade profits/losses, floating positions, swap fees, and commissions.</li>
+            <li>Instant Funding accounts cannot be merged. This applies to merges with other Instant accounts and to merges with accounts from any other model, whether the account is new, traded or freshly reset after a reward.</li>
+          </ul>${instantFundingUpdated()}`;
+      }
+      function renderInstantFundingArticle(model) {
+        const prefix = model.view.id.replace("ArticleView", "");
+        const panelContent = {
+          overview: renderInstantFundingOverview(model),
+          violations: renderInstantFundingViolations(model),
+          rules: renderInstantFundingRules(model),
+          rewards: renderInstantFundingRewards(),
+          conditions: renderInstantFundingConditions()
+        };
+        const tabs = instantFundingTabs.map(([key, title], index) =>
+          `<button class="rule-tab" id="${prefix}Tab${key}" type="button" role="tab" aria-selected="${index === 0}" aria-controls="${prefix}Panel${key}" data-instant-funding-tab="${key}"${index ? ' tabindex="-1"' : ""}>${title}</button>`
+        ).join("");
+        const panels = instantFundingTabs.map(([key, title], index) =>
+          `<section class="model-comparison-panel instant-funding-panel" id="${prefix}Panel${key}" role="tabpanel" aria-labelledby="${prefix}Tab${key}" data-instant-funding-panel="${key}"${index ? " hidden" : ""}><h2>${title}</h2>${panelContent[key]}</section>`
+        ).join("");
+        model.view.setAttribute("aria-labelledby", `${prefix}Title`);
+        model.view.innerHTML = `<section class="article-tools" aria-label="Help center search">
+          <label class="article-search-wrap"><input class="article-search" type="search" placeholder="Search the help center..." aria-label="Search the help center" data-instant-funding-search /></label>
+          <button class="browse-topics" type="button" data-instant-funding-browse>Browse all topics</button>
+        </section>
+        <article class="model-comparison-card instant-funding-article-card">
+          <p class="article-breadcrumb">Help Center <span>/</span> Models <span>/</span> ${model.title}</p>
+          <h1 id="${prefix}Title">${model.title}</h1>
+          <section class="instant-funding-hero" aria-label="${model.title} model summary">
+            <p class="instant-funding-hero-kicker">${model.title.toUpperCase()} MODEL</p>
+            <h2>The ${model.title} Model offers immediate access to a funded account with specific rules for managing your trading risks and profits.</h2>
+            <ul>
+              <li><strong>Access Type:</strong> Immediate Funded</li>
+              <li><strong>Daily Drawdown:</strong> 3% (resets daily)</li>
+              <li><strong>Max Overall Loss:</strong> ${model.maxLoss}</li>
+              <li><strong>Max Open Risk Limit:</strong> 1% Floating Loss (all open trades combined).</li>
+              <li><strong>Consistency Rule:</strong> Yes – 15%</li>
+              <li><strong>Drawdown Reset After Payout:</strong> ${model.reset}</li>
+            </ul>
+          </section>
+          <div class="rule-tabs model-comparison-tabs instant-funding-tabs" role="tablist" aria-label="${model.title} topics">${tabs}</div>
+          ${panels}
+          <a class="article-back-link" href="#faqHome" data-instant-funding-back>← Back to Help Center</a>
+        </article>
+        <section class="support-card editorial-support-card" aria-label="Still need help">
+          <p class="eyebrow">SUPPORT</p><h2>Still need help?</h2>
+          <div class="support-options">
+            <article class="support-option"><span class="card-kicker">FASTEST</span><h3>Live chat</h3><p>Open the chat and talk to the KnifeFunded support team.</p><button class="support-action" type="button" data-placeholder="Live chat">Open live chat →</button></article>
+            <article class="support-option"><span class="card-kicker">EMAIL</span><h3><a href="mailto:support@knifefunded.com">support@knifefunded.com</a></h3><p>For anything that needs documents or a longer explanation.</p></article>
+          </div>
+        </section>
+        <footer class="footer minimal-footer">KnifeFunded Help Center</footer>`;
+      }
+      function openInstantFundingArticle(modelKey, tabName = "overview") {
+        const model = instantFundingModels[modelKey];
+        renderInstantFundingArticle(model);
+        showView(model.view.id);
+        selectInstantFundingTab(model.view, tabName);
+        model.view.querySelector("[data-instant-funding-back]").addEventListener("click", event => {
+          event.preventDefault();
+          goBack();
+        });
+        model.view.querySelector("[data-instant-funding-browse]").addEventListener("click", showRulesListing);
+        model.view.querySelector("[data-placeholder]").addEventListener("click", event => openArticle(event.currentTarget.dataset.placeholder));
+        const input = model.view.querySelector("[data-instant-funding-search]");
+        input.addEventListener("change", () => searchFromArticle(input.value));
+        input.addEventListener("keydown", event => {
+          if (event.key !== "Enter") return;
+          event.preventDefault();
+          searchFromArticle(input.value);
+        });
+        $$("[data-instant-funding-tab]", model.view).forEach((tab, index, tabs) => {
+          tab.addEventListener("click", () => selectInstantFundingTab(model.view, tab.dataset.instantFundingTab));
+          tab.addEventListener("keydown", event => {
+            if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+            event.preventDefault();
+            const nextIndex = event.key === "Home" ? 0
+              : event.key === "End" ? tabs.length - 1
+              : (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+            selectInstantFundingTab(model.view, tabs[nextIndex].dataset.instantFundingTab, true);
+          });
+        });
       }
       function openAffiliateArticle(tabName = "join") {
         showView("affiliateArticleView");
@@ -3459,6 +3540,18 @@
           openModelComparison("instant");
           return true;
         }
+        if (route === "instant-edge") {
+          openInstantFundingArticle("edge");
+          return true;
+        }
+        if (route === "instant-katana-6") {
+          openInstantFundingArticle("katana6");
+          return true;
+        }
+        if (route === "instant-katana-9") {
+          openInstantFundingArticle("katana9");
+          return true;
+        }
         if (route === "compare-special") {
           openModelComparison("special");
           return true;
@@ -3476,7 +3569,7 @@
           return true;
         }
         if (route === "instant-razor") {
-          openInstantRazorArticle();
+          openInstantFundingArticle("razor");
           return true;
         }
         const platformsRoutes = {
@@ -3489,7 +3582,16 @@
         }
         return false;
       }
-      function navigateToArticleRoute(route) {
+      function navigateToArticleRoute(route, source) {
+        if (source?.matches(".model-pill")) {
+          const instantModelRoutes = {
+            "Instant Razor": "instant-razor",
+            "Instant Edge": "instant-edge",
+            "Instant Katana (6% DD)": "instant-katana-6",
+            "Instant Katana (9% DD)": "instant-katana-9"
+          };
+          route = instantModelRoutes[source.textContent.trim()] || route;
+        }
         if (!openArticleRoute(route)) return false;
         const activeView = articleViews.find(view => !view.hidden);
         if (activeView) {
@@ -3517,6 +3619,9 @@
         classicArticleView.hidden = true;
         premiumArticleView.hidden = true;
         instantRazorArticleView.hidden = true;
+        instantEdgeArticleView.hidden = true;
+        instantKatana6ArticleView.hidden = true;
+        instantKatana9ArticleView.hidden = true;
         faqHome.hidden = false;
         document.body.classList.remove("article-mode");
       }
@@ -3534,7 +3639,10 @@
         oneStepApexArticleView: tabName => openOneStepApexArticle(tabName || "evaluation"),
         classicArticleView: tabName => openClassicArticle(tabName || "evaluation"),
         premiumArticleView: tabName => openPremiumArticle(tabName || "evaluation"),
-        instantRazorArticleView: tabName => openInstantRazorArticle(tabName || "overview")
+        instantRazorArticleView: tabName => openInstantFundingArticle("razor", tabName || "overview"),
+        instantEdgeArticleView: tabName => openInstantFundingArticle("edge", tabName || "overview"),
+        instantKatana6ArticleView: tabName => openInstantFundingArticle("katana6", tabName || "overview"),
+        instantKatana9ArticleView: tabName => openInstantFundingArticle("katana9", tabName || "overview")
       };
       window.addEventListener("popstate", event => {
         const renderViewForHistory = historyViewRenderers[event.state?.viewId];
@@ -3597,7 +3705,7 @@
       });
       $("#menuSupport").addEventListener("click", event => {
         event.preventDefault();
-        const activeArticle = [tradingRulesView, knifeGuardView, growthArticleView, rewardsArticleView, platformsArticleView, whyKnifeFundedView, affiliateArticleView, paymentsArticleView, credentialsArticleView, modelComparisonView, oneStepApexArticleView, classicArticleView, premiumArticleView, instantRazorArticleView].find(view => !view.hidden);
+        const activeArticle = [tradingRulesView, knifeGuardView, growthArticleView, rewardsArticleView, platformsArticleView, whyKnifeFundedView, affiliateArticleView, paymentsArticleView, credentialsArticleView, modelComparisonView, oneStepApexArticleView, classicArticleView, premiumArticleView, instantRazorArticleView, instantEdgeArticleView, instantKatana6ArticleView, instantKatana9ArticleView].find(view => !view.hidden);
         if (activeArticle) {
           activeArticle.querySelector(".editorial-support-card")?.scrollIntoView({ behavior: "smooth", block: "center" });
         } else {
@@ -3617,7 +3725,7 @@
       });
       $$(".filter-pill").forEach(pill => pill.addEventListener("click", event => {
         event.preventDefault();
-        if (navigateToArticleRoute(pill.dataset.articleRoute)) return;
+        if (navigateToArticleRoute(pill.dataset.articleRoute, pill)) return;
         const wasActive = pill.classList.contains("active");
         $$(".filter-pill").forEach(item => item.classList.remove("active"));
         if (wasActive) {
@@ -3631,7 +3739,7 @@
       $$("[data-search-item]").forEach(item => {
         item.addEventListener("click", event => {
           event.preventDefault();
-          if (navigateToArticleRoute(item.dataset.articleRoute)) return;
+          if (navigateToArticleRoute(item.dataset.articleRoute, item)) return;
           openArticle(item.querySelector(".viewed-question, .card-title")?.textContent || item.textContent.trim());
         });
         item.addEventListener("keydown", event => {
@@ -3763,17 +3871,6 @@
           selectClassicTab(tabs[nextIndex].dataset.classicTab, true);
         });
       });
-      $$("[data-instant-razor-tab]").forEach((tab, index, tabs) => {
-        tab.addEventListener("click", () => selectInstantRazorTab(tab.dataset.instantRazorTab));
-        tab.addEventListener("keydown", event => {
-          if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-          event.preventDefault();
-          const nextIndex = event.key === "Home" ? 0
-            : event.key === "End" ? tabs.length - 1
-            : (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
-          selectInstantRazorTab(tabs[nextIndex].dataset.instantRazorTab, true);
-        });
-      });
       $$("[data-article-route-link]").forEach(link => link.addEventListener("click", event => {
         event.preventDefault();
         navigateToArticleRoute(link.dataset.articleRouteLink);
@@ -3841,8 +3938,18 @@
       if (initialAnchor === "one-step-apex") {
         openOneStepApexArticle();
       }
-      if (initialAnchor === "instant-razor") {
-        openInstantRazorArticle();
+      const instantFundingAnchors = {
+        "instant-razor": "razor",
+        "instant-edge": "edge",
+        "instant-katana-6": "katana6",
+        "instant-katana-9": "katana9",
+        instantRazorArticleView: "razor",
+        instantEdgeArticleView: "edge",
+        instantKatana6ArticleView: "katana6",
+        instantKatana9ArticleView: "katana9"
+      };
+      if (!initialHistoryRenderer && instantFundingAnchors[initialAnchor]) {
+        openInstantFundingArticle(instantFundingAnchors[initialAnchor]);
       }
       const ruleAnchorTabs = {
         "rule-hedging": "allowed", "rule-eas": "allowed", "rule-copy-trading": "allowed",
