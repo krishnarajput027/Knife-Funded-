@@ -8,6 +8,7 @@
   <link rel="icon" href="./logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="checkout-config.js"></script>
   <script>
     if (localStorage.getItem("kf_logged_in") !== "true") window.location.replace("login.html");
   </script>
@@ -110,6 +111,11 @@
     .status-badge.passed { border-color: rgba(93,169,255,.22); background: rgba(93,169,255,.08); color: #75b8ff; }
     .status-badge.funded { border-color: rgba(86,214,139,.2); background: rgba(86,214,139,.08); color: var(--green); }
     .status-badge.breached { border-color: rgba(255,114,114,.2); background: rgba(255,114,114,.08); color: var(--red); }
+    .demo-badge { display: inline-flex; margin-top: 5px; padding: 3px 6px; border: 1px solid rgba(245,200,76,.32); border-radius: 999px; background: rgba(245,200,76,.1); color: var(--gold); font-size: 7px; font-weight: 850; letter-spacing: .06em; }
+    .demo-rule-details { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; margin-top: 10px; padding: 10px; border: 1px solid rgba(245,200,76,.2); border-radius: 9px; background: rgba(245,200,76,.04); }
+    .demo-rule-details[hidden] { display: none; }
+    .demo-rule-details span { display: block; color: #a4a8b0; font-size: 8px; }
+    .demo-rule-details strong { display: block; margin-top: 4px; color: #f0d47a; font-size: 9px; }
     .account-id { margin: 15px 0 13px; color: #868894; font-size: 10px; letter-spacing: .035em; }
     .account-metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; padding: 12px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .metric-label { color: #858793; font-size: 9px; }
@@ -199,6 +205,100 @@
     .modal-footer[hidden] { display: none; }
     .settings-modal:has(.modal-body) { min-height: min(520px,90vh); }
     .competitions-view[hidden], #dashboardHome[hidden] { display: none; }
+    .checkout-view[hidden] { display: none; }
+    .checkout-view { --checkout-bg: #0B0D10; --checkout-card: #12151B; --checkout-border: #242933; --checkout-muted: #9298A3; background: var(--checkout-bg); }
+    .checkout-header { margin-bottom: 22px; }
+    .checkout-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; max-width: 760px; margin-bottom: 25px; }
+    .checkout-step { display: flex; align-items: center; gap: 9px; color: #777e89; font-size: 10px; font-weight: 700; }
+    .checkout-step-number { display: grid; width: 25px; height: 25px; flex: 0 0 25px; place-items: center; border: 1px solid #343943; border-radius: 50%; color: #9da3ad; }
+    .checkout-step.active, .checkout-step.complete { color: #fff; }
+    .checkout-step.active .checkout-step-number, .checkout-step.complete .checkout-step-number { border-color: var(--gold); background: rgba(245,200,76,.12); color: var(--gold); }
+    .checkout-heading { margin: 0; font-size: clamp(24px,4vw,34px); font-weight: 850; letter-spacing: -.045em; }
+    .checkout-subtitle { margin: 8px 0 0; color: #9aa0aa; font-size: 12px; line-height: 1.6; }
+    .checkout-layout { display: grid; grid-template-columns: minmax(0,1.42fr) minmax(300px,.78fr); align-items: start; gap: 16px; }
+    .checkout-left { display: grid; min-width: 0; gap: 14px; }
+    .checkout-footer { grid-column: 1 / -1; }
+    .checkout-card { min-width: 0; padding: 18px; border: 1px solid var(--checkout-border); border-radius: 16px; background: var(--checkout-card); }
+    .checkout-card-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .checkout-card-heading h2 { margin: 0; font-size: 14px; font-weight: 780; }
+    .checkout-card-heading p { margin: 5px 0 0; color: var(--checkout-muted); font-size: 10px; line-height: 1.5; }
+    .checkout-selector { display: flex; flex-wrap: wrap; gap: 7px; padding: 4px; border: 1px solid var(--checkout-border); border-radius: 12px; background: #0d1015; }
+    .checkout-pill { min-height: 35px; padding: 0 13px; border: 1px solid transparent; border-radius: 9px; background: transparent; color: #9da3ad; font-size: 10px; font-weight: 700; cursor: pointer; }
+    .checkout-pill[aria-pressed="true"], .checkout-pill.selected { border-color: rgba(245,200,76,.46); background: rgba(245,200,76,.12); color: #f5c84c; }
+    .checkout-model-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; margin-top: 12px; }
+    .checkout-model { position: relative; display: flex; min-width: 0; min-height: 98px; flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 35px 12px 12px; border: 1px solid var(--checkout-border); border-radius: 12px; background: #0d1015; text-align: left; cursor: pointer; transition: border-color .16s ease, background .16s ease; }
+    .checkout-model:hover { border-color: rgba(245,200,76,.4); }
+    .checkout-model[aria-pressed="true"] { border-color: var(--gold); background: rgba(245,200,76,.07); }
+    .checkout-model-name { color: #f5f6f7; font-size: 11px; font-weight: 760; }
+    .checkout-model-detail { color: #959ba5; font-size: 9px; line-height: 1.5; }
+    .checkout-model-price { margin-top: auto; color: var(--gold); font-size: 10px; font-weight: 750; }
+    .checkout-model-check { position: absolute; top: 11px; right: 11px; display: grid; width: 19px; height: 19px; place-items: center; border: 1px solid #38404a; border-radius: 50%; color: transparent; font-size: 11px; }
+    .checkout-model[aria-pressed="true"] .checkout-model-check { border-color: var(--gold); background: var(--gold); color: #101114; }
+    .checkout-divider { height: 1px; margin: 15px 0; background: var(--checkout-border); }
+    .checkout-field-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+    .checkout-field { display: grid; min-width: 0; gap: 6px; }
+    .checkout-field.full { grid-column: 1 / -1; }
+    .checkout-field label { color: #c4c8d0; font-size: 10px; font-weight: 650; }
+    .checkout-field input, .checkout-field select { width: 100%; min-width: 0; min-height: 40px; padding: 0 11px; border: 1px solid #2a303a; border-radius: 9px; outline: none; background: #0b0e13; color: #f4f5f7; font-size: 11px; }
+    .checkout-field input:focus, .checkout-field select:focus { border-color: rgba(245,200,76,.65); box-shadow: 0 0 0 3px rgba(245,200,76,.08); }
+    .checkout-field input::placeholder { color: #666d78; }
+    .checkout-summary { position: sticky; top: 84px; display: grid; gap: 12px; }
+    .checkout-summary-card { padding: 18px; border: 1px solid var(--checkout-border); border-radius: 16px; background: #12151B; }
+    .checkout-summary-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .checkout-summary-head h2 { margin: 0; font-size: 14px; }
+    .checkout-text-button { padding: 4px 0; border: 0; background: none; color: var(--gold); font-size: 9px; font-weight: 800; letter-spacing: .07em; cursor: pointer; }
+    .checkout-selected-plan { margin-top: 13px; padding: 13px; border: 1px solid #2a303a; border-radius: 12px; background: #0d1015; }
+    .checkout-selected-plan h3 { margin: 0 0 5px; font-size: 12px; }
+    .checkout-selected-plan p { margin: 0; color: #969da8; font-size: 9px; line-height: 1.55; }
+    .checkout-bundle-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
+    .checkout-bundle { position: relative; min-width: 54px; min-height: 34px; padding: 0 9px; border: 1px solid #303641; border-radius: 9px; background: #0d1015; color: #abb0b8; font-size: 9px; font-weight: 750; cursor: pointer; }
+    .checkout-bundle[aria-pressed="true"] { border-color: var(--gold); background: rgba(245,200,76,.11); color: var(--gold); }
+    .checkout-bundle-badge { position: absolute; top: -9px; right: -5px; padding: 2px 4px; border-radius: 4px; background: #246846; color: #d3ffe4; font-size: 6px; white-space: nowrap; }
+    .checkout-addon-list { display: grid; gap: 8px; margin-top: 11px; }
+    .checkout-addon { display: flex; align-items: flex-start; gap: 8px; color: #d9dce1; font-size: 9px; line-height: 1.45; cursor: pointer; }
+    .checkout-addon input, .checkout-terms input { flex: 0 0 auto; margin: 1px 0 0; accent-color: var(--gold); }
+    .checkout-addon strong { color: var(--gold); }
+    .checkout-savings { margin: 9px 0 0; color: #63d995; font-size: 9px; font-weight: 650; }
+    .checkout-discount { margin-top: 11px; }
+    .checkout-discount summary { color: #d4d7dd; font-size: 10px; font-weight: 650; cursor: pointer; }
+    .checkout-discount-form { display: flex; gap: 7px; margin-top: 9px; }
+    .checkout-discount-form input { width: 100%; min-width: 0; min-height: 35px; padding: 0 9px; border: 1px solid #2a303a; border-radius: 8px; background: #0b0e13; color: #fff; font-size: 10px; }
+    .checkout-apply { padding: 0 11px; border: 1px solid rgba(245,200,76,.32); border-radius: 8px; background: rgba(245,200,76,.1); color: var(--gold); font-size: 9px; font-weight: 750; cursor: pointer; }
+    .checkout-applied { display: flex; justify-content: space-between; margin-top: 9px; padding: 9px 10px; border: 1px solid rgba(86,214,139,.28); border-radius: 8px; background: rgba(86,214,139,.08); color: #71dfa0; font-size: 9px; font-weight: 750; }
+    .checkout-breakdown { display: grid; gap: 9px; margin-top: 14px; }
+    .checkout-breakdown-row { display: flex; justify-content: space-between; gap: 10px; color: #a7adb7; font-size: 10px; }
+    .checkout-breakdown-row strong { color: #e7e9ed; font-weight: 650; }
+    .checkout-breakdown-row.discount strong { color: #6bdb99; }
+    .checkout-grand-total { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 12px; padding-top: 13px; border-top: 1px solid var(--checkout-border); }
+    .checkout-grand-total span { color: #f6f7f8; font-size: 11px; font-weight: 750; }
+    .checkout-grand-total strong { color: #fff; font-size: 23px; letter-spacing: -.04em; }
+    .checkout-per-account { margin: 5px 0 0; color: #8e95a0; font-size: 9px; text-align: right; }
+    .checkout-payment-list { display: grid; gap: 7px; margin-top: 11px; }
+    .checkout-payment { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 10px; border: 1px solid #2a303a; border-radius: 9px; color: #e2e4e8; font-size: 9px; }
+    .checkout-payment.active { border-color: rgba(86,214,139,.35); background: rgba(86,214,139,.055); }
+    .checkout-payment.disabled { color: #777e89; }
+    .checkout-payment-badge { color: #69d999; font-size: 7px; font-weight: 800; letter-spacing: .06em; white-space: nowrap; }
+    .checkout-payment.disabled .checkout-payment-badge { color: #838995; }
+    .checkout-owner-box { margin-top: 12px; padding: 11px; border: 1px dashed rgba(245,200,76,.35); border-radius: 10px; background: rgba(245,200,76,.045); }
+    .checkout-owner-box > label { display: flex; align-items: flex-start; gap: 8px; color: #e6d9aa; font-size: 9px; font-weight: 700; line-height: 1.45; cursor: pointer; }
+    .checkout-owner-box input { accent-color: var(--gold); }
+    .checkout-owner-status { margin: 8px 0 0; color: #a6aab2; font-size: 8px; }
+    .checkout-reset-demo { margin-top: 8px; padding: 0; border: 0; background: transparent; color: #f09696; font-size: 8px; text-decoration: underline; cursor: pointer; }
+    .checkout-secure { padding: 13px; border: 1px solid #2a303a; border-radius: 11px; background: #0d1015; }
+    .checkout-secure h3 { margin: 0 0 7px; color: #e9ebef; font-size: 10px; letter-spacing: .04em; }
+    .checkout-secure p { margin: 0; color: #969da8; font-size: 9px; line-height: 1.55; }
+    .checkout-terms { display: flex; align-items: flex-start; gap: 8px; margin: 12px 0; color: #c1c5cd; font-size: 9px; line-height: 1.5; cursor: pointer; }
+    .checkout-terms a { color: var(--gold); text-decoration: underline; }
+    .checkout-submit { width: 100%; min-height: 47px; font-size: 11px; }
+    .checkout-error { min-height: 16px; margin: 8px 0 0; color: #ff9292; font-size: 9px; }
+    .checkout-confirmation { max-width: 760px; margin: 0 auto; padding: clamp(24px,5vw,46px); border: 1px solid var(--checkout-border); border-radius: 18px; background: var(--checkout-card); text-align: center; }
+    .checkout-confirmation-icon { display: grid; width: 54px; height: 54px; margin: 0 auto 15px; place-items: center; border: 1px solid rgba(86,214,139,.35); border-radius: 50%; background: rgba(86,214,139,.1); color: #61d993; font-size: 25px; }
+    .checkout-confirmation h2 { margin: 0; font-size: 24px; }
+    .checkout-confirmation p { color: #a2a8b2; font-size: 11px; line-height: 1.6; }
+    .checkout-order-id { margin: 17px 0; padding: 12px; border: 1px solid var(--checkout-border); border-radius: 10px; background: #0c0f14; color: var(--gold); font-size: 13px; font-weight: 800; letter-spacing: .06em; }
+    .checkout-confirmation-summary { margin: 16px 0 20px; color: #d6dae0; font-size: 10px; line-height: 1.8; }
+    @media (max-width: 900px) { .checkout-layout { grid-template-columns: 1fr; } .checkout-summary { position: static; } }
+    @media (max-width: 560px) { .checkout-card, .checkout-summary-card { padding: 14px; } .checkout-model-grid { grid-template-columns: 1fr; } .checkout-field-grid { grid-template-columns: 1fr; } .checkout-field.full { grid-column: auto; } .checkout-steps { gap: 4px; } .checkout-step { gap: 5px; font-size: 8px; } .checkout-step-number { width: 21px; height: 21px; flex-basis: 21px; font-size: 8px; } }
     .competitions-intro { margin-bottom: 19px; }
     .competitions-intro h1 { margin: 0; font-size: clamp(24px,4vw,32px); letter-spacing: -.04em; }
     .competitions-intro p { margin: 7px 0 0; color: var(--muted); font-size: 12px; }
@@ -352,7 +452,7 @@
         <span class="workspace-label">Workspace</span>
         <select class="workspace-select" id="workspaceSelect" aria-label="Choose account"><option value="">No accounts yet</option></select>
       </div>
-      <a class="sidebar-cta" href="index.html#plans"><span>＋ New Challenge</span></a>
+      <a class="sidebar-cta" href="#checkout" data-open-checkout><span>＋ New Challenge</span></a>
       <nav class="sidebar-nav" aria-label="Main menu">
         <span class="nav-heading">Main Menu</span>
         <a class="nav-item active" id="homeNav" href="dashboard.html"><span class="nav-icon">⌂</span>Home</a>
@@ -379,7 +479,7 @@
     <main class="content" id="dashboardHome">
       <section class="welcome-row" aria-label="Welcome">
         <div class="welcome-copy"><h1>Welcome Back, <span id="welcomeName">Trader</span></h1><p>Your trading activity at a glance.</p></div>
-        <a class="primary-button new-challenge" href="index.html#plans">New Challenge <span class="arrow" aria-hidden="true">›</span></a>
+        <a class="primary-button new-challenge" href="#checkout" data-open-checkout>New Challenge <span class="arrow" aria-hidden="true">›</span></a>
       </section>
 
       <section aria-labelledby="overviewHeading">
@@ -403,8 +503,136 @@
           <label class="search-field"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.8"/><path d="m13 13 4 4"/></svg><input class="search-input" id="accountSearch" type="search" placeholder="Search accounts" aria-label="Search accounts by ID, plan name, or status" /></label>
         </div>
         <div class="account-list" id="accountList" aria-live="polite"></div>
-        <div class="empty-state" id="emptyState" hidden><div><span class="empty-icon" aria-hidden="true">＋</span><h3 id="emptyTitle">No accounts yet</h3><p id="emptyCopy">Start your first challenge to see your account activity here.</p><a class="primary-button" href="index.html#plans">New Challenge</a></div></div>
+        <div class="empty-state" id="emptyState" hidden><div><span class="empty-icon" aria-hidden="true">＋</span><h3 id="emptyTitle">No accounts yet</h3><p id="emptyCopy">Start your first challenge to see your account activity here.</p><a class="primary-button" href="#checkout" data-open-checkout>New Challenge</a></div></div>
       </section>
+    </main>
+    <main class="content checkout-view" id="checkoutView" hidden>
+      <header class="checkout-header">
+        <div class="checkout-steps" aria-label="Checkout progress">
+          <div class="checkout-step active" data-checkout-step="1"><span class="checkout-step-number">1</span>Account Selection</div>
+          <div class="checkout-step" data-checkout-step="2"><span class="checkout-step-number">2</span>Checkout</div>
+          <div class="checkout-step" data-checkout-step="3"><span class="checkout-step-number">3</span>Confirmation</div>
+        </div>
+        <h1 class="checkout-heading">COMPLETE YOUR PURCHASE</h1>
+        <p class="checkout-subtitle">Select your funding model, customize your bundle and add-ons, and complete your checkout.</p>
+      </header>
+      <div id="checkoutContent">
+        <form id="checkoutForm" novalidate>
+          <div class="checkout-layout">
+            <div class="checkout-left">
+              <section class="checkout-card" id="checkoutAccountSelection" aria-labelledby="checkoutSelectionTitle">
+                <div class="checkout-card-heading"><div><h2 id="checkoutSelectionTitle">Account Selection</h2><p>Choose your funding route, account size, and platform.</p></div></div>
+                <div class="checkout-selector" role="group" aria-label="Funding category">
+                  <button class="checkout-pill" type="button" aria-pressed="true" data-checkout-category="evaluation">Evaluation</button>
+                  <button class="checkout-pill" type="button" aria-pressed="false" data-checkout-category="instant">Instant</button>
+                </div>
+                <div class="checkout-model-grid" id="checkoutModels" role="group" aria-label="Funding model"></div>
+                <div class="checkout-divider"></div>
+                <div class="checkout-card-heading"><div><h2>Account Size</h2><p>Price updates automatically for your selected size.</p></div></div>
+                <div class="checkout-selector" id="checkoutSizes" role="group" aria-label="Account size">
+                  <button class="checkout-pill" type="button" data-checkout-size="5K" aria-pressed="true">$5K</button>
+                  <button class="checkout-pill" type="button" data-checkout-size="10K" aria-pressed="false">$10K</button>
+                  <button class="checkout-pill" type="button" data-checkout-size="25K" aria-pressed="false">$25K</button>
+                  <button class="checkout-pill" type="button" data-checkout-size="50K" aria-pressed="false">$50K</button>
+                  <button class="checkout-pill" type="button" data-checkout-size="100K" aria-pressed="false">$100K</button>
+                </div>
+                <div class="checkout-divider"></div>
+                <div class="checkout-card-heading"><div><h2>Trading Platform</h2></div></div>
+                <div class="checkout-selector" id="checkoutPlatforms" role="group" aria-label="Trading platform">
+                  <button class="checkout-pill" type="button" data-checkout-platform="MT5" aria-pressed="true">MT5</button>
+                  <button class="checkout-pill" type="button" data-checkout-platform="Match-Trader" aria-pressed="false">Match-Trader</button>
+                  <button class="checkout-pill" type="button" data-checkout-platform="TradeLocker" aria-pressed="false">TradeLocker</button>
+                </div>
+              </section>
+
+              <section class="checkout-card" aria-labelledby="billingTitle">
+                <div class="checkout-card-heading"><div><h2 id="billingTitle">Billing Details</h2><p>Use the details associated with your account.</p></div></div>
+                <div class="checkout-field-grid">
+                  <div class="checkout-field"><label for="checkoutFirstName">First Name *</label><input id="checkoutFirstName" name="firstName" autocomplete="given-name" required /></div>
+                  <div class="checkout-field"><label for="checkoutLastName">Last Name *</label><input id="checkoutLastName" name="lastName" autocomplete="family-name" required /></div>
+                  <div class="checkout-field"><label for="checkoutPhone">Phone *</label><input id="checkoutPhone" name="phone" type="tel" autocomplete="tel" required /></div>
+                  <div class="checkout-field"><label for="checkoutEmail">Email Address *</label><input id="checkoutEmail" name="email" type="email" autocomplete="email" required readonly /></div>
+                  <div class="checkout-field full"><label for="checkoutAddress">Street address *</label><input id="checkoutAddress" name="address" autocomplete="address-line1" required /></div>
+                  <div class="checkout-field"><label for="checkoutCity">City *</label><input id="checkoutCity" name="city" autocomplete="address-level2" required /></div>
+                  <div class="checkout-field"><label for="checkoutCountry">Country / Region *</label><select id="checkoutCountry" name="country" autocomplete="country-name" required><option value="">Select country</option><option>Australia</option><option>Brazil</option><option>Canada</option><option>France</option><option>Germany</option><option>India</option><option>Ireland</option><option>Japan</option><option>Netherlands</option><option>New Zealand</option><option>Singapore</option><option>South Africa</option><option>United Arab Emirates</option><option>United Kingdom</option><option>United States</option></select></div>
+                  <div class="checkout-field"><label for="checkoutPostal">Postal Code *</label><input id="checkoutPostal" name="postalCode" autocomplete="postal-code" required /></div>
+                  <div class="checkout-field"><label for="checkoutState">State / County (optional)</label><input id="checkoutState" name="state" autocomplete="address-level1" /></div>
+                </div>
+              </section>
+            </div>
+
+            <aside class="checkout-summary" aria-label="Order summary">
+              <section class="checkout-summary-card">
+                <div class="checkout-summary-head"><h2>Order Summary</h2><button class="checkout-text-button" id="checkoutEditButton" type="button">EDIT</button></div>
+                <div class="checkout-selected-plan" id="checkoutSelectedPlan"></div>
+                <div class="checkout-divider"></div>
+                <div class="checkout-card-heading"><div><h2>Select Account Bundle</h2><p>Discount grows with each account.</p></div></div>
+                <div class="checkout-bundle-row" role="group" aria-label="Account quantity">
+                  <button class="checkout-bundle" type="button" data-checkout-quantity="1" aria-pressed="true">ONE</button>
+                  <button class="checkout-bundle" type="button" data-checkout-quantity="2" aria-pressed="false">TWO</button>
+                  <button class="checkout-bundle" type="button" data-checkout-quantity="3" aria-pressed="false">THREE<span class="checkout-bundle-badge">POPULAR</span></button>
+                  <button class="checkout-bundle" type="button" data-checkout-quantity="4" aria-pressed="false">FOUR<span class="checkout-bundle-badge">BEST VALUE</span></button>
+                </div>
+                <p class="checkout-savings" id="checkoutSavings"></p>
+                <div class="checkout-divider"></div>
+                <div class="checkout-card-heading"><div><h2>Add-ons</h2></div></div>
+                <div class="checkout-addon-list">
+                  <label class="checkout-addon"><input type="checkbox" data-checkout-addon="split" data-addon-rate="0.20" /><span>100% Reward Split <strong>(+20%)</strong></span></label>
+                  <label class="checkout-addon"><input type="checkbox" data-checkout-addon="weekly" data-addon-rate="0.15" /><span>Weekly Rewards <strong>(+15%)</strong></span></label>
+                  <label class="checkout-addon"><input type="checkbox" data-checkout-addon="ondemand" data-addon-rate="0.25" /><span>Rewards on Demand <strong>(+25%)</strong></span></label>
+                </div>
+                <div class="checkout-divider"></div>
+                <div class="checkout-card-heading"><div><h2>Premium Add-ons</h2><p>Optional account enhancement.</p></div></div>
+                <div class="checkout-addon-list">
+                  <label class="checkout-addon"><input type="checkbox" data-checkout-addon="hold" data-addon-rate="0.20" /><span>Remove 60 seconds holding time <strong>(+20%)</strong></span></label>
+                </div>
+                <details class="checkout-discount" id="checkoutDiscountDetails">
+                  <summary>Have a discount code?</summary>
+                  <div class="checkout-discount-form"><input id="checkoutPromoCode" type="text" autocomplete="off" placeholder="Enter code" aria-label="Discount code" /><button class="checkout-apply" id="checkoutApplyPromo" type="button">Apply</button></div>
+                </details>
+                <div class="checkout-applied" id="checkoutAppliedPromo" hidden><span id="checkoutAppliedLabel"></span><button class="checkout-text-button" id="checkoutRemovePromo" type="button">REMOVE</button></div>
+                <div class="checkout-breakdown" aria-live="polite">
+                  <div class="checkout-breakdown-row"><span>Subtotal</span><strong id="checkoutSubtotal">$0.00</strong></div>
+                  <div class="checkout-breakdown-row discount"><span>Bundle savings</span><strong id="checkoutBundleDiscount">−$0.00</strong></div>
+                  <div class="checkout-breakdown-row discount" id="checkoutCouponRow" hidden><span>Coupon discount</span><strong id="checkoutCouponDiscount">−$0.00</strong></div>
+                </div>
+                <div class="checkout-grand-total"><span>GRAND TOTAL</span><strong id="checkoutGrandTotal">$0.00</strong></div>
+                <p class="checkout-per-account" id="checkoutPerAccount">$0.00 per account</p>
+                <div class="checkout-divider"></div>
+                <div class="checkout-card-heading"><div><h2>Payment Method</h2></div></div>
+                <div class="checkout-payment-list">
+                  <div class="checkout-payment active"><span>Crypto (USDT TRC20 / BEP20)</span><span class="checkout-payment-badge">ACTIVE</span></div>
+                  <div class="checkout-payment disabled"><span>UPI, Crypto, Credit/Debit Card</span><span class="checkout-payment-badge">COMING SOON</span></div>
+                  <div class="checkout-payment disabled"><span>Digital Assets Payment</span><span class="checkout-payment-badge">COMING SOON</span></div>
+                  <div class="checkout-payment disabled"><span>PayPal</span><span class="checkout-payment-badge">COMING SOON</span></div>
+                </div>
+                <div class="checkout-owner-box" id="checkoutOwnerBox" hidden>
+                  <label><input id="checkoutDemoToggle" type="checkbox" />Test / Demo Account Checkout (Owner Only)</label>
+                  <p class="checkout-owner-status" id="checkoutDemoStatus"></p>
+                  <button class="checkout-reset-demo" id="checkoutResetDemo" type="button">Reset / Delete demo account</button>
+                </div>
+              </section>
+            </aside>
+
+            <div class="checkout-left checkout-footer">
+              <section class="checkout-card">
+                <div class="checkout-secure"><h3>SECURE CHECKOUT</h3><p>Your personal data will be used to process your order, support your experience throughout this website, and for other purposes described in our privacy policy.</p></div>
+                <label class="checkout-terms"><input id="checkoutTerms" type="checkbox" required /><span>I have read and agree to the website terms and conditions</span></label>
+                <button class="primary-button checkout-submit" id="checkoutSubmit" type="submit">PLACE ORDER →</button>
+                <p class="checkout-error" id="checkoutError" role="alert"></p>
+              </section>
+            </div>
+          </div>
+        </form>
+        <section class="checkout-confirmation" id="checkoutConfirmation" hidden aria-live="polite">
+          <span class="checkout-confirmation-icon" aria-hidden="true">✓</span>
+          <h2>Order received</h2>
+          <p id="checkoutConfirmationStatus"></p>
+          <div class="checkout-order-id" id="checkoutOrderId"></div>
+          <div class="checkout-confirmation-summary" id="checkoutConfirmationSummary"></div>
+          <button class="primary-button" id="checkoutDashboardButton" type="button">Go to Dashboard</button>
+        </section>
+      </div>
     </main>
     <main class="content competitions-view" id="competitionsView" hidden>
       <section class="competitions-intro"><h1>Competitions</h1><p>Compete for funded accounts and prizes.</p></section>
@@ -500,6 +728,19 @@
       const SOCIAL_PLATFORMS = ["Discord", "Instagram", "TikTok", "Telegram", "X", "YouTube", "Facebook", "LinkedIn"];
       const ACCOUNT_FIELDS = ["fullName", "dateOfBirth", "phone", "dialCode", "country", "state", "postalCode", "city", "address1", "address2", "username"];
       const PAYMENT_TABS = ["Rise", "Crypto", "Bank Transfer", "MassPay"];
+      const CHECKOUT_CONFIG = window.KNIFEFUNDED_CHECKOUT_CONFIG || { OWNER_EMAIL: "", BUNDLE_DISCOUNTS: { 1: 0, 2: 0.05, 3: 0.10, 4: 0.15 }, PROMO_CODES: {} };
+      const CHECKOUT_SIZES = ["5K", "10K", "25K", "50K", "100K"];
+      const CHECKOUT_MODELS = {
+        apex: { category: "evaluation", name: "1-Step Apex", details: "10% target · 3% Daily DD · 6% Static Max DD · 80% Split", drawdown: "6% Static", daily: 0.03, maxLoss: 0.06, profitTarget: 0.10, prices: { "5K": 59, "10K": 89, "25K": 189, "50K": 289, "100K": 489 } },
+        apexMax: { category: "evaluation", name: "1-Step Apex Max (8% DD)", details: "12% target · 4% Daily DD · 8% Static Max DD · 80% Split", drawdown: "8% Static", daily: 0.04, maxLoss: 0.08, profitTarget: 0.12, prices: { "5K": 79, "10K": 119, "25K": 249, "50K": 369, "100K": 619 } },
+        classic: { category: "evaluation", name: "2-Step Classic", details: "10% / 5% targets · 5% Daily DD · 10% Static Max DD · 80% Split", drawdown: "10% Static", daily: 0.05, maxLoss: 0.10, profitTarget: 0.10, prices: { "5K": 29, "10K": 59, "25K": 119, "50K": 199, "100K": 359 } },
+        premium: { category: "evaluation", name: "2-Step Premium", details: "8% / 6% targets · 5% Daily DD · 10% Static Max DD · 80% Split", drawdown: "10% Static", daily: 0.05, maxLoss: 0.10, profitTarget: 0.08, prices: { "5K": 39, "10K": 69, "25K": 139, "50K": 229, "100K": 399 } },
+        razor: { category: "instant", name: "Instant Razor", details: "3% Daily DD · 5% Trailing DD · 1% Floating Loss · 15% Consistency · 80% Split", drawdown: "5% Trailing", daily: 0.03, maxLoss: 0.05, profitTarget: 0, prices: { "5K": 29, "10K": 49, "25K": 109, "50K": 159, "100K": 289 } },
+        edge: { category: "instant", name: "Instant Edge", details: "3% Daily DD · 6% Trailing DD · 1% Floating Loss · 15% Consistency · 80% Split", drawdown: "6% Trailing", daily: 0.03, maxLoss: 0.06, profitTarget: 0, prices: { "5K": 49, "10K": 89, "25K": 189, "50K": 259, "100K": 449 } },
+        katana6: { category: "instant", name: "Instant Katana (6% DD)", details: "3% Daily DD · 6% Static DD · 1% Floating Loss · 15% Consistency · 80% Split", drawdown: "6% Static", daily: 0.03, maxLoss: 0.06, profitTarget: 0, prices: { "5K": 109, "10K": 199, "25K": 409, "50K": 639, "100K": 1049 } },
+        katana9: { category: "instant", name: "Instant Katana (9% DD)", details: "3% Daily DD · 9% Static DD · 1% Floating Loss · 15% Consistency · 80% Split", drawdown: "9% Static", daily: 0.03, maxLoss: 0.09, profitTarget: 0, prices: { "5K": 139, "10K": 249, "25K": 519, "50K": 799, "100K": 1309 } }
+      };
+      const checkoutState = { category: "evaluation", model: "apex", size: "5K", platform: "MT5", quantity: 1, promoCode: "", promoRate: 0, demo: false };
       const competitions = [];
       const ENDED_PAGE_SIZE = 8;
       let toastTimer = 0;
@@ -574,6 +815,31 @@
         if (!Number.isFinite(amount)) return "—";
         return amount.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 });
       }
+      function currentUserEmail() {
+        return String(localStorage.getItem("kf_user_email") || "").trim().toLowerCase();
+      }
+      function isCheckoutOwner() {
+        const ownerEmail = String(CHECKOUT_CONFIG.OWNER_EMAIL || "").trim().toLowerCase();
+        return Boolean(ownerEmail) && currentUserEmail() === ownerEmail;
+      }
+      function demoAccountStorageKey() {
+        return `kf_demo_account:${encodeURIComponent(currentUserEmail())}`;
+      }
+      function getOwnerDemoAccount() {
+        if (!isCheckoutOwner()) return null;
+        const raw = localStorage.getItem(demoAccountStorageKey());
+        if (!raw) return null;
+        try {
+          const account = JSON.parse(raw);
+          return account && account.isDemo === true && account.ownerEmail === currentUserEmail() ? account : null;
+        } catch (error) {
+          console.error("Could not read the owner demo account.", error);
+          return null;
+        }
+      }
+      function checkoutBasePrice() {
+        return CHECKOUT_MODELS[checkoutState.model].prices[checkoutState.size];
+      }
       function getAccountStatus(account) {
         const status = String(account.status || account.state || "active").trim().toLowerCase();
         if (status.includes("fund")) return "funded";
@@ -584,6 +850,8 @@
       function loadLiveData() {
         accountData = readArray("kf_accounts");
         if (!accountData.length) accountData = readArray("kf_purchased_accounts");
+        const demoAccount = getOwnerDemoAccount();
+        if (demoAccount) accountData = [...accountData, demoAccount];
         const accountPayouts = accountData.flatMap(account => Array.isArray(account.payouts) ? account.payouts : []);
         payouts = readArray("kf_payouts");
         if (!payouts.length) payouts = accountPayouts;
@@ -650,7 +918,8 @@
           const size = cleanText(account.size || account.accountSize, "—");
           const card = document.createElement("article");
           card.className = "account-card";
-          card.innerHTML = `<div class="account-top"><div style="min-width:0"><p class="account-plan"></p><p class="account-size"></p></div><span class="status-badge ${status}">${status[0].toUpperCase()}${status.slice(1)}</span></div><p class="account-id"></p><div class="account-metrics"><div><div class="metric-label">Balance</div><div class="metric-value balance-value"></div></div><div><div class="metric-label">Equity</div><div class="metric-value equity-value"></div></div><div><div class="metric-label">Target</div><div class="metric-value target-value"></div></div></div><div class="account-bottom"><span class="account-target"></span><a class="metrics-link" href="#" data-metrics>View Metrics &gt;</a></div>`;
+          card.dataset.accountId = String(account.accountId || account.id || "");
+          card.innerHTML = `<div class="account-top"><div style="min-width:0"><p class="account-plan"></p><span class="demo-badge" hidden>DEMO / TEST</span><p class="account-size"></p></div><span class="status-badge ${status}">${status[0].toUpperCase()}${status.slice(1)}</span></div><p class="account-id"></p><div class="account-metrics"><div><div class="metric-label">Balance</div><div class="metric-value balance-value"></div></div><div><div class="metric-label">Equity</div><div class="metric-value equity-value"></div></div><div><div class="metric-label">Target</div><div class="metric-value target-value"></div></div></div><div class="account-bottom"><span class="account-target"></span><a class="metrics-link" href="#" data-metrics>View Metrics &gt;</a></div><div class="demo-rule-details" hidden><div><span>Daily DD</span><strong class="demo-daily-rule"></strong></div><div><span>Max DD</span><strong class="demo-max-rule"></strong></div><div><span>Profit Target</span><strong class="demo-target-rule"></strong></div></div>`;
           $(".account-plan", card).textContent = name;
           $(".account-size", card).textContent = size;
           $(".account-id", card).textContent = `Account ID: ${id.startsWith("ID ") ? id : `#${id.replace(/^#/, "")}`}`;
@@ -658,6 +927,14 @@
           $(".equity-value", card).textContent = formatMoney(account.equity);
           $(".target-value", card).textContent = cleanText(account.target || account.profitTarget, "—");
           $(".account-target", card).textContent = cleanText(account.phase || account.accountType, "");
+          $(".demo-badge", card).hidden = account.isDemo !== true;
+          if (account.isDemo === true && account.ruleTracking) {
+            $(".demo-daily-rule", card).textContent = `${formatMoney(account.ruleTracking.dailyDrawdownAmount)} (${account.ruleTracking.dailyDrawdownPercent}%)`;
+            $(".demo-max-rule", card).textContent = `${formatMoney(account.ruleTracking.maxDrawdownAmount)} (${account.ruleTracking.maxDrawdownPercent}% ${account.ruleTracking.drawdownType})`;
+            $(".demo-target-rule", card).textContent = account.ruleTracking.profitTargetPercent
+              ? `${formatMoney(account.ruleTracking.profitTargetAmount)} (${account.ruleTracking.profitTargetPercent}%)`
+              : "No target";
+          }
           list.append(card);
         });
       }
@@ -846,11 +1123,225 @@
         });
         loadMore.hidden = visibleEnded.length >= ended.length;
       }
+      function renderCheckoutModels() {
+        const container = $("#checkoutModels");
+        container.replaceChildren();
+        Object.entries(CHECKOUT_MODELS).forEach(([key, model]) => {
+          if (model.category !== checkoutState.category) return;
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "checkout-model";
+          button.dataset.checkoutModel = key;
+          button.setAttribute("aria-pressed", String(key === checkoutState.model));
+          button.innerHTML = '<span class="checkout-model-check" aria-hidden="true">✓</span><span class="checkout-model-name"></span><span class="checkout-model-detail"></span><span class="checkout-model-price"></span>';
+          $(".checkout-model-name", button).textContent = model.name;
+          $(".checkout-model-detail", button).textContent = model.details;
+          $(".checkout-model-price", button).textContent = `${formatMoney(model.prices[checkoutState.size])} · ${checkoutState.size}`;
+          container.append(button);
+        });
+      }
+      function renderCheckoutSummary() {
+        const model = CHECKOUT_MODELS[checkoutState.model];
+        const basePrice = checkoutBasePrice();
+        const quantity = checkoutState.quantity;
+        const bundleRate = Number(CHECKOUT_CONFIG.BUNDLE_DISCOUNTS?.[quantity] || 0);
+        const baseSubtotal = basePrice * quantity;
+        const addonRate = $$("[data-checkout-addon]:checked").reduce((sum, input) => sum + Number(input.dataset.addonRate || 0), 0);
+        const addonTotal = Math.round(basePrice * addonRate * quantity * 100) / 100;
+        const subtotal = baseSubtotal + addonTotal;
+        const bundleSavings = Math.round(baseSubtotal * bundleRate * 100) / 100;
+        const beforeCoupon = subtotal - bundleSavings;
+        const couponSavings = Math.round(beforeCoupon * checkoutState.promoRate * 100) / 100;
+        const total = Math.max(0, Math.round((beforeCoupon - couponSavings) * 100) / 100);
+        const accountValue = Number.parseInt(checkoutState.size, 10) * 1000;
+        $("#checkoutSelectedPlan").innerHTML = `<h3>${model.name} <span style="color:#858d98;font-size:9px">× ${quantity}</span></h3><p>${checkoutState.size} Account · ${checkoutState.platform} · ${model.drawdown} · 80% Profit Split</p><p style="margin-top:7px;color:#e5e7eb">Base Price: ${formatMoney(basePrice)} / account</p>`;
+        $("#checkoutSubtotal").textContent = formatMoney(subtotal);
+        $("#checkoutBundleDiscount").textContent = `−${formatMoney(bundleSavings)}`;
+        $("#checkoutSavings").textContent = bundleSavings
+          ? `Save ${formatMoney(bundleSavings)} | ${formatMoney(bundleSavings / quantity)} / account`
+          : "No bundle discount for one account.";
+        $("#checkoutCouponRow").hidden = !checkoutState.promoRate;
+        $("#checkoutCouponDiscount").textContent = `−${formatMoney(couponSavings)}`;
+        $("#checkoutGrandTotal").textContent = formatMoney(total);
+        $("#checkoutPerAccount").textContent = `${formatMoney(total / quantity)} per account`;
+        $("#checkoutAppliedPromo").hidden = !checkoutState.promoRate;
+        $("#checkoutAppliedLabel").textContent = `${checkoutState.promoCode} APPLIED`;
+        $$("#checkoutSizes [data-checkout-size]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.checkoutSize === checkoutState.size)));
+        $$("#checkoutPlatforms [data-checkout-platform]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.checkoutPlatform === checkoutState.platform)));
+        $$("[data-checkout-quantity]").forEach(button => button.setAttribute("aria-pressed", String(Number(button.dataset.checkoutQuantity) === quantity)));
+        renderCheckoutModels();
+        updateCheckoutOwnerUI();
+        return { model, basePrice, quantity, total, subtotal, bundleSavings, couponSavings, accountValue };
+      }
+      function updateCheckoutOwnerUI() {
+        const box = $("#checkoutOwnerBox");
+        const isOwner = isCheckoutOwner();
+        box.hidden = !isOwner;
+        if (!isOwner) {
+          checkoutState.demo = false;
+          $("#checkoutDemoToggle").checked = false;
+          return;
+        }
+        const demoAccount = getOwnerDemoAccount();
+        $("#checkoutDemoStatus").textContent = demoAccount ? "1/1 Demo Account Active" : "1/1 Demo Slot Available";
+        $("#checkoutResetDemo").hidden = !demoAccount;
+        $("#checkoutDemoToggle").disabled = Boolean(demoAccount);
+        if (demoAccount) {
+          checkoutState.demo = false;
+          $("#checkoutDemoToggle").checked = false;
+        }
+        $("#checkoutSubmit").textContent = checkoutState.demo ? "Complete Crypto Demo Purchase" : "PLACE ORDER →";
+      }
+      function prefillCheckoutDetails() {
+        const name = String(userProfile.fullName || localStorage.getItem("kf_user_name") || "").trim().split(/\s+/);
+        const values = {
+          checkoutFirstName: name[0] || "",
+          checkoutLastName: name.slice(1).join(" "),
+          checkoutPhone: userProfile.phone || "",
+          checkoutEmail: currentUserEmail(),
+          checkoutAddress: userProfile.address1 || "",
+          checkoutCity: userProfile.city || "",
+          checkoutCountry: userProfile.country || "",
+          checkoutPostal: userProfile.postalCode || "",
+          checkoutState: userProfile.state || ""
+        };
+        Object.entries(values).forEach(([id, value]) => {
+          const field = $(`#${id}`);
+          if (id === "checkoutEmail" || !field.value) field.value = value;
+        });
+      }
+      function openCheckout() {
+        showDashboardView("checkout");
+        $("#checkoutForm").hidden = false;
+        $("#checkoutConfirmation").hidden = true;
+        $("#checkoutError").textContent = "";
+        checkoutState.demo = false;
+        $("#checkoutDemoToggle").checked = false;
+        setCheckoutStep(1);
+        prefillCheckoutDetails();
+        renderCheckoutSummary();
+      }
+      function setCheckoutStep(activeStep) {
+        $$("[data-checkout-step]").forEach(step => {
+          const stepNumber = Number(step.dataset.checkoutStep);
+          step.classList.toggle("active", stepNumber === activeStep);
+          step.classList.toggle("complete", stepNumber < activeStep);
+          if (stepNumber < activeStep) $(".checkout-step-number", step).textContent = "✓";
+          else $(".checkout-step-number", step).textContent = String(stepNumber);
+        });
+      }
+      function createDemoAccount(order, model) {
+        if (!isCheckoutOwner()) throw new Error("Owner authorization is required for demo accounts.");
+        if (getOwnerDemoAccount()) throw new Error("The single demo account is already active. Reset it before creating another.");
+        const accountValue = Number.parseInt(order.size, 10) * 1000;
+        const profitTargetAmount = Math.round(accountValue * model.profitTarget * 100) / 100;
+        const account = {
+          id: `DEMO-${Date.now().toString(36).toUpperCase()}`,
+          accountId: `DEMO-${Math.floor(100000 + Math.random() * 900000)}`,
+          planName: model.name,
+          name: model.name,
+          modelKey: order.modelKey,
+          size: order.size,
+          platform: order.platform,
+          status: "active",
+          phase: model.category === "instant" ? "Funded • Demo" : "Phase 1 • Demo",
+          accountType: model.category === "instant" ? "Funded" : "Evaluation",
+          balance: accountValue,
+          equity: accountValue,
+          target: model.profitTarget ? `${formatMoney(profitTargetAmount)} (${Math.round(model.profitTarget * 100)}%)` : "No target",
+          isDemo: true,
+          ownerEmail: currentUserEmail(),
+          createdAt: new Date().toISOString(),
+          ruleTracking: {
+            dailyDrawdownPercent: Math.round(model.daily * 100),
+            dailyDrawdownAmount: Math.round(accountValue * model.daily * 100) / 100,
+            maxDrawdownPercent: Math.round(model.maxLoss * 100),
+            maxDrawdownAmount: Math.round(accountValue * model.maxLoss * 100) / 100,
+            drawdownType: model.drawdown.includes("Trailing") ? "Trailing" : "Static",
+            profitTargetPercent: model.profitTarget ? Math.round(model.profitTarget * 100) : 0,
+            profitTargetAmount,
+            dailyDrawdownUsed: 0,
+            maxDrawdownUsed: 0,
+            profitTargetProgress: 0
+          }
+        };
+        localStorage.setItem(demoAccountStorageKey(), JSON.stringify(account));
+        return account;
+      }
+      function saveCheckoutOrder(order) {
+        const key = `kf_checkout_orders:${encodeURIComponent(currentUserEmail())}`;
+        let orders = [];
+        try {
+          const parsed = JSON.parse(localStorage.getItem(key) || "[]");
+          if (Array.isArray(parsed)) orders = parsed;
+        } catch (error) {
+          console.error("Could not read checkout history.", error);
+        }
+        orders.unshift(order);
+        localStorage.setItem(key, JSON.stringify(orders.slice(0, 20)));
+      }
+      function completeCheckout(event) {
+        event.preventDefault();
+        $("#checkoutError").textContent = "";
+        setCheckoutStep(2);
+        if (!$("#checkoutForm").reportValidity()) {
+          $("#checkoutError").textContent = "Complete all required billing fields and accept the terms to continue.";
+          return;
+        }
+        if (checkoutState.demo && !isCheckoutOwner()) {
+          checkoutState.demo = false;
+          $("#checkoutDemoToggle").checked = false;
+          updateCheckoutOwnerUI();
+          $("#checkoutError").textContent = "Owner-only demo mode is unavailable for this account.";
+          return;
+        }
+        const totals = renderCheckoutSummary();
+        const orderId = `KF-${checkoutState.demo ? "DEMO" : "ORD"}-${Date.now().toString(36).toUpperCase()}-${Math.floor(100 + Math.random() * 900)}`;
+        const order = {
+          id: orderId,
+          modelKey: checkoutState.model,
+          modelName: totals.model.name,
+          size: checkoutState.size,
+          platform: checkoutState.platform,
+          quantity: checkoutState.quantity,
+          total: totals.total,
+          status: checkoutState.demo ? "Confirmed — Demo" : "Pending Crypto Confirmation",
+          paymentMethod: "Crypto (USDT TRC20 / BEP20)",
+          createdAt: new Date().toISOString()
+        };
+        try {
+          if (checkoutState.demo) {
+            const demo = createDemoAccount(order, totals.model);
+            try {
+              saveCheckoutOrder(order);
+            } catch (error) {
+              localStorage.removeItem(demoAccountStorageKey());
+              throw error;
+            }
+            loadLiveData();
+          } else {
+            saveCheckoutOrder(order);
+          }
+        } catch (error) {
+          console.error("Could not place checkout order.", error);
+          $("#checkoutError").textContent = error.message || "The order could not be saved in this browser. Check storage and try again.";
+          updateCheckoutOwnerUI();
+          return;
+        }
+        $("#checkoutForm").hidden = true;
+        $("#checkoutConfirmation").hidden = false;
+        $("#checkoutConfirmationStatus").textContent = order.status;
+        $("#checkoutOrderId").textContent = `Order ID: ${orderId}`;
+        $("#checkoutConfirmationSummary").textContent = `${order.quantity} × ${order.size} ${order.modelName} account${order.quantity === 1 ? "" : "s"} · ${order.platform} · ${formatMoney(order.total)} total${checkoutState.demo ? " · DEMO / TEST account added to your dashboard" : ""}`;
+        setCheckoutStep(3);
+      }
       function showDashboardView(view) {
         const competitionsOpen = view === "competitions";
-        $("#dashboardHome").hidden = competitionsOpen;
+        const checkoutOpen = view === "checkout";
+        $("#dashboardHome").hidden = competitionsOpen || checkoutOpen;
         $("#competitionsView").hidden = !competitionsOpen;
-        $("#homeNav").classList.toggle("active", !competitionsOpen);
+        $("#checkoutView").hidden = !checkoutOpen;
+        $("#homeNav").classList.toggle("active", !competitionsOpen && !checkoutOpen);
         $("#competitionsNav").classList.toggle("nav-selected", competitionsOpen);
         if (competitionsOpen) renderCompetitions();
         $("#sidebar").classList.remove("open");
@@ -991,7 +1482,88 @@
           const link = event.target.closest("[data-metrics]");
           if (!link) return;
           event.preventDefault();
+          const account = accountData.find(item => String(item.accountId || item.id || "") === link.closest(".account-card").dataset.accountId);
+          if (account?.isDemo === true) {
+            const details = link.closest(".account-card").querySelector(".demo-rule-details");
+            details.hidden = !details.hidden;
+            link.textContent = details.hidden ? "View Metrics >" : "Hide Metrics >";
+            return;
+          }
           showToast("Account metrics are not available yet.");
+        });
+        $$("[data-open-checkout]").forEach(link => link.addEventListener("click", event => {
+          event.preventDefault();
+          openCheckout();
+        }));
+        $("#checkoutForm").addEventListener("submit", completeCheckout);
+        $("#checkoutDashboardButton").addEventListener("click", () => showDashboardView("home"));
+        $("#checkoutEditButton").addEventListener("click", () => {
+          $("#checkoutAccountSelection").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        $$("[data-checkout-category]").forEach(button => button.addEventListener("click", () => {
+          checkoutState.category = button.dataset.checkoutCategory;
+          checkoutState.model = Object.keys(CHECKOUT_MODELS).find(key => CHECKOUT_MODELS[key].category === checkoutState.category);
+          $$("[data-checkout-category]").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+          renderCheckoutSummary();
+        }));
+        $("#checkoutModels").addEventListener("click", event => {
+          const button = event.target.closest("[data-checkout-model]");
+          if (!button) return;
+          checkoutState.model = button.dataset.checkoutModel;
+          renderCheckoutSummary();
+        });
+        $$("[data-checkout-size]").forEach(button => button.addEventListener("click", () => {
+          checkoutState.size = button.dataset.checkoutSize;
+          renderCheckoutSummary();
+        }));
+        $$("[data-checkout-platform]").forEach(button => button.addEventListener("click", () => {
+          checkoutState.platform = button.dataset.checkoutPlatform;
+          renderCheckoutSummary();
+        }));
+        $$("[data-checkout-quantity]").forEach(button => button.addEventListener("click", () => {
+          checkoutState.quantity = Number(button.dataset.checkoutQuantity);
+          renderCheckoutSummary();
+        }));
+        $$("[data-checkout-addon]").forEach(input => input.addEventListener("change", renderCheckoutSummary));
+        $("#checkoutApplyPromo").addEventListener("click", () => {
+          const code = $("#checkoutPromoCode").value.trim().toUpperCase();
+          const rate = CHECKOUT_CONFIG.PROMO_CODES?.[code];
+          if (!code || !Number.isFinite(rate) || rate <= 0) {
+            showToast("That discount code is not valid.");
+            return;
+          }
+          checkoutState.promoCode = code;
+          checkoutState.promoRate = rate;
+          $("#checkoutDiscountDetails").open = false;
+          renderCheckoutSummary();
+        });
+        $("#checkoutPromoCode").addEventListener("keydown", event => {
+          if (event.key !== "Enter") return;
+          event.preventDefault();
+          $("#checkoutApplyPromo").click();
+        });
+        $("#checkoutRemovePromo").addEventListener("click", () => {
+          checkoutState.promoCode = "";
+          checkoutState.promoRate = 0;
+          $("#checkoutPromoCode").value = "";
+          renderCheckoutSummary();
+        });
+        $("#checkoutDemoToggle").addEventListener("change", event => {
+          checkoutState.demo = isCheckoutOwner() && event.currentTarget.checked && !getOwnerDemoAccount();
+          event.currentTarget.checked = checkoutState.demo;
+          $("#checkoutSubmit").textContent = checkoutState.demo ? "Complete Crypto Demo Purchase" : "PLACE ORDER →";
+        });
+        $("#checkoutForm").addEventListener("focusin", event => {
+          if (event.target.closest(".checkout-field, .checkout-terms")) setCheckoutStep(2);
+        });
+        $("#checkoutResetDemo").addEventListener("click", () => {
+          if (!isCheckoutOwner()) return;
+          localStorage.removeItem(demoAccountStorageKey());
+          checkoutState.demo = false;
+          $("#checkoutDemoToggle").checked = false;
+          loadLiveData();
+          updateCheckoutOwnerUI();
+          showToast("The owner demo account has been reset.");
         });
         $("#settingsBackdrop").addEventListener("click", event => { if (event.target === $("#settingsBackdrop")) closeSettings(); });
         $("#modalClose").addEventListener("click", closeSettings);
@@ -1091,7 +1663,7 @@
           showToast(`${key[0].toUpperCase()}${key.slice(1)} saved.`);
         });
         window.addEventListener("storage", event => {
-          if (["kf_accounts", "kf_purchased_accounts", "kf_payouts"].includes(event.key)) loadLiveData();
+          if (["kf_accounts", "kf_purchased_accounts", "kf_payouts"].includes(event.key) || event.key?.startsWith("kf_demo_account:")) loadLiveData();
           if (["kf_user_name", "kf_user_email", "kf_trader_id", profileStorageKey()].includes(event.key)) {
             userProfile = readObject(profileStorageKey());
             if (!userProfile.fullName) userProfile.fullName = localStorage.getItem("kf_user_name") || "";
@@ -1113,6 +1685,7 @@
       loadLiveData();
       renderCompetitions();
       bindEvents();
+      if (window.location.hash === "#checkout") openCheckout();
     })();
   </script>
   <script src="chat-widget.js"></script>
