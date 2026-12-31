@@ -72,11 +72,15 @@
     .model-pill { min-height: 34px; padding: 0 11px; border: 1px solid rgba(245,200,76,.25); border-radius: 999px; background: #111216; color: #d4d4d9; font-size: 9px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background .17s ease,border-color .17s ease,color .17s ease; }
     .model-pill:hover { border-color: var(--gold); background: rgba(245,200,76,.09); color: var(--gold); }
     .editorial-section { position: relative; left: 50%; width: min(100vw,680px); margin: 0; padding: 40px 20px; transform: translateX(-50%); background: #f6f4ef; color: #111; }
+    .onboarding-section { left: auto; width: 100%; transform: none; background: #f6f4ef; }
+    .onboarding-section::before { position: absolute; z-index: 0; inset: 0 auto 0 50%; width: 100vw; transform: translateX(-50%); background: inherit; content: ""; }
+    .onboarding-section > * { position: relative; z-index: 1; }
     .help-section.editorial-section { padding-top: 40px; padding-bottom: 40px; }
     .editorial-section .section-heading { margin-bottom: 24px; }
     .editorial-section .section-heading .eyebrow { margin-bottom: 8px; color: #d4a644; font-size: 11px; font-weight: 600; letter-spacing: .1em; }
     .editorial-section .section-heading h2 { margin: 0; color: #111; font-size: 28px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
     .onboarding-cards, .editorial-rule-cards, .editorial-rewards-cards, .editorial-more-cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+    .editorial-model-guide-cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
     .onboarding-card { display: block; min-height: 0; margin: 0; padding: 20px; border: 1px solid #ECE7DA; border-radius: 16px; background: #FFFFFF; color: #111; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform .16s ease,box-shadow .16s ease; }
     .onboarding-card:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(17,17,17,.06); }
     .onboarding-card:active { transform: scale(.99); }
@@ -102,7 +106,11 @@
     .editorial-info-card-dark { background: #111111; }
     .editorial-info-card-dark:hover { border-color: #ECE7DA; background: #111111; }
     .editorial-info-card-dark .card-title { color: #fff; }
+    .model-guide-card-dark { background: #0B0D10; }
+    .model-guide-card-dark:hover { border-color: #ECE7DA; background: #0B0D10; }
+    .model-guide-card-dark .card-title { color: #fff; }
     .editorial-rules .section-heading { margin-bottom: 24px; }
+    .editorial-rules { margin-top: 40px; }
     .editorial-rules .section-heading .eyebrow { margin-bottom: 6px; letter-spacing: .1em; }
     .editorial-rules .section-heading h2 { line-height: 1.15; }
     .editorial-lower-section .section-heading { margin-bottom: 20px; }
@@ -342,6 +350,7 @@
       .onboarding-section { padding-right: 16px; padding-left: 16px; }
       .models-section .model-pills { grid-template-columns: 1fr; }
       .onboarding-cards, .editorial-rule-cards, .editorial-rewards-cards, .editorial-more-cards { grid-template-columns: 1fr; }
+      .editorial-model-guide-cards { grid-template-columns: 1fr; }
       .card-stack { grid-template-columns: 1fr; }
       .support-options { grid-template-columns: 1fr; }
     }
@@ -362,6 +371,7 @@
       .article-view > .footer { grid-column: 1 / -1; }
       .page { max-width: 1280px; }
       .onboarding-cards, .editorial-rule-cards, .editorial-more-cards { grid-template-columns: repeat(3,minmax(0,1fr)); }
+      .editorial-model-guide-cards { grid-template-columns: repeat(4,minmax(0,1fr)); }
       .editorial-rewards-cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
       .card-stack { grid-template-columns: repeat(2,minmax(0,1fr)); }
       .support-options { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -369,6 +379,9 @@
     }
     @media (min-width: 1440px) {
       .topbar { padding-right: max(32px,calc((100vw - 1168px)/2)); padding-left: max(32px,calc((100vw - 1168px)/2)); }
+    }
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .editorial-model-guide-cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
     }
     @media (min-width: 1024px) and (max-width: 1100px) {
       .topbar { gap: 12px; padding-right: 24px; padding-left: 24px; }
@@ -486,6 +499,28 @@
             </div>
           </div>
         </section>
+        <div class="editorial-model-guide-cards" data-filter-section>
+          <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="step by step evaluation funded account credentials" data-article-route="get-credentials">
+            <span class="card-kicker">STEP BY STEP</span>
+            <span class="card-title">Evaluation to funded</span>
+            <span class="learn-more">Learn more →</span>
+          </article>
+          <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="hard breaches account violations rules prohibited practices" data-article-route="rules-prohibited">
+            <span class="card-kicker">HARD BREACHES</span>
+            <span class="card-title">Account violations</span>
+            <span class="learn-more">Learn more →</span>
+          </article>
+          <article class="help-card editorial-info-card" role="button" tabindex="0" data-search-item data-keywords="getting paid rewards payouts eligibility" data-article-route="payouts">
+            <span class="card-kicker">GETTING PAID</span>
+            <span class="card-title">Rewards</span>
+            <span class="learn-more">Learn more →</span>
+          </article>
+          <article class="help-card editorial-info-card model-guide-card-dark" role="button" tabindex="0" data-search-item data-keywords="compare all models evaluation instant" data-article-route="compare-models">
+            <span class="card-kicker">NOT SURE YET?</span>
+            <span class="card-title">Compare all models</span>
+            <span class="learn-more">Learn more →</span>
+          </article>
+        </div>
         <section class="editorial-rules" id="rules" data-filter-section>
           <div class="section-heading"><p class="eyebrow">RULES</p><h2>Know what closes an account, and what does not</h2></div>
           <div class="editorial-rule-cards">
