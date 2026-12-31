@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0d0e11" />
+  <meta name="theme-color" content="#0A0908" />
   <title>Help Center | KnifeFunded</title>
   <link rel="icon" href="./logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,7 +17,7 @@
     a { color: inherit; text-decoration: none; }
     button, input { font: inherit; }
     button { color: inherit; }
-    .topbar { position: sticky; z-index: 10; top: 0; display: flex; height: 70px; align-items: center; justify-content: space-between; gap: 16px; padding: 0 clamp(17px,5vw,60px); border-bottom: 1px solid var(--border); background: #0d0e11; backdrop-filter: blur(16px); }
+    .topbar { position: sticky; z-index: 10; top: 0; display: flex; height: 70px; align-items: center; justify-content: space-between; gap: 16px; padding: 0 clamp(17px,5vw,60px); border-bottom: 1px solid rgba(255,255,255,.08); background: #0A0908; backdrop-filter: blur(16px); }
     .brand { display: inline-flex; min-width: 0; align-items: center; gap: 11px; font-size: 14px; font-weight: 800; }
     .brand img, .footer-brand img { display: block; width: 36px; height: 36px; flex: 0 0 36px; border-radius: 9px; object-fit: contain; }
     .brand-divider { width: 1px; height: 24px; background: rgba(255,255,255,.15); }
@@ -29,8 +29,12 @@
     .menu-popover[hidden] { display: none; }
     .menu-popover a { padding: 10px; border-radius: 8px; color: #c7c8ce; font-size: 11px; }
     .menu-popover a:hover { background: rgba(245,200,76,.09); color: var(--gold); }
+    .desktop-nav { display: none; align-items: center; gap: 16px; }
+    .desktop-nav a { color: #d5d5da; font-size: 14px; font-weight: 500; white-space: nowrap; }
+    .desktop-nav a:hover { color: #fff; }
+    .desktop-nav .nav-cta { padding: 8px 18px; border-radius: 999px; background: #F4C44E; color: #0A0908; font-weight: 600; }
     .page { width: 100%; max-width: none; margin: 0; padding: 0; }
-    .hero-band { width: 100%; padding: 48px 24px; background: #0B0D10; color: #FFFFFF; }
+    .hero-band { width: 100%; padding: 48px 24px; background: radial-gradient(circle at 82% 20%, rgba(212, 160, 48, 0.22) 0%, rgba(168, 122, 28, 0.10) 28%, rgba(11, 10, 8, 0) 60%), #0A0908; color: #FFFFFF; }
     .hero-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: 40px; width: 100%; max-width: 1200px; margin: 0 auto; }
     .hero { padding: 0; background: transparent; text-align: left; }
     .eyebrow { margin: 0 0 12px; color: var(--gold); font-size: 11px; font-weight: 600; letter-spacing: .1em; }
@@ -39,9 +43,6 @@
     .home-search-card { display: flex; width: 100%; max-width: none; align-items: center; gap: 8px; margin: 24px 0 15px; padding: 7px; border: 1px solid rgba(0,0,0,.08); border-radius: 16px; background: #fff; box-shadow: 0 8px 26px rgba(17,17,17,.06); }
     .home-search-card .search-wrap { min-width: 0; flex: 1; margin: 0; }
     .home-search-card .search { height: 48px; border-radius: 11px; }
-    .home-browse-topics { min-height: 44px; flex: 0 0 auto; padding: 0 14px; border: 1px solid rgba(0,0,0,.14); border-radius: 11px; background: #fff; color: #111; font-size: 12px; font-weight: 650; cursor: pointer; }
-    .home-browse-topics:hover { border-color: rgba(212,166,68,.7); background: #fdfcf9; }
-    .home-browse-topics:focus-visible { outline: 3px solid rgba(212,166,68,.45); outline-offset: 2px; }
     .search-wrap svg { position: absolute; top: 50%; left: 16px; width: 18px; height: 18px; color: #55565b; transform: translateY(-50%); }
     .search { width: 100%; height: 52px; padding: 0 16px 0 45px; border: 0; border-radius: 12px; outline: none; background: #fff; color: #17171a; font-size: 13px; box-shadow: none; }
     .search::placeholder { color: #5c5d62; opacity: 1; }
@@ -332,7 +333,6 @@
       .brand-section { font-size: 10px; }
       .menu-button { min-height: 35px; padding: 0 12px; font-size: 10px; }
       .home-search-card { width: 100%; gap: 5px; padding: 6px; }
-      .home-browse-topics { min-height: 42px; padding: 0 9px; font-size: 10px; white-space: nowrap; }
       .home-search-card .search { height: 44px; font-size: 12px; }
       .help-section { padding: 20px 0; }
       .viewed-item { grid-template-columns: 29px minmax(0,1fr); gap: 7px; padding: 13px 0; }
@@ -392,6 +392,8 @@
       .model-pill, .help-card, .viewed-item { min-height: 40px; }
     }
     @media (min-width: 769px) {
+      .menu-wrap { display: none; }
+      .desktop-nav { display: flex; }
       .onboarding-cards { grid-template-columns: repeat(3,minmax(0,1fr)) !important; }
       .editorial-model-guide-cards { grid-template-columns: repeat(4,minmax(0,1fr)) !important; }
       .editorial-rule-cards { grid-template-columns: repeat(3,minmax(0,1fr)) !important; }
@@ -412,6 +414,13 @@
       <img src="./logo.png" alt="KnifeFunded logo" />
       <span>KnifeFunded</span><span class="brand-divider" aria-hidden="true"></span><span class="brand-section">Help Center</span>
     </a>
+    <nav class="desktop-nav" aria-label="Help Center navigation">
+      <a href="#onboarding">Start here</a>
+      <a href="#models">Choose a model</a>
+      <a href="#rules">Rules</a>
+      <a href="#rewards">Rewards</a>
+      <a class="nav-cta" href="index.html#plans">Get funded</a>
+    </nav>
     <div class="menu-wrap">
       <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="menuPopover">Menu</button>
       <nav class="menu-popover" id="menuPopover" aria-label="Help center navigation" hidden>
@@ -434,7 +443,6 @@
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.8"/><path d="m13 13 4 4"/></svg>
               <input class="search" id="helpSearch" type="search" placeholder="Search the help center..." aria-label="Search the help center" />
             </label>
-            <button class="home-browse-topics" id="homeBrowseTopics" type="button">Browse all topics</button>
           </div>
           <div class="popular" aria-label="Popular help topics">
             <span>Popular:</span>
@@ -460,7 +468,7 @@
       </div>
     </div>
 
-    <section class="help-section editorial-section onboarding-section" data-filter-section>
+    <section class="help-section editorial-section onboarding-section" id="onboarding" data-filter-section>
       <div class="editorial-inner">
         <div class="section-heading"><p class="eyebrow">ONBOARDING</p><h2>How to get started</h2></div>
         <div class="onboarding-cards">
@@ -486,7 +494,7 @@
 
     <section class="help-section models-section">
       <div class="editorial-section">
-        <section class="editorial-models" data-filter-section>
+        <section class="editorial-models" id="models" data-filter-section>
           <div class="section-heading"><p class="eyebrow">MODELS</p><h2>Choose a model</h2></div>
           <div class="model-group">
             <p class="group-label">EVALUATION MODELS</p>
@@ -554,7 +562,7 @@
             </article>
           </div>
         </section>
-        <section class="editorial-lower-section" data-filter-section>
+        <section class="editorial-lower-section" id="rewards" data-filter-section>
           <div class="section-heading"><p class="eyebrow">REWARDS</p><h2>Your rewards, start to finish</h2></div>
           <div class="editorial-rewards-cards">
             <article class="help-card editorial-info-card editorial-info-card-dark" role="button" tabindex="0" data-search-item data-keywords="payouts rewards payout eligibility request processing" data-article-route="payouts">
@@ -3866,11 +3874,6 @@
         }
         menuButton.setAttribute("aria-expanded", "false");
         menuPopover.hidden = true;
-      });
-      $("#homeBrowseTopics").addEventListener("click", () => {
-        search.value = "";
-        applySearch("");
-        $(".onboarding-section").scrollIntoView({ behavior: "smooth", block: "start" });
       });
       search.addEventListener("input", () => {
         $$(".filter-pill").forEach(pill => pill.classList.remove("active"));
