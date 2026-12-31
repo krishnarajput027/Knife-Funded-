@@ -50,6 +50,7 @@
     .popular { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px; color: #989aa4; font-size: 12px; }
     .filter-pill { min-height: 34px; padding: 0 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; background: transparent; color: #d4d5da; font-size: 11px; cursor: pointer; transition: background .17s ease,border-color .17s ease,color .17s ease; }
     .filter-pill:hover, .filter-pill.active { border-color: rgba(212,166,68,.65); background: rgba(212,166,68,.1); color: var(--gold); }
+    .popular-pill:active, .popular-pill.active-pill { border-color: #F4C44E !important; color: #F4C44E !important; }
     .help-section { padding: 25px 0; }
     .hero-grid #mostViewed { margin: 0; padding: 0; }
     .section-heading { margin-bottom: 13px; }
@@ -60,6 +61,7 @@
     .viewed-number { color: var(--gold); font-size: 12px; font-weight: 700; }
     .viewed-question { color: #e8e8eb; font-size: 13px; font-weight: 500; line-height: 1.5; }
     .viewed-item:hover .viewed-question { color: #fff; }
+    .most-viewed-item:active .question-text, .most-viewed-item.active-question .question-text { color: #F4C44E !important; }
     .card-stack { display: grid; gap: 9px; }
     .help-card { display: flex; min-height: 80px; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); cursor: pointer; transition: transform .18s ease,border-color .18s ease,background .18s ease; }
     .help-card:hover { transform: translateY(-1px); border-color: rgba(245,200,76,.35); background: #15161c; }
@@ -446,23 +448,23 @@
           </div>
           <div class="popular" aria-label="Popular help topics">
             <span>Popular:</span>
-            <button class="filter-pill" type="button" data-article-route="rules">Trading rules</button>
-            <button class="filter-pill" type="button" data-filter="drawdown rules" data-article-route="guard">Knife Guard</button>
-            <button class="filter-pill" type="button" data-filter="payouts">Payouts</button>
-            <button class="filter-pill" type="button" data-filter="consistency rule" data-article-route="rules-days">Consistency rule</button>
-            <button class="filter-pill" type="button" data-filter="resets" data-article-route="growth-resets">Resets</button>
+            <button class="filter-pill popular-pill" type="button" data-article-route="rules">Trading rules</button>
+            <button class="filter-pill popular-pill" type="button" data-filter="drawdown rules" data-article-route="guard">Knife Guard</button>
+            <button class="filter-pill popular-pill" type="button" data-filter="payouts">Payouts</button>
+            <button class="filter-pill popular-pill" type="button" data-filter="consistency rule" data-article-route="rules-days">Consistency rule</button>
+            <button class="filter-pill popular-pill" type="button" data-filter="resets" data-article-route="growth-resets">Resets</button>
           </div>
         </section>
 
         <section class="help-section" id="mostViewed" data-filter-section>
           <div class="section-heading"><p class="eyebrow">MOST VIEWED</p></div>
           <div class="viewed-list">
-            <button class="viewed-item" type="button" data-search-item data-keywords="platforms trade knife funded" data-article-route="platforms"><span class="viewed-number">01</span><span class="viewed-question">Which platforms can I trade on?</span></button>
-            <button class="viewed-item" type="button" data-search-item data-keywords="instruments trade knife funded" data-article-route="platforms-instruments"><span class="viewed-number">02</span><span class="viewed-question">What instruments can I trade?</span></button>
-            <button class="viewed-item" type="button" data-search-item data-keywords="news trading allowed rules" data-article-route="news-trading"><span class="viewed-number">03</span><span class="viewed-question">Is News Trading allowed?</span></button>
-            <button class="viewed-item" type="button" data-search-item data-keywords="payout reward receive processing arrival" data-article-route="payout-how-long"><span class="viewed-number">04</span><span class="viewed-question">How long does it take to receive my reward?</span></button>
-            <button class="viewed-item" type="button" data-search-item data-keywords="payouts eligibility request processing arrival" data-article-route="payout-how-it-works"><span class="viewed-number">05</span><span class="viewed-question">How payouts work: eligibility, request, processing and arrival</span></button>
-            <button class="viewed-item" type="button" data-search-item data-keywords="account leverage models" data-article-route="platforms-leverage"><span class="viewed-number">06</span><span class="viewed-question">What is the account leverage?</span></button>
+            <button class="viewed-item most-viewed-item" type="button" data-search-item data-keywords="platforms trade knife funded" data-article-route="platforms"><span class="viewed-number">01</span><span class="viewed-question question-text">Which platforms can I trade on?</span></button>
+            <button class="viewed-item most-viewed-item" type="button" data-search-item data-keywords="instruments trade knife funded" data-article-route="platforms-instruments"><span class="viewed-number">02</span><span class="viewed-question question-text">What instruments can I trade?</span></button>
+            <button class="viewed-item most-viewed-item" type="button" data-search-item data-keywords="news trading allowed rules" data-article-route="news-trading"><span class="viewed-number">03</span><span class="viewed-question question-text">Is News Trading allowed?</span></button>
+            <button class="viewed-item most-viewed-item" type="button" data-search-item data-keywords="payout reward receive processing arrival" data-article-route="payout-how-long"><span class="viewed-number">04</span><span class="viewed-question question-text">How long does it take to receive my reward?</span></button>
+            <button class="viewed-item most-viewed-item" type="button" data-search-item data-keywords="payouts eligibility request processing arrival" data-article-route="payout-how-it-works"><span class="viewed-number">05</span><span class="viewed-question question-text">How payouts work: eligibility, request, processing and arrival</span></button>
+            <button class="viewed-item most-viewed-item" type="button" data-search-item data-keywords="account leverage models" data-article-route="platforms-leverage"><span class="viewed-number">06</span><span class="viewed-question question-text">What is the account leverage?</span></button>
           </div>
         </section>
       </div>
@@ -3882,6 +3884,12 @@
       $$(".filter-pill").forEach(pill => pill.addEventListener("click", event => {
         event.preventDefault();
         if (navigateToArticleRoute(pill.dataset.articleRoute, pill)) return;
+        if (pill.matches(".popular-pill")) {
+          $$(".filter-pill").forEach(item => item.classList.remove("active"));
+          search.value = pill.dataset.filter || "";
+          applySearch(search.value);
+          return;
+        }
         const wasActive = pill.classList.contains("active");
         $$(".filter-pill").forEach(item => item.classList.remove("active"));
         if (wasActive) {
@@ -4251,6 +4259,31 @@
           menuButton.setAttribute("aria-expanded", "false");
           menuPopover.hidden = true;
         }
+      });
+    })();
+  </script>
+  <script>
+    (() => {
+      const activeClasses = [
+        { selector: ".popular-pill", className: "active-pill" },
+        { selector: ".most-viewed-item", className: "active-question" }
+      ];
+      function clearActiveFeedback() {
+        activeClasses.forEach(({ selector, className }) => {
+          document.querySelectorAll(`${selector}.${className}`).forEach(item => item.classList.remove(className));
+        });
+      }
+      function setActiveFeedback(event) {
+        if (event.type === "pointerdown" && event.button !== 0) return;
+        const active = activeClasses.find(({ selector }) => event.target.closest(selector));
+        if (!active) return;
+        clearActiveFeedback();
+        event.target.closest(active.selector).classList.add(active.className);
+      }
+      document.addEventListener("pointerdown", setActiveFeedback);
+      document.addEventListener("touchstart", setActiveFeedback, { passive: true });
+      ["pointerup", "pointercancel", "touchend", "touchcancel"].forEach(type => {
+        document.addEventListener(type, clearActiveFeedback);
       });
     })();
   </script>
