@@ -29,8 +29,8 @@
     .menu-popover[hidden] { display: none; }
     .menu-popover a { padding: 10px; border-radius: 8px; color: #c7c8ce; font-size: 11px; }
     .menu-popover a:hover { background: rgba(245,200,76,.09); color: var(--gold); }
-    .page { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
-    .hero { padding: clamp(52px,9vw,84px) 0 36px; background: radial-gradient(ellipse at 50% 0%,rgba(212,166,68,.15),transparent 70%); text-align: center; }
+    .page { width: 100%; max-width: none; margin: 0; padding: 0; }
+    .hero { padding: clamp(52px,9vw,84px) max(20px,calc((100vw - 1240px)/2)) 36px; background: radial-gradient(ellipse at 50% 0%,rgba(212,166,68,.15),transparent 70%); text-align: center; }
     .eyebrow { margin: 0 0 12px; color: var(--gold); font-size: 11px; font-weight: 600; letter-spacing: .1em; }
     .hero h1 { margin: 0; color: #fff; font-size: clamp(32px,8vw,36px); font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
     .search-wrap { position: relative; width: min(100%,560px); margin: 24px auto 15px; }
@@ -48,6 +48,7 @@
     .filter-pill { min-height: 34px; padding: 0 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; background: transparent; color: #d4d5da; font-size: 11px; cursor: pointer; transition: background .17s ease,border-color .17s ease,color .17s ease; }
     .filter-pill:hover, .filter-pill.active { border-color: rgba(212,166,68,.65); background: rgba(212,166,68,.1); color: var(--gold); }
     .help-section { padding: 25px 0; }
+    #mostViewed { padding-right: max(20px,calc((100vw - 1240px)/2)); padding-left: max(20px,calc((100vw - 1240px)/2)); }
     .section-heading { margin-bottom: 13px; }
     .section-heading .eyebrow { margin-bottom: 7px; }
     .section-heading h2 { margin: 0; font-size: clamp(19px,4vw,24px); font-weight: 750; letter-spacing: -.035em; line-height: 1.25; }
@@ -71,16 +72,16 @@
     .model-pills { display: flex; flex-wrap: wrap; gap: 7px; }
     .model-pill { min-height: 34px; padding: 0 11px; border: 1px solid rgba(245,200,76,.25); border-radius: 999px; background: #111216; color: #d4d4d9; font-size: 9px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background .17s ease,border-color .17s ease,color .17s ease; }
     .model-pill:hover { border-color: var(--gold); background: rgba(245,200,76,.09); color: var(--gold); }
-    .editorial-section { position: relative; left: 50%; width: min(100vw,680px); margin: 0; padding: 40px 20px; transform: translateX(-50%); background: #f6f4ef; color: #111; }
-    .onboarding-section { left: auto; width: 100%; transform: none; background: #f6f4ef; }
-    .onboarding-section::before { position: absolute; z-index: 0; inset: 0 auto 0 50%; width: 100vw; transform: translateX(-50%); background: inherit; content: ""; }
-    .onboarding-section > * { position: relative; z-index: 1; }
+    .editorial-section { position: relative; width: 100%; max-width: 1200px; margin: 0 auto; padding: 40px 20px; background: transparent; color: #111; }
+    .onboarding-section { width: 100%; max-width: none; margin: 0; padding: 0; background: #f6f4ef; }
+    .onboarding-section > .editorial-inner { width: 100%; max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+    .help-section.editorial-section.onboarding-section { padding: 0; }
     .help-section.editorial-section { padding-top: 40px; padding-bottom: 40px; }
     .editorial-section .section-heading { margin-bottom: 24px; }
     .editorial-section .section-heading .eyebrow { margin-bottom: 8px; color: #d4a644; font-size: 11px; font-weight: 600; letter-spacing: .1em; }
     .editorial-section .section-heading h2 { margin: 0; color: #111; font-size: 28px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
     .onboarding-cards, .editorial-rule-cards, .editorial-rewards-cards, .editorial-more-cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
-    .editorial-model-guide-cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+    .editorial-model-guide-cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin-top: 24px; }
     .onboarding-card { display: block; min-height: 0; margin: 0; padding: 20px; border: 1px solid #ECE7DA; border-radius: 16px; background: #FFFFFF; color: #111; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform .16s ease,box-shadow .16s ease; }
     .onboarding-card:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(17,17,17,.06); }
     .onboarding-card:active { transform: scale(.99); }
@@ -89,7 +90,7 @@
     .onboarding-card .card-title { margin: 4px 0 10px; color: #111; font-size: 17px; font-weight: 700; line-height: 1.35; }
     .onboarding-card .card-desc { margin: 0 0 12px; color: #555; font-size: 13.5px; line-height: 1.45; }
     .onboarding-card .learn-more { display: inline-flex; color: #d4a644; font-size: 14px; font-weight: 600; }
-    .help-section.models-section { margin: 0; padding: 0; background-color: #f6f4ef; }
+    .help-section.models-section { width: 100%; max-width: none; margin: 0; padding: 0; background-color: #f6f4ef; }
     .models-section .model-group { margin: 0; }
     .models-section .model-group + .model-group { margin-top: 24px; }
     .models-section .group-label { margin: 0 0 12px; color: #d4a644; font-size: 11px; font-weight: 600; letter-spacing: .08em; }
@@ -327,7 +328,6 @@
       .brand img { width: 31px; height: 31px; flex-basis: 31px; }
       .brand-section { font-size: 10px; }
       .menu-button { min-height: 35px; padding: 0 12px; font-size: 10px; }
-      .page { width: 100%; padding-right: 16px; padding-left: 16px; }
       .hero { padding-top: 49px; }
       .home-search-card { width: 100%; gap: 5px; padding: 6px; }
       .home-browse-topics { min-height: 42px; padding: 0 9px; font-size: 10px; white-space: nowrap; }
@@ -355,7 +355,6 @@
       .support-options { grid-template-columns: 1fr; }
     }
     @media (min-width: 768px) and (max-width: 1023px) {
-      .page { max-width: 960px; }
       .article-view { max-width: 960px; }
       .card-stack { grid-template-columns: repeat(2,minmax(0,1fr)); }
     }
@@ -369,7 +368,6 @@
       .article-view > :is(.trading-article-card,.guard-article-card,.model-comparison-card) { grid-column: 1; grid-row: 1; min-width: 0; }
       .article-view > .article-back-link, .article-view > .support-card { grid-column: 1; }
       .article-view > .footer { grid-column: 1 / -1; }
-      .page { max-width: 1280px; }
       .onboarding-cards, .editorial-rule-cards, .editorial-more-cards { grid-template-columns: repeat(3,minmax(0,1fr)); }
       .editorial-model-guide-cards { grid-template-columns: repeat(4,minmax(0,1fr)); }
       .editorial-rewards-cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -387,7 +385,6 @@
       .topbar { gap: 12px; padding-right: 24px; padding-left: 24px; }
       .brand, .brand-section { white-space: nowrap; }
       .menu-button { min-height: 40px; padding-right: 13px; padding-left: 13px; white-space: nowrap; }
-      .page { width: 100%; max-width: 1280px; padding-right: 24px; padding-left: 24px; }
       .article-view { max-width: 1280px; }
       .card-stack { grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); }
       .support-options { grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); }
@@ -450,24 +447,26 @@
     </section>
 
     <section class="help-section editorial-section onboarding-section" data-filter-section>
-      <div class="section-heading"><p class="eyebrow">START HERE</p><h2>How to get started</h2></div>
-      <div class="onboarding-cards">
-        <article class="help-card onboarding-card" role="button" tabindex="0" data-search-item data-keywords="explore model evaluation instant choose" data-article-route="compare-models">
-          <span class="card-kicker">01 EXPLORE</span>
-          <span class="card-title">Pick your model</span>
-          <span class="learn-more">Learn more →</span>
-        </article>
-        <article class="help-card onboarding-card" role="button" tabindex="0" data-search-item data-keywords="purchase secure cards apple pay google pay paypal skrill crypto payment declined" data-article-route="payments-refunds">
-          <span class="card-kicker">02 PURCHASE</span>
-          <span class="card-title">Secure your account</span>
-          <span class="card-desc">Cards, Apple Pay, Google Pay, PayPal, Skrill, crypto and more. Which to choose, and what to do if a payment is declined.</span>
-          <span class="learn-more">Learn more →</span>
-        </article>
-        <article class="help-card onboarding-card" role="button" tabindex="0" data-search-item data-keywords="get started trading credentials evaluation phase simulated funded account" data-article-route="get-credentials">
-          <span class="card-kicker">03 START TRADING</span>
-          <span class="card-title">Get your credentials</span>
-          <span class="learn-more">Learn more →</span>
-        </article>
+      <div class="editorial-inner">
+        <div class="section-heading"><p class="eyebrow">START HERE</p><h2>How to get started</h2></div>
+        <div class="onboarding-cards">
+          <article class="help-card onboarding-card" role="button" tabindex="0" data-search-item data-keywords="explore model evaluation instant choose" data-article-route="compare-models">
+            <span class="card-kicker">01 EXPLORE</span>
+            <span class="card-title">Pick your model</span>
+            <span class="learn-more">Learn more →</span>
+          </article>
+          <article class="help-card onboarding-card" role="button" tabindex="0" data-search-item data-keywords="purchase secure cards apple pay google pay paypal skrill crypto payment declined" data-article-route="payments-refunds">
+            <span class="card-kicker">02 PURCHASE</span>
+            <span class="card-title">Secure your account</span>
+            <span class="card-desc">Cards, Apple Pay, Google Pay, PayPal, Skrill, crypto and more. Which to choose, and what to do if a payment is declined.</span>
+            <span class="learn-more">Learn more →</span>
+          </article>
+          <article class="help-card onboarding-card" role="button" tabindex="0" data-search-item data-keywords="get started trading credentials evaluation phase simulated funded account" data-article-route="get-credentials">
+            <span class="card-kicker">03 START TRADING</span>
+            <span class="card-title">Get your credentials</span>
+            <span class="learn-more">Learn more →</span>
+          </article>
+        </div>
       </div>
     </section>
 
