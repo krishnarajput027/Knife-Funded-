@@ -375,18 +375,11 @@
       .article-view > :is(.trading-article-card,.guard-article-card,.model-comparison-card) { grid-column: 1; grid-row: 1; min-width: 0; }
       .article-view > .article-back-link, .article-view > .support-card { grid-column: 1; }
       .article-view > .footer { grid-column: 1 / -1; }
-      .onboarding-cards, .editorial-rule-cards, .editorial-more-cards { grid-template-columns: repeat(3,minmax(0,1fr)); }
-      .editorial-model-guide-cards { grid-template-columns: repeat(4,minmax(0,1fr)); }
-      .editorial-rewards-cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
       .card-stack { grid-template-columns: repeat(2,minmax(0,1fr)); }
       .support-options { grid-template-columns: repeat(2,minmax(0,1fr)); }
-      .editorial-support-card .support-options { grid-template-columns: repeat(2,minmax(0,1fr)); }
     }
     @media (min-width: 1440px) {
       .topbar { padding-right: max(32px,calc((100vw - 1168px)/2)); padding-left: max(32px,calc((100vw - 1168px)/2)); }
-    }
-    @media (min-width: 768px) and (max-width: 1023px) {
-      .editorial-model-guide-cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
     }
     @media (min-width: 1024px) and (max-width: 1100px) {
       .topbar { gap: 12px; padding-right: 24px; padding-left: 24px; }
@@ -397,6 +390,18 @@
       .support-options { grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); }
       .filter-pill { min-height: 40px; padding-right: 12px; padding-left: 12px; white-space: nowrap; }
       .model-pill, .help-card, .viewed-item { min-height: 40px; }
+    }
+    @media (min-width: 769px) {
+      .onboarding-cards { grid-template-columns: repeat(3,minmax(0,1fr)) !important; }
+      .editorial-model-guide-cards { grid-template-columns: repeat(4,minmax(0,1fr)) !important; }
+      .editorial-rule-cards { grid-template-columns: repeat(3,minmax(0,1fr)) !important; }
+      .editorial-rewards-cards { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+      .editorial-more-cards { grid-template-columns: repeat(3,minmax(0,1fr)) !important; }
+      .editorial-support-card .support-options { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+      .onboarding-cards, .editorial-model-guide-cards, .editorial-rule-cards, .editorial-rewards-cards, .editorial-more-cards, .editorial-support-card .support-options { align-items: stretch; }
+      .onboarding-cards > *, .editorial-model-guide-cards > *, .editorial-rule-cards > *, .editorial-rewards-cards > *, .editorial-more-cards > *, .editorial-support-card .support-options > * { min-width: 0; }
+      .models-section .model-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+      .models-section .model-pill { width: auto; white-space: nowrap; }
     }
     @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
   </style>
