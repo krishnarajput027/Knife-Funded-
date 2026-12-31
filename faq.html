@@ -30,11 +30,13 @@
     .menu-popover a { padding: 10px; border-radius: 8px; color: #c7c8ce; font-size: 11px; }
     .menu-popover a:hover { background: rgba(245,200,76,.09); color: var(--gold); }
     .page { width: 100%; max-width: none; margin: 0; padding: 0; }
-    .hero { padding: clamp(52px,9vw,84px) max(20px,calc((100vw - 1240px)/2)) 36px; background: radial-gradient(ellipse at 50% 0%,rgba(212,166,68,.15),transparent 70%); text-align: center; }
+    .hero-band { width: 100%; padding: 48px 24px; background: #0B0D10; color: #FFFFFF; }
+    .hero-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: 40px; width: 100%; max-width: 1200px; margin: 0 auto; }
+    .hero { padding: 0; background: transparent; text-align: left; }
     .eyebrow { margin: 0 0 12px; color: var(--gold); font-size: 11px; font-weight: 600; letter-spacing: .1em; }
-    .hero h1 { margin: 0; color: #fff; font-size: clamp(32px,8vw,36px); font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
-    .search-wrap { position: relative; width: min(100%,560px); margin: 24px auto 15px; }
-    .home-search-card { display: flex; width: min(100%,620px); align-items: center; gap: 8px; margin: 24px auto 15px; padding: 7px; border: 1px solid rgba(0,0,0,.08); border-radius: 16px; background: #fff; box-shadow: 0 8px 26px rgba(17,17,17,.06); }
+    .hero h1 { margin: 0; color: #fff; font-size: clamp(36px,4vw,40px); font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+    .search-wrap { position: relative; width: min(100%,560px); margin: 24px 0 15px; }
+    .home-search-card { display: flex; width: 100%; max-width: none; align-items: center; gap: 8px; margin: 24px 0 15px; padding: 7px; border: 1px solid rgba(0,0,0,.08); border-radius: 16px; background: #fff; box-shadow: 0 8px 26px rgba(17,17,17,.06); }
     .home-search-card .search-wrap { min-width: 0; flex: 1; margin: 0; }
     .home-search-card .search { height: 48px; border-radius: 11px; }
     .home-browse-topics { min-height: 44px; flex: 0 0 auto; padding: 0 14px; border: 1px solid rgba(0,0,0,.14); border-radius: 11px; background: #fff; color: #111; font-size: 12px; font-weight: 650; cursor: pointer; }
@@ -48,7 +50,7 @@
     .filter-pill { min-height: 34px; padding: 0 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; background: transparent; color: #d4d5da; font-size: 11px; cursor: pointer; transition: background .17s ease,border-color .17s ease,color .17s ease; }
     .filter-pill:hover, .filter-pill.active { border-color: rgba(212,166,68,.65); background: rgba(212,166,68,.1); color: var(--gold); }
     .help-section { padding: 25px 0; }
-    #mostViewed { padding-right: max(20px,calc((100vw - 1240px)/2)); padding-left: max(20px,calc((100vw - 1240px)/2)); }
+    .hero-grid #mostViewed { margin: 0; padding: 0; }
     .section-heading { margin-bottom: 13px; }
     .section-heading .eyebrow { margin-bottom: 7px; }
     .section-heading h2 { margin: 0; font-size: clamp(19px,4vw,24px); font-weight: 750; letter-spacing: -.035em; line-height: 1.25; }
@@ -73,7 +75,7 @@
     .model-pill { min-height: 34px; padding: 0 11px; border: 1px solid rgba(245,200,76,.25); border-radius: 999px; background: #111216; color: #d4d4d9; font-size: 9px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background .17s ease,border-color .17s ease,color .17s ease; }
     .model-pill:hover { border-color: var(--gold); background: rgba(245,200,76,.09); color: var(--gold); }
     .editorial-section { position: relative; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; background: transparent; color: #111; }
-    .onboarding-section { width: 100%; max-width: none; margin: 0; padding: 0; background: #f6f4ef; }
+    .onboarding-section { width: 100%; max-width: none; margin: 0; padding: 0; background: #FBF9F4; }
     .onboarding-section > .editorial-inner { width: 100%; max-width: 1200px; margin: 0 auto; padding: 48px 24px; }
     .help-section.editorial-section.onboarding-section { padding: 0; }
     .help-section.editorial-section { padding-top: 40px; padding-bottom: 40px; }
@@ -81,7 +83,7 @@
     .editorial-section .section-heading .eyebrow { margin-bottom: 8px; color: #d4a644; font-size: 11px; font-weight: 600; letter-spacing: .1em; }
     .editorial-section .section-heading h2 { margin: 0; color: #111; font-size: 28px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
     .onboarding-cards, .editorial-rule-cards, .editorial-rewards-cards, .editorial-more-cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; gap: 16px; }
-    .editorial-model-guide-cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; gap: 16px; margin-top: 28px; }
+    .editorial-model-guide-cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; gap: 16px; margin-top: 24px; }
     .onboarding-card { display: block; min-height: 0; margin: 0; padding: 24px; border: 1px solid #ECE7DA; border-radius: 14px; background: #FFFFFF; color: #111; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform .16s ease,box-shadow .16s ease; }
     .onboarding-card:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(17,17,17,.06); }
     .onboarding-card:active { transform: scale(.99); }
@@ -90,7 +92,7 @@
     .onboarding-card .card-title { margin: 4px 0 10px; color: #111; font-size: 17px; font-weight: 700; line-height: 1.35; }
     .onboarding-card .card-desc { margin: 0 0 12px; color: #555; font-size: 13.5px; line-height: 1.45; }
     .onboarding-card .learn-more { display: inline-flex; color: #d4a644; font-size: 14px; font-weight: 600; }
-    .help-section.models-section { width: 100%; max-width: none; margin: 0; padding: 0; background-color: #f6f4ef; }
+    .help-section.models-section { width: 100%; max-width: none; margin: 0; padding: 0; background-color: #FBF9F4; }
     .models-section .model-group { margin: 0; }
     .models-section .model-group + .model-group { margin-top: 24px; }
     .models-section .group-label { margin: 0 0 12px; color: #d4a644; font-size: 11px; font-weight: 600; letter-spacing: .08em; }
@@ -104,8 +106,8 @@
     .editorial-info-card .card-kicker { margin-bottom: 0; color: #d4a644; font-size: 11px; font-weight: 600; letter-spacing: .08em; }
     .editorial-info-card .card-title { margin: 4px 0 10px; color: #111; font-size: 17px; font-weight: 700; line-height: 1.35; }
     .editorial-info-card .learn-more { display: inline-flex; color: #d4a644; font-size: 14px; font-weight: 600; }
-    .editorial-info-card-dark { background: #111111; }
-    .editorial-info-card-dark:hover { border-color: #ECE7DA; background: #111111; }
+    .editorial-info-card-dark { background: #0B0D10; }
+    .editorial-info-card-dark:hover { border-color: #ECE7DA; background: #0B0D10; }
     .editorial-info-card-dark .card-title { color: #fff; }
     .model-guide-card-dark { background: #0B0D10; }
     .model-guide-card-dark:hover { border-color: #ECE7DA; background: #0B0D10; }
@@ -329,7 +331,6 @@
       .brand img { width: 31px; height: 31px; flex-basis: 31px; }
       .brand-section { font-size: 10px; }
       .menu-button { min-height: 35px; padding: 0 12px; font-size: 10px; }
-      .hero { padding-top: 49px; }
       .home-search-card { width: 100%; gap: 5px; padding: 6px; }
       .home-browse-topics { min-height: 42px; padding: 0 9px; font-size: 10px; white-space: nowrap; }
       .home-search-card .search { height: 44px; font-size: 12px; }
@@ -346,6 +347,8 @@
       .rule-tab { font-size: 11px; }
     }
     @media (max-width: 767px) {
+      .hero-band { padding: 40px 24px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
       .popular { justify-content: flex-start; flex-wrap: wrap; overflow: visible; padding: 2px 1px 6px; }
       .search-wrap, .search { width: 100%; }
       .models-section .model-pills { gap: 8px; }
@@ -416,43 +419,45 @@
 
   <div id="faqApp">
   <main class="page" id="faqHome">
-    <section class="hero" aria-labelledby="heroTitle">
-      <p class="eyebrow">KNIFEFUNDED SUPPORT</p>
-      <h1 id="heroTitle">How can we help you today?</h1>
-      <div class="home-search-card">
-        <label class="search-wrap">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.8"/><path d="m13 13 4 4"/></svg>
-          <input class="search" id="helpSearch" type="search" placeholder="Search the help center..." aria-label="Search the help center" />
-        </label>
-        <button class="home-browse-topics" id="homeBrowseTopics" type="button">Browse all topics</button>
-      </div>
-      <div class="popular" aria-label="Popular help topics">
-        <span>Popular:</span>
-        <button class="filter-pill" type="button" data-article-route="rules">Trading rules</button>
-        <button class="filter-pill" type="button" data-filter="news trading" data-article-route="news">News trading</button>
-        <button class="filter-pill" type="button" data-filter="drawdown rules" data-article-route="guard">Knife Guard</button>
-        <button class="filter-pill" type="button" data-filter="payouts">Payouts</button>
-        <button class="filter-pill" type="button" data-filter="consistency rule" data-article-route="rules-days">Consistency rule</button>
-        <button class="filter-pill" type="button" data-article-route="rules-prohibited">Prohibited practices</button>
-        <button class="filter-pill" type="button" data-filter="resets" data-article-route="growth-resets">Resets</button>
-      </div>
-    </section>
+    <div class="hero-band">
+      <div class="hero-grid">
+        <section class="hero" aria-labelledby="heroTitle">
+          <p class="eyebrow">KNIFEFUNDED SUPPORT</p>
+          <h1 id="heroTitle">How can we help you today?</h1>
+          <div class="home-search-card">
+            <label class="search-wrap">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.8"/><path d="m13 13 4 4"/></svg>
+              <input class="search" id="helpSearch" type="search" placeholder="Search the help center..." aria-label="Search the help center" />
+            </label>
+            <button class="home-browse-topics" id="homeBrowseTopics" type="button">Browse all topics</button>
+          </div>
+          <div class="popular" aria-label="Popular help topics">
+            <span>Popular:</span>
+            <button class="filter-pill" type="button" data-article-route="rules">Trading rules</button>
+            <button class="filter-pill" type="button" data-filter="drawdown rules" data-article-route="guard">Knife Guard</button>
+            <button class="filter-pill" type="button" data-filter="payouts">Payouts</button>
+            <button class="filter-pill" type="button" data-filter="consistency rule" data-article-route="rules-days">Consistency rule</button>
+            <button class="filter-pill" type="button" data-filter="resets" data-article-route="growth-resets">Resets</button>
+          </div>
+        </section>
 
-    <section class="help-section" id="mostViewed" data-filter-section>
-      <div class="section-heading"><p class="eyebrow">MOST VIEWED</p></div>
-      <div class="viewed-list">
-        <button class="viewed-item" type="button" data-search-item data-keywords="platforms trade knife funded" data-article-route="platforms"><span class="viewed-number">01</span><span class="viewed-question">Which platforms can I trade on?</span></button>
-        <button class="viewed-item" type="button" data-search-item data-keywords="instruments trade knife funded" data-article-route="platforms-instruments"><span class="viewed-number">02</span><span class="viewed-question">What instruments can I trade?</span></button>
-        <button class="viewed-item" type="button" data-search-item data-keywords="news trading allowed rules" data-article-route="news-trading"><span class="viewed-number">03</span><span class="viewed-question">Is News Trading allowed?</span></button>
-        <button class="viewed-item" type="button" data-search-item data-keywords="payout reward receive processing arrival" data-article-route="payout-how-long"><span class="viewed-number">04</span><span class="viewed-question">How long does it take to receive my reward?</span></button>
-        <button class="viewed-item" type="button" data-search-item data-keywords="payouts eligibility request processing arrival" data-article-route="payout-how-it-works"><span class="viewed-number">05</span><span class="viewed-question">How payouts work: eligibility, request, processing and arrival</span></button>
-        <button class="viewed-item" type="button" data-search-item data-keywords="account leverage models" data-article-route="platforms-leverage"><span class="viewed-number">06</span><span class="viewed-question">What is the account leverage?</span></button>
+        <section class="help-section" id="mostViewed" data-filter-section>
+          <div class="section-heading"><p class="eyebrow">MOST VIEWED</p></div>
+          <div class="viewed-list">
+            <button class="viewed-item" type="button" data-search-item data-keywords="platforms trade knife funded" data-article-route="platforms"><span class="viewed-number">01</span><span class="viewed-question">Which platforms can I trade on?</span></button>
+            <button class="viewed-item" type="button" data-search-item data-keywords="instruments trade knife funded" data-article-route="platforms-instruments"><span class="viewed-number">02</span><span class="viewed-question">What instruments can I trade?</span></button>
+            <button class="viewed-item" type="button" data-search-item data-keywords="news trading allowed rules" data-article-route="news-trading"><span class="viewed-number">03</span><span class="viewed-question">Is News Trading allowed?</span></button>
+            <button class="viewed-item" type="button" data-search-item data-keywords="payout reward receive processing arrival" data-article-route="payout-how-long"><span class="viewed-number">04</span><span class="viewed-question">How long does it take to receive my reward?</span></button>
+            <button class="viewed-item" type="button" data-search-item data-keywords="payouts eligibility request processing arrival" data-article-route="payout-how-it-works"><span class="viewed-number">05</span><span class="viewed-question">How payouts work: eligibility, request, processing and arrival</span></button>
+            <button class="viewed-item" type="button" data-search-item data-keywords="account leverage models" data-article-route="platforms-leverage"><span class="viewed-number">06</span><span class="viewed-question">What is the account leverage?</span></button>
+          </div>
+        </section>
       </div>
-    </section>
+    </div>
 
     <section class="help-section editorial-section onboarding-section" data-filter-section>
       <div class="editorial-inner">
-        <div class="section-heading"><p class="eyebrow">START HERE</p><h2>How to get started</h2></div>
+        <div class="section-heading"><p class="eyebrow">ONBOARDING</p><h2>How to get started</h2></div>
         <div class="onboarding-cards">
           <article class="help-card onboarding-card" role="button" tabindex="0" data-search-item data-keywords="explore model evaluation instant choose" data-article-route="compare-models">
             <span class="card-kicker">01 EXPLORE</span>
@@ -594,6 +599,7 @@
               <span class="card-kicker">EMAIL</span>
               <h3><a href="mailto:support@knifefunded.com">support@knifefunded.com</a></h3>
               <p>For anything that needs documents or a longer explanation.</p>
+              <a class="support-action" href="mailto:support@knifefunded.com">Send email →</a>
             </article>
           </div>
         </section>
@@ -3859,7 +3865,7 @@
       $("#homeBrowseTopics").addEventListener("click", () => {
         search.value = "";
         applySearch("");
-        $("#mostViewed").scrollIntoView({ behavior: "smooth", block: "start" });
+        $(".onboarding-section").scrollIntoView({ behavior: "smooth", block: "start" });
       });
       search.addEventListener("input", () => {
         $$(".filter-pill").forEach(pill => pill.classList.remove("active"));
