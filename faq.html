@@ -324,6 +324,31 @@
     .instant-funding-panel.is-entering { animation: model-comparison-enter .25s ease both; }
     .instant-funding-panel > h2 { margin: 0 0 14px; color: #111; font-size: 17px; font-weight: 700; }
     .instant-funding-updated { margin: 24px 0 0 !important; padding-top: 12px; border-top: 1px solid #ECE7DA; color: #777 !important; font-size: 11px !important; }
+    #affiliateArticleView .affiliate-article-card { background: #fff; }
+    #affiliateArticleView .affiliate-hero { background: radial-gradient(ellipse at 50% -20%,rgba(212,166,68,.22),transparent 62%),linear-gradient(135deg,#0e0e0e,#1e1a12); }
+    #affiliateArticleView .affiliate-tabs { margin-bottom: 18px; }
+    #affiliateArticleView .affiliate-jump-links { margin: 0 0 26px; padding: 18px 20px; border: 1px solid #E8DDC6; border-radius: 14px; background: #FCF9F2; }
+    #affiliateArticleView .affiliate-jump-links .in-this-tab-label { margin: 0 0 10px; color: #8e691e; font-size: 10px; font-weight: 750; letter-spacing: .1em; }
+    #affiliateArticleView .affiliate-jump-links .article-anchor-list { gap: 8px 20px; }
+    #affiliateArticleView .affiliate-jump-links .article-anchor { color: #8e691e; font-size: 13px; }
+    #affiliateArticleView .affiliate-panel[hidden] { display: none; }
+    #affiliateArticleView .affiliate-section { scroll-margin-top: 96px; margin-top: 30px; }
+    #affiliateArticleView .affiliate-section:first-child { margin-top: 0; }
+    #affiliateArticleView .affiliate-section > p { margin: 0 0 13px; color: #111; font-size: 14px; line-height: 1.72; }
+    #affiliateArticleView .affiliate-section-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 12px; }
+    #affiliateArticleView .affiliate-section-heading h2,
+    #affiliateArticleView .affiliate-section-heading h3 { margin: 0; color: #0d0e11; font-size: 18px; font-weight: 750; line-height: 1.4; }
+    #affiliateArticleView .affiliate-section-heading h3 { font-size: 15px; }
+    #affiliateArticleView .affiliate-steps { display: grid; gap: 12px; margin: 14px 0 16px; padding: 0; list-style: none; counter-reset: affiliate-step; }
+    #affiliateArticleView .affiliate-steps li { display: grid; grid-template-columns: 32px minmax(0,1fr); align-items: center; gap: 12px; color: #111; font-size: 14px; line-height: 1.65; counter-increment: affiliate-step; }
+    #affiliateArticleView .affiliate-steps li::before { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; background: #0B0D10; color: #F4C44E; content: counter(affiliate-step); font-size: 13px; font-weight: 750; }
+    #affiliateArticleView .affiliate-list { margin: 8px 0 14px; padding-left: 21px; color: #111; font-size: 13px; line-height: 1.7; }
+    #affiliateArticleView .affiliate-list li + li { margin-top: 6px; }
+    #affiliateArticleView .affiliate-example { margin: 12px 0; padding: 14px 16px; border: 1px solid #E8DDC6; border-radius: 12px; background: #FCF9F2; color: #222; font-size: 13px; line-height: 1.7; }
+    #affiliateArticleView .affiliate-divider { margin: 32px 0; border: 0; border-top: 1px solid #E8DDC6; }
+    #affiliateArticleView .affiliate-updated { margin: 24px 0 0; padding-top: 12px; border-top: 1px solid #ECE7DA; color: #777; font-size: 11px; }
+    #affiliateArticleView .affiliate-copy-status { margin-top: 18px !important; }
+    #affiliateArticleView .affiliate-rules-card { padding: 20px; border: 1px solid #ECE7DA; border-radius: 14px; background: #fff; }
     .instant-funding-tabs .rule-tab { padding: 9px 13px; border-radius: 999px; }
     .instant-funding-violation-summary { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 14px 0 20px; }
     .instant-funding-violation-card { padding: 16px; border: 1px solid #ECE7DA; border-radius: 16px; background: #FFFFFF; }
@@ -2733,42 +2758,65 @@
         <button class="rule-tab" id="affiliateTabRules" type="button" role="tab" aria-selected="false" aria-controls="affiliatePanelRules" data-affiliate-tab="rules" tabindex="-1">Promotion rules</button>
       </div>
 
+      <nav class="affiliate-jump-links" id="affiliateCommissionLinks" aria-label="Commissions in this tab" data-affiliate-commission-links hidden>
+        <p class="in-this-tab-label">IN THIS TAB</p>
+        <div class="article-anchor-list">
+          <a class="article-anchor" href="#affiliate-compensation">How does the compensation structure work in the Affiliate program?</a>
+          <a class="article-anchor" href="#affiliate-withdrawal">When can I withdraw my affiliate commission?</a>
+        </div>
+      </nav>
+
       <section class="rule-panel affiliate-panel" id="affiliatePanelJoin" role="tabpanel" aria-labelledby="affiliateTabJoin" data-affiliate-panel="join">
-        <section class="guard-section" id="affiliate-how-to-become">
-          <h2>How to Become an Affiliate?</h2>
+        <section class="affiliate-section" id="affiliate-how-to-become">
+          <div class="affiliate-section-heading"><h2>How to Become an Affiliate?</h2><button class="guard-copy-link" type="button" data-copy-link="affiliate-how-to-become">Copy link</button></div>
           <p>You apply to the affiliate program from your KnifeFunded dashboard.</p>
-          <h3>How to apply</h3>
-          <ol class="guard-article-list">
+          <div class="affiliate-section-heading" id="affiliate-how-to-apply"><h3>How to apply</h3><button class="guard-copy-link" type="button" data-copy-link="affiliate-how-to-apply">Copy link</button></div>
+          <ol class="affiliate-steps">
             <li>Log in to your KnifeFunded dashboard. If you don't have an account yet, create one first.</li>
             <li>Open the Affiliate section.</li>
             <li>Fill in the application form with all the required details.</li>
           </ol>
           <p>Our team reviews every application. Once you're approved, you'll find your affiliate link and your invite link in the Affiliate section.</p>
-          <h3>If another affiliate invited you</h3>
-          <p>Apply through their invite link. That makes you their sub-affiliate, and it doesn't reduce your own commission. If you already joined without their link, you'd need to apply again through it to be linked to them.</p>
-          <h3>What you earn</h3>
-          <p>15% on every new customer you refer, 10% on their later purchases, and 5% of the sales made by any affiliates you invite.</p>
+          <div class="affiliate-section-heading" id="affiliate-invited"><h3>If another affiliate invited you</h3><button class="guard-copy-link" type="button" data-copy-link="affiliate-invited">Copy link</button></div>
+          <p>Apply through their invite link. That makes you their sub-affiliate, and it doesn't reduce your own commission.</p>
+          <p>If you already joined without their link, you'd need to apply again through it to be linked to them.</p>
+          <div class="affiliate-section-heading" id="affiliate-what-you-earn"><h3>What you earn</h3><button class="guard-copy-link" type="button" data-copy-link="affiliate-what-you-earn">Copy link</button></div>
+          <p>15% on every new customer you refer, 10% on their later purchases, and 5% of the sales made by any affiliates you invite. See <a class="article-anchor" href="#affiliate-compensation" data-affiliate-tab-link="commissions">How does the compensation structure work in the Affiliate program?</a> for the details and an example.</p>
+          <p class="affiliate-updated">Updated 1 January 2027</p>
         </section>
       </section>
 
       <section class="rule-panel affiliate-panel" id="affiliatePanelCommissions" role="tabpanel" aria-labelledby="affiliateTabCommissions" data-affiliate-panel="commissions" hidden>
-        <section class="guard-section" id="affiliate-compensation">
-          <h2>How does the compensation structure work in the Affiliate program?</h2>
+        <section class="affiliate-section" id="affiliate-compensation">
+          <div class="affiliate-section-heading"><h2>How does the compensation structure work in the Affiliate program?</h2><button class="guard-copy-link" type="button" data-copy-link="affiliate-compensation">Copy link</button></div>
           <p>You earn commission on every sale made through your affiliate link. You also earn 5% of the sales made by affiliates you invite, called sub-affiliates.</p>
-          <h3>Your commission</h3>
-          <ul class="guard-article-list">
+          <div class="affiliate-section-heading" id="affiliate-your-commission"><h3>Your commission</h3><button class="guard-copy-link" type="button" data-copy-link="affiliate-your-commission">Copy link</button></div>
+          <ul class="affiliate-list">
             <li>15% commission on every new customer you refer.</li>
-            <li>10% commission on any later purchases these customers make.</li>
-            <li>Challenge purchases and add-ons earn commission. Resets don't. Commission is calculated on the price the customer paid, after any discount. Your own purchases don't earn commission.</li>
+            <li>10% commission on any later purchases those customers make.</li>
           </ul>
-          <h3>Three ways to earn commission</h3>
-          <ul class="guard-article-list">
-            <li>Your referral link (30-day cookie).</li>
-            <li>Your coupon code (no time limit, even if the customer never clicked your link).</li>
-            <li>Your giveaways (linked for 14 days).</li>
+          <p class="affiliate-example">Example: you refer Anna. She buys a $100 account, then another $100 account. You earn $15 on her first purchase and $10 on her second.</p>
+          <p>Challenge purchases and add-ons earn commission. Resets don't.</p>
+          <p>Commission is calculated on the price the customer paid, after any discount. Your own purchases don't earn commission.</p>
+          <div class="affiliate-section-heading" id="affiliate-three-ways"><h3>Three ways to earn commission</h3><button class="guard-copy-link" type="button" data-copy-link="affiliate-three-ways">Copy link</button></div>
+          <ul class="affiliate-list">
+            <li>Your referral link. A purchase counts if it's made within 30 days of clicking your link.</li>
+            <li>Your coupon code. Every purchase made with your coupon code counts, with no time limit, even if the customer never clicked your link.</li>
+            <li>Your giveaways. Everyone who joins one of your giveaways is linked to you for 14 days. Their purchases in those 14 days count, even if they create an account first.</li>
           </ul>
-          <h3>Sub-affiliate commission</h3>
-          <p>Invite other creators, influencers or traders to apply with your invite link and earn 5% of the full amount of every sale they make (one level only, does not come out of their commission).</p>
+          <div class="affiliate-section-heading" id="affiliate-coupon-code"><h3>Your coupon code</h3><button class="guard-copy-link" type="button" data-copy-link="affiliate-coupon-code">Copy link</button></div>
+          <p>Your coupon code stays the same, but its discount follows our current offer, so the % off can change. Every Monday, check the discount in the Coupons tab of your affiliate dashboard and make sure your content shows the right one.</p>
+          <div class="affiliate-section-heading" id="affiliate-giveaways"><h3>Giveaways</h3><button class="guard-copy-link" type="button" data-copy-link="affiliate-giveaways">Copy link</button></div>
+          <p>You can run giveaways from the Giveaways tab in the Affiliate section of your dashboard. Every sale from someone who joined your giveaway earns commission, the same as a sale through your link.</p>
+          <div class="affiliate-section-heading" id="affiliate-sub-commission"><h3>Sub-affiliate commission</h3><button class="guard-copy-link" type="button" data-copy-link="affiliate-sub-commission">Copy link</button></div>
+          <p>Invite other creators, influencers or traders to apply to the affiliate program with your invite link. Everyone who is approved after applying through it becomes your sub-affiliate, and you earn 5% of the full amount of every sale they make.</p>
+          <p>Your sub-affiliates still earn their own full 15% or 10% on those sales. Your 5% doesn't come out of their commission.</p>
+          <p>You earn the 5% for as long as your sub-affiliate's account stays active. If their affiliate account is disabled for any reason, including fraud, the 5% stops.</p>
+          <p>Someone only becomes your sub-affiliate by applying through your invite link. An affiliate who already joined without it can't be linked to you unless they apply again through your link.</p>
+          <p>There is no limit on how many sub-affiliates you can invite. The 5% covers one level only, so you don't earn on affiliates that your sub-affiliates invite.</p>
+          <p>Your invite link is in the Affiliate section of your dashboard.</p>
+          <div class="affiliate-section-heading" id="affiliate-example"><h3>Example</h3><button class="guard-copy-link" type="button" data-copy-link="affiliate-example">Copy link</button></div>
+          <p>Say you invite 10 creators and each of them makes $2,000 in sales this month. That's $20,000 in total, and 5% of it is $1,000 for you, without selling anything extra yourself.</p>
           <div class="guard-table-scroll" role="region" aria-label="Sub-affiliate commission examples" tabindex="0">
             <table class="guard-table">
               <thead><tr><th scope="col">SUB-AFFILIATES</th><th scope="col">SALES EACH PER MONTH</th><th scope="col">TOTAL SALES</th><th scope="col">YOUR 5%</th></tr></thead>
@@ -2780,19 +2828,48 @@
               </tbody>
             </table>
           </div>
+          <p>If your sub-affiliates grow and sell more, your 5% grows with them.</p>
+          <div class="affiliate-section-heading" id="affiliate-when-request"><h3>When you can request your commission</h3><button class="guard-copy-link" type="button" data-copy-link="affiliate-when-request">Copy link</button></div>
+          <p>You can request a commission 30 days after it's credited to your account. Each commission has its own 30 days. For example, commission credited on 1 January can be requested from 31 January.</p>
+          <p>The minimum payout request is $100, and you need to complete identity verification (KYC) before your first payout. For payout methods and more detail, see <a class="article-anchor" href="#affiliate-withdrawal">When can I withdraw my affiliate commission?</a></p>
+          <div class="affiliate-section-heading" id="affiliate-cookie-tracking"><h3>Cookie tracking</h3><button class="guard-copy-link" type="button" data-copy-link="affiliate-cookie-tracking">Copy link</button></div>
+          <p>We use a 30-day cookie. If someone clicks your link and buys within 30 days, the sale counts toward your commission. Purchases after those 30 days don't count, unless the customer uses your coupon code. For example, if someone clicks your link and buys on day 29 and again on day 31, only the first purchase earns commission.</p>
+          <div class="affiliate-section-heading" id="affiliate-refunds"><h3>Refunds and chargebacks</h3><button class="guard-copy-link" type="button" data-copy-link="affiliate-refunds">Copy link</button></div>
+          <p>If a sale you referred is refunded or charged back, the commission on it is removed, even if its 30 days have already passed. If it was already paid out, it's deducted from your balance.</p>
+          <p>We may disable the affiliate account of affiliates with a high number of refunds or chargebacks.</p>
+          <div class="affiliate-section-heading" id="affiliate-paid-ads"><h3>Paid ads</h3><button class="guard-copy-link" type="button" data-copy-link="affiliate-paid-ads">Copy link</button></div>
+          <p>Running paid ads to earn commission is not allowed. See <a class="article-anchor" href="#affiliate-paid-ads-rules" data-affiliate-tab-link="rules">Can I use paid ads to earn affiliate commissions?</a></p>
+          <p class="affiliate-updated">Updated 1 January 2027</p>
         </section>
-        <section class="guard-section" id="affiliate-withdrawal">
-          <h2>When can I withdraw my affiliate commission?</h2>
-          <p>You can request affiliate commission 30 days after it's credited to your account. Minimum payout request is $100. You need to complete identity verification (KYC) before your first payout. Payouts are sent by crypto or Skrill and usually take 2 days to process. Refunds and chargebacks deduct the commission from your balance.</p>
+        <hr class="affiliate-divider" />
+        <section class="affiliate-section" id="affiliate-withdrawal">
+          <div class="affiliate-section-heading"><h2>When can I withdraw my affiliate commission?</h2><button class="guard-copy-link" type="button" data-copy-link="affiliate-withdrawal">Copy link</button></div>
+          <p>You can request affiliate commission 30 days after it's credited to your account.</p>
+          <div class="affiliate-section-heading" id="affiliate-wait"><h3>The 30-day wait</h3><button class="guard-copy-link" type="button" data-copy-link="affiliate-wait">Copy link</button></div>
+          <p>Each commission has its own 30 days, counted from the day it's credited.</p>
+          <ul class="affiliate-list">
+            <li>Credited on 1 January: you can request it from 31 January.</li>
+            <li>Credited on 15 January: you can request it from 14 February.</li>
+          </ul>
+          <p>If a sale is refunded or charged back, its commission is removed, even after its 30 days have passed.</p>
+          <div class="affiliate-section-heading" id="affiliate-minimum"><h3>Minimum amount</h3><button class="guard-copy-link" type="button" data-copy-link="affiliate-minimum">Copy link</button></div>
+          <p>The minimum payout request is $100. Only commission that has passed its 30 days counts toward it.</p>
+          <div class="affiliate-section-heading" id="affiliate-how-to-request"><h3>How to request</h3><button class="guard-copy-link" type="button" data-copy-link="affiliate-how-to-request">Copy link</button></div>
+          <p>Request your payout from the Affiliate section of your dashboard.</p>
+          <p>You need to complete identity verification (KYC) before your first payout. Payouts are sent by crypto or Skrill and usually take 2 days to process.</p>
+          <p>For commission rates and sub-affiliate commission, see <a class="article-anchor" href="#affiliate-compensation" data-affiliate-tab-link="commissions">How does the compensation structure work in the Affiliate program?</a></p>
+          <p class="affiliate-updated">Updated 1 January 2027</p>
         </section>
       </section>
 
       <section class="rule-panel affiliate-panel" id="affiliatePanelRules" role="tabpanel" aria-labelledby="affiliateTabRules" data-affiliate-panel="rules" hidden>
-        <section class="guard-section" id="affiliate-paid-ads">
-          <h2>Can I use paid ads to earn affiliate commissions?</h2>
+        <section class="affiliate-section affiliate-rules-card" id="affiliate-paid-ads-rules">
+          <div class="affiliate-section-heading"><h2>Can I use paid ads to earn affiliate commissions?</h2><button class="guard-copy-link" type="button" data-copy-link="affiliate-paid-ads-rules">Copy link</button></div>
           <p>No. Using paid ads (such as Google Ads, Facebook Ads, Bing Ads, or similar platforms) to generate affiliate commissions is strictly prohibited. Any affiliate found doing so may have their account suspended and commissions forfeited. We recommend promoting organically through content, community engagement, and social sharing in line with our affiliate guidelines.</p>
+          <p class="affiliate-updated">Updated 1 January 2027</p>
         </section>
       </section>
+      <p class="copy-status affiliate-copy-status" data-copy-status role="status" aria-live="polite"></p>
       <a class="article-back-link" href="#faqHome" data-affiliate-back>← Back to Help Center</a>
     </article>
     <section class="support-card editorial-support-card" aria-labelledby="affiliateSupportTitle">
@@ -3128,6 +3205,8 @@
         showView("whyKnifeFundedView");
       }
       function selectAffiliateTab(tabName, focusTab = false) {
+        const commissionLinks = $("[data-affiliate-commission-links]", affiliateArticleView);
+        if (commissionLinks) commissionLinks.hidden = tabName !== "commissions";
         $$("[data-affiliate-tab]").forEach(tab => {
           const selected = tab.dataset.affiliateTab === tabName;
           tab.setAttribute("aria-selected", String(selected));
