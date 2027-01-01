@@ -3665,67 +3665,7 @@
         selectOneStepApexTab(oneStepApexArticleView, tabName);
       }
       function openOneStepApexMaxArticle(tabName = "evaluation") {
-        const view = oneStepApexMaxArticleView;
-        view.innerHTML = oneStepApexArticleView.innerHTML;
-        const ids = new Map($$("[id]", view).map(element => [element.id, `apexMax_${element.id}`]));
-        $$("[id]", view).forEach(element => { element.id = ids.get(element.id); });
-        $$("*", view).forEach(element => {
-          ["aria-labelledby", "aria-controls", "aria-describedby", "for", "data-copy-link"].forEach(attribute => {
-            const value = element.getAttribute(attribute);
-            if (value) {
-              element.setAttribute(attribute, value.split(/\s+/).map(id => ids.get(id) || id).join(" "));
-            }
-          });
-          ["aria-label", "title"].forEach(attribute => {
-            const value = element.getAttribute(attribute);
-            if (value) element.setAttribute(attribute, value.replaceAll("1-Step Apex", "1-Step Apex Max (8% DD)"));
-          });
-          const href = element.getAttribute("href");
-          if (href?.startsWith("#")) element.setAttribute("href", `#${ids.get(href.slice(1)) || href.slice(1)}`);
-        });
-        const walker = document.createTreeWalker(view, NodeFilter.SHOW_TEXT);
-        while (walker.nextNode()) {
-          walker.currentNode.nodeValue = walker.currentNode.nodeValue
-            .replaceAll("1-STEP APEX MODEL", "1-STEP APEX MAX (8% DD) MODEL")
-            .replaceAll("1-Step Apex", "1-Step Apex Max (8% DD)")
-            .replaceAll("6% Static DD", "8% Static DD")
-            .replaceAll("6% (Static DD)", "8% (Static DD)")
-            .replaceAll("94%", "92%")
-            .replaceAll("Deduction (6%)", "Deduction (8%)")
-            .replaceAll("$100,000 × 6% = $6,000", "$100,000 × 8% = $8,000")
-            .replaceAll("$100,000 - $6,000 = $94,000", "$100,000 - $8,000 = $92,000")
-            .replaceAll("$94,000.", "$92,000.");
-        }
-        view.setAttribute("aria-labelledby", "apexMax_oneStepApexTitle");
-        $$("[data-apex-panel]", view).forEach(panel => {
-          panel.insertAdjacentHTML("beforeend", '<p class="instant-funding-updated">Updated 30 December 2026</p>');
-        });
-        showView(view.id);
-        selectOneStepApexTab(view, tabName);
-        view.querySelector(".article-back-link").addEventListener("click", event => {
-          event.preventDefault();
-          goBack();
-        });
-        view.querySelector("[data-browse-topics]").addEventListener("click", showRulesListing);
-        view.querySelector("[data-placeholder]")?.addEventListener("click", event => openArticle(event.currentTarget.dataset.placeholder));
-        const input = view.querySelector("[data-article-search]");
-        input.addEventListener("change", () => searchFromArticle(input.value));
-        input.addEventListener("keydown", event => {
-          if (event.key !== "Enter") return;
-          event.preventDefault();
-          searchFromArticle(input.value);
-        });
-        $$("[data-apex-tab]", view).forEach((tab, index, tabs) => {
-          tab.addEventListener("click", () => selectOneStepApexTab(view, tab.dataset.apexTab));
-          tab.addEventListener("keydown", event => {
-            if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-            event.preventDefault();
-            const nextIndex = event.key === "Home" ? 0
-              : event.key === "End" ? tabs.length - 1
-              : (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
-            selectOneStepApexTab(view, tabs[nextIndex].dataset.apexTab, true);
-          });
-        });
+        openEvaluationModelDetail("apexMax", tabName);
       }
       function selectClassicTab(tabName, focusTab = false) {
         $$("[data-classic-tab]", classicArticleView).forEach(tab => {
@@ -3745,8 +3685,7 @@
         });
       }
       function openClassicArticle(tabName = "evaluation") {
-        showView("classicArticleView");
-        selectClassicTab(tabName);
+        openEvaluationModelDetail("classic", tabName);
       }
       function selectPremiumTab(tabName, focusTab = false) {
         $$("[data-premium-tab]").forEach(tab => {
@@ -3766,8 +3705,306 @@
         });
       }
       function openPremiumArticle(tabName = "evaluation") {
-        showView("premiumArticleView");
-        selectPremiumTab(tabName);
+        openEvaluationModelDetail("premium", tabName);
+      }
+      const evaluationModelDetails = {
+        apexMax: {
+          view: oneStepApexMaxArticleView, prefix: "apexMax", title: "1-Step Apex Max (8% DD)",
+          eyebrow: "1-STEP APEX MAX (8% DD) MODEL", type: "1-Step Evaluation",
+          description: "1-Step Apex Max: a one-step challenge with an 80% bi-weekly profit split. Profit targets, loss limits and payout rules for the evaluation and funded account.",
+          accountSizes: "$5,000, $10,000, $25,000, $50,000 and $100,000.",
+          phases: [
+            { name: "Step 1 (Evaluation)", target: "12%", daily: "4%", overall: "8% (Static)", days: "3 Days", cap: "No Limit", consistency: "No", guard: "No" },
+            { name: "Step 2 (Funded)", target: "None", daily: "4%", overall: "8% (Static)", days: "3 Days (per payout)", cap: "$4,000", consistency: "No", guard: "Yes" }
+          ],
+          split: "80%", fundedDays: "3", dayOneBalance: "$105,000", dayOneEquity: "$107,000",
+          drawdownChoices: ["4%"], dailyFloors: ["$102,720"], staticPercent: "8%", staticDeduction: "$8,000", staticFloor: "$92,000"
+        },
+        classic: {
+          view: classicArticleView, prefix: "classic", title: "2-Step Classic",
+          eyebrow: "2-STEP CLASSIC MODEL", type: "2-Step Evaluation",
+          description: "2-Step Classic: a two-step challenge with an 80% bi-weekly profit split. Profit targets, loss limits and payout rules for both evaluation steps and the funded account.",
+          accountSizes: "$5,000, $10,000, $25,000, $50,000 and $100,000.",
+          phases: [
+            { name: "Step 1 (Evaluation)", target: "10%", daily: "5%", overall: "10% (Static)", days: "3 Days", cap: "No Limit", consistency: "No", guard: "No" },
+            { name: "Step 2 (Evaluation)", target: "5%", daily: "5%", overall: "10% (Static)", days: "3 Days", cap: "No Limit", consistency: "No", guard: "No" },
+            { name: "Step 3 (Funded)", target: "None", daily: "5%", overall: "10% (Static)", days: "3 Days (per payout)", cap: "$4,000", consistency: "No", guard: "Yes" }
+          ],
+          split: "80%", fundedDays: "3", dayOneBalance: "$105,000", dayOneEquity: "$107,000",
+          drawdownChoices: ["5%"], dailyFloors: ["$101,650"], staticPercent: "10%", staticDeduction: "$10,000", staticFloor: "$90,000"
+        },
+        premium: {
+          view: premiumArticleView, prefix: "premium", title: "2-Step Premium",
+          eyebrow: "2-STEP PREMIUM MODEL", type: "2-Step Evaluation",
+          description: "2-Step Premium: a two-step challenge with an 85% profit split. Profit targets, loss limits and payout rules for both evaluation steps and the funded account.",
+          accountSizes: "$5,000, $10,000, $25,000, $50,000, $100,000 and $200,000.",
+          phases: [
+            { name: "Step 1 (Evaluation)", target: "10%", daily: "3%, 4% or 5%", overall: "10% (Static)", days: "3 Days", cap: "No Limit", consistency: "No", guard: "No" },
+            { name: "Step 2 (Evaluation)", target: "5% or 6%", daily: "3%, 4% or 5%", overall: "10% (Static)", days: "3 Days", cap: "No Limit", consistency: "No", guard: "No" },
+            { name: "Step 3 (Funded)", target: "None", daily: "3%, 4% or 5%", overall: "10% (Static)", days: "7 Days (per payout)", cap: "$4,000", consistency: "No", guard: "Yes" }
+          ],
+          split: "85%", fundedDays: "7", dayOneBalance: "$105,000", dayOneEquity: "$107,000",
+          drawdownChoices: ["3%", "4%", "5%"], dailyFloors: ["$103,790", "$102,720", "$101,650"], staticPercent: "10%", staticDeduction: "$10,000", staticFloor: "$90,000"
+        }
+      };
+      const evaluationModelTabs = [
+        ["evaluation", "Evaluation to funded"],
+        ["violations", "Account violations"],
+        ["rules", "Rules and consistency"],
+        ["rewards", "Rewards"],
+        ["conditions", "Trading conditions"]
+      ];
+      function selectEvaluationModelTab(view, tabName, focusTab = false) {
+        $$("[data-evalmodel-tab]", view).forEach(tab => {
+          const selected = tab.dataset.evalmodelTab === tabName;
+          tab.setAttribute("aria-selected", String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          if (selected && focusTab) tab.focus();
+        });
+        $$("[data-evalmodel-panel]", view).forEach(panel => {
+          const selected = panel.dataset.evalmodelPanel === tabName;
+          panel.hidden = !selected;
+          panel.classList.remove("is-entering");
+          if (selected) {
+            void panel.offsetWidth;
+            panel.classList.add("is-entering");
+          }
+        });
+      }
+      function evaluationModelUpdated() {
+        return '<p class="instant-funding-updated">Updated 1 January 2027</p>';
+      }
+      function evaluationModelOverview(model) {
+        const headings = model.phases.map(phase => `<th scope="col">${phase.name.toUpperCase()}</th>`).join("");
+        const rows = [
+          ["Profit Target", phase => phase.target],
+          ["Daily Drawdown", phase => phase.daily],
+          ["Max Overall Loss", phase => phase.overall],
+          ["Minimum Profitable Days", phase => phase.days],
+          ["Max Daily Profit", phase => phase.cap],
+          ["Consistency Rule", phase => phase.consistency],
+          ["Knife Guard", phase => phase.guard]
+        ].map(([label, value]) => `<tr><td>${label}</td>${model.phases.map(phase => `<td>${value(phase)}</td>`).join("")}</tr>`).join("");
+        return `<div class="model-comparison-table-scroll" role="region" aria-label="${model.title} model overview" tabindex="0">
+          <table class="model-comparison-table">
+            <thead><tr><th scope="col">MODEL OVERVIEW</th>${headings}</tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>`;
+      }
+      function evaluationModelEvaluationPanel(model) {
+        const steps = model.phases.map((phase, index) => {
+          const id = `${model.prefix}-step-${index + 1}`;
+          if (index === model.phases.length - 1 && phase.target === "None") {
+            return `<section id="${id}">
+              <div class="guard-section-heading"><h2>${phase.name}</h2><button class="guard-copy-link" type="button" data-copy-link="${id}">Copy link</button></div>
+              <ul class="guard-article-list">
+                <li>Complete at least ${model.fundedDays} profitable days, each with a minimum of 0.5% profit, to be eligible for a payout. The count resets after each payout.</li>
+                <li>Follow all trading rules and loss limits, including Knife Guard.</li>
+              </ul>
+            </section>`;
+          }
+          const advance = index === model.phases.length - 2
+            ? "After passing this step, your entire evaluation is reviewed. If successful, you receive your funded account."
+            : `After passing ${phase.name}, you automatically proceed to ${model.phases[index + 1].name}.`;
+          const target = phase.target.includes("or")
+            ? `Achieve the profit target you chose at checkout, ${phase.target}.`
+            : `Achieve a ${phase.target} profit target.`;
+          return `<section id="${id}">
+            <div class="guard-section-heading"><h2>${phase.name}</h2><button class="guard-copy-link" type="button" data-copy-link="${id}">Copy link</button></div>
+            <p>To pass ${phase.name}, you must:</p>
+            <ul class="guard-article-list">
+              <li>${target}</li>
+              <li>Complete at least 3 profitable days.</li>
+              <li>Follow all trading rules and loss limits.</li>
+            </ul>
+            <p>${advance}</p>
+          </section>`;
+        }).join("");
+        const options = model.prefix === "premium" ? `<section id="premium-checkout-options">
+          <div class="guard-section-heading"><h2>Options you choose at checkout</h2><button class="guard-copy-link" type="button" data-copy-link="premium-checkout-options">Copy link</button></div>
+          <ul class="guard-article-list">
+            <li>Step 2 profit target: 5% or 6%.</li>
+            <li>Daily drawdown: 3%, 4% or 5%. Your choice applies in every step, including the funded account.</li>
+          </ul>
+        </section>` : "";
+        const overviewId = `${model.prefix}-model-overview`;
+        const minDayId = `${model.prefix}-minimum-profitable-day`;
+        return `<p>${model.title} is a ${model.type.toLowerCase()} with a ${model.split} profit split. You pass the evaluation phase${model.phases.length === 3 ? "s" : ""}, then trade a simulated funded account and request payouts under the rules below.</p>
+          <p><strong>Account sizes:</strong> ${model.accountSizes}</p>
+          ${options}
+          <section id="${overviewId}">
+            <div class="guard-section-heading"><h2>Model overview</h2><button class="guard-copy-link" type="button" data-copy-link="${overviewId}">Copy link</button></div>
+            ${evaluationModelOverview(model)}
+          </section>
+          ${steps}
+          <section id="${minDayId}">
+            <div class="guard-section-heading"><h2>What is a minimum profitable day?</h2><button class="guard-copy-link" type="button" data-copy-link="${minDayId}">Copy link</button></div>
+            <p>A minimum profitable day is a day on which you close at least one position and your profit for that day is at least 0.5% of the initial account balance, net of fees and commissions.</p>
+          </section>
+          ${evaluationModelUpdated()}`;
+      }
+      function evaluationModelViolations(model) {
+        const dailyExample = model.drawdownChoices.map((percent, index) => {
+          const deduction = (107000 * Number.parseFloat(percent) / 100).toLocaleString();
+          return `<div class="guard-example-row"><span>At ${percent}</span><strong>${model.dayOneEquity} × ${percent} = $${deduction}, so stay above ${model.dailyFloors[index]}</strong></div>`;
+        }).join("");
+        const dailyId = `${model.prefix}-daily-drawdown`;
+        const lossId = `${model.prefix}-maximum-loss`;
+        const knifeId = `${model.prefix}-knife-guard`;
+        return `<section id="${model.prefix}-violations-heading">
+            <div class="guard-section-heading"><h2>Account violations (hard breach)</h2><button class="guard-copy-link" type="button" data-copy-link="${model.prefix}-violations-heading">Copy link</button></div>
+            <p>Breaking either of these limits closes the account immediately.</p>
+          </section>
+          <section id="${dailyId}">
+            <div class="guard-section-heading"><h2>1. Daily Drawdown Limit — ${model.drawdownChoices.join(", ")}</h2><button class="guard-copy-link" type="button" data-copy-link="${dailyId}">Copy link</button></div>
+            <p>At 5:00 PM EST, we check the higher value between your account balance and account equity. We subtract your daily drawdown percentage from that value to set your limit for the next trading day.</p>
+            <div class="guard-example"><p class="guard-example-label">WORKED EXAMPLE</p>
+              <div class="guard-example-row"><span>Account balance</span><strong>${model.dayOneBalance}</strong></div>
+              <div class="guard-example-row"><span>Account equity (the higher value)</span><strong>${model.dayOneEquity}</strong></div>
+              ${dailyExample}
+            </div>
+          </section>
+          <section id="${lossId}">
+            <div class="guard-section-heading"><h2>2. Maximum Loss Limit (Static) — ${model.staticPercent}</h2><button class="guard-copy-link" type="button" data-copy-link="${lossId}">Copy link</button></div>
+            <p>Your account balance or equity must never drop below ${model.staticFloor} (the initial account size minus ${model.staticPercent}). The limit does not move as your balance grows.</p>
+            <div class="guard-example"><p class="guard-example-label">WORKED EXAMPLE</p>
+              <div class="guard-example-row"><span>Account size</span><strong>$100,000</strong></div>
+              <div class="guard-example-row"><span>Calculation</span><strong>$100,000 × ${model.staticPercent} = ${model.staticDeduction}</strong></div>
+              <p class="guard-example-footer">Your balance and equity must never drop below ${model.staticFloor}.</p>
+            </div>
+          </section>
+          <section id="${knifeId}">
+            <div class="guard-section-heading"><h2>Knife Guard (funded account only)</h2><button class="guard-copy-link" type="button" data-copy-link="${knifeId}">Copy link</button></div>
+            <p>Knife Guard does not apply during evaluation. On the funded account, it triggers when the combined floating loss of your open positions reaches 1% of your initial account size ($1,000 on a $100,000 account).</p>
+            <ul class="guard-article-list">
+              <li>1st trigger: Profit split drops to 60%; the account remains active.</li>
+              <li>2nd trigger: Profit split drops to 40%; the account remains active.</li>
+              <li>3rd trigger: Profit split drops to 20%; the account remains active.</li>
+              <li>4th trigger: Open positions are closed and the account is breached.</li>
+            </ul>
+            <p>For the full rule, see <a class="article-anchor" href="#knifeGuardView" data-article-route-link="guard">Knife Guard</a>.</p>
+          </section>
+          ${evaluationModelUpdated()}`;
+      }
+      function evaluationModelRewards(model) {
+        const id = `${model.prefix}-rewards`;
+        return `<section id="${id}">
+          <div class="guard-section-heading"><h2>Rewards and profit split</h2><button class="guard-copy-link" type="button" data-copy-link="${id}">Copy link</button></div>
+          <ul class="guard-article-list">
+            <li>Profit split: ${model.split}. You keep ${model.split} of your profit.</li>
+            <li>Payout schedule: Bi-weekly, every 14 days, after completing ${model.fundedDays} minimum profitable days of at least 0.5% net profit each. The day count resets after each payout.</li>
+            <li>Daily profit cap: Funded accounts have a $4,000 daily profit limit. Profit above this is deducted, but it is not a breach.</li>
+            <li>Best trade vs worst trade: Your largest winning trade must be at least as large as your largest losing trade; a tie passes.</li>
+            <li>Fee refund: Your evaluation fee is refunded with your fourth payout on the account.</li>
+            <li>Scaling: Available on this model. See <a class="article-anchor" href="#growthArticleView" data-article-route-link="growth">Scaling, resets and Knife Points</a>.</li>
+          </ul>
+        </section>${evaluationModelUpdated()}`;
+      }
+      function renderEvaluationModel(model) {
+        const heroMetrics = [
+          ["Type", model.type],
+          ["Profit Target", model.phases.map(phase => phase.target).join(" / ")],
+          ["Daily Drawdown", model.phases.map(phase => phase.daily).join(" / ")],
+          ["Max Overall Loss", model.phases.map(phase => phase.overall).join(" / ")],
+          ["Minimum Profitable Days", model.phases.map(phase => phase.days).join(" / ")],
+          ["Max Daily Profit", model.phases.map(phase => phase.cap).join(" / ")],
+          ["Consistency Rule", model.phases.map(phase => phase.consistency).join(" / ")],
+          ["Profit Split", `${model.split} Bi-weekly`],
+          ["Knife Guard", model.phases.map(phase => phase.guard).join(" / ")]
+        ].map(([label, value]) => `<li><strong style="color:#C29B48">${label}:</strong> ${value}</li>`).join("");
+        const panels = {
+          evaluation: evaluationModelEvaluationPanel(model),
+          violations: evaluationModelViolations(model),
+          rules: `<section id="${model.prefix}-other-rules">
+            <div class="guard-section-heading"><h2>Other rules</h2><button class="guard-copy-link" type="button" data-copy-link="${model.prefix}-other-rules">Copy link</button></div>
+            <p>All other trading and risk management rules apply, including the 80% margin rule in "All or Nothing" trading strategies. For leverage, see <a class="article-anchor" href="#rulePanelAllowed" data-article-route-link="rules">Trading rules</a>. For how to request a payout, see <a class="article-anchor" href="#rewardsArticleView" data-article-route-link="payout-how-it-works">Rewards and payouts</a>.</p>
+          </section>${evaluationModelUpdated()}`,
+          rewards: evaluationModelRewards(model),
+          conditions: `<section id="${model.prefix}-trading-conditions">
+            <div class="guard-section-heading"><h2>Optional add-on at checkout</h2><button class="guard-copy-link" type="button" data-copy-link="${model.prefix}-trading-conditions">Copy link</button></div>
+            <ul class="guard-article-list"><li>100% Profit Split</li></ul>
+          </section>${evaluationModelUpdated()}`
+        };
+        const tabs = evaluationModelTabs.map(([key, title], index) =>
+          `<button class="rule-tab" id="${model.prefix}Tab${key}" type="button" role="tab" aria-selected="${index === 0}" aria-controls="${model.prefix}Panel${key}" data-evalmodel-tab="${key}"${index ? ' tabindex="-1"' : ""}>${title}</button>`
+        ).join("");
+        const panelMarkup = evaluationModelTabs.map(([key, title], index) =>
+          `<section class="model-comparison-panel premium-panel" id="${model.prefix}Panel${key}" role="tabpanel" aria-labelledby="${model.prefix}Tab${key}" data-evalmodel-panel="${key}"${index ? " hidden" : ""}>${panels[key]}</section>`
+        ).join("");
+        model.view.setAttribute("aria-labelledby", `${model.prefix}Title`);
+        model.view.innerHTML = `<section class="article-tools" aria-label="Help center search">
+          <label class="article-search-wrap"><input class="article-search" type="search" placeholder="Search the help center..." aria-label="Search the help center" data-evalmodel-search /></label>
+          <button class="browse-topics" type="button" data-evalmodel-browse>Browse all topics</button>
+        </section>
+        <article class="model-comparison-card premium-article-card">
+          <p class="article-breadcrumb">Help Center <span>/</span> Models <span>/</span> ${model.title}</p>
+          <h1 id="${model.prefix}Title">${model.title}</h1>
+          <section class="premium-hero" aria-label="${model.title} model summary">
+            <p class="premium-hero-kicker">${model.eyebrow}</p>
+            <h2>${model.description}</h2>
+            <p>Values by phase: ${model.phases.map(phase => phase.name).join(" / ")}</p>
+            <ul style="margin:0; padding-left:21px; color:#f8f5ec; font-size:13px; line-height:1.7">${heroMetrics}</ul>
+            <p>Daily Drawdown resets daily at 5:00 PM EST.</p>
+          </section>
+          <div class="rule-tabs model-comparison-tabs premium-tabs" role="tablist" aria-label="${model.title} topics">${tabs}</div>
+          ${panelMarkup}
+          <p class="copy-status" data-copy-status role="status" aria-live="polite"></p>
+          <a class="article-back-link" href="#faqHome" data-evalmodel-back>← Back to Help Center</a>
+        </article>
+        <section class="support-card editorial-support-card" aria-label="Still need help">
+          <p class="eyebrow">SUPPORT</p><h2>Still need help?</h2>
+          <div class="support-options">
+            <article class="support-option"><span class="card-kicker">FASTEST</span><h3>Live chat</h3><p>Open the chat and talk to the KnifeFunded support team.</p><button class="support-action" type="button" data-placeholder="Live chat">Open live chat →</button></article>
+            <article class="support-option"><span class="card-kicker">EMAIL</span><h3><a href="mailto:support@knifefunded.com">support@knifefunded.com</a></h3><p>For anything that needs documents or a longer explanation.</p></article>
+          </div>
+        </section>
+        <footer class="footer minimal-footer">KnifeFunded Help Center</footer>`;
+        model.view.querySelector("[data-evalmodel-back]").addEventListener("click", event => {
+          event.preventDefault();
+          goBack();
+        });
+        model.view.querySelector("[data-evalmodel-browse]").addEventListener("click", showRulesListing);
+        model.view.querySelector("[data-placeholder]").addEventListener("click", event => openArticle(event.currentTarget.dataset.placeholder));
+        const input = model.view.querySelector("[data-evalmodel-search]");
+        input.addEventListener("change", () => searchFromArticle(input.value));
+        input.addEventListener("keydown", event => {
+          if (event.key !== "Enter") return;
+          event.preventDefault();
+          searchFromArticle(input.value);
+        });
+        $$("[data-evalmodel-tab]", model.view).forEach((tab, index, tabs) => {
+          tab.addEventListener("click", () => selectEvaluationModelTab(model.view, tab.dataset.evalmodelTab));
+          tab.addEventListener("keydown", event => {
+            if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+            event.preventDefault();
+            const nextIndex = event.key === "Home" ? 0
+              : event.key === "End" ? tabs.length - 1
+              : (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+            selectEvaluationModelTab(model.view, tabs[nextIndex].dataset.evalmodelTab, true);
+          });
+        });
+        $$("[data-copy-link]", model.view).forEach(button => button.addEventListener("click", async () => {
+          const url = new URL(window.location.href);
+          url.hash = button.dataset.copyLink;
+          const status = model.view.querySelector("[data-copy-status]");
+          try {
+            await navigator.clipboard.writeText(url.href);
+            status.textContent = "Link copied.";
+          } catch (error) {
+            status.textContent = "Unable to copy link. Copy the page address from your browser.";
+          }
+        }));
+        $$("[data-article-route-link]", model.view).forEach(link => link.addEventListener("click", event => {
+          event.preventDefault();
+          navigateToArticleRoute(link.dataset.articleRouteLink);
+        }));
+      }
+      function openEvaluationModelDetail(modelKey, tabName = "evaluation") {
+        const model = evaluationModelDetails[modelKey];
+        renderEvaluationModel(model);
+        showView(model.view.id);
+        selectEvaluationModelTab(model.view, tabName);
       }
       const instantFundingModels = {
         razor: {
@@ -4581,6 +4818,40 @@
       }
       if (initialAnchor === "one-step-apex-max" || initialAnchor === "oneStepApexMaxArticleView") {
         openOneStepApexMaxArticle();
+      }
+      const evaluationModelSectionAnchors = {};
+      Object.entries(evaluationModelDetails).forEach(([modelKey, model]) => {
+        [
+          ["model-overview", "evaluation"],
+          ["step-1", "evaluation"],
+          ["step-2", "evaluation"],
+          ["step-3", "evaluation"],
+          ["minimum-profitable-day", "evaluation"],
+          ["checkout-options", "evaluation"],
+          ["violations-heading", "violations"],
+          ["daily-drawdown", "violations"],
+          ["maximum-loss", "violations"],
+          ["knife-guard", "violations"],
+          ["other-rules", "rules"],
+          ["rewards", "rewards"],
+          ["trading-conditions", "conditions"]
+        ].forEach(([section, tabName]) => {
+          evaluationModelSectionAnchors[`${model.prefix}-${section}`] = { modelKey, tabName };
+        });
+      });
+      Object.assign(evaluationModelSectionAnchors, {
+        "premium-account-violations": { modelKey: "premium", tabName: "violations" },
+        "premium-daily-drawdown": { modelKey: "premium", tabName: "violations" },
+        "premium-maximum-loss": { modelKey: "premium", tabName: "violations" },
+        "premium-knife-guard": { modelKey: "premium", tabName: "violations" },
+        "premium-other-rules": { modelKey: "premium", tabName: "rules" },
+        "premium-rewards": { modelKey: "premium", tabName: "rewards" },
+        "premium-trading-conditions": { modelKey: "premium", tabName: "conditions" }
+      });
+      if (!initialHistoryRenderer && evaluationModelSectionAnchors[initialAnchor]) {
+        const { modelKey, tabName } = evaluationModelSectionAnchors[initialAnchor];
+        openEvaluationModelDetail(modelKey, tabName);
+        requestAnimationFrame(() => document.getElementById(initialAnchor)?.scrollIntoView());
       }
       const instantFundingAnchors = {
         "instant-razor": "razor",
