@@ -304,7 +304,7 @@
     .model-comparison-table td { min-width: 135px; padding: 12px 14px; border-bottom: 1px solid #efeadf; color: #1f1f1f; font-size: 12px; line-height: 1.55; vertical-align: top; }
     .model-comparison-table tbody tr:nth-child(even) td { background: #fcfbf8; }
     .model-comparison-table tbody tr:nth-child(odd) td { background: #fff; }
-    .model-comparison-table td:first-child { min-width: 160px; background: #faf8f3 !important; font-weight: 700; }
+    .model-comparison-table td:first-child { min-width: 160px; background: #faf8f3 !important; font-weight: 700; white-space: nowrap; }
     .model-comparison-table tbody tr:last-child td { border-bottom: 0; }
     .model-comparison-footnote { margin: 10px 0 24px !important; color: #6b6b6b !important; font-size: 11px !important; line-height: 1.6 !important; }
     .model-comparison-panel .model-comparison-footnote:last-child { margin-bottom: 0 !important; }
@@ -2537,78 +2537,78 @@
       <section class="model-comparison-panel" id="modelComparisonPanelEvaluation" role="tabpanel" aria-labelledby="modelComparisonTabEvaluation" data-model-comparison-panel="evaluation">
         <div class="model-comparison-table-scroll" role="region" aria-label="Evaluation model comparison" tabindex="0">
           <table class="model-comparison-table">
-            <thead><tr><th scope="col">Metric</th><th scope="col">1-Step Apex</th><th scope="col">2-Step Classic</th><th scope="col">2-Step Premium</th></tr></thead>
+            <thead><tr><th scope="col">METRIC</th><th scope="col">1-STEP APEX</th><th scope="col">2-STEP CLASSIC</th><th scope="col">2-STEP PREMIUM</th></tr></thead>
             <tbody>
               <tr><td>Starting Price ($5K)</td><td>$59 (was $79)</td><td>$29 (was $39)</td><td>$39 (was $49)</td></tr>
               <tr><td>Account Sizes</td><td>$5K, $10K, $25K, $50K, $100K</td><td>$5K, $10K, $25K, $50K, $100K</td><td>$5K, $10K, $25K, $50K, $100K</td></tr>
-              <tr><td>Profit Target</td><td>10%</td><td>Phase 1: 10% / Phase 2: 5%</td><td>Phase 1: 8% / Phase 2: 6%</td></tr>
-              <tr><td>Max Daily Loss</td><td>3%</td><td>5%</td><td>5%</td></tr>
-              <tr><td>Max Overall Loss</td><td>6% Static DD</td><td>10% Static DD</td><td>10% Static DD</td></tr>
+              <tr><td>Profit Target</td><td>10% / None</td><td>10% / 5% / None</td><td>10% / 5% or 6% / None</td></tr>
+              <tr><td>Daily Drawdown</td><td>3% / 3%</td><td>5% / 5% / 5%</td><td>3%, 4% or 5% (chosen at checkout)</td></tr>
+              <tr><td>Max Overall Loss</td><td>6% (Static) / 6% (Static)</td><td>10% (Static) / 10% (Static) / 10% (Static)</td><td>10% (Static) / 10% (Static) / 10% (Static)</td></tr>
               <tr><td>Trading Period</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td></tr>
-              <tr><td>Leverage</td><td>1:100</td><td>1:100</td><td>1:100</td></tr>
-              <tr><td>Rewards</td><td>80% Bi-weekly</td><td>80% Bi-weekly</td><td>80% Bi-weekly</td></tr>
-              <tr><td>Daily Profit Cap</td><td>No Limit / $2,000</td><td>No Limit / No Limit / $4,000</td><td>No Limit / No Limit / $4,000</td></tr>
-              <tr><td>Minimum Trading Days</td><td>3 Days</td><td>3 Days</td><td>3 Days</td></tr>
-              <tr><td>Consistency Rule</td><td>None</td><td>None</td><td>None</td></tr>
-              <tr><td>Knife Guard</td><td>No / Yes</td><td>No / No / Yes</td><td>No / No / Yes</td></tr>
+              <tr><td>Leverage</td><td>1:100 (Eval) / 1:50 (Funded)</td><td>1:100 (Eval) / 1:50 (Funded)</td><td>1:100 (Eval) / 1:50 (Funded)</td></tr>
+              <tr><td>Minimum Profitable Days</td><td>3 Days / 3 Days (per payout)</td><td>3 Days / 3 Days / 3 Days (per payout)</td><td>3 Days / 3 Days / 7 Days (per payout)</td></tr>
+              <tr><td>Daily Profit Cap</td><td>No Limit / $4,000</td><td>No Limit / No Limit / $4,000</td><td>No Limit / No Limit / $4,000</td></tr>
+              <tr><td>Consistency Rule</td><td>No / No</td><td>No / No / No</td><td>No / No / No</td></tr>
+              <tr><td>Profit Split</td><td>80% Bi-weekly</td><td>80% Bi-weekly</td><td>85% Bi-weekly</td></tr>
+              <tr><td>Knife Guard</td><td>No / Yes (Funded)</td><td>No / No / Yes (Funded)</td><td>No / No / Yes (Funded)</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="model-comparison-footnote">Values are listed by phase where applicable: Evaluation / Funded (1-Step) or Phase 1 / Phase 2 / Funded (2-Step). All evaluation accounts include unlimited trading time.</p>
+        <p class="model-comparison-footnote">Values are listed by phase: Step 1 (Evaluation) / Step 2 (Funded) for 1-Step Apex; Step 1 (Evaluation) / Step 2 (Evaluation) / Step 3 (Funded) for 2-Step models.</p>
         <p class="model-comparison-footnote">Updated 1 January 2027</p>
       </section>
 
       <section class="model-comparison-panel" id="modelComparisonPanelInstant" role="tabpanel" aria-labelledby="modelComparisonTabInstant" data-model-comparison-panel="instant" hidden>
         <div class="model-comparison-table-scroll" role="region" aria-label="Instant model comparison" tabindex="0">
           <table class="model-comparison-table">
-            <thead><tr><th scope="col">Metric</th><th scope="col">Instant Razor (Starter)</th><th scope="col">Instant Edge (Most Popular)</th><th scope="col">Instant Katana (6% DD)</th></tr></thead>
+            <thead><tr><th scope="col">METRIC</th><th scope="col">INSTANT RAZOR (STARTER)</th><th scope="col">INSTANT EDGE (MOST POPULAR)</th><th scope="col">INSTANT KATANA (6% DD)</th></tr></thead>
             <tbody>
               <tr><td>Access Type</td><td>Immediate Funded</td><td>Immediate Funded</td><td>Immediate Funded</td></tr>
               <tr><td>Starting Price ($5K)</td><td>$29 (was $39)</td><td>$49 (was $65)</td><td>$109 (was $149)</td></tr>
               <tr><td>Account Sizes</td><td>$5K, $10K, $25K, $50K, $100K</td><td>$5K, $10K, $25K, $50K, $100K</td><td>$5K, $10K, $25K, $50K, $100K</td></tr>
               <tr><td>Profit Target</td><td>None</td><td>None</td><td>None</td></tr>
-              <tr><td>Max Daily Loss</td><td>3%</td><td>3%</td><td>3%</td></tr>
-              <tr><td>Max Overall Loss</td><td>5% Trailing</td><td>6% Trailing</td><td>6% Static DD</td></tr>
+              <tr><td>Daily Drawdown</td><td>3% (resets daily)</td><td>3% (resets daily)</td><td>3% (resets daily)</td></tr>
+              <tr><td>Max Overall Loss</td><td>5% (Trailing)</td><td>6% (Trailing)</td><td>6% (Static)</td></tr>
               <tr><td>Trading Period</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td></tr>
-              <tr><td>Leverage</td><td>1:100</td><td>1:100</td><td>1:100</td></tr>
-              <tr><td>Consistency Rule</td><td>15% Rule</td><td>15% Rule</td><td>None</td></tr>
-              <tr><td>Minimum Profitable Days</td><td>5 Profitable Days at 0.5% net profit each before each payout</td><td>5 Profitable Days at 0.5% net profit each before each payout</td><td>5 Profitable Days at 0.5% net profit each before each payout</td></tr>
-              <tr><td>Max Open Risk Limit / Floating Loss Rule</td><td>1% Floating Loss (all open trades combined)</td><td>1% Floating Loss (all open trades combined)</td><td>1% Floating Loss (all open trades combined)</td></tr>
+              <tr><td>Leverage</td><td>1:50 (Funded)</td><td>1:50 (Funded)</td><td>1:50 (Funded)</td></tr>
+              <tr><td>Max Open Risk Limit</td><td>1% Floating Loss (all open trades combined)</td><td>1% Floating Loss (all open trades combined)</td><td>1% Floating Loss (all open trades combined)</td></tr>
+              <tr><td>Consistency Rule</td><td>Yes – 15%</td><td>Yes – 15%</td><td>No</td></tr>
               <tr><td>Drawdown Reset After Payout</td><td>Yes</td><td>Yes</td><td>No</td></tr>
-              <tr><td>Rewards</td><td>90% Bi-weekly</td><td>90% Bi-weekly</td><td>80% Bi-weekly</td></tr>
-              <tr><td>Reward Cycle</td><td>Every 14 Days / Bi-weekly</td><td>Every 14 Days / Bi-weekly</td><td>Every 14 Days / Bi-weekly</td></tr>
-              <tr><td>News Trading</td><td>Allowed</td><td>Allowed</td><td>Allowed</td></tr>
+              <tr><td>Minimum Profitable Days</td><td>5 Days (at 0.5% net profit each)</td><td>5 Days (at 0.5% net profit each)</td><td>5 Days (at 0.5% net profit each)</td></tr>
+              <tr><td>Profit Split</td><td>90% Bi-weekly</td><td>90% Bi-weekly</td><td>80% Bi-weekly</td></tr>
+              <tr><td>Reward Cycle</td><td>Every 14 Days</td><td>Every 14 Days</td><td>Every 14 Days</td></tr>
+              <tr><td>News Trading</td><td>Allowed (1% profit cap per release)</td><td>Allowed (1% profit cap per release)</td><td>Allowed (1% profit cap per release)</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="model-comparison-footnote">Instant Funding models offer Immediate Funded access and an Unlimited Trading Period.</p>
+        <p class="model-comparison-footnote">Instant Funding models provide immediate simulated funded access with an unlimited trading period.</p>
         <p class="model-comparison-footnote">Updated 1 January 2027</p>
       </section>
 
       <section class="model-comparison-panel" id="modelComparisonPanelSpecial" role="tabpanel" aria-labelledby="modelComparisonTabSpecial" data-model-comparison-panel="special" hidden>
         <div class="model-comparison-table-scroll" role="region" aria-label="Special model comparison" tabindex="0">
           <table class="model-comparison-table">
-            <thead><tr><th scope="col">Metric</th><th scope="col">1-Step Apex Max (8% DD)</th><th scope="col">Instant Katana (9% DD)</th></tr></thead>
+            <thead><tr><th scope="col">METRIC</th><th scope="col">1-STEP APEX MAX (8% DD)</th><th scope="col">INSTANT KATANA (9% DD)</th></tr></thead>
             <tbody>
               <tr><td>Access Type</td><td>1-Step Evaluation</td><td>Immediate Funded</td></tr>
               <tr><td>Starting Price ($5K)</td><td>$79 (was $99)</td><td>$139 (was $189)</td></tr>
               <tr><td>Account Sizes</td><td>$5K, $10K, $25K, $50K, $100K</td><td>$5K, $10K, $25K, $50K, $100K</td></tr>
-              <tr><td>Profit Target</td><td>12%</td><td>None</td></tr>
-              <tr><td>Max Daily Loss</td><td>4%</td><td>3%</td></tr>
-              <tr><td>Max Overall Loss</td><td>8% Static DD</td><td>9% Static DD</td></tr>
+              <tr><td>Profit Target</td><td>12% / None</td><td>None</td></tr>
+              <tr><td>Daily Drawdown</td><td>4% / 4%</td><td>3% (resets daily)</td></tr>
+              <tr><td>Max Overall Loss</td><td>8% (Static) / 8% (Static)</td><td>9% (Static)</td></tr>
               <tr><td>Trading Period</td><td>Unlimited</td><td>Unlimited</td></tr>
-              <tr><td>Leverage</td><td>1:100</td><td>1:100</td></tr>
-              <tr><td>Minimum Trading Days</td><td>3 Days</td><td>-</td></tr>
-              <tr><td>Consistency Rule</td><td>None</td><td>None</td></tr>
-              <tr><td>Knife Guard</td><td>No / Yes</td><td>No — hard breach rules apply</td></tr>
-              <tr><td>Floating Loss Limit / Max Open Risk Limit</td><td>1% of initial account size (funded; Knife Guard)</td><td>1% of initial balance (all open trades combined; hard breach)</td></tr>
-              <tr><td>Daily Profit Cap</td><td>No Limit / $2,000</td><td>No Limit</td></tr>
-              <tr><td>Rewards</td><td>80% Bi-weekly</td><td>80% Bi-weekly</td></tr>
-              <tr><td>News Trading</td><td>Allowed</td><td>Allowed</td></tr>
+              <tr><td>Leverage</td><td>1:100 (Eval) / 1:50 (Funded)</td><td>1:50 (Funded)</td></tr>
+              <tr><td>Minimum Profitable Days</td><td>3 Days / 3 Days (per payout)</td><td>5 Days (at 0.5% net profit each)</td></tr>
+              <tr><td>Consistency Rule</td><td>No / No</td><td>No</td></tr>
+              <tr><td>Knife Guard / Floating Loss</td><td>No / Yes (1% floating loss on funded)</td><td>1% Floating Loss (all open trades combined, hard breach)</td></tr>
+              <tr><td>Daily Profit Cap</td><td>No Limit / $4,000</td><td>No Limit</td></tr>
+              <tr><td>Profit Split</td><td>80% Bi-weekly</td><td>80% Bi-weekly</td></tr>
+              <tr><td>Reward Cycle</td><td>Every 14 Days</td><td>Every 14 Days</td></tr>
+              <tr><td>News Trading</td><td>Allowed (1% profit cap per release)</td><td>Allowed (1% profit cap per release)</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="model-comparison-footnote">Special models feature our extended static drawdown variants (8% Static DD on 1-Step Apex Max and 9% Static DD on Instant Katana).</p>
+        <p class="model-comparison-footnote">Special models feature extended static drawdown variants: 8% Static DD on 1-Step Apex Max and 9% Static DD on Instant Katana.</p>
         <p class="model-comparison-footnote">Updated 1 January 2027</p>
       </section>
 
