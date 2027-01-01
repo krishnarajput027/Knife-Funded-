@@ -3771,26 +3771,26 @@
       }
       const instantFundingModels = {
         razor: {
-          view: instantRazorArticleView, title: "Instant Razor", maxLoss: "5% (Trailing)", reset: "Yes",
-          type: "trailing", percent: "5%", amount: "$5,000", initialLimit: "$95,000",
+          view: instantRazorArticleView, title: "Instant Razor (Starter)", maxLoss: "5% (Trailing)", reset: "Yes",
+          type: "trailing", percent: "5%", amount: "$5,000", initialLimit: "$95,000", profitSplit: "90%", consistency: "Yes – 15%",
           highOne: "$103,000", limitOne: "$98,000", dropOne: "$102,000",
           highTwo: "$106,000", limitTwo: "$101,000", payoutLimit: "$95,000",
           payoutRoom: "$5,000", payoutHigh: "$102,000", payoutHighLimit: "$97,000"
         },
         edge: {
-          view: instantEdgeArticleView, title: "Instant Edge", maxLoss: "6% (Trailing)", reset: "Yes",
-          type: "trailing", percent: "6%", amount: "$6,000", initialLimit: "$94,000",
+          view: instantEdgeArticleView, title: "Instant Edge (Most Popular)", maxLoss: "6% (Trailing)", reset: "Yes",
+          type: "trailing", percent: "6%", amount: "$6,000", initialLimit: "$94,000", profitSplit: "90%", consistency: "Yes – 15%",
           highOne: "$104,000", limitOne: "$98,000", dropOne: "$103,000",
           highTwo: "$107,000", limitTwo: "$101,000", payoutLimit: "$94,000",
           payoutRoom: "$6,000", payoutHigh: "$102,000", payoutHighLimit: "$96,000"
         },
         katana6: {
-          view: instantKatana6ArticleView, title: "Instant Katana (6% DD)", maxLoss: "6% (Static)", reset: "No",
-          type: "static", percent: "6%", amount: "$6,000", initialLimit: "$94,000", highTwo: "$106,000", room: "$12,000"
+          view: instantKatana6ArticleView, title: "Instant Katana (6% DD)", maxLoss: "6% (Static)", reset: "No (static limit never moves)",
+          type: "static", percent: "6%", amount: "$6,000", initialLimit: "$94,000", highTwo: "$106,000", room: "$12,000", profitSplit: "80%", consistency: "No"
         },
         katana9: {
-          key: "katana9", view: instantKatana9ArticleView, title: "Instant Katana (9% DD)", maxLoss: "9% (Static)", reset: "No",
-          type: "static", percent: "9%", amount: "$9,000", initialLimit: "$91,000", highTwo: "$106,000", room: "$15,000"
+          key: "katana9", view: instantKatana9ArticleView, title: "Instant Katana (9% DD)", maxLoss: "9% (Static)", reset: "No (static limit never moves)",
+          type: "static", percent: "9%", amount: "$9,000", initialLimit: "$91,000", highTwo: "$106,000", room: "$15,000", profitSplit: "80%", consistency: "No"
         }
       };
       const instantFundingTabs = [
@@ -3818,7 +3818,7 @@
         });
       }
       function instantFundingUpdated() {
-        return '<p class="instant-funding-updated">Updated 30 December 2026</p>';
+        return '<p class="instant-funding-updated">Updated 1 January 2027</p>';
       }
       function renderInstantFundingOverview(model) {
         return `<div class="model-comparison-table-scroll" role="region" aria-label="${model.title} model overview" tabindex="0">
@@ -3828,12 +3828,12 @@
               <tr><td>Access Type</td><td>Immediate Funded</td></tr>
               <tr><td>Daily Drawdown</td><td>3% (resets daily)</td></tr>
               <tr><td>Max Overall Loss</td><td>${model.maxLoss}</td></tr>
-              <tr><td>Max Open Risk Limit</td><td>1% Floating Loss (all open trades combined).</td></tr>
-              <tr><td>Consistency Rule</td><td>Yes – 15%</td></tr>
+              <tr><td>Max Open Risk Limit</td><td>1% Floating Loss (all open trades combined)</td></tr>
+              <tr><td>Consistency Rule</td><td>${model.consistency}</td></tr>
               <tr><td>Drawdown Reset After Payout</td><td>${model.reset}</td></tr>
-              <tr><td>Minimum Profitable Days</td><td>5 Profitable Days</td></tr>
-              <tr><td>Profit Split</td><td>80%</td></tr>
-              <tr><td>Reward Cycle</td><td>Every 14 Days</td></tr>
+              <tr><td>Minimum Profitable Days</td><td>5 Profitable Days (at 0.5% net profit each)</td></tr>
+              <tr><td>Profit Split</td><td>${model.profitSplit} Bi-weekly (every 14 days)</td></tr>
+              <tr><td>Reward Cycle</td><td>Bi-weekly (every 14 days)</td></tr>
             </tbody>
           </table>
         </div>${instantFundingUpdated()}`;
@@ -3841,31 +3841,29 @@
       function renderInstantFundingDrawdown(model) {
         if (model.type === "static") {
           return `<h2>2. Max Total Drawdown — ${model.maxLoss}</h2>
-          <p><strong>What does this mean?</strong></p>
-          <p>The maximum total drawdown of ${model.title} accounts is a static amount equal to ${model.percent} of your initial balance. On a $100,000 account that is ${model.amount}, so your limit is permanently fixed at ${model.initialLimit}. It never moves up with your balance or equity highs.</p>
+          <p>The maximum total drawdown of ${model.title} accounts is a static amount equal to ${model.percent} of your initial account balance. Your limit is fixed at ${model.initialLimit} on a $100,000 account and never moves, even as your balance grows.</p>
           <div class="guard-example">
             <p class="guard-example-label">WORKED EXAMPLE</p>
             <p>For a $100,000 account:</p>
             <ul class="guard-article-list">
-              <li>Your static drawdown limit starts at ${model.initialLimit} and stays at ${model.initialLimit}.</li>
+              <li>${model.percent} of $100,000 is ${model.amount}, so the account floor is ${model.initialLimit}.</li>
               <li>If your account reaches ${model.highTwo}, your limit remains ${model.initialLimit}, giving you ${model.room} of total drawdown room.</li>
             </ul>
           </div>`;
         }
         return `<h2>2. Max Total Drawdown — ${model.maxLoss}</h2>
-          <p><strong>What does this mean?</strong></p>
-          <p>The maximum total drawdown of ${model.title} accounts is a fixed amount equal to ${model.percent} of your initial balance. On a $100,000 account that is ${model.amount}, so your limit starts at ${model.initialLimit}. When your balance or equity reaches a new high, the limit moves up so it stays ${model.amount} below that high. This happens during the trading day, as soon as the new high is reached. The limit never moves down, and it stops moving once it reaches your initial balance.</p>
+          <p>The limit trails ${model.amount} behind your highest balance or equity, updating intraday as soon as a new high is reached. It never moves down and stops moving once it reaches your initial account balance.</p>
           <div class="guard-example">
             <p class="guard-example-label">WORKED EXAMPLE</p>
             <p>For a $100,000 account:</p>
             <ul class="guard-article-list">
-              <li>If your account reaches ${model.highOne}, your trailing drawdown limit becomes ${model.limitOne} (${model.amount} below your highest equity).</li>
-              <li>If your account then drops to ${model.dropOne}, your trailing drawdown limit stays at ${model.limitOne}.</li>
-              <li>If your account later reaches ${model.highTwo}, the limit would be ${model.limitTwo}, but it stops at $100,000, your initial balance, and stays there.</li>
+              <li>If your account reaches ${model.highOne}, your trailing drawdown limit becomes ${model.limitOne} (${model.amount} below your highest balance or equity).</li>
+              <li>If your account then drops to ${model.dropOne}, your trailing drawdown limit stays at ${model.limitOne}; it never moves down.</li>
+              <li>If your account later reaches ${model.highTwo}, the limit would be ${model.limitTwo}, but it stops at $100,000, your initial account balance, and stays there.</li>
             </ul>
           </div>
-          <p>N.B – The Maximum Loss Limit resets after each payout.</p>
-          <p>Once your payout is approved, your balance goes back to your initial balance and your limit is set again, ${model.amount} below it. From there it trails up the same way as before. Your daily drawdown limit is also set again from the new balance.</p>
+          <p>The Maximum Loss Limit resets below your initial account balance after each approved payout.</p>
+          <p>Once your payout is approved, your balance goes back to your initial account balance and your limit is set again, ${model.amount} below it. From there it trails up the same way as before. Your daily drawdown limit is also set again from the new balance.</p>
           <div class="guard-example">
             <p class="guard-example-label">WORKED EXAMPLE</p>
             <p>For a $100,000 account:</p>
@@ -3878,93 +3876,68 @@
           </div>`;
       }
       function renderInstantFundingViolations(model) {
-        const katana9 = model.key === "katana9";
-        const dailyDetails = katana9
-          ? `<h2>1. Max Daily Drawdown — 3% (resets daily)</h2>
-            <p>Reset every day at 5 PM EST from the higher of your balance and equity minus 3%.</p>
-            <div class="guard-example"><p class="guard-example-label">WORKED EXAMPLE</p><p>For a $100,000 account, Day 1 limit is $3,000 (stay above $97,000). If Day 2 starts at $104,000, your daily limit is $100,880 (3% below $104,000).</p></div>`
-          : `<h2>1. Max Daily Drawdown — 3% (resets daily)</h2>
-            <p><strong>What does this mean?</strong></p>
-            <ul class="guard-article-list"><li>The maximum daily loss limit is 3% of your daily starting balance.</li></ul>
-            <p><strong>How is it calculated?</strong></p>
-            <ul class="guard-article-list"><li>The daily drawdown is reset every day at 5 PM EST. At the reset, we take the higher of your balance and equity and set your daily limit 3% below it. The limit stays the same until the next reset.</li></ul>
-            <div class="guard-example"><p class="guard-example-label">WORKED EXAMPLE</p><p>For a $100,000 account, the daily drawdown limit on the first day is $3,000, so your balance or equity must stay above $97,000. If your account starts the next day at $104,000, your daily limit for that day is $100,880 (3% below $104,000).</p></div>`;
-        const floatingLossDetails = katana9
-          ? `<h2>Floating Loss Limit (1%)</h2>
-            <p>If the combined floating (unrealised) loss of all your open trades reaches -1% of your initial account balance at any moment, the account is permanently closed (-$500 on a $50,000 account).</p>`
-          : `<h2>Floating Loss Limit (1%)</h2>
-            <p>If the combined floating (unrealised) loss of all your open trades reaches -1% of your initial account balance at any moment, the account is permanently closed. This is not a per-trade limit. Every open position counts toward the 1%, so the account can close even when no single trade is down 1%.</p>
-            <p>For example, on a $50,000 account, if your combined open trade losses reach -$500 (-1%), the account will be immediately closed.</p>`;
-        return `<h2>Account Violations (Hard Breach)</h2>
+        const dailyDetails = `<section id="${model.view.id}-daily-drawdown">
+            <h2>1. Max Daily Drawdown – 3% (resets daily)</h2>
+            <p>The maximum daily loss limit is 3% of your daily starting balance. At the daily reset, we use the higher of your balance and equity to set the limit. The limit stays the same until the next reset.</p>
+            <div class="guard-example"><p class="guard-example-label">WORKED EXAMPLE</p>
+              <ul class="guard-article-list">
+                <li>On a $100,000 account, the Day 1 limit is $3,000, so your balance and equity must stay above $97,000.</li>
+                <li>If Day 2 starts at $104,000, your daily limit is $100,880 (3% below $104,000).</li>
+              </ul>
+            </div>
+          </section>`;
+        const floatingLossDetails = `<section id="${model.view.id}-floating-loss">
+            <div class="guard-section-heading"><h2>Floating Loss Limit (1%)</h2><button class="guard-copy-link" type="button" data-copy-link="${model.view.id}-floating-loss">Copy link</button></div>
+            <p>If the combined unrealised loss of all your open trades reaches -1% of your initial account balance at any moment, the account closes immediately. This is not a per-trade limit. Every open position counts toward the 1%, so your account can close even when no single trade is down 1%.</p>
+            <div class="guard-example"><p class="guard-example-label">WORKED EXAMPLE</p><p>On a $50,000 account, 1% is $500. If the combined floating loss of all open trades reaches -$500, the account closes immediately.</p></div>
+          </section>`;
+        return `<section id="${model.view.id}-violations-heading">
+          <div class="guard-section-heading"><h2>Account Violations (Hard Breach)</h2><button class="guard-copy-link" type="button" data-copy-link="${model.view.id}-violations-heading">Copy link</button></div>
           <div class="instant-funding-violation-summary" aria-label="Drawdown limits">
             <div class="instant-funding-violation-card"><p>MAX DAILY DRAWDOWN</p><strong>3% (resets daily)</strong></div>
             <div class="instant-funding-violation-card"><p>MAX TOTAL DRAWDOWN</p><strong>${model.maxLoss}</strong></div>
           </div>
-          <p>Hard breach are serious violations to our established rules. A hard breach happens when a trader exceeds the maximum daily loss or total drawdown limit, resulting in the immediate closure of the account.</p>
+          <p>Exceeding the maximum daily loss or total drawdown limit is a hard breach and closes the account immediately.</p>
+          </section>
           ${dailyDetails}
           ${renderInstantFundingDrawdown(model)}
           ${floatingLossDetails}
           ${instantFundingUpdated()}`;
       }
       function renderInstantFundingRules(model) {
-        if (model.key === "katana9") {
-          return `<h2>Minimum profitable day requirement</h2>
-            <p>Complete 5 profitable days before requesting a reward. The days need not be consecutive, and each must close with at least 0.5% profit net of fees and commissions.</p>
-            <h2>Consistency Rule</h2>
-            <p>No single trading day can account for more than 15% of total profits during a payout period.</p>
-            <div class="guard-example"><p class="guard-example-label">WORKED EXAMPLE</p><p>If you make $1,500 in one trading day, your total profits must reach at least $10,000 to be eligible to request a payout.</p></div>
-            <p>Violating the 15% rule will not result in account termination. Continue trading until your highest profit day is at or below 15% of total profits.</p>
-            ${instantFundingUpdated()}`;
-        }
-        return `<h2>Minimum profitable day requirement for ${model.title} accounts</h2>
-          <p>Traders on ${model.title} accounts must complete at least 5 profitable days before requesting a reward. These days do not have to be consecutive. To count as a minimum profitable day, the day must close with a profit of at least 0.5% of the initial balance, net of fees and commissions.</p>
-          <h2>Consistency Rule</h2>
-          <p><strong>What is the consistency rule?</strong></p>
-          <p>The consistency rule ensures steady and sustainable profits over time. It states that no single trading day can account for more than 15% of your total profits during a payout period.</p>
-          <div class="guard-example"><p class="guard-example-label">WORKED EXAMPLE</p><p>If you make $1,500 in one trading day, your total profits must reach at least $10,000 to be eligible to request a payout. You cannot request a payout until the highest profit day is no more than 15% of the total profits for the period.</p></div>
-          <h2>What Happens if I Violate the 15% Rule?</h2>
-          <p><strong>Will my account be terminated?</strong></p>
-          <ul class="guard-article-list"><li>No, violating the 15% rule will not result in account termination. However, you will be unable to request a payout until your highest profit trading day is no more than 15% of your total profits.</li></ul>
-          <p><strong>What should I do next?</strong></p>
-          <ul class="guard-article-list"><li>Continue trading and generating profits until your highest profit day is at or below the 15% threshold. Once this happens, you will be eligible to request a payout again.</li></ul>
+        const consistency = model.consistency === "No"
+          ? `<h2>Consistency Rule</h2><p>No consistency rule applies to this model.</p>`
+          : `<h2>Consistency Rule — 15%</h2>
+            <p>No single trading day can account for more than 15% of your total profits during a payout period.</p>
+            <div class="guard-example"><p class="guard-example-label">WORKED EXAMPLE</p><p>If you make $1,500 in one trading day, your total profits must reach at least $10,000 to be eligible to request a payout. $1,500 is 15% of $10,000.</p></div>
+            <h2>What Happens if I Violate the 15% Rule?</h2>
+            <p>This is not a termination. Payouts pause until your highest profit day is at or below 15% of your total profits.</p>`;
+        return `<h2>Minimum profitable day requirement</h2>
+          <p>Complete 5 profitable days before requesting a reward. The days do not need to be consecutive. Each day must close with at least 0.5% net profit of the initial account balance after fees and commissions.</p>
+          ${consistency}
           ${instantFundingUpdated()}`;
       }
-      function renderInstantFundingRewards() {
-        return `<h2>Rewards &amp; Profit Split</h2>
-          <p>Once you are a Funded KnifeFunded Trader, the following rules apply:</p>
+      function renderInstantFundingRewards(model) {
+        return `<section id="${model.view.id}-rewards">
+          <div class="guard-section-heading"><h2>Rewards &amp; Profit Split</h2><button class="guard-copy-link" type="button" data-copy-link="${model.view.id}-rewards">Copy link</button></div>
           <ul class="guard-article-list">
-            <li>Profit Split: 80% (Traders keep 80% of their profit).</li>
-            <li>Payout Cycle: Bi-weekly (Every 14 days).</li>
-            <li>Optional Add-ons (Available At Checkout)
-              <ul><li>100% Profit Split</li></ul>
-            </li>
-          </ul>${instantFundingUpdated()}`;
+            <li>Profit Split: ${model.profitSplit}. You keep ${model.profitSplit} of your profit.</li>
+            <li>Payout Cycle: Bi-weekly, every 14 days.</li>
+            <li>Optional Add-ons: 100% Profit Split is available at checkout.</li>
+          </ul>
+          </section>${instantFundingUpdated()}`;
       }
       function renderInstantFundingConditions(model) {
-        if (model.key === "katana9") {
-          return `<h2>Trading</h2>
-            <h3>Leverage Settings</h3>
-            <ul class="guard-article-list">
-              <li>Evaluation Phases: Forex (1:100), Indices/Commodities (1:20), Crypto (1:2).</li>
-              <li>Funded Phase: Forex (1:50), Indices/Commodities (1:10), Crypto (1:2).</li>
-            </ul>
-            <ul class="guard-article-list">
-              <li>All calculations include closed trade profits/losses, floating positions, swap fees, and commissions.</li>
-              <li>Instant Funding accounts cannot be merged with other Instant accounts or accounts from any other model.</li>
-            </ul>${instantFundingUpdated()}`;
-        }
-        return `<h2>Trading</h2>
-          <h3>Leverage Settings</h3>
-          <p>To maintain a professional risk environment, leverage is adjusted between phases:</p>
+        return `<section id="${model.view.id}-leverage-settings">
+          <div class="guard-section-heading"><h2>Leverage Settings</h2><button class="guard-copy-link" type="button" data-copy-link="${model.view.id}-leverage-settings">Copy link</button></div>
           <ul class="guard-article-list">
-            <li>Evaluation Phases: Forex (1:100), Indices/Commodities (1:20), Crypto (1:2).</li>
             <li>Funded Phase: Forex (1:50), Indices/Commodities (1:10), Crypto (1:2).</li>
           </ul>
-          <h3>Additional Details</h3>
+          </section>
+          <h2>Additional Details</h2>
           <ul class="guard-article-list">
-            <li>Important Updates: Please monitor our website or Discord for announcements regarding trading parameters, updates, or system changes.</li>
             <li>All calculations include closed trade profits/losses, floating positions, swap fees, and commissions.</li>
-            <li>Instant Funding accounts cannot be merged. This applies to merges with other Instant accounts and to merges with accounts from any other model, whether the account is new, traded or freshly reset after a reward.</li>
+            <li>Instant Funding accounts cannot be merged with other Instant accounts or accounts from any other model.</li>
           </ul>${instantFundingUpdated()}`;
       }
       function renderInstantFundingArticle(model) {
@@ -3973,7 +3946,7 @@
           overview: renderInstantFundingOverview(model),
           violations: renderInstantFundingViolations(model),
           rules: renderInstantFundingRules(model),
-          rewards: renderInstantFundingRewards(),
+          rewards: renderInstantFundingRewards(model),
           conditions: renderInstantFundingConditions(model)
         };
         const tabs = instantFundingTabs.map(([key, title], index) =>
@@ -3992,18 +3965,19 @@
           <h1 id="${prefix}Title">${model.title}</h1>
           <section class="instant-funding-hero" aria-label="${model.title} model summary">
             <p class="instant-funding-hero-kicker">${model.title.toUpperCase()} MODEL</p>
-            <h2>The ${model.title} Model offers immediate access to a funded account with specific rules for managing your trading risks and profits.</h2>
+            <h2>Immediate access to a simulated funded account with clear risk management, drawdown, and payout rules.</h2>
             <ul>
               <li><strong>Access Type:</strong> Immediate Funded</li>
               <li><strong>Daily Drawdown:</strong> 3% (resets daily)</li>
               <li><strong>Max Overall Loss:</strong> ${model.maxLoss}</li>
-              <li><strong>Max Open Risk Limit:</strong> 1% Floating Loss (all open trades combined).</li>
-              <li><strong>Consistency Rule:</strong> Yes – 15%</li>
+              <li><strong>Max Open Risk Limit:</strong> 1% Floating Loss (all open trades combined)</li>
+              <li><strong>Consistency Rule:</strong> ${model.consistency}</li>
               <li><strong>Drawdown Reset After Payout:</strong> ${model.reset}</li>
             </ul>
           </section>
           <div class="rule-tabs model-comparison-tabs instant-funding-tabs" role="tablist" aria-label="${model.title} topics">${tabs}</div>
           ${panels}
+          <p class="copy-status" data-copy-status role="status" aria-live="polite"></p>
           <a class="article-back-link" href="#faqHome" data-instant-funding-back>← Back to Help Center</a>
         </article>
         <section class="support-card editorial-support-card" aria-label="Still need help">
@@ -4024,6 +3998,17 @@
           event.preventDefault();
           goBack();
         });
+        $$("[data-copy-link]", model.view).forEach(button => button.addEventListener("click", async () => {
+          const url = new URL(window.location.href);
+          url.hash = button.dataset.copyLink;
+          const status = model.view.querySelector("[data-copy-status]");
+          try {
+            await navigator.clipboard.writeText(url.href);
+            status.textContent = "Link copied.";
+          } catch (error) {
+            status.textContent = "Unable to copy link. Copy the page address from your browser.";
+          }
+        }));
         model.view.querySelector("[data-instant-funding-browse]").addEventListener("click", showRulesListing);
         model.view.querySelector("[data-placeholder]").addEventListener("click", event => openArticle(event.currentTarget.dataset.placeholder));
         const input = model.view.querySelector("[data-instant-funding-search]");
@@ -4607,8 +4592,29 @@
         instantKatana6ArticleView: "katana6",
         instantKatana9ArticleView: "katana9"
       };
+      const instantFundingSectionAnchors = {};
+      Object.entries({
+        razor: instantRazorArticleView,
+        edge: instantEdgeArticleView,
+        katana6: instantKatana6ArticleView,
+        katana9: instantKatana9ArticleView
+      }).forEach(([modelKey, view]) => {
+        [
+          ["violations-heading", "violations"],
+          ["floating-loss", "violations"],
+          ["rewards", "rewards"],
+          ["leverage-settings", "conditions"]
+        ].forEach(([section, tabName]) => {
+          instantFundingSectionAnchors[`${view.id}-${section}`] = { modelKey, tabName };
+        });
+      });
       if (!initialHistoryRenderer && instantFundingAnchors[initialAnchor]) {
         openInstantFundingArticle(instantFundingAnchors[initialAnchor]);
+      }
+      if (!initialHistoryRenderer && instantFundingSectionAnchors[initialAnchor]) {
+        const { modelKey, tabName } = instantFundingSectionAnchors[initialAnchor];
+        openInstantFundingArticle(modelKey, tabName);
+        requestAnimationFrame(() => document.getElementById(initialAnchor)?.scrollIntoView());
       }
       const ruleAnchorTabs = {
         "rule-hedging": "allowed", "rule-eas": "allowed", "rule-copy-trading": "allowed",
