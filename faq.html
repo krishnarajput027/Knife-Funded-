@@ -1305,7 +1305,7 @@
           <button class="guard-copy-link" type="button" data-copy-link="knife-guard-intro">Copy link</button>
         </div>
         <p>Knife Guard is KnifeFunded's risk management system for funded accounts. It watches the combined floating loss of your open positions and triggers when that loss reaches a set percentage of your initial account size.</p>
-        <p>The percentage, and what each trigger does, depends on your model and on when you bought your account.</p>
+        <p>The threshold and trigger sequence are the same for all eligible funded accounts listed below.</p>
       </section>
 
       <div class="guard-table-scroll" role="region" aria-label="Knife Guard account thresholds" tabindex="0">
@@ -1315,14 +1315,14 @@
           </thead>
           <tbody>
             <tr>
-              <td>1-Step Apex, 1-Step Apex Max, 2-Step Classic, and 2-Step Premium accounts bought on or after 2 December 2026</td>
+              <td>1-Step Apex, 1-Step Apex Max, 2-Step Classic, and 2-Step Premium funded accounts</td>
               <td>1% of initial account size</td>
-              <td>1st trigger: profit split drops to 60%. 2nd: 40%. 3rd: 20%. 4th: account breached.</td>
+              <td>1st trigger: Profit split drops to 60%. 2nd trigger: Profit split drops to 40%. 3rd trigger: Profit split drops to 20%. 4th trigger: Account is breached and permanently closed.</td>
             </tr>
             <tr>
-              <td>All other accounts with Knife Guard, including 1-Step Apex, 2-Step Classic, and 2-Step Premium accounts bought before 2 December 2026</td>
-              <td>2% of initial account size</td>
-              <td>1st trigger: profit split drops to 50%. 2nd: account breached.</td>
+              <td>Instant Models (Instant Razor, Instant Edge, Instant Katana)</td>
+              <td>Not applicable</td>
+              <td>Excluded from Knife Guard; hard breach rules apply separately.</td>
             </tr>
           </tbody>
         </table>
@@ -1338,7 +1338,7 @@
         <div class="guard-example">
           <p class="guard-example-label">WORKED EXAMPLE</p>
           <div class="guard-example-row"><span>Initial account size</span><strong>$5,000</strong></div>
-          <div class="guard-example-row"><span>Knife Guard threshold at 1%</span><strong>$5,000 × 1% = $50 (at 2% it would be $100)</strong></div>
+          <div class="guard-example-row"><span>Knife Guard threshold at 1%</span><strong>$5,000 × 1% = $50</strong></div>
           <p class="guard-example-note">Your balance later grows to $5,500. The threshold is still $50. It does not become $55.</p>
           <p class="guard-example-footer">A combined floating loss reaching $50 triggers Knife Guard.</p>
         </div>
@@ -1350,21 +1350,18 @@
           <button class="guard-copy-link" type="button" data-copy-link="knife-guard-triggered">Copy link</button>
         </div>
         <div class="guard-trigger-group">
-          <h3>1-Step Apex, 1-Step Apex Max, 2-Step Classic and 2-Step Premium accounts bought on or after 2 December 2026</h3>
+          <h3>Eligible funded accounts: 1-Step Apex, 1-Step Apex Max, 2-Step Classic and 2-Step Premium</h3>
           <ul>
-            <li>First trigger: you receive an email and your profit split drops to 60%.</li>
-            <li>Second trigger: your profit split drops to 40%.</li>
-            <li>Third trigger: your profit split drops to 20%.</li>
-            <li>Fourth trigger: your account is breached and permanently closed.</li>
+            <li>1st trigger: Profit split drops to 60%, and you receive an email.</li>
+            <li>2nd trigger: Profit split drops to 40%.</li>
+            <li>3rd trigger: Profit split drops to 20%.</li>
+            <li>4th trigger: Account is breached and permanently closed.</li>
           </ul>
           <p class="guard-trigger-note">After the first, second and third triggers, your open positions remain open, your account stays active, and you can continue trading.</p>
         </div>
         <div class="guard-trigger-group">
-          <h3>All other accounts with Knife Guard</h3>
-          <ul>
-            <li>First trigger: you receive an email and your profit split drops to 50%. Your open positions remain open, your account stays active, and you can continue trading.</li>
-            <li>Second trigger: your account is breached and permanently closed.</li>
-          </ul>
+          <h3>Instant Models</h3>
+          <p>Instant Razor, Instant Edge, and Instant Katana are excluded from Knife Guard; hard breach rules apply separately.</p>
         </div>
       </section>
 
@@ -1383,7 +1380,7 @@
         <p>Once the snapshot changes, if the new set of positions reaches the threshold, Knife Guard triggers again. That counts as your next trigger.</p>
         <div class="guard-example">
           <p class="guard-example-label">EXAMPLE</p>
-          <p class="guard-example-prose">You have a $100,000 account bought on or after 2 December 2026, with Position A and Position B open. Your Knife Guard threshold is $1,000, which is 1% of the $100,000 initial account size.<br /><br />Their combined floating P/L reaches -$1,000, triggering Knife Guard for the first time. Your positions remain open, your account remains active, and your profit split drops to 60%.<br /><br />If A and B remain open and their loss continues to fluctuate around or below -$1,000, this remains the same trigger.<br /><br />However, if you close A or B, or open a new Position C, a new snapshot is created. If that new set of positions reaches the -$1,000 threshold, it counts as your second trigger and your profit split drops to 40%.<br /><br />On an account with the 2% version, the threshold is $2,000 and the second trigger breaches the account.</p>
+          <p class="guard-example-prose">You have a $100,000 funded account, with Position A and Position B open. Your Knife Guard threshold is $1,000, which is 1% of the $100,000 initial account size.<br /><br />Their combined floating P/L reaches -$1,000, triggering Knife Guard for the first time. Your positions remain open, your account remains active, and your profit split drops to 60%.<br /><br />If A and B remain open and their loss continues to fluctuate around or below -$1,000, this remains the same trigger.<br /><br />However, if you close A or B, or open a new Position C, a new snapshot is created. If that new set of positions reaches the -$1,000 threshold, it counts as your second trigger and your profit split drops to 40%.</p>
         </div>
       </section>
 
@@ -1402,7 +1399,7 @@
           <button class="guard-copy-link" type="button" data-copy-link="knife-guard-keep-trading">Copy link</button>
         </div>
         <p>Yes, as long as that trigger did not breach your account. Your account remains active, your positions remain open, and you can continue trading immediately.</p>
-        <p>On 1-Step Apex, 1-Step Apex Max, 2-Step Classic and 2-Step Premium accounts bought on or after 2 December 2026, that is true after the first three triggers. On all other accounts with Knife Guard, it is true after the first trigger.</p>
+        <p>On eligible funded accounts (1-Step Apex, 1-Step Apex Max, 2-Step Classic, and 2-Step Premium), that is true after the first three triggers. The fourth trigger breaches and permanently closes the account.</p>
       </section>
 
       <section class="guard-section" id="knife-guard-applies">
@@ -1410,10 +1407,11 @@
           <h2>WHERE DOES KNIFE GUARD APPLY?</h2>
           <button class="guard-copy-link" type="button" data-copy-link="knife-guard-applies">Copy link</button>
         </div>
-        <p>Knife Guard applies to all funded accounts excluding Instant Models (Razor, Edge, Katana) where hard breach rules apply separately.</p>
-        <p>The 1% version applies to 1-Step Apex, 1-Step Apex Max, 2-Step Classic and 2-Step Premium accounts bought on or after 2 December 2026. Every other funded account with Knife Guard keeps the 2% version.</p>
+        <p>Knife Guard applies to eligible funded accounts: 1-Step Apex, 1-Step Apex Max, 2-Step Classic, and 2-Step Premium.</p>
+        <p>Instant Models (Instant Razor, Instant Edge, and Instant Katana) are excluded, as hard breach rules apply separately.</p>
       </section>
       <p class="copy-status" id="guardCopyStatus" data-copy-status role="status" aria-live="polite"></p>
+      <p class="why-last-updated">Updated 1 January 2027</p>
       <a class="article-back-link" href="#rules" data-guard-back>← Back to Rules</a>
     </article>
     <section class="support-card editorial-support-card" aria-labelledby="guardSupportTitle">
