@@ -197,6 +197,10 @@
     .rule-answer { margin-top: 12px; border-top: 1px solid rgba(0,0,0,.08); padding-top: 10px; }
     .rule-answer summary { color: #8e691e; font-size: 12px; font-weight: 700; cursor: pointer; }
     .rule-answer summary:focus-visible { outline: 3px solid rgba(212,166,68,.45); outline-offset: 3px; }
+    #ipDevicesAccountsView .in-this-tab { border-color: #E8DDC6; background: #FCF9F2; }
+    #ipDevicesAccountsView .ip-page-title-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    #ipDevicesAccountsView .ip-page-title-row h1 { flex: 1 1 320px; margin: 0; color: #0d0e11; font-size: 21px; font-weight: 750; line-height: 1.35; }
+    #ipDevicesAccountsView .ip-devices-updated { margin: 22px 0 4px; padding-top: 12px; border-top: 1px solid #ECE7DA; color: #777; font-size: 12px; }
     .consistency-warning { margin: 14px 0 0; padding: 14px 16px; border: 1px solid rgba(169,54,54,.13); border-radius: 12px; background: #fdf2f2; color: #713838; font-size: 13px; line-height: 1.65; }
     .rule-detail .guard-article-list { margin-top: 9px; }
     .rule-table-scroll { margin: 14px 0 0; }
@@ -663,7 +667,7 @@
               <span class="card-title">Knife Guard</span>
               <span class="learn-more">Learn more →</span>
             </article>
-            <article class="help-card editorial-info-card editorial-rule-card" role="button" tabindex="0" data-search-item data-keywords="compliance ip devices accounts" data-article-route="rules-prohibited">
+            <article class="help-card editorial-info-card editorial-rule-card" role="button" tabindex="0" data-search-item data-keywords="compliance ip devices accounts" data-article-route="ip-devices-accounts">
               <span class="card-kicker">COMPLIANCE</span>
               <span class="card-title">IP, devices and accounts</span>
               <span class="learn-more">Learn more →</span>
@@ -1066,6 +1070,214 @@
     <section class="support-card editorial-support-card" aria-labelledby="tradingSupportTitle">
       <p class="eyebrow">SUPPORT</p>
       <h2 id="tradingSupportTitle">Still need help?</h2>
+      <div class="support-options">
+        <article class="support-option"><span class="card-kicker">FASTEST</span><h3>Live chat</h3><p>Open the chat and talk to the KnifeFunded support team.</p><button class="support-action" type="button" data-placeholder="Live chat">Open live chat →</button></article>
+        <article class="support-option"><span class="card-kicker">EMAIL</span><h3><a href="mailto:support@knifefunded.com">support@knifefunded.com</a></h3><p>For anything that needs documents or a longer explanation.</p></article>
+      </div>
+    </section>
+    <footer class="footer minimal-footer">KnifeFunded Help Center</footer>
+  </main>
+
+  <main class="article-view" id="ipDevicesAccountsView" aria-label="IP, devices and accounts" hidden>
+    <section class="article-tools" aria-label="Help center search">
+      <label class="article-search-wrap">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.8"/><path d="m13 13 4 4"/></svg>
+        <input class="article-search" type="search" placeholder="Search the help center..." aria-label="Search the help center" data-article-search />
+      </label>
+      <button class="browse-topics" type="button" data-browse-topics>Browse all topics</button>
+    </section>
+
+    <article class="guard-article-card ip-devices-article-card">
+      <p class="article-breadcrumb">Help Center <span>/</span> Rules <span>/</span> IP, devices and accounts</p>
+      <div class="rule-tabs ip-devices-tabs" role="tablist" aria-label="IP, devices and accounts categories">
+        <button class="rule-tab" id="ipTabAccess" type="button" role="tab" aria-selected="true" aria-controls="ipPanelAccess" data-ip-tab="access">Access and IP</button>
+        <button class="rule-tab" id="ipTabVpn" type="button" role="tab" aria-selected="false" aria-controls="ipPanelVpn" data-ip-tab="vpn" tabindex="-1">VPN and VPS</button>
+        <button class="rule-tab" id="ipTabDevices" type="button" role="tab" aria-selected="false" aria-controls="ipPanelDevices" data-ip-tab="devices" tabindex="-1">Devices and registrations</button>
+        <button class="rule-tab" id="ipTabMerging" type="button" role="tab" aria-selected="false" aria-controls="ipPanelMerging" data-ip-tab="merging" tabindex="-1">Merging accounts</button>
+      </div>
+
+      <section class="rule-panel ip-devices-panel" id="ipPanelAccess" role="tabpanel" aria-labelledby="ipTabAccess" data-ip-panel="access">
+        <nav class="in-this-tab" aria-label="In this tab">
+          <p class="in-this-tab-label">IN THIS TAB</p>
+          <div class="article-anchor-list">
+            <a class="article-anchor" href="#ip-account-ownership">Account Ownership</a>
+            <a class="article-anchor" href="#ip-evaluation-funded">Evaluation and Funded Accounts</a>
+            <a class="article-anchor" href="#ip-travel-location">Travel and Change of Location</a>
+            <a class="article-anchor" href="#ip-vpn-vps">VPNs, VPS, and Remote Access Tools</a>
+            <a class="article-anchor" href="#ip-important-notice">Important Notice</a>
+          </div>
+        </nav>
+        <section class="rule-detail" id="ip-access-policy">
+          <div class="ip-page-title-row">
+            <h1 id="ipDevicesAccountsTitle">IP Address and Account Access Policy</h1>
+            <button class="guard-copy-link" type="button" data-copy-link="ip-access-policy">Copy link</button>
+          </div>
+          <p>To maintain a fair trading environment and protect the integrity of our evaluation and funded programs, KnifeFunded actively monitors account access and IP address activity across all stages.</p>
+        </section>
+        <section class="rule-detail" id="ip-account-ownership">
+          <div class="guard-section-heading"><h2>Account Ownership</h2><button class="guard-copy-link" type="button" data-copy-link="ip-account-ownership">Copy link</button></div>
+          <p>All trading accounts must be operated exclusively by the account owner.</p>
+          <p>Sharing account credentials, allowing third parties to access your account, or using any account management or 'pass your challenge' services is strictly prohibited and may result in account breaches and permanent restrictions from our services.</p>
+        </section>
+        <section class="rule-detail" id="ip-evaluation-funded">
+          <div class="guard-section-heading"><h2>Evaluation and Funded Accounts</h2><button class="guard-copy-link" type="button" data-copy-link="ip-evaluation-funded">Copy link</button></div>
+          <p>The geographical region of the IP address used to purchase a challenge, as well as the region used to access and trade a funded account, should remain reasonably consistent over time.</p>
+          <p>Significant or unexplained discrepancies between purchase location, trading location, or repeated regional IP changes may trigger a review by our Risk Team.</p>
+        </section>
+        <section class="rule-detail" id="ip-travel-location">
+          <div class="guard-section-heading"><h2>Travel and Change of Location</h2><button class="guard-copy-link" type="button" data-copy-link="ip-travel-location">Copy link</button></div>
+          <p>We understand that traders may travel or temporarily change location.</p>
+          <p>If you plan to access or trade your account from a different country or region, we strongly recommend informing our support team in advance to avoid unnecessary account reviews or interruptions.</p>
+          <p>If unusual IP activity is detected, our Risk Team may contact you and request additional verification, including but not limited to:</p>
+          <ul class="guard-article-list">
+            <li>Travel tickets or booking confirmations;</li>
+            <li>Passport stamps or other travel documentation;</li>
+            <li>Video verification or other reasonable proof of location.</li>
+          </ul>
+          <p>Failure to provide sufficient evidence that the account has been operated solely by the account owner may result in account restrictions, account breaches, or permanent suspension from our services.</p>
+        </section>
+        <section class="rule-detail" id="ip-vpn-vps">
+          <div class="guard-section-heading"><h2>VPNs, VPS, and Remote Access Tools</h2><button class="guard-copy-link" type="button" data-copy-link="ip-vpn-vps">Copy link</button></div>
+          <p>The use of any hosting or IP-masking or routing service during trading activity is strictly prohibited on all accounts. This includes VPNs, VPSs, proxies, remote or hosted environments, and any other hosting or routing solution used to access or trade on the trading platform.</p>
+          <p>If such a service is detected during trading activity, the account is subject to a straight breach, and any payout generated through that trading activity is not eligible for payment.</p>
+          <p>The only exception is the first login: if you need a VPN to locate or connect to our trading server for the first time, you may use it for that connection only, and it must be disconnected before any trading takes place.</p>
+          <p>Full details: <a class="article-anchor" href="#ipDevicesAccountsView" data-article-route-link="ip-vpn-vps">Can I use a VPN, VPS, proxy, or any other hosting service while trading?</a></p>
+        </section>
+        <section class="rule-detail" id="ip-important-notice">
+          <div class="guard-section-heading"><h2>Important Notice</h2><button class="guard-copy-link" type="button" data-copy-link="ip-important-notice">Copy link</button></div>
+          <p>Repeated unexplained IP changes, simultaneous access from multiple locations, shared devices, or any activity suggesting that an account is not being operated independently may lead to a full investigation by our Risk Team.</p>
+          <p>Any violation of this policy may result in account breaches, payout rejection, suspension of services, or permanent exclusion from KnifeFunded.</p>
+        </section>
+        <p class="ip-devices-updated">Updated 1 January 2027</p>
+      </section>
+
+      <section class="rule-panel ip-devices-panel" id="ipPanelVpn" role="tabpanel" aria-labelledby="ipTabVpn" data-ip-panel="vpn" hidden>
+        <nav class="in-this-tab" aria-label="In this tab">
+          <p class="in-this-tab-label">IN THIS TAB</p>
+          <div class="article-anchor-list">
+            <a class="article-anchor" href="#ip-vpn-policy">Can I use a VPN, VPS, proxy, or any other hosting service while trading?</a>
+            <a class="article-anchor" href="#ip-first-login">Limited exception for first login</a>
+            <a class="article-anchor" href="#ip-geographical-activity">Geographical activity and verification</a>
+          </div>
+        </nav>
+        <section class="rule-detail" id="ip-vpn-policy">
+          <div class="ip-page-title-row">
+            <h1>Can I use a VPN, VPS, proxy, or any other hosting service while trading?</h1>
+            <button class="guard-copy-link" type="button" data-copy-link="ip-vpn-policy">Copy link</button>
+          </div>
+          <p>No. The use of any type of hosting or IP-masking or routing service during trading activity is strictly prohibited.</p>
+          <p>This includes, but is not limited to:</p>
+          <ul class="guard-article-list">
+            <li>VPNs</li>
+            <li>VPSs</li>
+            <li>Proxies</li>
+            <li>Remote or hosted environments</li>
+            <li>Any other hosting or routing solution used to access or trade on the trading platform</li>
+          </ul>
+          <p>If we detect that any such service was used during trading activity, the account will be subject to a straight breach. Any payout generated through trading activity conducted using these services will not be eligible for payment.</p>
+        </section>
+        <section class="rule-detail" id="ip-first-login">
+          <div class="guard-section-heading"><h2>Limited exception for first login</h2><button class="guard-copy-link" type="button" data-copy-link="ip-first-login">Copy link</button></div>
+          <p>We understand that users in certain countries may need to temporarily use a VPN to locate or connect to our trading server for the first time.</p>
+          <p>In these cases, a VPN may be used only for the initial login and server connection. Once the server has been located and the account accessed, the VPN must be disconnected before any trading activity takes place.</p>
+          <p>This is the only exception to the policy. If trading activity is detected while connected through a VPN or any other hosting service, the account will still be subject to a straight breach.</p>
+        </section>
+        <section class="rule-detail" id="ip-geographical-activity">
+          <div class="guard-section-heading"><h2>Geographical activity and verification</h2><button class="guard-copy-link" type="button" data-copy-link="ip-geographical-activity">Copy link</button></div>
+          <p>We continuously monitor geographical and access activity across our ecosystem, including the trading platform, the Trader Dashboard, and checkout and purchase activity.</p>
+          <p>If we identify access patterns, locations, or geographical changes that appear inconsistent or require clarification, we reserve the right to contact you and request additional information or supporting evidence.</p>
+          <p>You may therefore be asked to clarify your location, travel, or changes in access patterns when necessary, as part of our risk and security verification procedures.</p>
+        </section>
+        <p class="ip-devices-updated">Updated 1 January 2027</p>
+      </section>
+
+      <section class="rule-panel ip-devices-panel" id="ipPanelDevices" role="tabpanel" aria-labelledby="ipTabDevices" data-ip-panel="devices" hidden>
+        <nav class="in-this-tab" aria-label="In this tab">
+          <p class="in-this-tab-label">IN THIS TAB</p>
+          <div class="article-anchor-list">
+            <a class="article-anchor" href="#ip-shared-device">Shared Device Usage</a>
+            <a class="article-anchor" href="#ip-multiple-accounts">Can I create multiple accounts on KnifeFunded?</a>
+            <a class="article-anchor" href="#ip-multiple-registered">Can I Have Multiple Registered Accounts?</a>
+          </div>
+        </nav>
+        <section class="rule-detail" id="ip-shared-device">
+          <div class="guard-section-heading"><h2>Shared Device Usage</h2><button class="guard-copy-link" type="button" data-copy-link="ip-shared-device">Copy link</button></div>
+          <p>Traders are strictly prohibited from accessing or operating their account on any shared mobile or desktop device. Detection of account activity from a shared device, especially one linked to multiple user accounts, will result in immediate disqualification from payout eligibility and may lead to account termination.</p>
+          <p>The same applies to payout details. A wallet address or payment account that appears on more than one KnifeFunded account is treated as a breach at the point of the payout request, with no review. See <a class="article-anchor" href="#rewardsArticleView" data-article-route-link="payout-how-it-works">How payouts work: eligibility, request, processing and arrival.</a></p>
+          <p class="ip-devices-updated">Updated 1 January 2027</p>
+        </section>
+        <section class="rule-detail" id="ip-multiple-accounts">
+          <div class="guard-section-heading"><h2>Can I create multiple accounts on KnifeFunded?</h2><button class="guard-copy-link" type="button" data-copy-link="ip-multiple-accounts">Copy link</button></div>
+          <p>No. Each person is only permitted to register once on our platform. Creating multiple accounts to exploit our offers, promotions, or benefits is strictly prohibited. Any accounts found in violation of this policy will be permanently banned and immediately cancelled without notice.</p>
+          <p>We encourage all traders to engage with our platform fairly and in accordance with our terms of service.</p>
+        </section>
+        <section class="rule-detail" id="ip-multiple-registered">
+          <div class="guard-section-heading"><h2>Can I Have Multiple Registered Accounts?</h2><button class="guard-copy-link" type="button" data-copy-link="ip-multiple-registered">Copy link</button></div>
+          <p>No, each user is allowed to have only one registered account with KnifeFunded.</p>
+          <p>However, with that single registered account, you may purchase multiple challenges.</p>
+          <p class="ip-devices-updated">Updated 1 January 2027</p>
+        </section>
+      </section>
+
+      <section class="rule-panel ip-devices-panel" id="ipPanelMerging" role="tabpanel" aria-labelledby="ipTabMerging" data-ip-panel="merging" hidden>
+        <nav class="in-this-tab" aria-label="In this tab">
+          <p class="in-this-tab-label">IN THIS TAB</p>
+          <div class="article-anchor-list">
+            <a class="article-anchor" href="#ip-merging-intro">Can I merge accounts?</a>
+            <a class="article-anchor" href="#ip-merge-eligible">Which accounts can be merged?</a>
+            <a class="article-anchor" href="#ip-merge-conditions">Conditions for merging</a>
+            <a class="article-anchor" href="#ip-merge-sizes">Do the account sizes have to match?</a>
+            <a class="article-anchor" href="#ip-merge-limit">Is there a limit?</a>
+            <a class="article-anchor" href="#ip-merge-request">How do I request a merge?</a>
+          </div>
+        </nav>
+        <section class="rule-detail" id="ip-merging-intro">
+          <div class="ip-page-title-row">
+            <h1>Can I merge accounts?</h1>
+            <button class="guard-copy-link" type="button" data-copy-link="ip-merging-intro">Copy link</button>
+          </div>
+          <p>Merging combines your simulated Funded Accounts into a single account with a larger balance, so you can trade with more capital under one account. Here is everything you need to know about when it is possible.</p>
+        </section>
+        <section class="rule-detail" id="ip-merge-eligible">
+          <div class="guard-section-heading"><h2>Which accounts can be merged?</h2><button class="guard-copy-link" type="button" data-copy-link="ip-merge-eligible">Copy link</button></div>
+          <p>Only simulated Funded Accounts that came from an Evaluation model (1-Step Apex, 1-Step Apex Max, 2-Step Classic, or 2-Step Premium) can be merged.</p>
+          <p>These can never be merged:</p>
+          <ul class="guard-article-list">
+            <li>Evaluation accounts, at any stage.</li>
+            <li>Instant Funding accounts of any kind, including Instant Razor, Instant Edge, and Instant Katana. An Instant account cannot be merged with another Instant account, and it cannot be merged with an account from any other model.</li>
+          </ul>
+        </section>
+        <section class="rule-detail" id="ip-merge-conditions">
+          <div class="guard-section-heading"><h2>Conditions for merging</h2><button class="guard-copy-link" type="button" data-copy-link="ip-merge-conditions">Copy link</button></div>
+          <p>You can merge your eligible Funded Accounts when all of the following are true across every account you want to merge:</p>
+          <ul class="guard-article-list">
+            <li>No trades placed — each account must still be at its initial balance. This means the account is either brand new (untraded) or has just been reset following a payout.</li>
+            <li>Same account type — all accounts must be the same type.</li>
+            <li>Same profit split — all accounts must share the same profit split.</li>
+            <li>Same add-ons — all accounts must have the same add-ons, or none of them have any add-ons.</li>
+          </ul>
+        </section>
+        <section class="rule-detail" id="ip-merge-sizes">
+          <div class="guard-section-heading"><h2>Do the account sizes have to match?</h2><button class="guard-copy-link" type="button" data-copy-link="ip-merge-sizes">Copy link</button></div>
+          <p>No. Account sizes do not need to be the same. For example, a $5,000 account and a $50,000 account can be merged into a single $55,000 account, as long as all the conditions above are met.</p>
+        </section>
+        <section class="rule-detail" id="ip-merge-limit">
+          <div class="guard-section-heading"><h2>Is there a limit?</h2><button class="guard-copy-link" type="button" data-copy-link="ip-merge-limit">Copy link</button></div>
+          <p>The only cap is a combined total of $400,000, our permitted maximum allocation per trader. You can merge as many accounts as you like, as long as their balances add up to no more than that.</p>
+        </section>
+        <section class="rule-detail" id="ip-merge-request">
+          <div class="guard-section-heading"><h2>How do I request a merge?</h2><button class="guard-copy-link" type="button" data-copy-link="ip-merge-request">Copy link</button></div>
+          <p>If your accounts meet all the conditions above, reach out to our support team and we will help you complete the merge.</p>
+        </section>
+        <p class="ip-devices-updated">Updated 1 January 2027</p>
+      </section>
+
+      <p class="copy-status" data-copy-status role="status" aria-live="polite"></p>
+      <a class="article-back-link" href="#faqHome" data-ip-devices-back>← Back to Help Center</a>
+    </article>
+    <section class="support-card editorial-support-card" aria-labelledby="ipDevicesSupportTitle">
+      <p class="eyebrow">SUPPORT</p>
+      <h2 id="ipDevicesSupportTitle">Still need help?</h2>
       <div class="support-options">
         <article class="support-option"><span class="card-kicker">FASTEST</span><h3>Live chat</h3><p>Open the chat and talk to the KnifeFunded support team.</p><button class="support-action" type="button" data-placeholder="Live chat">Open live chat →</button></article>
         <article class="support-option"><span class="card-kicker">EMAIL</span><h3><a href="mailto:support@knifefunded.com">support@knifefunded.com</a></h3><p>For anything that needs documents or a longer explanation.</p></article>
@@ -3210,6 +3422,7 @@
       const modal = $("#articleModal");
       const faqHome = $("#faqHome");
       const tradingRulesView = $("#tradingRulesView");
+      const ipDevicesAccountsView = $("#ipDevicesAccountsView");
       const knifeGuardView = $("#knifeGuardView");
       const growthArticleView = $("#growthArticleView");
       const rewardsArticleView = $("#rewardsArticleView");
@@ -3250,6 +3463,21 @@
       function openTradingRules(tabName = "allowed") {
         showView("tradingRulesView");
         selectRuleTab(tabName);
+      }
+      function selectIpDevicesTab(tabName, focusTab = false) {
+        $$("[data-ip-tab]", ipDevicesAccountsView).forEach(tab => {
+          const selected = tab.dataset.ipTab === tabName;
+          tab.setAttribute("aria-selected", String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          if (selected && focusTab) tab.focus();
+        });
+        $$("[data-ip-panel]", ipDevicesAccountsView).forEach(panel => {
+          panel.hidden = panel.dataset.ipPanel !== tabName;
+        });
+      }
+      function openIpDevicesAccountsArticle(tabName = "access") {
+        showView("ipDevicesAccountsView");
+        selectIpDevicesTab(tabName);
       }
       function openKnifeGuard() {
         showView("knifeGuardView");
@@ -3812,6 +4040,14 @@
           openTradingRules(ruleTabs[route]);
           return true;
         }
+        if (route === "ip-devices-accounts") {
+          openIpDevicesAccountsArticle();
+          return true;
+        }
+        if (route === "ip-vpn-vps") {
+          openIpDevicesAccountsArticle("vpn");
+          return true;
+        }
         if (route === "guard") {
           openKnifeGuard();
           return true;
@@ -3949,6 +4185,7 @@
       }
       const historyViewRenderers = {
         tradingRulesView: tabName => openTradingRules(tabName || "allowed"),
+        ipDevicesAccountsView: tabName => openIpDevicesAccountsArticle(tabName || "access"),
         knifeGuardView: () => openKnifeGuard(),
         growthArticleView: tabName => openGrowthArticle(tabName || "resets"),
         rewardsArticleView: tabName => openRewardsArticle(tabName || "profit"),
@@ -4028,7 +4265,7 @@
       });
       $("#menuSupport").addEventListener("click", event => {
         event.preventDefault();
-        const activeArticle = [tradingRulesView, knifeGuardView, growthArticleView, rewardsArticleView, platformsArticleView, whyKnifeFundedView, affiliateArticleView, paymentsArticleView, credentialsArticleView, modelComparisonView, oneStepApexArticleView, oneStepApexMaxArticleView, classicArticleView, premiumArticleView, instantRazorArticleView, instantEdgeArticleView, instantKatana6ArticleView, instantKatana9ArticleView].find(view => !view.hidden);
+        const activeArticle = [tradingRulesView, ipDevicesAccountsView, knifeGuardView, growthArticleView, rewardsArticleView, platformsArticleView, whyKnifeFundedView, affiliateArticleView, paymentsArticleView, credentialsArticleView, modelComparisonView, oneStepApexArticleView, oneStepApexMaxArticleView, classicArticleView, premiumArticleView, instantRazorArticleView, instantEdgeArticleView, instantKatana6ArticleView, instantKatana9ArticleView].find(view => !view.hidden);
         if (activeArticle) {
           activeArticle.querySelector(".editorial-support-card")?.scrollIntoView({ behavior: "smooth", block: "center" });
         } else {
@@ -4083,6 +4320,17 @@
             : event.key === "End" ? tabs.length - 1
             : (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
           selectRuleTab(tabs[nextIndex].dataset.ruleTab, true);
+        });
+      });
+      $$("[data-ip-tab]", ipDevicesAccountsView).forEach((tab, index, tabs) => {
+        tab.addEventListener("click", () => selectIpDevicesTab(tab.dataset.ipTab));
+        tab.addEventListener("keydown", event => {
+          if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+          event.preventDefault();
+          const nextIndex = event.key === "Home" ? 0
+            : event.key === "End" ? tabs.length - 1
+            : (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+          selectIpDevicesTab(tabs[nextIndex].dataset.ipTab, true);
         });
       });
       $$("[data-growth-tab]").forEach((tab, index, tabs) => {
@@ -4290,6 +4538,20 @@
       };
       if (ruleAnchorTabs[initialAnchor]) {
         openTradingRules(ruleAnchorTabs[initialAnchor]);
+        requestAnimationFrame(() => document.getElementById(initialAnchor).scrollIntoView());
+      }
+      const ipDevicesAnchorTabs = {
+        "ip-access-policy": "access", "ip-account-ownership": "access", "ip-evaluation-funded": "access",
+        "ip-travel-location": "access", "ip-vpn-vps": "access", "ip-important-notice": "access",
+        "ip-vpn-policy": "vpn", "ip-first-login": "vpn", "ip-geographical-activity": "vpn",
+        "ip-shared-device": "devices", "ip-multiple-accounts": "devices", "ip-multiple-registered": "devices",
+        "ip-merging-intro": "merging", "ip-merge-eligible": "merging", "ip-merge-conditions": "merging",
+        "ip-merge-sizes": "merging", "ip-merge-limit": "merging", "ip-merge-request": "merging"
+      };
+      if (initialAnchor === "ipDevicesAccountsView") {
+        openIpDevicesAccountsArticle();
+      } else if (ipDevicesAnchorTabs[initialAnchor]) {
+        openIpDevicesAccountsArticle(ipDevicesAnchorTabs[initialAnchor]);
         requestAnimationFrame(() => document.getElementById(initialAnchor).scrollIntoView());
       }
       const guardAnchorIds = ["knife-guard-intro", "knife-guard-threshold", "knife-guard-triggered", "knife-guard-trigger-calculation", "knife-guard-why", "knife-guard-keep-trading", "knife-guard-applies"];
