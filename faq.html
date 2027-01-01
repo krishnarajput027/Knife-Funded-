@@ -115,6 +115,31 @@
     .model-guide-card-dark { background: #0B0D10; }
     .model-guide-card-dark:hover { border-color: #ECE7DA; background: #0B0D10; }
     .model-guide-card-dark .card-title { color: #fff; }
+    #faqHome .faq-card:not(.editorial-info-card-dark):not(.model-guide-card-dark),
+    #faqHome .help-card:not(.editorial-info-card-dark):not(.model-guide-card-dark),
+    #faqHome .onboarding-card:not(.editorial-info-card-dark):not(.model-guide-card-dark),
+    #faqHome .step-card:not(.editorial-info-card-dark):not(.model-guide-card-dark) {
+      background-color: #FFFFFF !important;
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.12s ease !important;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #faqHome .faq-card:not(.editorial-info-card-dark):not(.model-guide-card-dark):hover,
+    #faqHome .help-card:not(.editorial-info-card-dark):not(.model-guide-card-dark):hover,
+    #faqHome .onboarding-card:not(.editorial-info-card-dark):not(.model-guide-card-dark):hover,
+    #faqHome .step-card:not(.editorial-info-card-dark):not(.model-guide-card-dark):hover {
+      background-color: #FFFFFF !important;
+      border-color: #C29B48 !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06) !important;
+    }
+    #faqHome .faq-card:not(.editorial-info-card-dark):not(.model-guide-card-dark):active,
+    #faqHome .help-card:not(.editorial-info-card-dark):not(.model-guide-card-dark):active,
+    #faqHome .onboarding-card:not(.editorial-info-card-dark):not(.model-guide-card-dark):active,
+    #faqHome .step-card:not(.editorial-info-card-dark):not(.model-guide-card-dark):active {
+      transform: scale(0.985) !important;
+      border-color: #A67518 !important;
+      background-color: #FCF9F2 !important;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+    }
     .editorial-rules .section-heading { margin-bottom: 24px; }
     .editorial-rules { margin-top: 48px; margin-bottom: 48px; }
     .editorial-lower-section + .editorial-lower-section { margin-top: 48px; }
