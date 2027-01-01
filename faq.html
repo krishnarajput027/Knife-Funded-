@@ -40,13 +40,31 @@
     .eyebrow { margin: 0 0 12px; color: var(--gold); font-size: 11px; font-weight: 600; letter-spacing: .1em; }
     .hero h1 { margin: 0; color: #fff; font-size: clamp(36px,4vw,40px); font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
     .search-wrap { position: relative; width: min(100%,560px); margin: 24px 0 15px; }
+    .search-autocomplete { z-index: 20; }
     .home-search-card { display: flex; width: 100%; max-width: none; align-items: center; gap: 8px; margin: 24px 0 15px; padding: 7px; border: 1px solid rgba(0,0,0,.08); border-radius: 16px; background: #fff; box-shadow: 0 8px 26px rgba(17,17,17,.06); }
     .home-search-card .search-wrap { min-width: 0; flex: 1; margin: 0; }
     .home-search-card .search { height: 48px; border-radius: 11px; }
     .search-wrap svg { position: absolute; top: 50%; left: 16px; width: 18px; height: 18px; color: #55565b; transform: translateY(-50%); }
-    .search { width: 100%; height: 52px; padding: 0 16px 0 45px; border: 0; border-radius: 12px; outline: none; background: #fff; color: #17171a; font-size: 13px; box-shadow: none; }
+    .search { width: 100%; height: 52px; padding: 0 48px 0 45px; border: 0; border-radius: 12px; outline: none; background: #fff; color: #17171a; font-size: 13px; box-shadow: none; }
     .search::placeholder { color: #5c5d62; opacity: 1; }
     .search:focus { box-shadow: 0 0 0 3px rgba(212,166,68,.35); }
+    .search-clear { position: absolute; z-index: 2; top: 50%; right: 8px; display: grid; width: 36px; height: 36px; place-items: center; border: 0; border-radius: 9px; background: transparent; color: #55565b; font-size: 22px; line-height: 1; cursor: pointer; transform: translateY(-50%); }
+    .search-clear:hover { background: #f6f2e8; color: #111; }
+    .search-clear[hidden] { display: none; }
+    .autocomplete-dropdown { position: absolute; z-index: 40; top: calc(100% + 8px); right: 0; left: 0; display: none; max-height: min(370px,60vh); overflow-y: auto; overscroll-behavior: contain; border: 1px solid #e8ddc6; border-radius: 14px; background: #fff; box-shadow: 0 16px 38px rgba(0,0,0,.22); color: #17171a; }
+    .autocomplete-dropdown.open { display: block; }
+    .autocomplete-result { display: flex; min-height: 52px; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 10px 13px; border: 0; border-bottom: 1px solid #f0ece3; background: #fff; color: #17171a; text-align: left; cursor: pointer; }
+    .autocomplete-result:last-child { border-bottom: 0; }
+    .autocomplete-result:hover, .autocomplete-result[aria-selected="true"] { background: #fcf9f2; }
+    .autocomplete-result-title { min-width: 0; font-size: 12px; font-weight: 650; line-height: 1.45; }
+    .autocomplete-result-title mark { border-radius: 3px; background: #f3e5c4; color: #765817; font-weight: 800; }
+    .autocomplete-category { flex: 0 0 auto; padding: 5px 7px; border: 1px solid #eee5d4; border-radius: 999px; background: #fcf9f2; color: #806323; font-size: 8px; font-weight: 800; letter-spacing: .06em; white-space: nowrap; }
+    .autocomplete-empty { padding: 15px; color: #676767; font-size: 11px; line-height: 1.6; }
+    .autocomplete-empty a { color: #806323; font-weight: 700; text-decoration: underline; }
+    .article-search-wrap { display: block; }
+    .article-search-wrap .search-clear { right: 5px; color: #777; }
+    .article-search-wrap .autocomplete-dropdown { text-align: left; }
+    .search::-webkit-search-cancel-button, .article-search::-webkit-search-cancel-button { display: none; }
     .popular { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px; color: #989aa4; font-size: 12px; }
     .filter-pill { min-height: 34px; padding: 0 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; background: transparent; color: #d4d5da; font-size: 11px; cursor: pointer; transition: background .17s ease,border-color .17s ease,color .17s ease; }
     .filter-pill:hover, .filter-pill.active { border-color: rgba(212,166,68,.65); background: rgba(212,166,68,.1); color: var(--gold); }
@@ -167,7 +185,7 @@
     .article-tools { margin-bottom: 18px; }
     .article-search-wrap { position: relative; }
     .article-search-wrap svg { position: absolute; top: 50%; left: 15px; width: 18px; height: 18px; color: #777; transform: translateY(-50%); }
-    .article-search { width: 100%; height: 48px; padding: 0 14px 0 43px; border: 1px solid rgba(0,0,0,.1); border-radius: 11px; outline: none; background: #fff; color: #111; font-size: 13px; }
+    .article-search { width: 100%; height: 48px; padding: 0 44px 0 43px; border: 1px solid rgba(0,0,0,.1); border-radius: 11px; outline: none; background: #fff; color: #111; font-size: 13px; }
     .article-search:focus { border-color: rgba(212,166,68,.65); box-shadow: 0 0 0 3px rgba(212,166,68,.15); }
     .browse-topics { width: 100%; min-height: 44px; margin-top: 11px; border: 1px solid rgba(0,0,0,.14); border-radius: 11px; background: #fff; color: #111; font-size: 13px; font-weight: 650; cursor: pointer; transition: background .16s ease,border-color .16s ease; }
     .browse-topics:hover { border-color: rgba(212,166,68,.7); background: #fdfcf9; }
@@ -446,6 +464,7 @@
       .menu-button { min-height: 35px; padding: 0 12px; font-size: 10px; }
       .home-search-card { width: 100%; gap: 5px; padding: 6px; }
       .home-search-card .search { height: 44px; font-size: 12px; }
+      .autocomplete-result { min-height: 52px; }
       .help-section { padding: 20px 0; }
       .viewed-item { grid-template-columns: 29px minmax(0,1fr); gap: 7px; padding: 13px 0; }
       .help-card:not(.onboarding-card):not(.editorial-info-card) { gap: 10px; padding: 12px; }
@@ -560,7 +579,7 @@
             <span>Popular:</span>
             <button class="filter-pill popular-pill" type="button" data-article-route="rules">Trading rules</button>
             <button class="filter-pill popular-pill" type="button" data-filter="drawdown rules" data-article-route="guard">Knife Guard</button>
-            <button class="filter-pill popular-pill" type="button" data-filter="payouts">Payouts</button>
+            <button class="filter-pill popular-pill" type="button" data-filter="payouts" data-article-route="payouts">Payouts</button>
             <button class="filter-pill popular-pill" type="button" data-filter="consistency rule" data-article-route="rules-days">Consistency rule</button>
             <button class="filter-pill popular-pill" type="button" data-filter="resets" data-article-route="growth-resets">Resets</button>
           </div>
@@ -3546,6 +3565,89 @@
       const instantKatana9ArticleView = $("#instantKatana9ArticleView");
       const articleViews = $$(".article-view", $("#faqApp"));
       let lastFocused = null;
+      const helpSearchIndex = [
+        { title: "Pick your model", category: "ONBOARDING", url: "#compare-models", keywords: "choose model evaluation instant compare account" },
+        { title: "Secure your account", category: "PAYMENTS", url: "#payments-refunds", keywords: "payment methods cards declined payment purchase apple pay google pay paypal skrill crypto" },
+        { title: "Get your credentials", category: "ONBOARDING", url: "#get-credentials", keywords: "login password trading platform account access server email credentials" },
+        { title: "Why KnifeFunded", category: "ABOUT", url: "#why-knifefunded", keywords: "about company purpose mission" },
+        { title: "Platforms and conditions", category: "PLATFORMS", url: "#platforms", keywords: "mt5 metatrader ctrader c trader platforms trading conditions instruments symbols commissions leverage" },
+        { title: "Trading platforms", category: "PLATFORMS", url: "#platforms", keywords: "mt5 ctrader match trader tradelocker volumetrica supported platform" },
+        { title: "Leverage and account conditions", category: "PLATFORMS", url: "#platforms-leverage", keywords: "leverage forex indices commodities crypto stocks margin" },
+        { title: "Available trading instruments", category: "PLATFORMS", url: "#platforms-instruments", keywords: "instruments symbols forex indices commodities crypto stocks" },
+        { title: "Trading rules", category: "TRADING RULES", url: "#rules", keywords: "policy allowed prohibited trading" },
+        { title: "1-Step Apex", category: "MODEL", url: "#one-step-apex", keywords: "apex 1 step evaluation challenge 6% drawdown dd profit target payout split" },
+        { title: "1-Step Apex Max (8% DD)", category: "MODEL", url: "#one-step-apex-max", keywords: "apex max 1 step evaluation challenge eight percent 8% drawdown dd profit target payout split" },
+        { title: "2-Step Classic", category: "MODEL", url: "#two-step-classic", keywords: "classic 2 step evaluation challenge target drawdown dd payout split" },
+        { title: "2-Step Premium", category: "MODEL", url: "#premium", keywords: "premium 2 step evaluation challenge payout rules drawdown dd profit target split" },
+        { title: "Instant Razor", category: "MODEL", url: "#instant-razor", keywords: "razor starter instant funding funded account trailing drawdown dd payout split reset" },
+        { title: "Instant Edge", category: "MODEL", url: "#instant-edge", keywords: "edge most popular instant funding funded account trailing drawdown dd payout split reset" },
+        { title: "Instant Katana (6% DD)", category: "MODEL", url: "#instant-katana-6", keywords: "katana six percent 6% static instant funding funded account drawdown dd payout split reset" },
+        { title: "Instant Katana (9% DD)", category: "MODEL", url: "#instant-katana-9", keywords: "katana nine percent 9% static instant funding funded account drawdown dd payout split reset" },
+        { title: "2-Step Premium account violations", category: "MODEL", url: "#premium-account-violations", keywords: "hard breach daily drawdown maximum loss static knife guard account violation" },
+        { title: "2-Step Premium rewards and profit split", category: "PAYOUTS", url: "#premium-rewards", keywords: "85% profit split payout profitable days daily cap fee refund scaling reward" },
+        { title: "Instant account violations and floating loss limit", category: "MODEL", url: "#instant-razor-violations", keywords: "instant hard breach daily drawdown max total drawdown floating loss 1% open risk limit" },
+        { title: "Instant rewards and payout cycle", category: "PAYOUTS", url: "#instant-razor-rewards", keywords: "instant payout reward 14 days biweekly profit split minimum profitable days" },
+        { title: "Compare all models", category: "MODEL", url: "#compare-models", keywords: "comparison evaluation instant special pricing account sizes leverage profit target" },
+        { title: "Compare evaluation models", category: "MODEL", url: "#compare-evaluation", keywords: "comparison evaluation table apex classic premium" },
+        { title: "Compare instant models", category: "MODEL", url: "#compare-instant", keywords: "comparison instant table razor edge katana" },
+        { title: "Compare special models", category: "MODEL", url: "#compare-special", keywords: "comparison special table apex max katana 9% dd" },
+        { title: "Allowed and not allowed", category: "TRADING RULES", url: "#rules", keywords: "allowed prohibited trading policy" },
+        { title: "News and weekends", category: "TRADING RULES", url: "#news", keywords: "news trading weekend gap holding" },
+        { title: "Trading days and consistency", category: "TRADING RULES", url: "#rules-days", keywords: "trading day profitable days consistency inactivity rollover" },
+        { title: "Prohibited practices", category: "TRADING RULES", url: "#rules-prohibited", keywords: "martingale grid strategy switching latency arbitrage" },
+        { title: "Is hedging allowed?", category: "TRADING RULES", url: "#rule-hedging", keywords: "hedge hedging opposite positions same instrument multiple accounts cross trader external buy sell" },
+        { title: "Expert Advisors (EAs), VPS and VPN", category: "TRADING RULES", url: "#rule-eas", keywords: "ea eas expert advisor bot automation authorship own source code vps vpn proxy hosting" },
+        { title: "Copy trading and signals", category: "TRADING RULES", url: "#rule-copy-trading", keywords: "copy copier signals signal groups external manual own accounts" },
+        { title: "All or Nothing and the 80% margin rule", category: "TRADING RULES", url: "#rule-all-or-nothing", keywords: "margin all nothing gambling 80% leverage usage margin level" },
+        { title: "How does the 80% margin rule work?", category: "TRADING RULES", url: "#rule-margin", keywords: "margin formula leverage mt5 ctrader equity margin level 80 percent examples" },
+        { title: "Minimum holding time (60 seconds)", category: "TRADING RULES", url: "#rule-minimum-holding", keywords: "holding time 1 minute 60 seconds short trade scalping profit loss" },
+        { title: "Stop loss and take profit", category: "TRADING RULES", url: "#rule-stop-loss", keywords: "stop loss take profit sl tp protective order drawdown risk" },
+        { title: "News trading: 1% profit cap and 5-minute window", category: "TRADING RULES", url: "#rule-news-trading", keywords: "news red folder 1% cap profit release 5 minute window forex factory myfxbook" },
+        { title: "Weekend holding and weekend gap", category: "TRADING RULES", url: "#rule-weekend-trading", keywords: "weekend hold gap friday monday market reopen swing trade" },
+        { title: "Weekend gap trading policy", category: "TRADING RULES", url: "#rule-weekend-gap", keywords: "weekend gap friday monday final 3 market hours profit adjustment" },
+        { title: "Trading day rollover (5 PM EST)", category: "TRADING RULES", url: "#rule-day-start", keywords: "trading day rollover 5pm 5 pm est server close timezone" },
+        { title: "Minimum profitable days (0.5%)", category: "TRADING RULES", url: "#rule-minimum-profitable-days", keywords: "profitable days 0.5% half percent 500 payout phase evaluation consecutive" },
+        { title: "Consistency rule (15%)", category: "TRADING RULES", url: "#rule-consistency", keywords: "consistency 15% percentage highest day profit payout partial close" },
+        { title: "Inactivity limit (30 days)", category: "TRADING RULES", url: "#rule-inactivity", keywords: "inactivity 30 days calendar trade dormant active" },
+        { title: "Prohibited practices", category: "TRADING RULES", url: "#rule-prohibited-practices", keywords: "martingale grid strategy switching latency arbitrage pricing error front running hedging prohibited practices" },
+        { title: "Abuse of the simulated environment", category: "TRADING RULES", url: "#rule-simulated-abuse", keywords: "oversized volume risk logic warning restriction suspension abuse simulation" },
+        { title: "Risk limitation policy", category: "TRADING RULES", url: "#rule-risk-limitation", keywords: "risk limit 1% trade idea restriction compliant review" },
+        { title: "Knife Guard: 1% floating-loss triggers", category: "RISK & COMPLIANCE", url: "#guard", keywords: "knife guard floating loss 1% funded triggers profit split breach" },
+        { title: "IP, devices and accounts", category: "RISK & COMPLIANCE", url: "#ip-devices-accounts", keywords: "ip address device vpn vps location sharing account access" },
+        { title: "Rewards and payouts", category: "PAYOUTS", url: "#payout-how-it-works", keywords: "payout reward eligibility request processing arrival profit split" },
+        { title: "$4,000 daily profit cap", category: "PAYOUTS", url: "#payout-guidelines", keywords: "4000 4,000 daily cap payout deduction funded profit" },
+        { title: "Evaluation fee refund with the fourth payout", category: "PAYOUTS", url: "#payments-evaluation-fee-refund", keywords: "fee refund refunded fourth payout evaluation account" },
+        { title: "Scaling, resets and Knife Points", category: "GROWTH", url: "#growth", keywords: "scaling resets reset knife points account payout" },
+        { title: "Resets", category: "GROWTH", url: "#growth-resets", keywords: "reset resets breached account phase restart" },
+        { title: "Live chat support", category: "SUPPORT", url: "#support", keywords: "chat contact help team" },
+        { title: "Email support@knifefunded.com", category: "SUPPORT", url: "mailto:support@knifefunded.com", keywords: "contact email support help" }
+      ];
+      const searchUrlTargets = {
+        "#rule-hedging": { route: "rules" },
+        "#rule-eas": { route: "rules" },
+        "#rule-copy-trading": { route: "rules" },
+        "#rule-all-or-nothing": { route: "rules" },
+        "#rule-margin": { route: "rules" },
+        "#rule-minimum-holding": { route: "rules" },
+        "#rule-stop-loss": { route: "rules" },
+        "#rule-news-trading": { route: "news-trading" },
+        "#rule-weekend-trading": { route: "news-trading" },
+        "#rule-weekend-gap": { route: "news-trading" },
+        "#rule-day-start": { route: "rules-days" },
+        "#rule-minimum-profitable-days": { route: "rules-days" },
+        "#rule-consistency": { route: "rules-days" },
+        "#rule-inactivity": { route: "rules-days" },
+        "#rule-prohibited-practices": { route: "rules-prohibited" },
+        "#rule-simulated-abuse": { route: "rules-prohibited" },
+        "#rule-risk-limitation": { route: "rules-prohibited" },
+        "#guard": { route: "guard", anchor: "knife-guard-intro" },
+        "#ip-devices-accounts": { route: "ip-devices-accounts" },
+        "#payout-how-it-works": { route: "payout-how-it-works", anchor: "payout-how-it-works" },
+        "#payout-guidelines": { route: "payout-how-it-works", anchor: "payout-daily-profit-limit" },
+        "#payments-evaluation-fee-refund": { route: "payments-fee-refund", anchor: "payments-evaluation-fee-refund" },
+        "#growth": { route: "growth" }
+      };
+      let autocompleteId = 0;
 
       function showView(viewId) {
         faqHome.hidden = viewId !== faqHome.id;
@@ -3997,13 +4099,6 @@
         });
         model.view.querySelector("[data-evalmodel-browse]").addEventListener("click", showRulesListing);
         model.view.querySelector("[data-placeholder]").addEventListener("click", event => openArticle(event.currentTarget.dataset.placeholder));
-        const input = model.view.querySelector("[data-evalmodel-search]");
-        input.addEventListener("change", () => searchFromArticle(input.value));
-        input.addEventListener("keydown", event => {
-          if (event.key !== "Enter") return;
-          event.preventDefault();
-          searchFromArticle(input.value);
-        });
         $$("[data-evalmodel-tab]", model.view).forEach((tab, index, tabs) => {
           tab.addEventListener("click", () => selectEvaluationModelTab(model.view, tab.dataset.evalmodelTab));
           tab.addEventListener("keydown", event => {
@@ -4279,13 +4374,6 @@
         }));
         model.view.querySelector("[data-instant-funding-browse]").addEventListener("click", showRulesListing);
         model.view.querySelector("[data-placeholder]").addEventListener("click", event => openArticle(event.currentTarget.dataset.placeholder));
-        const input = model.view.querySelector("[data-instant-funding-search]");
-        input.addEventListener("change", () => searchFromArticle(input.value));
-        input.addEventListener("keydown", event => {
-          if (event.key !== "Enter") return;
-          event.preventDefault();
-          searchFromArticle(input.value);
-        });
         $$("[data-instant-funding-tab]", model.view).forEach((tab, index, tabs) => {
           tab.addEventListener("click", () => selectInstantFundingTab(model.view, tab.dataset.instantFundingTab));
           tab.addEventListener("keydown", event => {
@@ -4350,7 +4438,8 @@
           "payout-how-long": () => openRewardsArticle("request"),
           "payout-how-it-works": () => openRewardsArticle("request"),
           "payout-guidelines": () => openRewardsArticle("caps"),
-          "platforms-leverage": () => openPlatformsArticle("leverage")
+          "platforms-leverage": () => openPlatformsArticle("leverage"),
+          "payments-fee-refund": () => openPaymentsArticle("refunds")
         };
         if (sectionRoutes[route]) {
           sectionRoutes[route]();
@@ -4465,6 +4554,14 @@
           openInstantFundingArticle("razor");
           return true;
         }
+        if (route === "instant-razor-violations") {
+          openInstantFundingArticle("razor", "violations");
+          return true;
+        }
+        if (route === "instant-razor-rewards") {
+          openInstantFundingArticle("razor", "rewards");
+          return true;
+        }
         const platformsRoutes = {
           platforms: "platforms",
           "platforms-instruments": "instruments"
@@ -4496,6 +4593,148 @@
           window.history.pushState({ viewId, tabName }, "", "#" + viewId);
         }
         return true;
+      }
+      function normalizeSearchText(value) {
+        return value.toLowerCase().replace(/[^a-z0-9@]+/g, " ").trim();
+      }
+      function escapeSearchHtml(value) {
+        return value.replace(/[&<>"']/g, character => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+        })[character]);
+      }
+      function escapeSearchPattern(value) {
+        return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      }
+      function searchMatches(query) {
+        const normalizedQuery = normalizeSearchText(query);
+        const queryWords = normalizedQuery.split(/\s+/).filter(Boolean);
+        if (!queryWords.length) return [];
+        return helpSearchIndex.map((entry, index) => {
+          const title = normalizeSearchText(entry.title);
+          const words = normalizeSearchText(`${entry.title} ${entry.category} ${entry.keywords}`).split(/\s+/);
+          if (!queryWords.every(queryWord => words.some(word =>
+            queryWord.length <= 2 ? word.startsWith(queryWord) : word.includes(queryWord)
+          ))) return null;
+          let score = 0;
+          if (title === normalizedQuery) score += 100;
+          if (title.startsWith(normalizedQuery)) score += 50;
+          queryWords.forEach(word => {
+            if (title.split(/\s+/).some(titleWord => titleWord.startsWith(word))) score += 12;
+            else if (title.includes(word)) score += 6;
+          });
+          return { entry, index, score };
+        }).filter(Boolean)
+          .sort((left, right) => right.score - left.score || left.index - right.index)
+          .slice(0, 8)
+          .map(result => result.entry);
+      }
+      function setupAutocompleteInput(input) {
+        if (input.dataset.autocompleteReady === "true") return;
+        const wrapper = input.closest(".search-wrap, .article-search-wrap");
+        if (!wrapper) return;
+        input.dataset.autocompleteReady = "true";
+        wrapper.classList.add("search-autocomplete");
+        if (!input.id) input.id = `helpSearchInput${++autocompleteId}`;
+        const dropdown = document.createElement("div");
+        dropdown.id = `${input.id}Suggestions`;
+        dropdown.className = "autocomplete-dropdown";
+        dropdown.setAttribute("role", "listbox");
+        dropdown.setAttribute("aria-label", "Search suggestions");
+        const clear = document.createElement("button");
+        clear.className = "search-clear";
+        clear.type = "button";
+        clear.setAttribute("aria-label", "Clear search");
+        clear.textContent = "×";
+        clear.hidden = true;
+        wrapper.append(clear, dropdown);
+        input.setAttribute("role", "combobox");
+        input.setAttribute("aria-autocomplete", "list");
+        input.setAttribute("aria-haspopup", "listbox");
+        input.setAttribute("aria-controls", dropdown.id);
+        input.setAttribute("aria-expanded", "false");
+      }
+      function highlightSearchTitle(title, query) {
+        const escapedTitle = escapeSearchHtml(title);
+        const terms = normalizeSearchText(query).split(/\s+/).filter(Boolean)
+          .sort((left, right) => right.length - left.length)
+          .map(escapeSearchPattern);
+        if (!terms.length) return escapedTitle;
+        return escapedTitle.replace(new RegExp(`(${terms.join("|")})`, "ig"), "<mark>$1</mark>");
+      }
+      function renderAutocomplete(input) {
+        setupAutocompleteInput(input);
+        const wrapper = input.closest(".search-autocomplete");
+        const dropdown = wrapper?.querySelector(".autocomplete-dropdown");
+        const clear = wrapper?.querySelector(".search-clear");
+        if (!dropdown || !clear) return;
+        const query = input.value.trim();
+        clear.hidden = !query;
+        input.setAttribute("aria-expanded", String(Boolean(query)));
+        if (!query) {
+          dropdown.classList.remove("open");
+          dropdown.replaceChildren();
+          dropdown.searchResults = [];
+          input.removeAttribute("aria-activedescendant");
+          return;
+        }
+        const matches = searchMatches(query);
+        dropdown.searchResults = matches;
+        if (!matches.length) {
+          dropdown.innerHTML = '<div class="autocomplete-empty">No results found. Try searching “Trading rules”, “Payouts”, or contact <a href="mailto:support@knifefunded.com">support@knifefunded.com</a>.</div>';
+        } else {
+          dropdown.innerHTML = matches.map((entry, index) =>
+            `<button class="autocomplete-result" id="${dropdown.id}Option${index}" type="button" role="option" aria-selected="false" data-autocomplete-result="${index}">
+              <span class="autocomplete-result-title">${highlightSearchTitle(entry.title, query)}</span>
+              <span class="autocomplete-category">${escapeSearchHtml(entry.category)}</span>
+            </button>`
+          ).join("");
+        }
+        dropdown.classList.add("open");
+        delete input.dataset.autocompleteActiveIndex;
+        input.removeAttribute("aria-activedescendant");
+      }
+      function closeAutocomplete(input) {
+        const wrapper = input?.closest(".search-autocomplete");
+        const dropdown = wrapper?.querySelector(".autocomplete-dropdown");
+        if (!dropdown) return;
+        dropdown.classList.remove("open");
+        input.setAttribute("aria-expanded", "false");
+        input.removeAttribute("aria-activedescendant");
+      }
+      function closeAllAutocomplete() {
+        $$(".search-autocomplete .search, .search-autocomplete .article-search").forEach(closeAutocomplete);
+      }
+      function setAutocompleteActive(input, index) {
+        const dropdown = input.closest(".search-autocomplete")?.querySelector(".autocomplete-dropdown");
+        const options = dropdown ? $$(".autocomplete-result", dropdown) : [];
+        if (!options.length) return;
+        const activeIndex = (index + options.length) % options.length;
+        options.forEach((option, optionIndex) => {
+          const selected = optionIndex === activeIndex;
+          option.setAttribute("aria-selected", String(selected));
+          if (selected) {
+            input.setAttribute("aria-activedescendant", option.id);
+            option.scrollIntoView({ block: "nearest" });
+          }
+        });
+        input.dataset.autocompleteActiveIndex = String(activeIndex);
+      }
+      function navigateSearchResult(entry) {
+        closeAllAutocomplete();
+        if (entry.url.startsWith("mailto:")) {
+          window.location.href = entry.url;
+          return;
+        }
+        if (entry.url === "#support") {
+          showFaqHome();
+          requestAnimationFrame(() => $("#support").scrollIntoView({ behavior: "smooth", block: "start" }));
+          return;
+        }
+        const target = searchUrlTargets[entry.url];
+        const route = target?.route || entry.url.slice(1);
+        if (!navigateToArticleRoute(route)) return;
+        const anchor = target?.anchor || (entry.url.startsWith("#rule-") ? entry.url.slice(1) : null);
+        if (anchor) requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView({ behavior: "smooth", block: "start" }));
       }
       function showFaqHome() {
         showView(faqHome.id);
@@ -4557,8 +4796,10 @@
         }
       }
       function showRulesListing() {
+        closeAllAutocomplete();
         showFaqHome();
         search.value = "";
+        renderAutocomplete(search);
         $$(".filter-pill").forEach(pill => pill.classList.remove("active"));
         applySearch("");
       }
@@ -4589,6 +4830,76 @@
         });
         $("#searchEmpty").classList.toggle("visible", terms.length > 0 && visibleItems === 0);
       }
+      $$(".search, .article-search").forEach(setupAutocompleteInput);
+      const autocompleteObserver = new MutationObserver(records => {
+        records.forEach(record => record.addedNodes.forEach(node => {
+          if (node.nodeType !== Node.ELEMENT_NODE) return;
+          if (node.matches(".search, .article-search")) setupAutocompleteInput(node);
+          $$(".search, .article-search", node).forEach(setupAutocompleteInput);
+        }));
+      });
+      autocompleteObserver.observe($("#faqApp"), { childList: true, subtree: true });
+      document.addEventListener("input", event => {
+        if (!event.target.matches(".search, .article-search")) return;
+        renderAutocomplete(event.target);
+      });
+      document.addEventListener("keydown", event => {
+        const input = event.target.closest(".search, .article-search");
+        if (!input) return;
+        let dropdown = input.closest(".search-autocomplete")?.querySelector(".autocomplete-dropdown");
+        const options = dropdown ? $$(".autocomplete-result", dropdown) : [];
+        if (event.key === "Escape") {
+          closeAutocomplete(input);
+          return;
+        }
+        if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+          if (!dropdown?.classList.contains("open") || !options.length) return;
+          event.preventDefault();
+          event.stopPropagation();
+          const activeIndex = Number.parseInt(input.dataset.autocompleteActiveIndex ?? "-1", 10);
+          const nextIndex = event.key === "ArrowDown"
+            ? activeIndex + 1
+            : activeIndex < 0 ? options.length - 1 : activeIndex - 1;
+          setAutocompleteActive(input, nextIndex);
+          return;
+        }
+        if (event.key === "Enter" && input.value.trim()) {
+          if (!dropdown?.classList.contains("open")) {
+            renderAutocomplete(input);
+            dropdown = input.closest(".search-autocomplete")?.querySelector(".autocomplete-dropdown");
+          }
+          const activeIndex = Number.parseInt(input.dataset.autocompleteActiveIndex ?? "0", 10);
+          const result = dropdown?.searchResults?.[activeIndex] || dropdown?.searchResults?.[0];
+          event.preventDefault();
+          event.stopPropagation();
+          if (result) navigateSearchResult(result);
+        }
+      }, true);
+      document.addEventListener("click", event => {
+        const clearButton = event.target.closest(".search-clear");
+        if (clearButton) {
+          event.preventDefault();
+          const input = clearButton.closest(".search-autocomplete")?.querySelector(".search, .article-search");
+          if (!input) return;
+          input.value = "";
+          renderAutocomplete(input);
+          if (input === search) {
+            $$(".filter-pill").forEach(pill => pill.classList.remove("active"));
+            applySearch("");
+          }
+          input.focus();
+          return;
+        }
+        const resultButton = event.target.closest("[data-autocomplete-result]");
+        if (resultButton) {
+          event.preventDefault();
+          const dropdown = resultButton.closest(".autocomplete-dropdown");
+          const result = dropdown?.searchResults?.[Number.parseInt(resultButton.dataset.autocompleteResult, 10)];
+          if (result) navigateSearchResult(result);
+          return;
+        }
+        if (!event.target.closest(".search-autocomplete")) closeAllAutocomplete();
+      });
       menuButton.addEventListener("click", () => {
         const expanded = menuButton.getAttribute("aria-expanded") !== "true";
         menuButton.setAttribute("aria-expanded", String(expanded));
@@ -4613,7 +4924,7 @@
       });
       search.addEventListener("input", () => {
         $$(".filter-pill").forEach(pill => pill.classList.remove("active"));
-        applySearch(search.value);
+        $("#searchEmpty").classList.remove("visible");
       });
       $$(".filter-pill").forEach(pill => pill.addEventListener("click", event => {
         event.preventDefault();
@@ -4804,27 +5115,6 @@
         event.preventDefault();
         goBack();
       }));
-      function searchFromArticle(value) {
-        showFaqHome();
-        search.value = value;
-        $$(".filter-pill").forEach(pill => pill.classList.remove("active"));
-        applySearch(value);
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-      $("#articleSearch").addEventListener("change", event => searchFromArticle(event.currentTarget.value));
-      $("#articleSearch").addEventListener("keydown", event => {
-        if (event.key !== "Enter") return;
-        event.preventDefault();
-        searchFromArticle(event.currentTarget.value);
-      });
-      $$("[data-article-search]").forEach(input => {
-        input.addEventListener("change", event => searchFromArticle(event.currentTarget.value));
-        input.addEventListener("keydown", event => {
-          if (event.key !== "Enter") return;
-          event.preventDefault();
-          searchFromArticle(event.currentTarget.value);
-        });
-      });
       $$("[data-copy-link]").forEach(button => button.addEventListener("click", async () => {
         const url = new URL(window.location.href);
         url.hash = button.dataset.copyLink;
