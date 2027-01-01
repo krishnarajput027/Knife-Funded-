@@ -304,6 +304,26 @@
     .model-comparison-table tbody tr:last-child td { border-bottom: 0; }
     .model-comparison-footnote { margin: 10px 0 24px !important; color: #6b6b6b !important; font-size: 11px !important; line-height: 1.6 !important; }
     .model-comparison-panel .model-comparison-footnote:last-child { margin-bottom: 0 !important; }
+    #credentialsArticleView .credentials-panel { color: #111; }
+    #credentialsArticleView .credentials-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 12px; }
+    #credentialsArticleView .credentials-heading h2,
+    #credentialsArticleView .credentials-heading h3 { margin: 0; color: #0d0e11; font-size: 18px; font-weight: 750; line-height: 1.4; }
+    #credentialsArticleView .credentials-heading h3 { font-size: 15px; }
+    #credentialsArticleView .credentials-panel > p,
+    #credentialsArticleView .credentials-card > p { margin: 0 0 13px; color: #111; font-size: 14px; line-height: 1.72; }
+    #credentialsArticleView .credentials-steps { display: grid; gap: 12px; margin: 14px 0 16px; padding: 0; list-style: none; counter-reset: credentials-step; }
+    #credentialsArticleView .credentials-steps li { display: grid; grid-template-columns: 32px minmax(0,1fr); align-items: center; gap: 12px; color: #111; font-size: 13px; line-height: 1.65; counter-increment: credentials-step; }
+    #credentialsArticleView .credentials-steps li::before { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; background: #0B0D10; color: #F4C44E; content: counter(credentials-step); font-size: 13px; font-weight: 750; }
+    #credentialsArticleView .credentials-card { margin: 0 0 18px; padding: 20px; border: 1px solid #ECE7DA; border-radius: 14px; background: #fff; }
+    #credentialsArticleView .credentials-card:last-child { margin-bottom: 0; }
+    #credentialsArticleView .credentials-jump-links { margin: 0 0 26px; padding: 18px 20px; border: 1px solid #E8DDC6; border-radius: 14px; background: #FCF9F2; }
+    #credentialsArticleView .credentials-jump-links .in-this-tab-label { margin: 0 0 10px; color: #8e691e; font-size: 10px; font-weight: 750; letter-spacing: .1em; }
+    #credentialsArticleView .credentials-jump-links .article-anchor { color: #8e691e; font-size: 13px; }
+    #credentialsArticleView .credentials-common-qa { display: grid; gap: 14px; margin-top: 8px; }
+    #credentialsArticleView .credentials-common-qa article { margin: 0; }
+    #credentialsArticleView .credentials-common-qa h3 { margin: 0 0 5px; color: #111; font-size: 14px; }
+    #credentialsArticleView .credentials-common-qa p { margin: 0; color: #555; font-size: 13px; line-height: 1.65; }
+    #credentialsArticleView .credentials-updated { margin: 24px 0 0 !important; padding-top: 12px; border-top: 1px solid #ECE7DA; color: #777 !important; font-size: 11px !important; }
     .premium-hero { margin: 0 0 22px; padding: 22px; border: 1px solid rgba(212,166,68,.24); border-radius: 14px; background: radial-gradient(ellipse at 50% -20%,rgba(212,166,68,.22),transparent 62%),linear-gradient(135deg,#0e0e0e,#1e1a12); color: #f8f5ec; }
     .premium-hero-kicker { margin: 0 0 9px !important; color: #e0c77f !important; font-size: 10px !important; font-weight: 750 !important; letter-spacing: .1em; }
     .premium-hero h2 { margin: 0 0 8px; color: #fff; font-size: 19px; font-weight: 750; line-height: 1.4; }
@@ -2966,76 +2986,101 @@
       </div>
 
       <section class="model-comparison-panel credentials-panel" id="credentialsPanelDelivery" role="tabpanel" aria-labelledby="credentialsTabDelivery" data-credentials-panel="delivery">
-        <h2>When will I receive my credentials?</h2>
-        <p>Right after your purchase is completed, your account login credentials are emailed to you and appear inside your KnifeFunded dashboard.</p>
-        <p>When you pass an evaluation phase, your next phase account is generated automatically without needing to send a request.</p>
-        <ul class="guard-article-list">
-          <li>Intermediate phases (such as passing Phase 1 on a 2-Step model) issue your next credentials right away.</li>
-          <li>Final evaluation phase passes go through a brief review (typically up to 2 business days). You'll receive a confirmation email while it runs, and once approved, your funded credentials appear in your dashboard and email.</li>
-        </ul>
-        <p>KYC verification and signing the Trader Agreement are not required just to receive credentials—those happen later before your first payout.</p>
+        <div class="credentials-heading" id="credentials-when"><h2>When will I receive my credentials?</h2><button class="guard-copy-link" type="button" data-copy-link="credentials-when">Copy link</button></div>
+        <p>When you purchase a challenge or instant funding account, your credentials arrive by email immediately and also appear inside your KnifeFunded dashboard.</p>
+        <p>When you pass an evaluation phase, your next phase account is created automatically. You do not need to request it. Passing an intermediate phase (for example, Phase 1 on a 2-Step model) issues your next credentials immediately. After your final evaluation phase, your account goes through a review that typically takes up to 2 business days; you receive a confirmation email while it runs, and once approved, your funded account credentials arrive by email and appear in your dashboard.</p>
+        <p>You do not need to complete identity verification (KYC) or sign the Trader Agreement to receive credentials. Both happen later, shortly before your first payout.</p>
 
-        <h2>What happens when you pass an evaluation phase?</h2>
-        <ol class="guard-article-list">
-          <li>Trading pauses on that account as soon as the profit target is hit.</li>
-          <li>After your final evaluation phase, the account is reviewed (usually up to 2 business days) and you receive a confirmation email. Intermediate phases skip this review.</li>
+        <div class="credentials-heading" id="credentials-passing-phase"><h3>What happens when you pass an evaluation phase?</h3><button class="guard-copy-link" type="button" data-copy-link="credentials-passing-phase">Copy link</button></div>
+        <ol class="credentials-steps">
+          <li>Your account stops trading at the moment you hit the profit target.</li>
+          <li>After your final evaluation phase, your evaluation is reviewed, typically up to 2 business days, and you receive a confirmation email during this time. Intermediate phases skip this review.</li>
           <li>Your next account is created automatically.</li>
-          <li>Login details are emailed to you and displayed in your dashboard.</li>
+          <li>Credentials are emailed to the address on your account and appear in your dashboard.</li>
         </ol>
+        <p>On multi-phase models you move to the next phase automatically. On 2-Step models, passing Phase 1 moves you straight to Phase 2 with no review.</p>
+        <p>Only the final evaluation phase triggers the full review before funding.</p>
 
-        <h2>Progression by model</h2>
         <div class="model-comparison-table-scroll" role="region" aria-label="Evaluation progression by model" tabindex="0">
           <table class="model-comparison-table">
-            <thead><tr><th scope="col">Model</th><th scope="col">What happens after each pass</th></tr></thead>
+            <thead><tr><th scope="col">MODEL</th><th scope="col">WHAT HAPPENS AFTER EACH PASS</th></tr></thead>
             <tbody>
-              <tr><td>1-Step Apex / 1-Step Apex Max</td><td>Pass Step 1, full review, then funded</td></tr>
-              <tr><td>2-Step Classic / 2-Step Premium</td><td>Pass Step 1, straight to Step 2. Pass Step 2, full review, then funded</td></tr>
-              <tr><td>All Instant Models (Razor, Edge, Katana)</td><td>No evaluation. Funded immediately on purchase</td></tr>
+              <tr><td>1-Step Apex / 1-Step Apex Max</td><td>Pass Phase 1, full review, then funded</td></tr>
+              <tr><td>2-Step Classic / 2-Step Premium</td><td>Pass Phase 1, straight to Phase 2. Pass Phase 2, full review, then funded</td></tr>
+              <tr><td>All Instant Models (Instant Razor, Instant Edge, Instant Katana)</td><td>No evaluation. Funded immediately on purchase</td></tr>
             </tbody>
           </table>
         </div>
 
-        <h2>Where to find your credentials</h2>
-        <ol class="guard-article-list">
-          <li>Your KnifeFunded dashboard—log in and open your account. This is the fastest method and doesn't depend on email delivery.</li>
-          <li>Your registered email—if it isn't in your inbox, check your spam or promotions folder first, then verify inside the dashboard.</li>
+        <div class="credentials-heading" id="credentials-where"><h3>Where to find your credentials</h3><button class="guard-copy-link" type="button" data-copy-link="credentials-where">Copy link</button></div>
+        <ol class="credentials-steps">
+          <li>Your dashboard. Log in and open the account. This is the fastest route and does not depend on email delivery.</li>
+          <li>Your email, sent to the address registered on your account.</li>
         </ol>
+        <p>If the email has not arrived, check your spam or promotions folder first, then check the dashboard. The dashboard is authoritative. If credentials are visible there, the account exists and is ready, regardless of what your inbox shows.</p>
 
-        <h2>Common questions</h2>
-        <ul class="guard-article-list">
-          <li><strong>Passed but haven't received credentials?</strong> Check your dashboard first. For intermediate phases, the next account should appear immediately. For final phases, allow up to 2 business days for review before contacting support.</li>
-          <li><strong>Do I need to request my next phase account?</strong> No, it is created automatically.</li>
-          <li><strong>Credentials not working?</strong> Confirm you selected the exact platform and server assigned to that specific account. Using an older account's server is the most common cause.</li>
-          <li><strong>Can I keep trading after passing?</strong> No, trading stops on that account the moment you hit the target.</li>
-        </ul>
+        <div class="credentials-heading" id="credentials-common"><h3>Common questions</h3><button class="guard-copy-link" type="button" data-copy-link="credentials-common">Copy link</button></div>
+        <div class="credentials-common-qa">
+          <article><h3>I passed but I have not received anything.</h3><p>Check your dashboard first. If the account is there, you can start trading with those credentials. After an intermediate phase, your next account appears straight away, so if it is missing, contact support with your account number. After your final phase, allow up to 2 business days for the review before you contact support.</p></article>
+          <article><h3>Do I need to request my next phase account?</h3><p>No, it is created automatically.</p></article>
+          <article><h3>My credentials do not work.</h3><p>Confirm you are using the right platform (MT5, Match-Trader, TradeLocker, cTrader, or Volumetrica) and the exact server assigned to that account. Each account has its own server, and using a previous account's server is the most common cause.</p></article>
+          <article><h3>Can I keep trading my evaluation account after passing?</h3><p>No, trading stops on that account the moment you hit the profit target.</p></article>
+        </div>
+        <p class="credentials-updated">Updated 1 January 2027</p>
       </section>
 
       <section class="model-comparison-panel credentials-panel" id="credentialsPanelSimulated" role="tabpanel" aria-labelledby="credentialsTabSimulated" data-credentials-panel="simulated" hidden>
-        <h2>What is a KnifeFunded simulated funded account?</h2>
-        <p>After completing the required evaluation phases and receiving your certificate, you are given credentials to a simulated funded account loaded with virtual funds. It mirrors live market conditions and pricing data, allowing your trading activity to be tracked and evaluated by our risk team. KnifeFunded does not issue real broker-funded live accounts; traders pay for an educational evaluation with the opportunity to earn performance-based rewards as independent contractors.</p>
-        <h2>Is KnifeFunded a broker?</h2>
-        <p>No. KnifeFunded is not a broker. We provide simulated demo accounts to traders who pass our 1-Step, 2-Step, or Instant Funding models.</p>
+        <nav class="credentials-jump-links" aria-label="In this tab">
+          <p class="in-this-tab-label">IN THIS TAB</p>
+          <div class="article-anchor-list">
+            <a class="article-anchor" href="#credentials-simulated-account">What is a KnifeFunded simulated funded account?</a>
+            <a class="article-anchor" href="#credentials-is-broker">Is KnifeFunded a broker?</a>
+          </div>
+        </nav>
+        <section class="credentials-card" id="credentials-simulated-account">
+          <div class="credentials-heading"><h2>What is a KnifeFunded simulated funded account?</h2><button class="guard-copy-link" type="button" data-copy-link="credentials-simulated-account">Copy link</button></div>
+          <p>Upon successfully passing the required evaluation phases and receiving your certificate, you are granted new credentials to access a simulated Funded Account (Simulation) loaded with virtual funds. This simulated Funded Account mimics real market conditions and live pricing data so your trading activity can be tracked and evaluated by our risk management team.</p>
+          <p>Trading data may be reviewed internally under our proprietary risk management procedures. We never issue real broker-funded live accounts; traders pay a fee for an educational trading evaluation with the opportunity to earn performance-based rewards as independent contractors. KnifeFunded is not a broker.</p>
+          <p class="credentials-updated">Updated 1 January 2027</p>
+        </section>
+        <section class="credentials-card" id="credentials-is-broker">
+          <div class="credentials-heading"><h2>Is KnifeFunded a broker?</h2><button class="guard-copy-link" type="button" data-copy-link="credentials-is-broker">Copy link</button></div>
+          <p>No, KnifeFunded is not a broker. We provide simulated demo accounts to traders who pass our 1-Step, 2-Step, or purchase our Instant Funding models.</p>
+          <p class="credentials-updated">Updated 1 January 2027</p>
+        </section>
       </section>
 
       <section class="model-comparison-panel credentials-panel" id="credentialsPanelCountries" role="tabpanel" aria-labelledby="credentialsTabCountries" data-credentials-panel="countries" hidden>
-        <h2>Which countries are restricted?</h2>
-        <p>Due to compliance and regulatory policies, KnifeFunded cannot accept sign-ups or trading activity from restricted jurisdictions (including Afghanistan, Belarus, Bolivia, Bosnia, Central African Republic, Chile, Cuba, Democratic Republic of the Congo, Hong Kong, Iran, Israel, Iraq/Syria conflict regions, Jordan, Laos, Lebanon, Libya, Mali, Myanmar, North Korea, Papua New Guinea, Russia, Senegal, Singapore, Somalia, South Korea, South Sudan, Sudan, Syria, Togo, Ukraine, Venezuela, Yemen, and Zimbabwe).</p>
-        <h2>What is the maximum simulated capital allowed?</h2>
-        <p>Traders can hold up to $400,000 in maximum simulated capital across KnifeFunded accounts.</p>
+        <section class="credentials-card" id="credentials-restricted-countries">
+          <div class="credentials-heading"><h2>Which countries are restricted at KnifeFunded?</h2><button class="guard-copy-link" type="button" data-copy-link="credentials-restricted-countries">Copy link</button></div>
+          <p>If you want to know which countries are restricted at KnifeFunded, please see the list below.</p>
+          <p>The following countries and regions are currently restricted from signing up and trading with KnifeFunded: Afghanistan, Belarus, Bolivia, Bosnia, Central African Republic, Chile, Cuba, Democratic Republic of the Congo, Hong Kong, Iran, Iraq, Israel, Jordan, Laos, Lebanon, Libya, Mali, Myanmar, North Korea, Papua New Guinea, Russia, Senegal, Singapore, Somalia, South Korea, South Sudan, Sudan, Syria, Togo, Ukraine, Venezuela, Vietnam, Yemen, and Zimbabwe.</p>
+          <p>Unfortunately, you cannot create an account or use the platform if you reside in any of the restricted jurisdictions listed above.</p>
+          <p class="credentials-updated">Updated 1 January 2027</p>
+        </section>
+        <section class="credentials-card" id="credentials-max-capital">
+          <div class="credentials-heading"><h2>What is the maximum simulated capital you can have with KnifeFunded?</h2><button class="guard-copy-link" type="button" data-copy-link="credentials-max-capital">Copy link</button></div>
+          <p>The maximum simulated capital you can hold across KnifeFunded accounts is $400,000 on simulated funded accounts.</p>
+          <p class="credentials-updated">Updated 1 January 2027</p>
+        </section>
       </section>
 
       <section class="model-comparison-panel credentials-panel" id="credentialsPanelFail" role="tabpanel" aria-labelledby="credentialsTabFail" data-credentials-panel="fail" hidden>
-        <h2>What happens if I breach my challenge or funded account?</h2>
-        <p>If an account is breached at any stage, that account is closed and can no longer be traded. However, on eligible models you can purchase a Reset instead of starting completely over:</p>
-        <ul class="guard-article-list">
-          <li><strong>Phase 1 breach:</strong> A Reset restarts you from Phase 1.</li>
-          <li><strong>Phase 2 breach (after passing Phase 1):</strong> A Reset restarts you from Phase 2, keeping your Phase 1 pass intact.</li>
-          <li><strong>1-Step or 2-Step Funded Account breach:</strong> Cannot be reset; a new challenge must be purchased.</li>
-          <li><strong>Instant Funding breach:</strong> A Reset issues a fresh Instant account as long as the breached account has not yet received a payout. Once a payout has been taken, it cannot be reset.</li>
-        </ul>
-        <p>Resets must be purchased within 14 calendar days of the breach, and each phase can only be reset once. If you miss the 14-day window or breach again after resetting, you will need to purchase a new account.</p>
+        <section class="credentials-card" id="credentials-breach">
+          <div class="credentials-heading"><h2>What happens if I breach my challenge or funded account?</h2><button class="guard-copy-link" type="button" data-copy-link="credentials-breach">Copy link</button></div>
+          <p>If an account is breached at any stage, that account is closed and can no longer be traded. However, on eligible models you can purchase a Reset and continue from the phase where the breach occurred instead of starting completely over.</p>
+          <ul class="guard-article-list">
+            <li>Phase 1 breach: A Reset restarts you from Phase 1 with a fresh account balance and the same rules.</li>
+            <li>Phase 2 breach (after passing Phase 1): A Reset restarts you from Phase 2, keeping your Phase 1 pass intact.</li>
+            <li>1-Step or 2-Step Funded Account breach: Funded evaluation accounts cannot be reset. A new challenge must be purchased to continue.</li>
+            <li>Instant Funding breach (Instant Razor, Instant Edge, Instant Katana): A Reset issues a fresh Instant account as long as the breached account has not yet received a payout. Once a payout has been taken, it cannot be reset.</li>
+          </ul>
+          <p>Resets must be purchased within 14 calendar days of the breach, and each phase can only be reset once. If you miss the 14-day window or breach the same phase again after using its reset, you will need to purchase a new account.</p>
+          <p class="credentials-updated">Updated 1 January 2027</p>
+        </section>
       </section>
 
+      <p class="copy-status" data-copy-status role="status" aria-live="polite"></p>
       <a class="article-back-link" href="#faqHome" data-credentials-back>← Back to Help Center</a>
     </article>
     <section class="support-card editorial-support-card" aria-labelledby="credentialsSupportTitle">
