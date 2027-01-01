@@ -578,22 +578,22 @@
           <div class="popular" aria-label="Popular help topics">
             <span>Popular:</span>
             <button class="filter-pill popular-pill" type="button" data-article-route="rules">Trading rules</button>
-            <button class="filter-pill popular-pill" type="button" data-filter="drawdown rules" data-article-route="guard">Knife Guard</button>
-            <button class="filter-pill popular-pill" type="button" data-filter="payouts" data-article-route="payouts">Payouts</button>
-            <button class="filter-pill popular-pill" type="button" data-filter="consistency rule" data-article-route="rules-days">Consistency rule</button>
-            <button class="filter-pill popular-pill" type="button" data-filter="resets" data-article-route="growth-resets">Resets</button>
+            <button class="filter-pill popular-pill" type="button" data-article-route="guard" data-article-anchor="knife-guard-intro">Knife Guard</button>
+            <button class="filter-pill popular-pill" type="button" data-article-route="payout-how-it-works" data-article-anchor="payout-how-it-works">Payouts</button>
+            <button class="filter-pill popular-pill" type="button" data-article-route="rules-days" data-article-anchor="rule-consistency">Consistency rule</button>
+            <button class="filter-pill popular-pill" type="button" data-article-route="growth-resets" data-article-anchor="reset-how-do-resets-work">Resets</button>
           </div>
         </section>
 
         <section class="help-section" id="mostViewed" data-filter-section>
           <div class="section-heading"><p class="eyebrow">MOST VIEWED</p></div>
           <div class="viewed-list">
-            <button class="viewed-item most-viewed-item" type="button" data-search-item data-keywords="platforms trade knife funded" data-article-route="platforms"><span class="viewed-number">01</span><span class="viewed-question question-text">Which platforms can I trade on?</span></button>
-            <button class="viewed-item most-viewed-item" type="button" data-search-item data-keywords="instruments trade knife funded" data-article-route="platforms-instruments"><span class="viewed-number">02</span><span class="viewed-question question-text">What instruments can I trade?</span></button>
-            <button class="viewed-item most-viewed-item" type="button" data-search-item data-keywords="news trading allowed rules" data-article-route="news-trading"><span class="viewed-number">03</span><span class="viewed-question question-text">Is News Trading allowed?</span></button>
-            <button class="viewed-item most-viewed-item" type="button" data-search-item data-keywords="payout reward receive processing arrival" data-article-route="payout-how-long"><span class="viewed-number">04</span><span class="viewed-question question-text">How long does it take to receive my reward?</span></button>
-            <button class="viewed-item most-viewed-item" type="button" data-search-item data-keywords="payouts eligibility request processing arrival" data-article-route="payout-how-it-works"><span class="viewed-number">05</span><span class="viewed-question question-text">How payouts work: eligibility, request, processing and arrival</span></button>
-            <button class="viewed-item most-viewed-item" type="button" data-search-item data-keywords="account leverage models" data-article-route="platforms-leverage"><span class="viewed-number">06</span><span class="viewed-question question-text">What is the account leverage?</span></button>
+            <button class="viewed-item most-viewed-item" type="button" data-search-item data-keywords="platforms trade knife funded mt5 ctrader" data-article-route="platforms" data-article-anchor="platforms-which-platforms"><span class="viewed-number">01</span><span class="viewed-question question-text">Which platforms can I trade on?</span></button>
+            <button class="viewed-item most-viewed-item" type="button" data-search-item data-keywords="instruments trade knife funded forex indices metals commodities stocks cryptocurrency" data-article-route="platforms-instruments" data-article-anchor="platforms-instruments"><span class="viewed-number">02</span><span class="viewed-question question-text">What instruments can I trade?</span></button>
+            <button class="viewed-item most-viewed-item" type="button" data-search-item data-keywords="news trading allowed red-folder profit cap 1% 5-minute window" data-article-route="news-trading" data-article-anchor="rule-news-trading"><span class="viewed-number">03</span><span class="viewed-question question-text">Is News Trading allowed?</span></button>
+            <button class="viewed-item most-viewed-item" type="button" data-search-item data-keywords="payout reward receive processing arrival timeline business days" data-article-route="payout-how-long" data-article-anchor="payout-how-long"><span class="viewed-number">04</span><span class="viewed-question question-text">How long does it take to receive my reward?</span></button>
+            <button class="viewed-item most-viewed-item" type="button" data-search-item data-keywords="payouts eligibility request processing arrival guide" data-article-route="payout-how-it-works" data-article-anchor="payout-how-it-works"><span class="viewed-number">05</span><span class="viewed-question question-text">How payouts work: eligibility, request, processing and arrival</span></button>
+            <button class="viewed-item most-viewed-item" type="button" data-search-item data-keywords="margin leverage forex evaluation funded 1:100 1:50" data-article-route="rules" data-article-anchor="rule-margin"><span class="viewed-number">06</span><span class="viewed-question question-text">What is the account leverage?</span></button>
           </div>
         </section>
       </div>
@@ -4591,6 +4591,9 @@
           const tabName = selectedTab && Object.entries(selectedTab.dataset)
             .find(([key]) => key.endsWith("Tab"))?.[1];
           window.history.pushState({ viewId, tabName }, "", "#" + viewId);
+        }
+        if (source?.dataset.articleAnchor) {
+          requestAnimationFrame(() => document.getElementById(source.dataset.articleAnchor)?.scrollIntoView({ behavior: "smooth", block: "start" }));
         }
         return true;
       }
