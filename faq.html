@@ -350,6 +350,16 @@
     .premium-summary-table td:first-child { min-width: 0; width: 38%; }
     .premium-hero .premium-summary-table tbody td { border-bottom-color: rgba(255,255,255,.13); background: transparent !important; color: #f8f5ec; }
     .premium-hero .premium-summary-table td:first-child { color: #e9d79e; }
+    #oneStepApexArticleView .premium-hero .premium-summary-table-scroll,
+    #oneStepApexArticleView .premium-hero .premium-summary-table,
+    #oneStepApexArticleView .premium-hero .premium-summary-table tbody,
+    #oneStepApexArticleView .premium-hero .premium-summary-table tr,
+    #oneStepApexArticleView .premium-hero .premium-summary-table td { background: transparent !important; }
+    #oneStepApexArticleView .premium-hero .premium-summary-table td { color: #f8f5ec !important; }
+    #oneStepApexArticleView .premium-hero .premium-summary-table td:first-child { color: #e9d79e !important; }
+    #oneStepApexArticleView .apex-section-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 14px; }
+    #oneStepApexArticleView .apex-section-heading h2 { margin: 0; color: #111; font-size: 17px; font-weight: 700; }
+    #oneStepApexArticleView .apex-updated { margin: 24px 0 0; padding-top: 12px; border-top: 1px solid #ECE7DA; color: #777; font-size: 11px; }
     .premium-panel[hidden] { display: none; }
     .premium-panel.is-entering { animation: model-comparison-enter .25s ease both; }
     .instant-funding-hero { margin: 0 0 22px; padding: 22px; border-radius: 16px; background: #111111; color: #fff; }
@@ -2381,8 +2391,8 @@
               <tr><td>Profit Target</td><td>10% / None</td></tr>
               <tr><td>Daily Drawdown</td><td>3% / 3%</td></tr>
               <tr><td>Max Overall Loss</td><td>6% Static DD / 6% Static DD</td></tr>
-              <tr><td>Minimum Trading Days</td><td>3 Days / 4 Days (per payout)</td></tr>
-              <tr><td>Daily Profit Cap</td><td>No Limit / $4,000</td></tr>
+              <tr><td>Minimum Profitable Days</td><td>3 Days / 4 Days (per payout)</td></tr>
+              <tr><td>Daily Profit Cap</td><td>No Limit / $2,000</td></tr>
               <tr><td>Consistency Rule</td><td>None / None</td></tr>
               <tr><td>Trading Period</td><td>Unlimited</td></tr>
               <tr><td>Leverage</td><td>1:100</td></tr>
@@ -2398,7 +2408,7 @@
       </div>
 
       <section class="model-comparison-panel" id="oneStepApexPanelEvaluation" role="tabpanel" aria-labelledby="oneStepApexTabEvaluation" data-apex-panel="evaluation">
-        <h2>Objective overview</h2>
+        <div class="apex-section-heading" id="apex-objective-overview"><h2>Objective overview</h2><button class="guard-copy-link" type="button" data-copy-link="apex-objective-overview">Copy link</button></div>
         <div class="model-comparison-table-scroll" role="region" aria-label="1-Step Apex objective overview" tabindex="0">
           <table class="model-comparison-table">
             <thead><tr><th scope="col">Objective</th><th scope="col">Step 1 (Evaluation)</th><th scope="col">Step 2 (Funded)</th></tr></thead>
@@ -2407,7 +2417,7 @@
               <tr><td>Daily Drawdown</td><td>3%</td><td>3%</td></tr>
               <tr><td>Max Overall Loss</td><td>6% (Static DD)</td><td>6% (Static DD)</td></tr>
               <tr><td>Minimum Profitable Days</td><td>3 Days</td><td>4 Days (per payout)</td></tr>
-              <tr><td>Daily Profit Cap</td><td>No Limit</td><td>$4,000</td></tr>
+              <tr><td>Daily Profit Cap</td><td>No Limit</td><td>$2,000</td></tr>
               <tr><td>Consistency Rule</td><td>None</td><td>None</td></tr>
               <tr><td>Knife Guard</td><td>No</td><td>Yes</td></tr>
             </tbody>
@@ -2427,10 +2437,11 @@
         </ul>
         <h2>What is a Minimum Profitable Day?</h2>
         <p>A day on which you close at least one position and your profit for that day is at least 0.5% of the initial account balance, net of fees and commissions.</p>
+        <p class="apex-updated">Updated 1 January 2027</p>
       </section>
 
       <section class="model-comparison-panel" id="oneStepApexPanelViolations" role="tabpanel" aria-labelledby="oneStepApexTabViolations" data-apex-panel="violations" hidden>
-        <h2>Account Violations (Hard Breach)</h2>
+        <div class="apex-section-heading" id="apex-account-violations"><h2>Account Violations (Hard Breach)</h2><button class="guard-copy-link" type="button" data-copy-link="apex-account-violations">Copy link</button></div>
         <p>Breaking either of these limits closes the account immediately.</p>
         <h2>1. Daily Drawdown Limit — 3%</h2>
         <p>Checked at 5:00 PM EST against the higher value between Account Balance and Account Equity. Subtract 3% of that value to set the next day's limit.</p>
@@ -2451,31 +2462,36 @@
           <div class="guard-example-row"><span>Calculation</span><strong>$100,000 - $6,000 = $94,000</strong></div>
           <p class="guard-example-footer">Your balance/equity must never drop below $94,000.</p>
         </div>
+        <p class="apex-updated">Updated 1 January 2027</p>
       </section>
 
       <section class="model-comparison-panel" id="oneStepApexPanelRewards" role="tabpanel" aria-labelledby="oneStepApexTabRewards" data-apex-panel="rewards" hidden>
-        <h2>Rewards &amp; Profit Split</h2>
+        <div class="apex-section-heading" id="apex-rewards"><h2>Rewards &amp; Profit Split</h2><button class="guard-copy-link" type="button" data-copy-link="apex-rewards">Copy link</button></div>
         <ul class="guard-article-list">
           <li><strong>Profit Split:</strong> 80% (traders keep 80% of their profit).</li>
           <li><strong>Payout Cycle:</strong> Bi-weekly (every 14 days).</li>
-          <li><strong>Daily Profit Cap:</strong> $4,000 daily profit limit on funded accounts. Profits exceeding this are deducted, not a breach.</li>
+          <li><strong>Daily Profit Cap:</strong> $2,000 daily profit limit on funded accounts. Profits exceeding this are deducted but do NOT result in an account breach.</li>
           <li><strong>Initial 2 Payout Caps:</strong> First two payouts are capped at 6% of the initial account size or $10,000 (whichever is lower). Removed after the 2nd successful payout.</li>
         </ul>
+        <p class="apex-updated">Updated 1 January 2027</p>
       </section>
 
       <section class="model-comparison-panel" id="oneStepApexPanelConditions" role="tabpanel" aria-labelledby="oneStepApexTabConditions" data-apex-panel="conditions" hidden>
-        <h2>Optional Add-ons (Available at Checkout)</h2>
+        <div class="apex-section-heading" id="apex-trading-conditions"><h2>Trading conditions</h2><button class="guard-copy-link" type="button" data-copy-link="apex-trading-conditions">Copy link</button></div>
+        <h3>Optional Add-ons (Available at Checkout)</h3>
         <ul class="guard-article-list">
           <li>100% Profit Split</li>
           <li>On-Demand First Reward: Receive a 40% split after only 3 days of trading on the funded account.</li>
         </ul>
-        <h2>Trading &amp; Account Details</h2>
+        <h3>Trading &amp; Account Details</h3>
         <ul class="guard-article-list">
           <li>Account Sizes: $5K, $10K, $25K, $50K, $100K (Starting price: $59 for $5K, was $79).</li>
           <li>Trading Period: Unlimited.</li>
           <li>Leverage: 1:100.</li>
         </ul>
+        <p class="apex-updated">Updated 1 January 2027</p>
       </section>
+      <p class="copy-status" data-copy-status role="status" aria-live="polite"></p>
       <a class="article-back-link" href="#faqHome" data-apex-back>← Back to Help Center</a>
     </article>
     <section class="support-card editorial-support-card" aria-labelledby="oneStepApexSupportTitle">
