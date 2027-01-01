@@ -241,6 +241,9 @@
     .growth-section h2 { color: #0d0e11; }
     .growth-article-card .guard-article-list { margin: 9px 0 13px; }
     .growth-article-card .guard-example { margin: 14px 0 0; }
+    .growth-article-card .knife-points-steps { display: grid; gap: 12px; margin: 14px 0 16px; padding: 0; list-style: none; counter-reset: knife-points-step; }
+    .growth-article-card .knife-points-steps li { display: grid; grid-template-columns: 32px minmax(0,1fr); align-items: center; gap: 12px; counter-increment: knife-points-step; }
+    .growth-article-card .knife-points-steps li::before { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; background: #0B0D10; color: #F4C44E; content: counter(knife-points-step); font-size: 13px; font-weight: 750; }
     .growth-table-scroll { margin: 16px 0 10px; }
     .growth-table { min-width: 520px; }
     .growth-table td:nth-child(2) { min-width: 0; }
@@ -1231,13 +1234,14 @@
             <p>This structured plan ensures traders are rewarded for their consistency, allowing them to grow their capital and access premium benefits at each level.</p>
           </section>
         </section>
+        <p class="instant-funding-updated">Updated 1 January 2027</p>
       </section>
       <section class="growth-panel" id="growthPanelResets" role="tabpanel" aria-labelledby="growthTabResets" data-growth-panel="resets" hidden>
         <section class="guard-section growth-section" id="reset-how-do-resets-work">
           <div class="guard-section-heading"><h2>How do Resets work?</h2><button class="guard-copy-link" type="button" data-copy-link="reset-how-do-resets-work">Copy link</button></div>
           <p>KnifeFunded's Reset feature gives you a second chance after breaching your account. Instead of purchasing a brand-new Challenge and starting your journey from the beginning, you can purchase a Reset and continue from the phase where the breach occurred.</p>
           <p>This means that if you've already passed one or more phases, your progress is preserved, you only need to repeat the phase you breached.</p>
-          <p><strong>Note:</strong> Resets are only available for accounts purchased from June 15th, 2026 onward - accounts purchased before that date are not eligible for a reset. Additionally, Account Resets are not available for <strong>Pay Later</strong> models or <strong>KnifeFunded Stride</strong> models.</p>
+          <p><strong>Note:</strong> Resets are available from launch for eligible accounts. See the eligibility rules below.</p>
           <p>Accounts received through Knife Points, giveaways or competitions do not have the reset option, so if your account came from one of those, the option not appearing is expected and nothing is wrong.</p>
           <p><strong>Funded accounts on 1-Step and 2-Step Challenges cannot be reset.</strong> Instant Funding accounts can only be reset if they have not received a payout.</p>
         </section>
@@ -1245,20 +1249,9 @@
         <section class="guard-section growth-section" id="reset-which-accounts-cant-be-reset">
           <div class="guard-section-heading"><h2>Which accounts can't be reset?</h2><button class="guard-copy-link" type="button" data-copy-link="reset-which-accounts-cant-be-reset">Copy link</button></div>
           <p>Resets are only available on the current version of a model we sell. When we stop selling a model or replace it with a new version, resets end for every account on the old one, including accounts bought before the change.</p>
-          <p>These models can't be reset:</p>
-          <ul class="guard-article-list">
-            <li>2-Step Standard</li>
-            <li>2-Step PRO</li>
-            <li>Instant PRO</li>
-            <li>Instant Daily</li>
-            <li>Pay Later</li>
-            <li>KnifeFunded Stride</li>
-            <li>2-Step Promo 100K</li>
-          </ul>
-          <p>These accounts can't be reset either:</p>
+          <p>These accounts can't be reset:</p>
           <ul class="guard-article-list">
             <li>Accounts on an older version of a model, even if we still sell a newer version under the same name</li>
-            <li>Accounts purchased before June 15th, 2026</li>
             <li>Accounts from Knife Points, giveaways or competitions</li>
             <li>Funded accounts on 1-Step and 2-Step Challenges</li>
             <li>Instant Funding accounts that have received a payout</li>
@@ -1365,6 +1358,7 @@
           <p>Be sure to regularly check the <strong>My offers</strong> section of your dashboard, where any available Reset promotions will be displayed.</p>
           <p>We may also announce limited-time Reset promotions on our official social media channels, so make sure to follow us to stay up to date and avoid missing any ongoing offers.</p>
         </section>
+        <p class="instant-funding-updated">Updated 1 January 2027</p>
       </section>
       <section class="growth-panel" id="growthPanelKnifePoints" role="tabpanel" aria-labelledby="growthTabKnifePoints" data-growth-panel="knife-points" hidden>
         <section class="guard-section growth-section" id="knife-points-overview">
@@ -1408,7 +1402,7 @@
             <section class="rewards-subsection" id="knife-points-redeem">
               <div class="rewards-heading"><h3>6. How do I redeem my rewards?</h3><button class="guard-copy-link" type="button" data-copy-link="knife-points-redeem">Copy link</button></div>
               <p>Simply:</p>
-              <ol class="guard-article-list"><li>Go to your <strong>Trader Dashboard → Knife Points</strong></li><li>Choose the reward you want</li><li>Click <strong>Redeem</strong></li></ol>
+              <ol class="guard-article-list knife-points-steps"><li>Go to your <strong>Trader Dashboard → Knife Points</strong></li><li>Choose the reward you want</li><li>Click <strong>Redeem</strong></li></ol>
               <p>Your Knife Points will be deducted automatically.</p>
             </section>
             <section class="rewards-subsection" id="knife-points-earning-limit">
@@ -1425,11 +1419,12 @@
             </section>
             <section class="rewards-subsection" id="knife-points-get-started">
               <div class="rewards-heading"><h3>10. How do I get started?</h3><button class="guard-copy-link" type="button" data-copy-link="knife-points-get-started">Copy link</button></div>
-              <ol class="guard-article-list"><li>Log in to your <strong>Trader Dashboard</strong></li><li>Open the <strong>Knife Points</strong> section</li><li>Start completing tasks and earning points</li><li>Redeem your points for exclusive KnifeFunded rewards</li></ol>
+              <ol class="guard-article-list knife-points-steps"><li>Log in to your <strong>Trader Dashboard</strong></li><li>Open the <strong>Knife Points</strong> section</li><li>Start completing tasks and earning points</li><li>Redeem your points for exclusive KnifeFunded rewards</li></ol>
             </section>
           </section>
           <p><strong>Tip:</strong> Keep checking your dashboard — new tasks and rewards are added regularly!</p>
         </section>
+        <p class="instant-funding-updated">Updated 1 January 2027</p>
       </section>
       <section class="growth-panel" id="growthPanelCertificates" role="tabpanel" aria-labelledby="growthTabCertificates" data-growth-panel="certificates" hidden>
         <section class="rule-detail" id="certificates-how-to-receive">
@@ -1440,6 +1435,7 @@
             <p>Additionally, a Reward Certificate will be issued immediately after your reward has been processed. Both type of certificates will be available for download directly from your dashboard and will also be sent to you via email as soon as they are created.</p>
           </details>
         </section>
+        <p class="instant-funding-updated">Updated 1 January 2027</p>
       </section>
       <p class="copy-status" data-copy-status role="status" aria-live="polite"></p>
       <a class="article-back-link" href="#faqHome" data-growth-back>← Back to Help Center</a>
