@@ -767,55 +767,59 @@
         </nav>
         <section class="rule-detail" id="rule-hedging">
           <div class="guard-section-heading rule-detail-heading"><h2>Is hedging allowed?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-hedging">Copy link</button></div>
-          <p>No, hedging is strictly prohibited. This includes:</p>
+          <p>No. Hedging is strictly prohibited in every phase and account type. In this context, hedging means opening buy and sell positions on the same instrument at the same time, regardless of lot size, position duration, or the trader's calculated net risk.</p>
+          <p>The prohibition applies across the following account relationships:</p>
           <ul class="guard-article-list">
-            <li>Hedging within the same trading account.</li>
-            <li>Hedging between multiple accounts owned by the same trader.</li>
-            <li>Hedging between accounts owned by different traders.</li>
-            <li>Hedging between a KnifeFunded account and another firm's account, whether owned by the same person or two different people.</li>
+            <li><strong>Within a single KnifeFunded trading account.</strong></li>
+            <li><strong>Across multiple KnifeFunded accounts held by the same trader.</strong></li>
+            <li><strong>Between KnifeFunded accounts operated by different traders.</strong></li>
+            <li><strong>Between a KnifeFunded account and an account at any external trading firm,</strong> whether both accounts are owned by the same individual or by different people.</li>
           </ul>
-          <p><strong>Definition:</strong> Opening two opposite positions on the same asset at the same time, regardless of lot size or calculated risk.</p>
-          <p><strong>Penalty:</strong> Immediate account breach and permanent ban from KnifeFunded. On a Simulated Funded Account, all pending rewards are forfeited.</p>
+          <p>This rule protects evaluation fairness and preserves a realistic simulation of market risk. Opening opposing positions does not create independent market risk when the purpose and timing of the positions are coordinated, and it may conceal the true size or timing of an account's exposure.</p>
+          <p><strong>Enforcement:</strong> Detection of hedging can result in immediate account termination, permanent exclusion from KnifeFunded, and, for a Simulated Funded Account, forfeiture of every pending reward.</p>
         </section>
         <section class="rule-detail" id="rule-eas">
           <div class="guard-section-heading rule-detail-heading"><h2>Can I use Expert Advisors (EAs)?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-eas">Copy link</button></div>
+          <p>An Expert Advisor may be used only when the trader personally developed and owns it. Commercial, purchased, shared, leaked, rented, or signal-based EAs are not permitted. This includes an EA marketed as a tool for passing evaluations or for placing trades on behalf of a user. KnifeFunded may disable a prohibited EA without notice.</p>
           <ul class="guard-article-list">
-            <li>You may use an Expert Advisor ONLY if you developed it yourself. Third-party, purchased, shared, or off-the-shelf EAs (including any EA marketed to pass evaluations) are strictly prohibited and will be disabled.</li>
-            <li>Proof of ownership: Our Risk Team may request proof of ownership (such as source code) at any time. If you cannot provide it, the account is treated as in breach.</li>
-            <li>High-Frequency Trading (HFT) systems, tick-scalping EAs, and latency arbitrage EAs are prohibited in all cases.</li>
-            <li>Automated trade copier EAs count as third-party EAs and are not allowed.</li>
-            <li>Note: VPNs, VPSs, proxies, and any other hosting service are not allowed while trading on any account. If your EA requires a VPS to run, you cannot use it on a KnifeFunded account.</li>
+            <li><strong>Proof of ownership:</strong> KnifeFunded Risk Management may request proof of authorship at any time, including source code, development records, or other documentation establishing ownership. Failure or refusal to provide sufficient verification is treated as a rule breach.</li>
+            <li><strong>Prohibited automation:</strong> High-Frequency Trading systems, tick-scalping bots, latency arbitrage systems, and automated trade copier EAs are prohibited on every account.</li>
+            <li><strong>Hosting restriction:</strong> VPS services, VPNs, proxies, remote desktops, hosted trading environments, and any other remote hosting or routing service may not be used for trading activity. If an Expert Advisor requires one of these environments to operate, it cannot be used on a KnifeFunded account.</li>
           </ul>
         </section>
         <section class="rule-detail" id="rule-copy-trading">
           <div class="guard-section-heading rule-detail-heading"><h2>Copy trading and signals</h2><button class="guard-copy-link" type="button" data-copy-link="rule-copy-trading">Copy link</button></div>
+          <p>Mirroring trades from signal channels, Discord or Telegram groups, mentors, third-party copy-trading platforms, or any other trader is prohibited, including when the trades are placed manually by hand. KnifeFunded evaluates the behavior and exposure of an account, not merely whether order entry was automated.</p>
           <ul class="guard-article-list">
-            <li>Copying trades from signal providers, trading groups, third-party services, or other traders is strictly prohibited—even if executed manually by hand.</li>
-            <li>You MAY copy trades manually between your own KnifeFunded accounts (evaluation-to-evaluation, or between your evaluation and funded accounts).</li>
-            <li>Copying from an external account (even if that external account is your own) and using any automated copier tool or copier EA is prohibited and may result in account termination.</li>
-            <li>If you are unsure whether a tool or method is allowed, contact support@knifefunded.com before trading.</li>
+            <li><strong>Internal manual copying allowed:</strong> You may manually execute identical trades across your own KnifeFunded accounts, including between evaluation accounts or between an evaluation account and a funded account. All accounts must be registered to your name and operated from your authorized devices.</li>
+            <li><strong>External copying prohibited:</strong> Trades may not be copied from a personal brokerage account, an account at another trading firm, or any external account—even when that account belongs to you.</li>
+            <li><strong>Automation prohibited:</strong> Third-party automated copier tools and copier EAs are not permitted, regardless of where the source orders originate.</li>
+            <li><strong>Before use:</strong> If you are unsure whether a tool or workflow is permitted, contact <a href="mailto:support@knifefunded.com">support@knifefunded.com</a> before placing trades.</li>
           </ul>
         </section>
         <section class="rule-detail" id="rule-all-or-nothing">
           <div class="guard-section-heading rule-detail-heading"><h2>Does KnifeFunded Allow "All or Nothing" Trading Strategies?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-all-or-nothing">Copy link</button></div>
+          <p>KnifeFunded funds disciplined traders who demonstrate repeatable risk control across simulated capital allocations of up to $400,000. A strategy intended to pass an evaluation or double an account through a single concentrated bet is not consistent with this objective.</p>
           <ul class="guard-article-list">
-            <li>No. We prohibit high-risk, all-or-nothing gambling strategies where more than 80% of available margin is used at once.</li>
-            <li>Engaging in all-or-nothing trading may lead to profit deductions, payout review, or account closure. See "How does the 80% margin rule work?" below for exact formulas and examples.</li>
+            <li><strong>Objective threshold:</strong> Any trading idea that commits more than 80% of available equity as margin is classified as gambling-style exposure and is prohibited.</li>
+            <li><strong>Exact calculation:</strong> Review "How does the 80% margin rule work?" below for the margin formula, evaluation and funded leverage tables, Margin Level conversions, and platform-specific checks.</li>
+            <li><strong>Consequences:</strong> Repeated or excessive margin usage may lead to profit removal from flagged trades, evaluation phase reset, payout delays during Risk review, or account closure.</li>
           </ul>
         </section>
         <section class="rule-detail" id="rule-minimum-holding">
           <div class="guard-section-heading rule-detail-heading"><h2>What is the minimum holding time for trades?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-minimum-holding">Copy link</button></div>
+          <p>On every Simulated Funded Account, a position must remain open for at least 1 minute (60 seconds) for the profit from that position to qualify toward a payout.</p>
           <ul class="guard-article-list">
-            <li>On funded accounts, any profit from a trade held open for less than 1 minute (60 seconds) is invalid and removed when a payout is requested.</li>
-            <li>Losses from trades closed in under 1 minute still count and remain the trader's responsibility.</li>
-            <li>Penalty: Profit deduction only (not a hard breach). This rule applies only to funded accounts and does NOT affect evaluation (challenge) accounts.</li>
+            <li><strong>Invalid profit:</strong> Profit from a position closed in under 60 seconds is deducted during payout review.</li>
+            <li><strong>Losses remain:</strong> A loss closed in under 60 seconds remains on the account and continues to count toward applicable drawdown limits.</li>
+            <li><strong>Not a hard breach:</strong> Closing a trade before 60 seconds does not by itself terminate the account; it only affects profit eligibility.</li>
+            <li><strong>Evaluation exemption:</strong> Evaluation challenge phases do not apply the 60-second funded holding threshold. Latency arbitrage, tick-scalping, and other prohibited high-frequency activity remain prohibited in every phase.</li>
           </ul>
         </section>
         <section class="rule-detail" id="rule-stop-loss">
           <div class="guard-section-heading rule-detail-heading"><h2>Is it Mandatory to use stop loss and take profit?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-stop-loss">Copy link</button></div>
-          <ul class="guard-article-list">
-            <li>No. Setting a Stop Loss or Take Profit is not mandatory on KnifeFunded accounts. However, we strongly recommend using them to manage your daily drawdown and maximum loss limits.</li>
-          </ul>
+          <p>No. KnifeFunded does not require a Stop Loss or Take Profit order on open positions. Each trader remains responsible for determining whether and where protective orders are appropriate for a strategy.</p>
+          <p>Protective orders are strongly recommended because they help limit accidental daily drawdown breaches, floating-loss triggers on funded accounts, and slippage caused by overnight or news-related price gaps.</p>
         </section>
         <section class="rule-detail" id="rule-margin">
           <div class="guard-section-heading rule-detail-heading"><h2>How does the 80% margin rule work?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-margin">Copy link</button></div>
@@ -904,6 +908,7 @@
           </ul>
           <p>Example: you pass Phase 2 of a $5,000 evaluation at $5,400. $350 of your profit came from flagged trades. Risk removes the $350 and your new Phase 2 starts at $5,050. If the flagged trades had made $500, removing it would leave you below $5,000, so your new Phase 2 would start at $5,000.</p>
         </section>
+        <p class="instant-funding-updated">Updated 1 January 2027</p>
       </section>
 
       <section class="rule-panel" id="rulePanelNews" role="tabpanel" aria-labelledby="ruleTabNews" data-rule-panel="news" hidden>
@@ -918,40 +923,40 @@
         <section class="rule-detail" id="rule-news-trading">
           <div class="guard-section-heading rule-detail-heading"><h2>Is News Trading allowed?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-news-trading">Copy link</button></div>
           <h3>Can I trade during news events with KnifeFunded?</h3>
-          <p>Yes. Trading during news events is allowed and does not breach your account.</p>
+          <p>Yes. Trading during news events is allowed on every account type and does not, by itself, constitute an account breach.</p>
           <h3>Is there a limit on profit from trades around high-impact news?</h3>
-          <p>Yes. Profits from all trades tied to a high-impact (red-folder on ForexFactory.com or Myfxbook.com) news release are combined. Together, they are capped at 1% of the account's initial balance per news release.</p>
+          <p>Yes. Profits from every trade linked to the same high-impact release are combined and capped at 1% of the account's initial balance for that release. A high-impact release is identified by a red-folder event on ForexFactory.com or Myfxbook.com, and the combined cap applies across both evaluation and funded accounts.</p>
           <h3>Which trades count toward the 5-minute news window (5 minutes before to 5 minutes after)?</h3>
           <ul class="guard-article-list">
-            <li>A trade opened earlier that closes during the window</li>
-            <li>A trade opened during the window</li>
-            <li>A pending order triggered during the window</li>
-            <li>A trade closed during the window by Stop Loss, Take Profit, or manually</li>
+            <li>A trade opened earlier that closes inside the 5-minute window.</li>
+            <li>A trade opened inside the window.</li>
+            <li>A pending order triggered inside the window.</li>
+            <li>A trade closed inside the window by Stop Loss, Take Profit, or manual exit.</li>
           </ul>
-          <p>A trade opened during one release and closed during another counts toward both releases.</p>
+          <p>A trade opened during one release and closed during another is attributed to both releases. It may therefore contribute to the profit cap for each applicable news event.</p>
           <h3>When is the profit counted?</h3>
-          <p>Once every trade linked to that release is closed. If a trade stays open for hours or until the next day, we wait until it closes, sum all linked trades, and compare the total against your 1% limit.</p>
-          <h3>Does this apply to both evaluation and funded accounts?</h3>
-          <p>Yes. The 1% combined cap applies to both evaluation (challenge) and funded accounts.</p>
+          <p>Profit is tallied only after every trade associated with that release is closed. If a position remains open for hours or until the following day, KnifeFunded waits until the closing occurs, sums all linked trade results, and compares the combined total against the 1% limit.</p>
           <h3>What happens if my profit is above 1%?</h3>
-          <p>Only the profit above 1% is deducted; you keep the profit up to 1%.</p>
+          <p>Only profit above the 1% cap is deducted. The trader retains profit up to the cap, and the adjustment is not an account breach.</p>
           <div class="guard-example">
             <p class="guard-example-label">EXAMPLE: $100,000 ACCOUNT</p>
-            <p class="guard-example-prose">Trade A closes with $2,000 profit during a red-folder release, and Trade B (opened inside the window) closes 3 hours later with $2,500 profit. Combined total = $4,500. Limit = $1,000 (1%). You keep $1,000 and $3,500 is deducted. This is a profit adjustment, NOT an account breach.</p>
+            <p class="guard-example-prose">Trade A closes with $2,000 profit during a red-folder release. Trade B opens inside the 5-minute window and closes 3 hours later with $2,500 profit. The combined profit is $4,500. The 1% cap is $1,000 on the $100,000 account. The trader keeps $1,000, while $3,500 is deducted as a profit adjustment. This adjustment does not breach or terminate the account.</p>
           </div>
         </section>
         <section class="rule-detail" id="rule-weekend-trading">
           <div class="guard-section-heading rule-detail-heading"><h2>Can I hold trades over the weekend?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-weekend-trading">Copy link</button></div>
-          <p>Yes. You can hold open trades over the weekend on KnifeFunded accounts.</p>
+          <p>Yes. Holding open trades over the weekend is permitted on every KnifeFunded account. A weekend-held position may remain open through the market close and reopen, subject to normal market and trading-platform conditions.</p>
         </section>
         <section class="rule-detail" id="rule-weekend-gap">
           <div class="guard-section-heading rule-detail-heading"><h2>Do you allow trading the weekend gap?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-weekend-gap">Copy link</button></div>
+          <p>KnifeFunded distinguishes ordinary weekend swing holding from intentional exploitation of the Monday market-reopen price gap. Holding a trade is permitted, but opening positions solely to capture a weekend gap is not permitted.</p>
           <ul class="guard-article-list">
-            <li>Holding trades over the weekend is allowed, but opening trades solely to exploit the Monday market-reopen price gap is not.</li>
-            <li>Any trade opened during the last 3 market hours on Friday and closed within the first 3 market hours on Monday is subject to review. On funded accounts only, profits generated from these trades will be removed.</li>
-            <li>This is strictly a profit adjustment—not a breach, penalty, or account termination.</li>
+            <li><strong>Automatic review window:</strong> A position opened during the final 3 market hours on Friday and closed within the first 3 market hours on Monday is flagged for automated review.</li>
+            <li><strong>Funded-account adjustment:</strong> If the trade is on a funded account, profit generated from the flagged weekend-gap activity is deducted. A loss is not recharacterized or removed.</li>
+            <li><strong>Adjustment only:</strong> The rule is strictly a profit adjustment. It does not create an account breach, account termination, or evaluation phase failure by itself.</li>
           </ul>
         </section>
+        <p class="instant-funding-updated">Updated 1 January 2027</p>
       </section>
 
       <section class="rule-panel" id="rulePanelDays" role="tabpanel" aria-labelledby="ruleTabDays" data-rule-panel="days" hidden>
@@ -968,13 +973,15 @@
         <section class="rule-detail" id="rule-day-start">
           <div class="guard-section-heading rule-detail-heading"><h2>What Time Does a Trading Day Start?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-day-start">Copy link</button></div>
           <ul class="guard-article-list">
-            <li>Trading days run from 5:00:01 PM EST to 4:59:59 PM EST the next day.</li>
-            <li>A trade counts toward the trading day in which it is CLOSED. Example: A trade closed Monday at 4:00 PM EST counts for Monday. A trade closed Monday at 6:00 PM EST counts for Tuesday.</li>
+            <li><strong>Server rollover window:</strong> 5:00:01 PM EST through 4:59:59 PM EST the following day.</li>
+            <li><strong>Attribution:</strong> A trade belongs to the trading day on which it is closed, not the day on which it was opened.</li>
+            <li><strong>Example:</strong> A trade closed Monday at 4:00 PM EST counts toward Monday. A trade closed Monday at 6:00 PM EST counts toward Tuesday.</li>
           </ul>
         </section>
         <section class="rule-detail" id="rule-trading-day">
           <div class="guard-section-heading rule-detail-heading"><h2>What is considered a Trading Day?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-trading-day">Copy link</button></div>
-          <p>A day counts when you close at least one position during that 5 PM–5 PM EST window and meet the minimum daily profit requirement for your model (0.5% of the initial account balance, net of fees and commissions). Opening a trade without closing it does not count.</p>
+          <p>A valid trading day requires closing at least one position within the applicable 5:00:01 PM to 4:59:59 PM EST window. Opening a position and leaving it open does not count as a closed trading day.</p>
+          <p>Where a minimum profitable day is required, the position or positions closed during that day must produce net profit of at least 0.5% of the initial account balance after commissions and swap fees.</p>
         </section>
         <section class="rule-detail" id="rule-minimum-profitable-days">
           <div class="guard-section-heading rule-detail-heading"><h2>What are the Minimum Profitable Days?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-minimum-profitable-days">Copy link</button></div>
@@ -1000,29 +1007,43 @@
               <tbody>
                 <tr><td>Instant Razor</td><td>5 days</td></tr>
                 <tr><td>Instant Edge</td><td>5 days</td></tr>
-                <tr><td>Instant Katana</td><td>5 days</td></tr>
+                <tr><td>Instant Katana (6% DD)</td><td>5 days</td></tr>
+                <tr><td>Instant Katana (9% DD)</td><td>5 days</td></tr>
               </tbody>
             </table>
           </div>
-          <p>Minimum Profitable Days do not need to be consecutive.</p>
+          <p>Minimum Profitable Days do not need to be consecutive. Counts reset to zero after a trader passes an evaluation phase or receives a payout.</p>
         </section>
         <section class="rule-detail" id="rule-consistency">
           <div class="guard-section-heading rule-detail-heading"><h2>What is the Consistency Rule?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-consistency">Copy link</button></div>
           <h3>Why does it exist?</h3>
-          <p>To reward steady, repeatable trading rather than relying on one unusually large day.</p>
+          <p>The consistency rule encourages steady, repeatable execution rather than reward qualification based on one unusually oversized trading day.</p>
           <h3>Formula &amp; Example</h3>
-          <p>No single trading day can account for X% or more of your total profits during a payout period (varies by model). At a 15% consistency limit with $5,000 total profit, your highest trading day cannot exceed $750 ($5,000 × 15%).</p>
+          <p>No single trading day may represent X% or more of total profits during the applicable payout period. The 15% rule applies to Instant Razor and Instant Edge. It does not apply to 1-Step Apex, 1-Step Apex Max (8% DD), 2-Step Classic, 2-Step Premium, or Instant Katana (6% DD and 9% DD).</p>
+          <div class="guard-example">
+            <p class="guard-example-label">WORKED EXAMPLE</p>
+            <p class="guard-example-prose">With $5,000 of total profit and a 15% consistency limit, no single day may exceed $750: $5,000 × 15% = $750. Your highest trading day must remain below $750 for the consistency calculation to pass.</p>
+          </div>
           <h3>What happens if I exceed it?</h3>
-          <p>It is NOT a breach or termination. Payout requests simply pause until your largest profit day is below X% of total profits.</p>
-          <h3>What should I do next?</h3>
-          <p>Continue trading until your highest day represents less than X% of total profits. Important: New daily profits must be smaller than your current highest profit day to lower your percentage.</p>
+          <p>The result is not a breach or termination. Payout eligibility pauses until the percentage represented by the highest trading day falls below the model threshold.</p>
+          <div class="guard-example">
+            <p class="guard-example-label">IMPORTANT</p>
+            <p class="guard-example-prose">To lower your consistency percentage, new daily profits must be smaller than your current highest trading day. Simply increasing total profits with smaller days is the intended way to bring the largest-day ratio below the threshold.</p>
+          </div>
           <h3>Partial closes</h3>
-          <p>Each partial close counts on the day that part closes (5 PM–5 PM EST). Example: Closing one-third Monday, one-third Tuesday, and one-third Wednesday credits each third to its own day.</p>
+          <p>Every partial close is credited to the trading day on which that portion closes within the 5:00:01 PM to 4:59:59 PM EST server rollover window.</p>
+          <div class="guard-example">
+            <p class="guard-example-label">PARTIAL CLOSE EXAMPLE</p>
+            <p class="guard-example-prose">One large position is opened and then closed in three equal portions: one-third on Monday, one-third on Tuesday, and the final third on Wednesday. The realized profit is split across those three trading days. A partial close executed at 6:00 PM EST on Monday counts toward Tuesday because Monday's trading day ends at 5:00 PM EST.</p>
+          </div>
         </section>
         <section class="rule-detail" id="rule-inactivity">
           <div class="guard-section-heading rule-detail-heading"><h2>Is there any inactivity limit?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-inactivity">Copy link</button></div>
-          <p>30 consecutive calendar days without placing a trade breaches both Evaluation and Simulated Funded accounts. Breached accounts cannot be reinstated and fees are not refunded. Place at least one trade every 29 days as a buffer.</p>
+          <p>Failing to place at least one trade during 30 consecutive calendar days breaches both Evaluation and Simulated Funded accounts. A breached account cannot be reinstated, and the associated evaluation fee is non-refundable.</p>
+          <p><strong>Practical buffer:</strong> Place at least one trade within every 29-day period to remain safely active.</p>
+          <p><strong>Monthly minimum FAQ:</strong> There is no separate monthly minimum trading-day requirement. The inactivity rule only requires at least one trade within every 30-calendar-day period. Minimum profitable days apply only to phase progression and payout requests and do not replace the inactivity requirement.</p>
         </section>
+        <p class="instant-funding-updated">Updated 1 January 2027</p>
       </section>
 
       <section class="rule-panel" id="rulePanelProhibited" role="tabpanel" aria-labelledby="ruleTabProhibited" data-rule-panel="prohibited" hidden>
@@ -1030,37 +1051,47 @@
           <p class="in-this-tab-label">IN THIS TAB</p>
           <div class="article-anchor-list">
             <a class="article-anchor" href="#rule-prohibited-practices">What are Prohibited Trading Practices?</a>
+            <a class="article-anchor" href="#rule-simulated-abuse">Abuse of the Simulated Environment</a>
             <a class="article-anchor" href="#rule-risk-limitation">Risk Limitation Policy</a>
             <a class="article-anchor" href="#rule-violation-detected">What happens if a rule violation is detected on my account?</a>
           </div>
         </nav>
         <section class="rule-detail" id="rule-prohibited-practices">
           <div class="guard-section-heading rule-detail-heading"><h2>What are Prohibited Trading Practices?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-prohibited-practices">Copy link</button></div>
+          <p>The following practices are prohibited because they exploit platform mechanics, conceal risk, or are inconsistent with legitimate simulated trading behavior:</p>
           <ul class="guard-article-list">
-            <li><strong>Latency / Pricing Error Exploitation:</strong> Taking advantage of pricing delays, feed errors, or platform glitches.</li>
-            <li><strong>Insider Info / Front-Running:</strong> Using non-public information or front-running trades placed elsewhere.</li>
-            <li><strong>Broker / Regulatory Harm:</strong> Trading in any way that jeopardizes relationships with liquidity providers or creates regulatory issues.</li>
-            <li><strong>All-or-Nothing Gambling:</strong> Risking the entire account on one trade or using over 80% margin recklessly.</li>
-            <li><strong>Hedging:</strong> Strictly prohibited within the same account, between accounts owned by the same trader, or between accounts owned by different traders (same asset, opposite directions, any lot size).</li>
-            <li><strong>Third-Party EAs:</strong> Only self-developed EAs are allowed. Source code / proof of ownership may be requested at any time.</li>
-            <li><strong>Strategy Switching:</strong> Using one strategy (e.g., EA) to pass the evaluation and switching to a completely different strategy (e.g., manual) on the funded account, or vice versa.</li>
-            <li><strong>External Copy Trading &amp; Signals:</strong> Copying from other traders, signal groups, or external accounts is prohibited even by hand. Manual copying between your own KnifeFunded accounts is allowed.</li>
-            <li><strong>Martingale &amp; Grid-Martingale:</strong> Increasing lot sizes or trade volume after a loss to recover previous losses is strictly prohibited.</li>
+            <li><strong>Latency and Pricing Error Exploitation:</strong> Using delayed prices, stale feeds, platform defects, rejected-order mechanics, or known pricing discrepancies to obtain an unintended trading advantage is prohibited.</li>
+            <li><strong>Insider Information and Front-Running:</strong> Acting on material non-public information or placing trades ahead of information, customer, or institutional flows obtained through unauthorized or undisclosed means is prohibited.</li>
+            <li><strong>Liquidity Provider or Regulatory Harm:</strong> Trading in a manner that deliberately distorts market access, jeopardizes liquidity-provider relationships, or creates regulatory, operational, or reporting harm is prohibited.</li>
+            <li><strong>All-or-Nothing Gambling:</strong> Risking concentrated account value on a single outcome, doubling an account in one bet, or repeatedly committing more than 80% of available margin is prohibited.</li>
+            <li><strong>Hedging:</strong> Opposing positions are prohibited within one account, across accounts owned by the same trader or different traders, and between a KnifeFunded account and an external firm's account, regardless of lot size or calculated net risk.</li>
+            <li><strong>Third-Party and Unverified EAs:</strong> Only a personally developed and verifiable EA is permitted. Purchased, shared, commercial, leaked, or ownership-unverified software may be disabled and is treated as a breach if its use cannot be substantiated.</li>
+            <li><strong>Strategy Switching:</strong> Passing with one strategy and materially switching to an unrelated strategy after funding, or switching between automated and manual approaches to evade risk controls, is prohibited.</li>
+            <li><strong>External Copy Trading and Signal Services:</strong> Copying another trader, a signal channel, a social trading group, or an external account is prohibited even when each order is entered manually. Manual copying may occur only across the trader's own KnifeFunded accounts.</li>
+            <li><strong>Martingale and Grid-Martingale Recovery Systems:</strong> Increasing trade size or position volume after losses to recover prior losses or creating a grid-based recovery structure that escalates exposure is prohibited.</li>
           </ul>
-          <p><strong>Enforcement:</strong> If prohibited trading practices are detected, the account is terminated, the evaluation fee is not refunded, and all profits/pending payouts are forfeited.</p>
-          <p><strong>Abuse of the Simulated Environment:</strong> Continuously executing oversized volume without a coherent market strategy may result in warnings, temporary trading limits, suspension, or termination.</p>
+          <p><strong>Enforcement:</strong> KnifeFunded reviews trading activity before funding and again before every payout. A confirmed prohibited practice may result in account termination, forfeiture of the evaluation fee, loss of all pending rewards, and removal of payout eligibility.</p>
+        </section>
+        <section class="rule-detail" id="rule-simulated-abuse">
+          <div class="guard-section-heading rule-detail-heading"><h2>Abuse of the Simulated Environment</h2><button class="guard-copy-link" type="button" data-copy-link="rule-simulated-abuse">Copy link</button></div>
+          <p>Continuously submitting oversized volume without a coherent market strategy or defensible risk logic does not reflect viable trading behavior and may be treated as simulated-environment abuse. KnifeFunded considers trade size, position count, timing, market relationship, repeatability, and economic purpose as part of its review.</p>
+          <p>An account flagged for simulated-environment abuse may receive a formal warning, temporary trading restrictions, a suspension from further trading or rewards, or permanent termination, depending on the severity and pattern of activity.</p>
         </section>
         <section class="rule-detail" id="rule-risk-limitation">
           <div class="guard-section-heading rule-detail-heading"><h2>Risk Limitation Policy</h2><button class="guard-copy-link" type="button" data-copy-link="rule-risk-limitation">Copy link</button></div>
+          <p>When excessive risk patterns are observed, KnifeFunded reserves the right to assign an account-specific risk limitation. The restriction is designed to preserve a coherent risk profile and may include capping risk per trade idea at a percentage of the initial balance, such as 1%.</p>
           <ul class="guard-article-list">
-            <li>KnifeFunded reserves the right to apply account-specific risk limits (for example, capping risk per trade idea at 1% of the initial balance) when excessive risk-taking patterns are detected.</li>
-            <li>Non-Compliance: Failure to comply after being notified results in an immediate account breach and loss of payout eligibility. Limits may be reconsidered after sustained compliant trading.</li>
+            <li><strong>Notification:</strong> An assigned risk limitation applies after KnifeFunded communicates it through the authorized account or support channel.</li>
+            <li><strong>Non-compliance and review:</strong> Failing to adhere to an assigned limit after notification results in immediate account breach and loss of reward eligibility.</li>
+            <li><strong>Removal:</strong> Restrictions may be reconsidered or lifted only after a sustained period of compliant, consistently risk-managed trading.</li>
           </ul>
         </section>
         <section class="rule-detail" id="rule-violation-detected">
           <div class="guard-section-heading rule-detail-heading"><h2>What happens if a rule violation is detected on my account?</h2><button class="guard-copy-link" type="button" data-copy-link="rule-violation-detected">Copy link</button></div>
-          <p>If any breach or prohibited practice violation is detected, the account is suspended and rendered ineligible for future rewards or progression to the next phase.</p>
+          <p>Upon confirmation of a breach or prohibited practice, the account is closed and becomes ineligible for phase progression, future payout requests, and any remaining reward or payout eligibility. The account does not remain active while a review decision is appealed or reconsidered.</p>
+          <p>Traders who have questions about a review decision may contact <a href="mailto:support@knifefunded.com">support@knifefunded.com</a>. A support request does not reopen an account or reverse a confirmed breach while a separate investigation is pending.</p>
         </section>
+        <p class="instant-funding-updated">Updated 1 January 2027</p>
       </section>
       <p class="copy-status" id="tradingRulesCopyStatus" data-copy-status role="status" aria-live="polite"></p>
       <p class="instant-funding-updated">Updated 1 January 2027</p>
