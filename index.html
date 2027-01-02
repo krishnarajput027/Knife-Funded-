@@ -10,16 +10,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0A0A0C;
-      --card: #121216;
-      --card-2: #1A1A20;
-      --border: #26262F;
-      --gold: #D4AF37;
-      --gold-light: #F3D97E;
-      --gold-dark: #A6841D;
+      --bg: #060709;
+      --card: #0E1015;
+      --card-2: #151821;
+      --border: rgba(255,255,255,.07);
+      --gold: #F5B73B;
+      --gold-light: #FFD77A;
+      --gold-dark: #A66D14;
       --text: #FFFFFF;
       --muted: #A1A1AA;
-      --green: #22C55E;
+      --green: #10B981;
       --red: #EF4444;
     }
     *, *::before, *::after { box-sizing: border-box; }
@@ -227,6 +227,8 @@
     .kf-badge { padding: 4px 10px; border: 1px solid rgba(212,175,55,.45); border-radius: 999px; background: rgba(212,175,55,.08); color: #d4af37; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
     .kf-card-title { margin: 0 0 12px; color: #fff; font-size: 22px; font-weight: 800; white-space: nowrap; }
     .kf-price-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .kf-price-marketing { margin: -10px 0 16px; color: #a1a1aa; font-size: 12px; }
+    .kf-price-marketing strong { color: #22c55e; }
     .kf-price-old, .kf-normal-price { color: #71717a; font-size: 16px; font-weight: 500; text-decoration: line-through; }
     .kf-price-new, .kf-offer-price, .kf-normal-only { color: #fff; font-size: 32px; font-weight: 800; line-height: 1; }
     .kf-toggle-group, .kf-inner-toggle { display: flex; gap: 4px; margin: 0 0 12px; padding: 4px; border: 1px solid rgba(255,255,255,.08); border-radius: 999px; background: #16181d; }
@@ -300,6 +302,165 @@
     .how-funded-arrow svg { width: 18px; height: 18px; }
     .how-learn-button { width: 100%; padding: 13px 20px; border: 1px solid #d4d4d8; border-radius: 14px; background: #e4e4e7; color: #18181b; font-size: 14px; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer; }
     @media (max-width: 380px) { .how-it-works-badge { font-size: 9px; letter-spacing: .035em; } .how-step-card { gap: 13px; padding: 20px 16px; } .how-step-copy h3 { font-size: 17px; } .how-step-copy p { font-size: 13px; } }
+
+    /* Institutional dark homepage */
+    body { background: #060709; }
+    .promo-bar { display:flex; min-height:36px; align-items:center; justify-content:center; gap:18px; padding:6px 14px; border:0; background:#0b0d10; color:#e8e9eb; font-size:10px; }
+    .promo-bar strong { color:#f5b73b; }
+    .promo-status { display:inline-flex; align-items:center; gap:7px; color:#aeb4bd; font-weight:600; letter-spacing:0; }
+    .promo-status i,.live-dot { width:7px; height:7px; flex:0 0 7px; border-radius:50%; background:#10b981; box-shadow:0 0 10px rgba(16,185,129,.5); animation:support-pulse 1.8s ease-in-out infinite; }
+    header { min-height:64px; padding:10px max(20px,calc((100% - 1200px)/2)); background:rgba(6,7,9,.83); border-color:rgba(255,255,255,.08); }
+    .brand { font-size:17px; letter-spacing:-.02em; }
+    .logo-img { border:0; border-radius:0; object-fit:contain; }
+    .desktop-nav { display:none; align-items:center; gap:24px; color:#aeb4bd; font-size:12px; font-weight:600; }
+    .desktop-nav a:hover { color:#f5b73b; }
+    .nav-actions .btn-gold { width:auto; padding:9px 15px; border-radius:9px; font-size:12px; }
+    .hero { position:relative; isolation:isolate; padding:82px 20px 28px; overflow:hidden; }
+    .hero::before { position:absolute; z-index:-1; top:-220px; left:50%; width:min(900px,110vw); height:650px; transform:translateX(-50%); background:radial-gradient(ellipse,rgba(245,183,59,.11),transparent 66%); content:""; pointer-events:none; }
+    .hero h1 { max-width:850px; margin:0 auto 18px; font-size:clamp(42px,8vw,76px); letter-spacing:-.055em; }
+    .hero p { max-width:650px; font-size:16px; line-height:1.7; }
+    .hero-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:0 auto 30px; }
+    .hero-actions a { display:inline-flex; min-height:46px; align-items:center; justify-content:center; padding:0 19px; border-radius:10px; font-size:13px; font-weight:750; }
+    .hero-primary { background:#f5b73b; color:#101114; }
+    .hero-secondary { border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:#eee; }
+    .trust-strip { display:flex; flex-wrap:wrap; justify-content:center; gap:10px 24px; max-width:920px; margin:28px auto 0; color:#c3c8cf; font-size:11px; }
+    .trust-strip span { display:inline-flex; align-items:center; gap:8px; }
+    .trust-strip b { color:#f5b73b; font-variant-numeric:tabular-nums; }
+    .hero .container { display:none; }
+    .kf-pricing-section { position:relative; overflow:hidden; background:#060709; padding:65px 16px; }
+    .kf-pricing-section::before { position:absolute; top:6%; left:50%; width:900px; height:600px; transform:translateX(-50%); background:radial-gradient(ellipse,rgba(245,183,59,.08),transparent 68%); content:""; pointer-events:none; }
+    .kf-pricing-wrap { position:relative; }
+    .kf-pricing-title,.pro-heading { font-size:clamp(28px,4vw,42px); letter-spacing:-.04em; text-transform:uppercase; }
+    .kf-pricing-subtitle { color:#9da3ad; }
+    .kf-tabs { max-width:580px; margin:0 auto 16px; border-color:rgba(255,255,255,.1); background:#0e1015; }
+    .kf-tab.active,.kf-toggle-btn.active,.kf-size.active { background:#f5b73b; color:#101114; box-shadow:0 0 22px rgba(245,183,59,.2); }
+    .kf-size { font-variant-numeric:tabular-nums; }
+    .kf-card,.kf-single-card { border-color:rgba(245,183,59,.45); background:linear-gradient(150deg,#111319,#0b0c10 68%); box-shadow:0 0 50px rgba(245,183,59,.08); }
+    .kf-price-row,.kf-price-new,.kf-price-old,.pro-metric,.calculator-output { font-variant-numeric:tabular-nums; }
+    .kf-price-new { color:#f5b73b; }
+    .kf-rules-box,.kf-toggle-group,.kf-sub-btn,.kf-payments,.kf-features { border-color:rgba(255,255,255,.07); background:#151821; }
+    .kf-cta,.kf-cta-btn { background:linear-gradient(135deg,#ffd36b,#f5b73b); }
+    .kf-card .kf-cta::first-line { color:#111; }
+    .kf-trust { display:none; }
+    .kf-price-marketing { border-top:1px solid rgba(255,255,255,.07); padding-top:10px; }
+    .promo-card,.how-it-works,.reward-section,.dark-feature-section,.promo-cards { display:none!important; }
+    .pricing-promo { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 14px; padding:10px 12px; border:1px solid rgba(16,185,129,.2); border-radius:10px; background:rgba(16,185,129,.045); }
+    .pricing-promo input { min-width:92px; width:110px; border:0; outline:0; background:transparent; color:#f5b73b; font-size:11px; font-weight:800; letter-spacing:.04em; }
+    .pricing-promo strong { color:#10b981; font-size:9px; }
+    .pricing-promo small { flex-basis:100%; color:#89919c; font-size:9px; }
+    .kf-rule-info { display:inline-grid; width:14px; height:14px; flex:0 0 14px; place-items:center; border:1px solid rgba(245,183,59,.45); border-radius:50%; color:#f5b73b; font-size:9px; font-weight:700; }
+    .promo-card,.how-it-works,.reward-section,.dark-feature-section { background:#060709; color:#f5f5f7; }
+    .pro-section { position:relative; padding:68px 18px; background:#060709; color:#f5f5f7; }
+    .pro-wrap { width:min(1120px,100%); margin:0 auto; }
+    .pro-eyebrow { margin-bottom:9px; color:#f5b73b; font-size:10px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    .pro-heading { margin-bottom:10px; color:#fff; font-weight:850; line-height:1.12; }
+    .pro-subtitle { margin:0 0 25px; color:#a0a7b2; font-size:13px; line-height:1.7; }
+    .pro-grid { display:grid; gap:12px; }
+    .pro-card { min-width:0; padding:19px; border:1px solid rgba(255,255,255,.07); border-radius:16px; background:linear-gradient(145deg,rgba(21,24,33,.94),rgba(14,16,21,.96)); }
+    .terminal { overflow:hidden; border:1px solid rgba(255,255,255,.1); border-radius:18px; background:#0e1015; box-shadow:0 20px 75px rgba(0,0,0,.35); }
+    .terminal-top { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 18px; border-bottom:1px solid rgba(255,255,255,.07); color:#9da3ad; font-size:10px; }
+    .terminal-tabs { display:flex; gap:5px; overflow:auto; padding:10px 14px; border-bottom:1px solid rgba(255,255,255,.06); }
+    .terminal-tab,.calc-pill { flex:none; padding:8px 12px; border:1px solid transparent; border-radius:8px; color:#9da3ad; font-size:10px; font-weight:700; }
+    .terminal-tab.active,.calc-pill.active { border-color:rgba(245,183,59,.35); background:rgba(245,183,59,.1); color:#f5b73b; }
+    .terminal-panel { padding:18px; }
+    .terminal-panel[hidden] { display:none; }
+    .terminal-metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .terminal-metric { padding:13px; border:1px solid rgba(255,255,255,.06); border-radius:11px; background:#11141a; }
+    .terminal-metric span { display:block; color:#8f97a3; font-size:9px; }
+    .terminal-metric strong { display:block; margin-top:5px; font-size:clamp(15px,3vw,22px); font-variant-numeric:tabular-nums; }
+    .positive { color:#10b981!important; }
+    .equity-chart { display:block; width:100%; height:180px; margin-top:16px; overflow:visible; }
+    .chart-hover { fill:#f5b73b; stroke:#0e1015; stroke-width:3; opacity:0; }
+    .equity-chart:hover .chart-hover { opacity:1; }
+    .chart-crosshair { stroke:#f5b73b; stroke-dasharray:3 4; opacity:0; }
+    .chart-tooltip { opacity:0; }
+    .equity-chart:hover .chart-crosshair,.equity-chart:hover .chart-tooltip { opacity:1; }
+    .risk-list { display:grid; gap:16px; }
+    .risk-row { display:grid; gap:7px; color:#d8dce2; font-size:10px; }
+    .risk-track { height:6px; overflow:hidden; border-radius:99px; background:#242833; }
+    .risk-fill { height:100%; border-radius:inherit; background:#f5b73b; }
+    .risk-fill.green { background:#10b981; }
+    .trade-table { width:100%; border-collapse:collapse; color:#dce0e5; font-size:10px; text-align:left; }
+    .trade-table th,.trade-table td { padding:11px 7px; border-bottom:1px solid rgba(255,255,255,.06); }
+    .trade-table th { color:#818996; font-size:9px; }
+    .payout-strip { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-top:16px; padding:13px; border:1px solid rgba(16,185,129,.18); border-radius:10px; background:rgba(16,185,129,.05); font-size:11px; }
+    .small-gold-button { display:inline-flex; min-height:37px; align-items:center; justify-content:center; padding:0 14px; border-radius:8px; background:#f5b73b; color:#151515; font-size:10px; font-weight:800; }
+    .bento-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .bento-card h3,.pillar-card h3 { margin-bottom:8px; font-size:14px; }
+    .bento-card p,.pillar-card p { color:#a0a7b2; font-size:10px; line-height:1.6; }
+    .mini-chart { display:block; width:100%; height:65px; margin:12px 0; }
+    .receipt { margin:10px 0; padding:11px; border:1px dashed rgba(245,183,59,.35); border-radius:9px; color:#aeb4bd; font-size:9px; }
+    .receipt strong { display:block; color:#10b981; font-size:18px; }
+    .micro-checklist { display:grid; gap:5px; margin-top:10px; color:#aeb4bd; font-size:9px; }
+    .micro-checklist span::before { margin-right:7px; color:#10b981; content:"✓"; }
+    .comparison-scroll { overflow-x:auto; border:1px solid rgba(255,255,255,.08); border-radius:14px; }
+    .comparison-table { width:100%; min-width:650px; border-collapse:collapse; background:#0e1015; font-size:11px; text-align:left; }
+    .comparison-table th,.comparison-table td { padding:13px 14px; border-bottom:1px solid rgba(255,255,255,.06); }
+    .comparison-table th { color:#f5b73b; font-size:10px; }
+    .comparison-table td:first-child { color:#9da3ad; }
+    .timeline-grid { position:relative; grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .timeline-card { position:relative; padding-top:57px; }
+    .timeline-card::before { position:absolute; top:17px; left:18px; color:#f5b73b; font-size:22px; font-weight:850; content:attr(data-step); }
+    .timeline-card h3 { margin-bottom:7px; font-size:13px; }
+    .timeline-card p { color:#a0a7b2; font-size:10px; line-height:1.65; }
+    .payout-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin-bottom:15px; }
+    .payout-metric { padding:12px 8px; border:1px solid rgba(255,255,255,.07); border-radius:10px; background:#0e1015; text-align:center; }
+    .payout-metric strong { display:block; color:#f5b73b; font-size:13px; font-variant-numeric:tabular-nums; }
+    .payout-metric span { display:block; margin-top:3px; color:#9299a4; font-size:8px; }
+    .certificate { position:relative; display:grid; min-height:195px; place-content:center; overflow:hidden; border:1px solid rgba(245,183,59,.6); border-radius:13px; background:radial-gradient(ellipse at 50% 0%,rgba(245,183,59,.12),transparent 70%),#090a0c; text-align:center; }
+    .certificate::after { position:absolute; inset:auto -20px 46px; transform:rotate(-12deg); color:rgba(245,183,59,.12); font-size:clamp(19px,5vw,34px); font-weight:900; letter-spacing:.1em; content:"SAMPLE PAYOUT CERTIFICATE"; white-space:nowrap; }
+    .certificate strong { color:#f5b73b; font-size:17px; letter-spacing:.12em; }
+    .certificate span { margin-top:9px; color:#9da3ad; font-size:9px; }
+    .empty-payout { margin-top:13px; color:#a4abb5; font-size:11px; line-height:1.7; }
+    .pillar-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .calculator { display:grid; gap:16px; }
+    .calc-controls { display:grid; gap:12px; }
+    .calc-pills { display:flex; flex-wrap:wrap; gap:6px; }
+    .calc-range { width:100%; accent-color:#f5b73b; }
+    .calculator-output { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .calculator-output .terminal-metric:last-child { grid-column:1/-1; }
+    #calcStart { display:inline-flex; align-items:center; justify-content:center; gap:8px; white-space:nowrap; }
+    .comparison-table,.kf-rule-val,.risk-row,.trade-table,.payout-metric { font-variant-numeric:tabular-nums; }
+    .ecosystem-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .ecosystem-tile { display:flex; min-width:0; min-height:58px; align-items:center; gap:9px; padding:9px; border:1px solid rgba(255,255,255,.08); border-radius:9px; background:#11141a; color:#d3d7dd; font:inherit; text-align:left; }
+    .ecosystem-tile.soon { color:#858c97; cursor:pointer; }
+    .ecosystem-icon { width:18px; height:18px; flex:0 0 18px; color:#aeb5bf; }
+    .ecosystem-tile-copy { display:grid; min-width:0; gap:4px; font-size:10px; font-weight:700; line-height:1.25; }
+    .ecosystem-status { display:flex; align-items:center; gap:5px; color:#10b981; font-size:8px; font-weight:700; }
+    .ecosystem-tile.soon .ecosystem-status { color:#858c97; }
+    .ecosystem-status .live-dot { width:6px; height:6px; flex-basis:6px; }
+    .ecosystem-soon-badge { padding:2px 6px; border-radius:999px; background:#242832; color:#858c97; font-size:8px; line-height:1.2; text-transform:uppercase; }
+    .pro-modal { position:fixed; z-index:120; inset:0; display:grid; place-items:center; padding:18px; background:rgba(0,0,0,.75); }
+    .pro-modal[hidden] { display:none; }
+    .pro-modal-card { width:min(420px,100%); padding:22px; border:1px solid rgba(255,255,255,.1); border-radius:15px; background:#11141a; box-shadow:0 18px 70px #000; }
+    .pro-modal-card p { margin:10px 0 17px; color:#aab1bb; font-size:12px; line-height:1.7; }
+    .community-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .community-actions { display:grid; gap:10px; margin-top:14px; }
+    .community-link-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+    .community-link-grid .small-gold-button { width:100%; gap:7px; padding:0 8px; white-space:nowrap; }
+    .community-link-grid .social-icon { width:15px; height:15px; flex:0 0 15px; }
+    .community-secondary .small-gold-button { border:1px solid rgba(255,255,255,.09); background:#151821; color:#d6dae0; }
+    .community-upcoming .social-soon { display:inline-flex; align-items:center; justify-content:center; gap:7px; border:1px solid rgba(255,255,255,.09); background:#11141a; color:#858c97; cursor:pointer; }
+    .social-soon-badge { padding:2px 6px; border-radius:999px; background:#242832; color:#838b96; font-size:9px; font-weight:700; text-transform:uppercase; }
+    .footer-social-soon { display:flex; align-items:center; justify-content:space-between; width:100%; padding:4px 0; border:0; background:none; color:var(--muted); font:inherit; font-size:13px; text-align:left; cursor:pointer; }
+    .footer-social-soon:hover { color:var(--gold-light); }
+    .footer-social-soon .social-soon-badge { margin-left:8px; }
+    .subscribe-form { display:flex; gap:7px; margin-top:14px; }
+    .subscribe-form input { min-width:0; flex:1; padding:0 10px; border:1px solid rgba(255,255,255,.1); border-radius:8px; background:#090b0f; color:white; }
+    .support-bubble { position:fixed; z-index:55; right:14px; bottom:14px; display:grid; width:48px; height:48px; place-items:center; padding:0; border:1px solid rgba(245,183,59,.48); border-radius:50%; background:rgba(14,16,21,.96); color:#f5b73b; box-shadow:0 5px 22px #0008; }
+    .support-bubble svg { width:21px; height:21px; }
+    .site-footer { border-top:1px solid rgba(255,255,255,.08); background:#08090c; }
+    .footer-accordions { gap:15px; }
+    .footer-disclaimer,.footer-copyright { color:#878e98; }
+    .footer-copyright { font-variant-numeric:tabular-nums; }
+    .crypto-payment-label { color:#10b981; font-size:11px; font-weight:800; letter-spacing:.1em; }
+    .kf-payments { justify-content:center; }
+    [data-tooltip] { position:relative; cursor:help; }
+    [data-tooltip]::after { position:absolute; z-index:10; bottom:calc(100% + 8px); left:50%; width:190px; padding:8px 10px; transform:translateX(-50%); border:1px solid rgba(255,255,255,.1); border-radius:8px; background:#151821; color:#e7e9ed; font-size:9px; font-weight:500; line-height:1.5; opacity:0; pointer-events:none; content:attr(data-tooltip); }
+    [data-tooltip]:hover::after,[data-tooltip]:focus::after { opacity:1; }
+    @media(min-width:850px) { .desktop-nav { display:flex; } .menu-btn { display:none; } .hero { padding-top:104px; } .pro-grid { gap:16px; } .terminal-metrics { grid-template-columns:repeat(3,minmax(0,1fr)); } .calculator { grid-template-columns:1fr 1fr; align-items:center; } .footer-accordions { grid-template-columns:repeat(5,minmax(0,1fr)); } }
+    @media(max-width:640px) { .promo-bar { gap:10px; font-size:8px; } header { padding:9px 13px; } .nav-actions { gap:6px; } .nav-actions .btn-login-sm { padding:7px 9px; font-size:10px; } .nav-actions .btn-gold { padding:8px 10px; font-size:10px; } .hero { padding:62px 16px 25px; } .trust-strip { gap:9px 14px; font-size:9px; } .pro-section { padding:50px 14px; } .bento-grid { gap:8px; } .bento-card { padding:13px; } .bento-card h3 { font-size:12px; } .timeline-grid,.pillar-grid,.community-grid { grid-template-columns:1fr; } .payout-metrics { gap:5px; } .payout-metric { padding:10px 4px; } .payout-metric strong { font-size:11px; } .payout-metric span { font-size:7px; } .support-bubble { right:9px; bottom:9px; } }
+    @media(max-width:380px) { .nav-actions .btn-gold { display:none; } }
 
     /* Bento / Rules */
     .bento-sec { padding: 56px 0 20px; }
@@ -565,14 +726,27 @@
       .drawer-link, .drawer-sub-link, .kf-tab, .kf-size, .kf-toggle-btn { min-height: 40px; }
       .drawer-sub-link { display: flex; align-items: center; }
     }
+    /* Keep the legacy layout rules from affecting the replacement homepage. */
+    header { min-height:64px; }
+    @media (min-width: 1024px) {
+      .drawer,.drawer-backdrop { display:none!important; }
+      .hero { max-width:none; padding:104px 20px 28px; }
+      .footer-accordions { grid-template-columns:repeat(5,minmax(0,1fr)); }
+    }
+    @media (min-width: 1440px) { .hero { max-width:none; } }
+    @media (max-width: 767px) {
+      .footer-accordions { grid-template-columns:1fr; }
+      .trust-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .kf-pricing-wrap { padding:0; }
+    }
   </style>
 </head>
 <body>
 
   <!-- Top Promo Bar -->
   <div class="promo-bar" id="launchPromo" aria-label="Limited launch offer">
-    LIMITED LAUNCH OFFER: 25% OFF ALL INSTANT ACCOUNTS — CODE: <strong>KNIFE25</strong>
-    <span class="promo-countdown" id="promoCountdown" aria-live="off">23:59:59</span>
+    <span>30% OFF — PRE-APPLIED CODE: <strong>KNIFE30</strong></span>
+    <span class="promo-status"><i aria-hidden="true"></i>All Servers Operational</span>
   </div>
 
   <!-- Header -->
@@ -581,8 +755,12 @@
       <img src="./logo.png" alt="KnifeFunded" class="logo-img" />
       <div>Knife<span>Funded</span></div>
     </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#plans">Challenges</a><a href="faq.html">Trading Rules</a><a href="#payout-hub">Payouts</a><a href="#about">About</a><a href="faq.html">FAQ</a>
+    </nav>
     <div class="nav-actions">
       <a class="btn-login-sm" id="headerAuthBtn" href="/login.html">Login</a>
+      <a class="btn-gold" href="#plans">Get Funded</a>
       <button class="menu-btn" onclick="toggleDrawer(true)" aria-label="Menu">☰</button>
     </div>
   </header>
@@ -598,12 +776,11 @@
       <button class="drawer-close" onclick="toggleDrawer(false)" aria-label="Close navigation">✕</button>
     </div>
     <div class="drawer-links">
-      <a class="drawer-link" href="#hero" onclick="goSection('hero')"><span>Home</span><span class="drawer-link-end"><svg class="drawer-chevron-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 3 5 5-5 5"/></svg></span></a>
+      <a class="drawer-link" href="#plans" onclick="goSection('plans')"><span>Challenges</span><span class="drawer-link-end"><svg class="drawer-chevron-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 3 5 5-5 5"/></svg></span></a>
       <div class="drawer-accordion">
-        <button type="button" class="drawer-link drawer-accordion-toggle" aria-expanded="false" aria-controls="drawer-trading-links" onclick="toggleDrawerAccordion(this)"><span>Trading</span><span class="drawer-link-end"><svg class="drawer-chevron-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 3 5 5-5 5"/></svg></span></button>
+        <button type="button" class="drawer-link drawer-accordion-toggle" aria-expanded="false" aria-controls="drawer-trading-links" onclick="toggleDrawerAccordion(this)"><span>Trading Rules</span><span class="drawer-link-end"><svg class="drawer-chevron-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 3 5 5-5 5"/></svg></span></button>
         <div class="drawer-sub-links" id="drawer-trading-links" aria-hidden="true" inert>
           <div class="drawer-sub-links-inner">
-            <a class="drawer-sub-link" href="#plans" onclick="goSection('plans')">Challenge Plans</a>
             <a class="drawer-sub-link" href="faq.html">Trading Rules &amp; FAQ</a>
           </div>
         </div>
@@ -612,15 +789,13 @@
         <button type="button" class="drawer-link drawer-accordion-toggle" aria-expanded="false" aria-controls="drawer-transparency-links" onclick="toggleDrawerAccordion(this)"><span>Transparency</span><span class="drawer-link-end"><svg class="drawer-chevron-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 3 5 5-5 5"/></svg></span></button>
         <div class="drawer-sub-links" id="drawer-transparency-links" aria-hidden="true" inert>
           <div class="drawer-sub-links-inner">
-            <a class="drawer-sub-link" href="#how" onclick="goSection('how')">Payouts &amp; Rules</a>
-            <a class="drawer-sub-link" href="#faq" onclick="goSection('faq')">Verified Stats / FAQ</a>
+            <a class="drawer-sub-link" href="#payout-hub" onclick="goSection('payout-hub')">Payout Hub</a>
+            <a class="drawer-sub-link" href="faq.html">FAQ &amp; Live Search</a>
           </div>
         </div>
       </div>
-      <a class="drawer-link" href="#plans" onclick="goSection('plans')"><span>Challenge Plans</span><span class="drawer-link-end"><svg class="drawer-chevron-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 3 5 5-5 5"/></svg></span></a>
-      <a class="drawer-link" href="#" onclick="event.preventDefault(); toggleDrawer(false)"><span>Free Trading Competition</span><span class="drawer-link-end"><span class="drawer-live-pill">★ LIVE</span><svg class="drawer-chevron-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 3 5 5-5 5"/></svg></span></a>
-      <a class="drawer-link" href="#" onclick="event.preventDefault(); toggleDrawer(false)"><span class="drawer-link-label"><span class="drawer-affiliate-mark">%</span>Affiliate Program</span><span class="drawer-link-end"><svg class="drawer-chevron-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 3 5 5-5 5"/></svg></span></a>
-      <a class="drawer-link" href="faq.html"><span>Trading Rules &amp; FAQ</span><span class="drawer-link-end"><svg class="drawer-chevron-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 3 5 5-5 5"/></svg></span></a>
+      <a class="drawer-link" href="#payout-hub" onclick="goSection('payout-hub')"><span>Payouts</span></a>
+      <a class="drawer-link" href="#about" onclick="goSection('about')"><span>About</span></a>
       <a class="drawer-link" href="faq.html"><span>FAQ &amp; Support</span><span class="drawer-link-end"><svg class="drawer-chevron-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 3 5 5-5 5"/></svg></span></a>
     </div>
     <div class="drawer-account">
@@ -634,31 +809,13 @@
   <main id="landingView">
     <section class="hero" id="hero">
       <h1>TRADE SHARP.<br><span class="gold">GET FUNDED.</span></h1>
-      <p>Pick your funding route, trade with disciplined risk, and unlock up to 100% profit splits with fast crypto-first payouts.</p>
-      <div class="hero-cta">
-        <a href="#plans" class="hero-gold-button"><span>Get Funded</span><span class="arrow-box">&gt;</span></a>
+      <p>Trade up to $100K in simulated capital with static drawdown options, up to 100% profit splits, and bi-weekly crypto-first payouts.</p>
+      <div class="hero-actions">
+        <a class="hero-primary" href="#plans">Get Funded →</a>
+        <a class="hero-secondary" href="faq.html">View Evaluation Rules</a>
       </div>
-
-      <div class="mockup-card">
-        <h2 class="support-title"><span>Dedicated Trading</span><strong>Support 24/7</strong></h2>
-        <svg class="support-clock" viewBox="0 0 220 220" role="img" aria-label="Live support clock dial">
-          <circle class="support-clock-face" cx="110" cy="110" r="105" />
-          <g id="supportClockTicks"></g>
-          <g id="supportClockHand" transform="rotate(0 110 110)">
-            <line class="support-clock-hand" x1="110" y1="110" x2="110" y2="36" />
-          </g>
-          <circle class="support-clock-center" cx="110" cy="110" r="5" />
-        </svg>
-        <div class="support-status"><span class="support-status-dot" aria-hidden="true"></span><span>Live Support Online • Average Reply &lt; 5 min</span></div>
-      </div>
-
-      <div class="container">
-        <div class="trust-grid">
-          <div class="trust-card"><strong>$5K–$400K</strong><span>Scale to $2M</span></div>
-          <div class="trust-card"><strong>Up to 100%</strong><span>Profit Split</span></div>
-          <div class="trust-card"><strong>One-Time</strong><span>Zero Monthly Fees</span></div>
-          <div class="trust-card"><strong>USDT First</strong><span>Fast Crypto Payouts</span></div>
-        </div>
+      <div class="trust-strip" aria-label="KnifeFunded highlights">
+        <span><b>Up to $100K</b> Capital</span><span><b>Static DD</b> Options</span><span><b>24–48h</b> Crypto Payouts</span><span><b>0.1 pips</b> Raw Spreads</span>
       </div>
     </section>
 
@@ -685,6 +842,172 @@
         <div id="kf-card-container" class="kf-phase-grid"></div>
       </div>
     </section>
+
+    <section class="pro-section" id="dashboard-preview">
+      <div class="pro-wrap">
+        <p class="pro-eyebrow">The KnifeFunded terminal</p>
+        <h2 class="pro-heading">Your trading journey, in one dashboard.</h2>
+        <p class="pro-subtitle">A clear view of account health, risk limits, and reward eligibility.</p>
+        <div class="terminal">
+          <div class="terminal-top"><span>KNIFEFUNDED / TRADER TERMINAL</span><span class="promo-status"><i aria-hidden="true"></i>Systems live</span></div>
+          <div class="terminal-tabs" role="tablist" aria-label="Trader dashboard preview">
+            <button class="terminal-tab active" type="button" role="tab" aria-selected="true" data-terminal-tab="overview">Account Overview</button>
+            <button class="terminal-tab" type="button" role="tab" aria-selected="false" data-terminal-tab="risk">Risk &amp; Rules Tracker</button>
+            <button class="terminal-tab" type="button" role="tab" aria-selected="false" data-terminal-tab="trades">Payouts &amp; Trade Log</button>
+          </div>
+          <div class="terminal-panel" data-terminal-panel="overview">
+            <p class="pro-eyebrow"><i class="live-dot" style="display:inline-block;vertical-align:middle"></i> ACCOUNT #48291 • FUNDED</p>
+            <div class="terminal-metrics">
+              <div class="terminal-metric"><span>Balance</span><strong>$102,450.00</strong></div>
+              <div class="terminal-metric"><span>Equity</span><strong>$102,450.00</strong></div>
+              <div class="terminal-metric"><span>Total Profit</span><strong class="positive">+$2,450.00 (+2.45%)</strong></div>
+            </div>
+            <svg class="equity-chart" viewBox="0 0 720 180" role="img" aria-label="Sample account equity curve">
+              <defs><linearGradient id="equity-area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f5b73b" stop-opacity=".25"/><stop offset="1" stop-color="#f5b73b" stop-opacity="0"/></linearGradient></defs>
+              <path d="M0 150 C50 138 55 142 95 119 S155 126 195 97 S248 111 290 82 S345 93 385 69 S435 81 480 51 S540 72 585 38 S640 55 720 19 V180 H0Z" fill="url(#equity-area)"/>
+              <path d="M0 150 C50 138 55 142 95 119 S155 126 195 97 S248 111 290 82 S345 93 385 69 S435 81 480 51 S540 72 585 38 S640 55 720 19" fill="none" stroke="#f5b73b" stroke-width="2.5"/>
+              <line x1="0" y1="83" x2="720" y2="83" stroke="#ef4444" stroke-opacity=".55" stroke-dasharray="5 6"/>
+              <line class="chart-crosshair" id="equityCrosshair" x1="480" y1="10" x2="480" y2="170"/>
+              <circle class="chart-hover" cx="480" cy="51" r="5"/>
+              <g class="chart-tooltip" id="equityTooltip" transform="translate(490 20)"><rect width="116" height="25" rx="5" fill="#151821" stroke="#f5b73b" stroke-opacity=".45"/><text x="8" y="16" fill="#f4f5f6" font-size="9">Equity $102,450.00</text></g>
+            </svg>
+          </div>
+          <div class="terminal-panel" data-terminal-panel="risk" hidden>
+            <div class="risk-list">
+              <div class="risk-row">Daily Loss Limit <span>$0.00 / $4,000.00 — 0% Used</span><div class="risk-track"><div class="risk-fill green" style="width:0%"></div></div></div>
+              <div class="risk-row">Max Loss Limit <span>Static DD — Floor locked at $92,000</span><div class="risk-track"><div class="risk-fill" style="width:18%"></div></div></div>
+              <div class="risk-row">Profit Target <span>$2,450 / $10,000 — 24.5%</span><div class="risk-track"><div class="risk-fill green" style="width:24.5%"></div></div></div>
+              <div class="risk-row">Consistency Score <span>Top Day: 11.2% / 15% Max</span><div class="risk-track"><div class="risk-fill" style="width:75%"></div></div></div>
+            </div>
+          </div>
+          <div class="terminal-panel" data-terminal-panel="trades" hidden>
+            <div style="overflow-x:auto"><table class="trade-table"><thead><tr><th>Instrument</th><th>Side</th><th>Closed</th><th>Net P&amp;L</th></tr></thead><tbody>
+              <tr><td>XAUUSD</td><td>Long</td><td>Today</td><td class="positive">+$820.00</td></tr>
+              <tr><td>EURUSD</td><td>Short</td><td>Yesterday</td><td class="positive">+$410.00</td></tr>
+              <tr><td>NAS100</td><td>Long</td><td>Yesterday</td><td class="positive">+$1,220.00</td></tr>
+            </tbody></table></div>
+            <div class="payout-strip"><span>Eligible Payout: <strong class="positive">$2,205.00</strong> (90% Split)</span><a class="small-gold-button" href="/login.html">Request Payout →</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pro-section" id="why-knifefunded">
+      <div class="pro-wrap">
+        <p class="pro-eyebrow">Built around your trading</p><h2 class="pro-heading">Why traders choose KnifeFunded</h2>
+        <div class="pro-grid bento-grid">
+          <article class="pro-card bento-card"><h3>Static Drawdown Protection</h3><p>A fixed loss floor that does not trail with your balance.</p><svg class="mini-chart" viewBox="0 0 260 65" aria-label="Static and trailing drawdown comparison"><path d="M5 18 70 25 125 20 180 31 250 24" fill="none" stroke="#f5b73b" stroke-width="2"/><path d="M5 50 70 45 125 37 180 28 250 19" fill="none" stroke="#79808b" stroke-dasharray="4 4" stroke-width="2"/><text x="6" y="63" fill="#9da3ad" font-size="8">STATIC FLOOR ───  TRAILING DD - - -</text></svg></article>
+          <article class="pro-card bento-card"><h3>Up to 100% Profit Split</h3><p>Transparent rewards with crypto-first payout options.</p><div class="receipt">TRADER REWARD <strong>$2,205.00 USDT</strong>90% share · sample illustration</div></article>
+          <article class="pro-card bento-card"><h3>Instant Funding Track</h3><p>Skip evaluation phases and start trading immediately.</p><div class="receipt"><strong>0 Evaluation Phases</strong>Earn from Day 1 · rules apply</div></article>
+          <article class="pro-card bento-card"><h3>Zero Hidden Rules</h3><div class="micro-checklist"><span>News Trading Allowed</span><span>Weekend Holding</span><span>No Time Limits</span><span>Zero Hidden Traps</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pro-section" id="model-comparison">
+      <div class="pro-wrap"><p class="pro-eyebrow">Choose your model</p><h2 class="pro-heading">Compare the routes</h2>
+        <div class="comparison-scroll" role="region" aria-label="Challenge model comparison" tabindex="0"><table class="comparison-table">
+          <thead><tr><th>Feature</th><th>1-Step Apex</th><th>2-Step Classic</th><th>Instant Razor</th></tr></thead>
+          <tbody>
+            <tr><td>Profit Target</td><td>10%</td><td>10% / 5%</td><td>None</td></tr>
+            <tr><td>Daily DD</td><td>2% or 3%</td><td>4%</td><td>3%</td></tr>
+            <tr><td>Max DD Type</td><td>6% Static</td><td>8% Static</td><td>5% Trailing</td></tr>
+            <tr><td>Consistency Rule</td><td>None</td><td>None</td><td>15%</td></tr>
+            <tr><td>Reward Split</td><td>80%</td><td>80%</td><td>90%</td></tr>
+            <tr><td>Min Trading Days</td><td>3</td><td>3</td><td>None</td></tr>
+            <tr><td>Entry Price ($5K)</td><td>$32 <del>$45</del></td><td>$32 <del>$45</del></td><td>$42 <del>$60</del></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <section class="pro-section" id="how">
+      <div class="pro-wrap"><p class="pro-eyebrow">A clear path forward</p><h2 class="pro-heading">How it works</h2>
+        <div class="pro-grid timeline-grid">
+          <article class="pro-card timeline-card" data-step="01"><h3>Choose Your Route</h3><p>Pick 1-Step, 2-Step, or Instant across $5K–$100K account sizes.</p></article>
+          <article class="pro-card timeline-card" data-step="02"><h3>Trade With Discipline</h3><p>Trade on MT5 or cTrader, with no time limits on your challenge.</p></article>
+          <article class="pro-card timeline-card" data-step="03"><h3>Withdraw Your Rewards</h3><p>Request bi-weekly crypto payouts with up to a 100% profit split.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pro-section" id="payout-hub">
+      <div class="pro-wrap"><p class="pro-eyebrow">Payout hub</p><h2 class="pro-heading">Clear terms. Honest proof.</h2>
+        <div class="payout-metrics"><div class="payout-metric"><strong>Bi-Weekly</strong><span>PAYOUT CYCLE</span></div><div class="payout-metric"><strong>24–48h</strong><span>CRYPTO PROCESSING</span></div><div class="payout-metric"><strong>Up to 100%</strong><span>PROFIT SPLIT</span></div></div>
+        <div class="pro-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+          <div class="certificate" aria-label="Sample payout certificate"><strong>KNIFEFUNDED</strong><span>TRADER REWARD RECOGNITION</span></div>
+          <div class="pro-card"><h3>First-Wave Payout Wall</h3><p class="empty-payout">Verified trader payouts, country flags, and on-chain transaction hashes will be published here automatically following our first payout cycle. Zero fabricated proofs.</p><a class="small-gold-button" href="#plans" style="margin-top:14px">Start Your First Account →</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pro-section" id="about">
+      <div class="pro-wrap"><p class="pro-eyebrow">About KnifeFunded</p><h2 class="pro-heading">Built for traders who hate hidden rules.</h2>
+        <p class="pro-subtitle">KnifeFunded is a proprietary trading evaluation firm designed around clarity, disciplined risk, and fast crypto-first payout infrastructure—without bloated $200K gimmicks or shifting rulebooks.</p>
+        <div class="pro-grid pillar-grid"><article class="pro-card pillar-card"><h3>Rule Transparency</h3><p>Know your limits before you place your first trade.</p></article><article class="pro-card pillar-card"><h3>Crypto-First Infrastructure</h3><p>Practical digital-asset funding and reward rails.</p></article><article class="pro-card pillar-card"><h3>Direct Community Support</h3><p>Connect with KnifeFunded on Discord and Telegram.</p></article></div>
+      </div>
+    </section>
+
+    <section class="pro-section" id="calculator">
+      <div class="pro-wrap"><p class="pro-eyebrow">Plan your targets</p><h2 class="pro-heading">Profit &amp; reward calculator</h2>
+        <div class="pro-card calculator"><div class="calc-controls">
+          <div><p class="pro-eyebrow">Account size</p><div class="calc-pills" role="group" aria-label="Calculator account size">
+            <button class="calc-pill active" type="button" data-calc-size="5K">$5K</button><button class="calc-pill" type="button" data-calc-size="10K">$10K</button><button class="calc-pill" type="button" data-calc-size="25K">$25K</button><button class="calc-pill" type="button" data-calc-size="50K">$50K</button><button class="calc-pill" type="button" data-calc-size="100K">$100K</button>
+          </div></div>
+          <label class="risk-row">Monthly gain: <output id="calcGainLabel">5%</output><input class="calc-range" id="calcGain" type="range" min="1" max="15" value="5" /></label>
+          <div><p class="pro-eyebrow">Profit split</p><div class="calc-pills" role="group" aria-label="Profit split"><button class="calc-pill active" type="button" data-calc-split="80">80%</button><button class="calc-pill" type="button" data-calc-split="90">90%</button><button class="calc-pill" type="button" data-calc-split="100">100%</button></div></div>
+        </div><div class="calculator-output"><div class="terminal-metric"><span>Gross Simulated Profit</span><strong id="calcGross">$250.00</strong></div><div class="terminal-metric"><span>Your Take-Home Share</span><strong class="positive" id="calcShare">$200.00</strong></div><a class="small-gold-button" id="calcStart" href="#plans">Start $5K Challenge →</a></div></div>
+      </div>
+    </section>
+
+    <section class="pro-section" id="ecosystem">
+      <div class="pro-wrap"><p class="pro-eyebrow">Trading and payments</p><h2 class="pro-heading">Your tools. Your rails.</h2>
+        <div class="pro-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+          <div class="pro-card"><h3>Trading Platforms</h3><div class="ecosystem-grid" aria-label="Trading platforms">
+            <span class="ecosystem-tile"><svg class="ecosystem-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 16V4m0 12h14M5.5 13l3-4 2.5 2 4-6"/></svg><span class="ecosystem-tile-copy">MetaTrader 5<span class="ecosystem-status"><i class="live-dot"></i>Live</span></span></span>
+            <span class="ecosystem-tile"><svg class="ecosystem-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><circle cx="10" cy="10" r="2"/><path d="M10 1v3m0 12v3M1 10h3m12 0h3"/></svg><span class="ecosystem-tile-copy">cTrader<span class="ecosystem-status"><i class="live-dot"></i>Live</span></span></span>
+            <button class="ecosystem-tile soon" type="button" data-payment-soon><svg class="ecosystem-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="8.5" width="13" height="9" rx="2"/><path d="M6.5 8.5V6a3.5 3.5 0 0 1 7 0v2.5m-3.5 3v3"/></svg><span class="ecosystem-tile-copy">TradeLocker<span class="ecosystem-status"><span class="ecosystem-soon-badge">Soon</span></span></span></button>
+            <button class="ecosystem-tile soon" type="button" data-payment-soon><svg class="ecosystem-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 16V5m0 11h14M6 12l3-3 2.5 2 4-5"/></svg><span class="ecosystem-tile-copy">Match-Trader<span class="ecosystem-status"><span class="ecosystem-soon-badge">Soon</span></span></span></button>
+          </div></div>
+          <div class="pro-card"><h3>Payments &amp; Payouts</h3><div class="ecosystem-grid" aria-label="Payment methods">
+            <span class="ecosystem-tile"><svg class="ecosystem-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M6.5 6.5h7M10 6v8m-3.5-4h7"/></svg><span class="ecosystem-tile-copy">USDT<span class="ecosystem-status"><i class="live-dot"></i>TRC-20 / ERC-20 · Live</span></span></span>
+            <span class="ecosystem-tile"><svg class="ecosystem-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M11.8 6.3c-.5-.5-1.2-.7-2-.7-1.1 0-1.8.6-1.8 1.5 0 2.3 4.1 1.2 4.1 3.8 0 1-.8 1.8-2.1 1.8-.9 0-1.7-.3-2.3-1m2.1-7.4v9.4"/></svg><span class="ecosystem-tile-copy">Bitcoin (BTC)<span class="ecosystem-status"><i class="live-dot"></i>Live</span></span></span>
+            <span class="ecosystem-tile"><svg class="ecosystem-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M12.8 6.5a3.8 3.8 0 1 0 0 7M6.5 8h6m-6 4h6"/></svg><span class="ecosystem-tile-copy">USDC<span class="ecosystem-status"><i class="live-dot"></i>Live</span></span></span>
+            <span class="ecosystem-tile"><svg class="ecosystem-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m10 1.8 5.2 8.1L10 18.2l-5.2-8.3L10 1.8Z"/><path d="m4.8 9.9 5.2 2.8 5.2-2.8M10 1.8v10.9"/></svg><span class="ecosystem-tile-copy">Ethereum (ETH)<span class="ecosystem-status"><i class="live-dot"></i>Live</span></span></span>
+            <button class="ecosystem-tile soon" type="button" data-payment-soon><svg class="ecosystem-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="M3 8h14"/></svg><span class="ecosystem-tile-copy">Visa<span class="ecosystem-status"><span class="ecosystem-soon-badge">Soon</span></span></span></button>
+            <button class="ecosystem-tile soon" type="button" data-payment-soon><svg class="ecosystem-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="10" r="5.5"/><circle cx="12" cy="10" r="5.5"/></svg><span class="ecosystem-tile-copy">Mastercard<span class="ecosystem-status"><span class="ecosystem-soon-badge">Soon</span></span></span></button>
+            <button class="ecosystem-tile soon" type="button" data-payment-soon><svg class="ecosystem-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="M5.5 12.5V7.5h2.1a1.6 1.6 0 0 1 0 3.2H5.5m5.5 1.8V7.5h1.8a1.6 1.6 0 0 1 0 3.2H11"/></svg><span class="ecosystem-tile-copy">American Express<span class="ecosystem-status"><span class="ecosystem-soon-badge">Soon</span></span></span></button>
+            <button class="ecosystem-tile soon" type="button" data-payment-soon><svg class="ecosystem-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M11.5 3.5H7a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H5.5"/></svg><span class="ecosystem-tile-copy">PayPal<span class="ecosystem-status"><span class="ecosystem-soon-badge">Soon</span></span></span></button>
+            <button class="ecosystem-tile soon" type="button" data-payment-soon><svg class="ecosystem-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 14c2-4 4-8 8-8 2 0 3 1 3 2.5S15 11 13 11H8m-3 3 4-1"/></svg><span class="ecosystem-tile-copy">Skrill<span class="ecosystem-status"><span class="ecosystem-soon-badge">Soon</span></span></span></button>
+            <button class="ecosystem-tile soon" type="button" data-payment-soon><svg class="ecosystem-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 15 13.5 5.5M7 5.5h6.5V12"/></svg><span class="ecosystem-tile-copy">Rise<span class="ecosystem-status"><span class="ecosystem-soon-badge">Soon</span></span></span></button>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pro-section" id="community">
+      <div class="pro-wrap"><div class="pro-grid community-grid">
+        <article class="pro-card"><p class="pro-eyebrow">Community</p><h2 class="pro-heading" style="font-size:24px">Join the KnifeFunded community</h2><p class="pro-subtitle">Join the conversation and get updates from our team.</p><div class="community-actions">
+          <div class="community-link-grid community-primary" aria-label="Join our community">
+            <a class="small-gold-button" href="https://discord.gg/F8MfT3RnU" target="_blank" rel="noopener noreferrer"><svg class="social-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 6.5c3.3-2 6.7-2 10 0l1.5 7c-2 1.5-3.5 2-5 2l-1-1.3-1 1.3c-1.5 0-3-.5-5-2L5 6.5Z"/><circle cx="7.5" cy="10" r=".8" fill="currentColor"/><circle cx="12.5" cy="10" r=".8" fill="currentColor"/></svg>Discord</a>
+            <a class="small-gold-button" href="https://t.me/KnifeFundedOfficial" target="_blank" rel="noopener noreferrer"><svg class="social-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 9.5 14-5-4.5 12-2.5-5-7-2Z"/><path d="m9.5 11.5 4-4"/></svg>Telegram</a>
+          </div>
+          <div class="community-link-grid community-secondary" aria-label="Follow KnifeFunded">
+            <a class="small-gold-button" href="https://www.instagram.com/knifefunded" target="_blank" rel="noopener noreferrer"><svg class="social-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="4"/><circle cx="10" cy="10" r="3.2"/><circle cx="14.5" cy="5.7" r=".7" fill="currentColor"/></svg>Instagram</a>
+            <a class="small-gold-button" href="https://x.com/KnifeFunded" target="_blank" rel="noopener noreferrer"><svg class="social-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m4 3 12 14M15.5 3h-2.7L4.5 17h2.7L15.5 3Z"/></svg>X</a>
+            <a class="small-gold-button" href="https://www.youtube.com/@KnifeFunded" target="_blank" rel="noopener noreferrer"><svg class="social-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="3"/><path d="m8 7 5 3-5 3V7Z" fill="currentColor" stroke="none"/></svg>YouTube</a>
+            <a class="small-gold-button" href="https://www.facebook.com/KnifeFunded" target="_blank" rel="noopener noreferrer"><svg class="social-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M11.3 17v-6h2l.3-2.4h-2.3V7.1c0-.7.2-1.2 1.2-1.2h1.2V3.8c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.1-3.2 3.3v1.6H6.5V11h2.1v6h2.7Z"/></svg>Facebook</a>
+          </div>
+          <div class="community-link-grid community-upcoming" aria-label="Upcoming communities">
+            <button class="small-gold-button social-soon" type="button" data-social-soon="Reddit" aria-haspopup="dialog">Reddit <span class="social-soon-badge">Soon</span></button>
+            <button class="small-gold-button social-soon" type="button" data-social-soon="LinkedIn" aria-haspopup="dialog">LinkedIn <span class="social-soon-badge">Soon</span></button>
+          </div>
+        </div></article>
+        <article class="pro-card"><p class="pro-eyebrow">Promo drops</p><h2 class="pro-heading" style="font-size:24px">Exclusive discounts &amp; giveaways</h2><p class="pro-subtitle">Get occasional offers and company updates by email.</p><form class="subscribe-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Subscribed';"><input type="email" required aria-label="Email address" placeholder="Email address" /><button class="small-gold-button" type="submit">Subscribe →</button></form></article>
+      </div></div>
+    </section>
+    <div class="pro-modal" id="paymentSoonModal" role="dialog" aria-modal="true" aria-labelledby="paymentSoonTitle" hidden><div class="pro-modal-card"><h2 id="paymentSoonTitle">Card &amp; e-wallet checkout</h2><p>Card &amp; e-wallet checkout is in final integration. For instant account activation today, please complete checkout using Crypto (USDT, BTC, or USDC).</p><button class="small-gold-button" type="button" data-close-modal>Got it</button></div></div>
+    <div class="pro-modal" id="socialSoonModal" role="dialog" aria-modal="true" aria-labelledby="socialSoonTitle" hidden><div class="pro-modal-card"><h2 id="socialSoonTitle">Community coming soon</h2><p id="socialSoonMessage"></p><button class="small-gold-button" type="button" data-close-social-modal>Got it</button></div></div>
 
     <!-- How It Works -->
     <section class="how-it-works" id="how">
@@ -811,7 +1134,7 @@
         <div class="dash-grid">
           <button class="dash-action" onclick="goSection('plans')">Change Challenge</button>
           <button class="dash-action" onclick="goSection('rules')">Trading Rules</button>
-          <a class="dash-action" id="dashTelegram" href="#" target="_blank">Official Telegram ↗</a>
+          <a class="dash-action" id="dashTelegram" href="#" target="_blank" rel="noopener noreferrer">Official Telegram ↗</a>
           <button class="dash-action" onclick="goSection('faq')">FAQ & Support</button>
         </div>
       </div>
@@ -1095,8 +1418,7 @@
     <article class="promo-card promo-card-community">
       <div class="promo-card-content">
         <h2>LEVEL UP. JOIN OUR COMMUNITY.</h2>
-        <!-- Swap this href to your Discord invite URL anytime. -->
-        <a class="promo-cta" href="https://t.me/KnifeFunded" target="_blank" rel="noopener">
+        <a class="promo-cta" href="https://discord.gg/F8MfT3RnU" target="_blank" rel="noopener noreferrer">
           <span>Discord</span>
           <span class="promo-cta-icon" aria-hidden="true">&gt;</span>
         </a>
@@ -1126,98 +1448,100 @@
       </a>
       <div class="footer-accordions">
         <details class="footer-accordion">
-          <summary>Trading <span class="footer-chevron" aria-hidden="true">⌄</span></summary>
-          <nav class="footer-links" aria-label="Trading">
-            <a href="#">Home</a>
-            <a href="#how-it-works">How It Works</a>
-            <a href="#transparency">Transparency</a>
-            <a href="#trading-competition">Trading Competition</a>
-            <a href="#plans">Plans</a>
-            <a href="#faq">FAQ</a>
+          <summary>Models <span class="footer-chevron" aria-hidden="true">⌄</span></summary>
+          <nav class="footer-links" aria-label="Funding models">
+            <a href="#plans">1-Step Apex</a><a href="#plans">2-Step Classic</a><a href="#plans">Instant Funding</a><a href="#model-comparison">Compare models</a>
+          </nav>
+        </details>
+        <details class="footer-accordion">
+          <summary>Resources <span class="footer-chevron" aria-hidden="true">⌄</span></summary>
+          <nav class="footer-links" aria-label="Resources">
+            <a href="faq.html">Trading Rules</a><a href="#payout-hub">Payout Hub</a><a href="faq.html">FAQ &amp; Live Search</a><a href="#calculator">Profit Calculator</a>
           </nav>
         </details>
         <details class="footer-accordion">
           <summary>Company <span class="footer-chevron" aria-hidden="true">⌄</span></summary>
           <nav class="footer-links" aria-label="Company">
-            <a href="#about">About</a>
-            <a href="#affiliate">Affiliate</a>
-            <a href="#contact">Contact</a>
+            <a href="#about">About</a><a href="#community">Affiliates</a><a href="mailto:support@knifefunded.com">Support</a>
           </nav>
         </details>
         <details class="footer-accordion">
           <summary>Socials <span class="footer-chevron" aria-hidden="true">⌄</span></summary>
           <nav class="footer-links" aria-label="Social media">
-            <a href="https://t.me/KnifeFunded">Telegram</a>
-            <a href="#">Discord</a>
-            <a href="#">X</a>
-            <a href="#">Instagram</a>
-            <a href="#">YouTube</a>
-            <a href="#">LinkedIn</a>
+            <a href="https://discord.gg/F8MfT3RnU" target="_blank" rel="noopener noreferrer">Discord</a>
+            <a href="https://t.me/KnifeFundedOfficial" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <a href="https://www.instagram.com/knifefunded" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://x.com/KnifeFunded" target="_blank" rel="noopener noreferrer">X</a>
+            <a href="https://www.youtube.com/@KnifeFunded" target="_blank" rel="noopener noreferrer">YouTube</a>
+            <a href="https://www.facebook.com/KnifeFunded" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <button class="footer-social-soon" type="button" data-social-soon="Reddit" aria-haspopup="dialog">Reddit <span class="social-soon-badge">Soon</span></button>
+            <button class="footer-social-soon" type="button" data-social-soon="LinkedIn" aria-haspopup="dialog">LinkedIn <span class="social-soon-badge">Soon</span></button>
           </nav>
         </details>
         <details class="footer-accordion">
-          <summary>Policy <span class="footer-chevron" aria-hidden="true">⌄</span></summary>
-          <nav class="footer-links" aria-label="Policies">
-            <a href="#disclaimer">Funded Account Disclaimer</a>
-            <a href="#refund">Refund Policy</a>
-            <a href="#terms">Terms &amp; Conditions</a>
-            <a href="#privacy">Privacy Policy</a>
+          <summary>Legal &amp; Policies <span class="footer-chevron" aria-hidden="true">⌄</span></summary>
+          <nav class="footer-links" aria-label="Legal policies">
+            <a href="#terms">Terms</a><a href="#disclaimer">Risk Disclosure</a><a href="#privacy">Privacy</a><a href="#refund">Refund &amp; Payout Policy</a>
           </nav>
         </details>
       </div>
-      <div class="footer-payments" aria-label="Accepted payment methods">
-        <span>VISA</span>
-        <span>PayPal</span>
-        <span>₿ Bitcoin</span>
-        <span class="payment-mastercard"><span class="payment-mastercard-mark" aria-hidden="true"><i></i><i></i></span>Mastercard</span>
-        <span class="payment-amex">AMERICAN<br />EXPRESS</span>
-        <span>Skrill</span>
+      <div class="footer-payments" aria-label="Crypto payment methods available">
+        <span>USDT · TRC-20 / ERC-20</span><span>₿ Bitcoin</span><span>USDC</span>
       </div>
       <p class="footer-disclaimer" id="disclaimer">Disclaimer: KnifeFunded provides access to simulated (demo) trading evaluations only. All content on this website is for informational and educational purposes and is not investment, financial, or trading advice. KnifeFunded is not a financial broker and does not accept customer deposits. Purchase fees are strictly for participation in simulated evaluations and access to the simulated trading environment. Hypothetical or simulated performance results have inherent limitations and do not represent actual trading. Past performance is not indicative of future results. Any trading decisions are solely your own responsibility.</p>
-      <p class="footer-copyright">© 2026 KnifeFunded. All rights reserved.</p>
+      <p class="footer-disclaimer">Registered entity: [Registered offshore entity name to be added].</p>
+      <p class="footer-copyright">© 2027 KnifeFunded. All rights reserved.</p>
     </div>
   </footer>
+  <a class="support-bubble" href="https://discord.gg/F8MfT3RnU" target="_blank" rel="noopener noreferrer" aria-label="Get support on Discord" title="Get support on Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 13.5v-2a7.5 7.5 0 0 1 15 0v2"/><path d="M4.5 12H7v6H5.5a2 2 0 0 1-2-2v-2a2 2 0 0 1 1-2Zm15 0H17v6h1.5a2 2 0 0 0 2-2v-2a2 2 0 0 0-1-2ZM17 18a5 5 0 0 1-5 3"/></svg></a>
 
   <script>
     // ====================================================
     // EDIT ALL KNIFEFUNDED PRICES, RULES & LINKS HERE
     // ====================================================
     const PROMO_ACTIVE = true;
-    const PROMO_CODE = "KNIFE25";
-    const PROMO_COUNTDOWN_KEY = "kf_launch_promo_expires_at";
-    const PROMO_DURATION_MS = 24 * 60 * 60 * 1000;
+    const PROMO_CODE = "KNIFE30";
     const KNIFEFUNDED_CONFIG = { telegramLink: "https://t.me/KnifeFundedOfficial" };
     const ONE_STEP_DATA = {
       core: {
         key: "core", name: "1-Step Apex", eyebrow: "1-STEP CHALLENGE", badge: "6% DD", cta: "Get Funded",
+        drawdownOption: "6% Static DD", profitTarget: "10%", dailyLoss: "2%",
+        prices: {
+          "5K": { list: 45, offer: 32, floor: 29 }, "10K": { list: 83, offer: 58, floor: 54 },
+          "25K": { list: 214, offer: 150, floor: 139 }, "50K": { list: 352, offer: 246, floor: 229 },
+          "100K": { list: 614, offer: 430, floor: 399 }
+        }
+      },
+      core3: {
+        key: "core3", name: "1-Step Apex", eyebrow: "1-STEP CHALLENGE", badge: "6% DD", cta: "Get Funded",
         drawdownOption: "6% Static DD", profitTarget: "10%", dailyLoss: "3%",
         prices: {
-          "5K": { normal: 79, offer: 59 }, "10K": { normal: 119, offer: 89 },
-          "25K": { normal: 259, offer: 189 }, "50K": { normal: 389, offer: 289 },
-          "100K": { normal: 659, offer: 489 }
+          "5K": { list: 60, offer: 42, floor: 39 }, "10K": { list: 106, offer: 74, floor: 69 },
+          "25K": { list: 275, offer: 193, floor: 179 }, "50K": { list: 445, offer: 312, floor: 289 },
+          "100K": { list: 768, offer: 538, floor: 499 }
         }
       },
       max: {
         key: "max", name: "1-Step Apex Max", eyebrow: "1-STEP CHALLENGE", badge: "8% DD", cta: "Get Funded",
-        drawdownOption: "8% Static DD", profitTarget: "12%", dailyLoss: "4%",
+        drawdownOption: "8% Static DD", profitTarget: "12%", dailyLoss: "3%",
         prices: {
-          "5K": { normal: 99, offer: 79 }, "10K": { normal: 159, offer: 119 },
-          "25K": { normal: 329, offer: 249 }, "50K": { normal: 489, offer: 369 },
-          "100K": { normal: 829, offer: 619 }
+          "5K": { list: 75, offer: 53, floor: 49 }, "10K": { list: 137, offer: 96, floor: 89 },
+          "25K": { list: 337, offer: 236, floor: 219 }, "50K": { list: 537, offer: 376, floor: 349 },
+          "100K": { list: 922, offer: 645, floor: 599 }
         }
       }
     };
     const TWO_STEP_DATA = {
       blade: {
-        key: "blade", name: "2-Step Classic", eyebrow: "2-STEP CHALLENGE", badge: "STANDARD", cta: "Start 2-Step",
+        key: "blade", name: "2-Step Classic", eyebrow: "2-STEP CHALLENGE", badge: "CLASSIC", cta: "Start 2-Step",
         prices: {
-          "5K": { normal: 39, offer: 29 }, "10K": { normal: 79, offer: 59 },
-          "25K": { normal: 149, offer: 119 }, "50K": { normal: 259, offer: 199 },
-          "100K": { normal: 459, offer: 359 }
+          "5K": { list: 45, offer: 32, floor: 29 }, "10K": { list: 83, offer: 58, floor: 54 },
+          "25K": { list: 214, offer: 150, floor: 139 }, "50K": { list: 352, offer: 246, floor: 229 },
+          "100K": { list: 614, offer: 430, floor: 399 }
         },
         rules: [
           ["target", "Profit Target Phase 1", "10%"], ["target", "Profit Target Phase 2", "5%"],
-          ["daily", "Maximum Daily Loss", "5%"], ["loss", "Maximum Loss", "10% Static DD"],
+          ["daily", "Maximum Daily Loss", "4%"], ["loss", "Maximum Loss", "8% Static DD"],
           ["period", "Trading Period", "Unlimited"], ["leverage", "Leverage", "1:100"],
           ["reward", "Rewards", "80% Bi-weekly"], ["calendar", "Minimum Trading Days", "3 Days"],
           ["shield", "Consistency Rule", "None"]
@@ -1226,9 +1550,9 @@
       steel: {
         key: "steel", name: "2-Step Premium", eyebrow: "2-STEP CHALLENGE", badge: "PREMIUM", cta: "Start 2-Step",
         prices: {
-          "5K": { normal: 49, offer: 39 }, "10K": { normal: 89, offer: 69 },
-          "25K": { normal: 169, offer: 139 }, "50K": { normal: 289, offer: 229 },
-          "100K": { normal: 499, offer: 399 }
+          "5K": { list: 52, offer: 36, floor: 34 }, "10K": { list: 98, offer: 69, floor: 64 },
+          "25K": { list: 260, offer: 182, floor: 169 }, "50K": { list: 414, offer: 290, floor: 269 },
+          "100K": { list: 722, offer: 505, floor: 469 }
         },
         rules: [
           ["target", "Profit Target Phase 1", "8%"], ["target", "Profit Target Phase 2", "6%"],
@@ -1243,20 +1567,20 @@
       razor: {
         key: "razor", name: "Instant Razor", eyebrow: "INSTANT FUNDING", badge: "STARTER", cta: "Buy Challenge",
         prices: {
-          "5K": { normal: 39, offer: 29 }, "10K": { normal: 69, offer: 49 },
-          "25K": { normal: 149, offer: 109 }, "50K": { normal: 219, offer: 159 },
-          "100K": { normal: 389, offer: 289 }
+          "5K": { list: 60, offer: 42, marketing: 24 }, "10K": { list: 106, offer: 74, marketing: 49 },
+          "25K": { list: 260, offer: 182, floor: 169 }, "50K": { list: 445, offer: 312, floor: 289 },
+          "100K": { list: 768, offer: 538, floor: 499 }
         },
-        rules: ["5% Trailing Max Drawdown", "3% Daily Loss Limit", "15% Consistency Rule", "90% Profit Split", "Bi-weekly Payouts"]
+        rules: ["5% Trailing Max Drawdown", "3% Daily Loss Limit", "15% Consistency Rule", "90% Bi-weekly Rewards", "Unlimited Period", "1:100 Leverage"]
       },
       edge: {
         key: "edge", name: "Instant Edge", eyebrow: "INSTANT FUNDING", badge: "MOST POPULAR", cta: "Buy Challenge",
         prices: {
-          "5K": { normal: 65, offer: 49 }, "10K": { normal: 115, offer: 89 },
-          "25K": { normal: 249, offer: 189 }, "50K": { normal: 349, offer: 259 },
-          "100K": { normal: 599, offer: 449 }
+          "5K": { list: 137, offer: 96, marketing: 35 }, "10K": { list: 229, offer: 160, marketing: 79 },
+          "25K": { list: 506, offer: 354, floor: 329 }, "50K": { list: 768, offer: 538, floor: 499 },
+          "100K": { list: 1306, offer: 914, floor: 849 }
         },
-        rules: ["6% Trailing Max Drawdown", "3% Daily Loss Limit", "15% Consistency Rule", "90% Profit Split", "Bi-weekly Payouts"]
+        rules: ["6% Trailing Max Drawdown", "3% Daily Loss Limit", "15% Consistency Rule", "90% Bi-weekly Rewards", "Unlimited Period", "1:100 Leverage"]
       },
       katana: {
         key: "katana", name: "Instant Katana", eyebrow: "INSTANT FUNDING", badge: "NO CONSISTENCY", cta: "Buy Challenge",
@@ -1264,20 +1588,20 @@
           "6": {
             label: "6% Static DD",
             prices: {
-              "5K": { normal: 149, offer: 109 }, "10K": { normal: 269, offer: 199 },
-              "25K": { normal: 549, offer: 409 }, "50K": { normal: 849, offer: 639 },
-              "100K": { normal: 1399, offer: 1049 }
+              "5K": { list: 183, offer: 128, floor: 119 }, "10K": { list: 306, offer: 214, floor: 199 },
+              "25K": { list: 614, offer: 430, floor: 399 }, "50K": { list: 1075, offer: 753, floor: 699 },
+              "100K": { list: 1845, offer: 1292, floor: 1199 }
             },
-            rules: ["6% Static Max Drawdown", "3% Daily Loss Limit", "No Consistency Rule", "80% Profit Split", "Bi-weekly Payouts"]
+            rules: ["6% Static Max Drawdown", "3% Daily Loss Limit", "No Consistency Rule", "80% Bi-weekly Rewards", "Unlimited Period", "1:100 Leverage"]
           },
           "9": {
             label: "9% Static DD",
             prices: {
-              "5K": { normal: 189, offer: 139 }, "10K": { normal: 339, offer: 249 },
-              "25K": { normal: 689, offer: 519 }, "50K": { normal: 1069, offer: 799 },
-              "100K": { normal: 1749, offer: 1309 }
+              "5K": { list: 229, offer: 160, floor: 149 }, "10K": { list: 383, offer: 268, floor: 249 },
+              "25K": { list: 768, offer: 538, floor: 499 }, "50K": { list: 1306, offer: 914, floor: 849 },
+              "100K": { list: 2306, offer: 1614, floor: 1499 }
             },
-            rules: ["9% Static Max Drawdown", "3% Daily Loss Limit", "No Consistency Rule", "80% Profit Split", "Bi-weekly Payouts"]
+            rules: ["9% Static Max Drawdown", "3% Daily Loss Limit", "No Consistency Rule", "80% Bi-weekly Rewards", "Unlimited Period", "1:100 Leverage"]
           }
         }
       }
@@ -1323,10 +1647,11 @@
     function formatPrice(value) {
       return "$" + value.toLocaleString("en-US");
     }
-    function renderPrice(normalPrice, offerPrice) {
-      return PROMO_ACTIVE
-        ? `<div class="kf-price-row"><span class="kf-price-old">${formatPrice(normalPrice)}</span><span class="kf-price-new">${formatPrice(offerPrice)}</span></div>`
-        : `<div class="kf-price-row"><strong class="kf-normal-only">${formatPrice(normalPrice)}</strong></div>`;
+    function renderPrice(price) {
+      const marketing = price.marketing
+        ? `<p class="kf-price-marketing">INSTANT5K code: <strong>${formatPrice(price.marketing)}</strong> · one use per user</p>`
+        : "";
+      return `<div class="kf-price-row"><span class="kf-price-old">${formatPrice(price.list)}</span><span class="kf-price-new">${formatPrice(price.offer)}</span></div>${marketing}`;
     }
     const PRICING_FEATURES = ["News Trading", "Unlimited Trading Period", "Weekend Holding", "Challenge & Funded Resets"];
     const RULE_ICONS = {
@@ -1341,25 +1666,21 @@
     };
     function renderRules(rows) {
       return `<div class="kf-rules-box" aria-label="Account rules">
-        ${rows.map(([icon, label, value]) => `<div class="kf-rule-row"><span class="kf-rule-label">${RULE_ICONS[icon]}${label}</span><strong class="kf-rule-val">${value}</strong></div>`).join("")}
+        ${rows.map(([icon, label, value]) => {
+          const tip = label.includes("Maximum Loss") ? (String(value).includes("Trailing") ? "Trailing drawdown moves with account performance. Static drawdown stays fixed at its original floor." : "Static drawdown is a fixed loss floor based on the initial account balance.") : label.includes("Consistency") ? "Your best trading day must stay within the stated share of total profit." : "";
+          return `<div class="kf-rule-row"><span class="kf-rule-label">${RULE_ICONS[icon]}${label}${tip ? `<span class="kf-rule-info" tabindex="0" aria-label="${tip}" data-tooltip="${tip}">i</span>` : ""}</span><strong class="kf-rule-val">${value}</strong></div>`;
+        }).join("")}
       </div>`;
     }
     function renderCardExtras() {
-      const paymentLogos = `
-        <svg class="kf-pay-logo kf-pay-logo-visa" viewBox="0 0 50 22" role="img" aria-label="Visa"><text x="1" y="18" fill="#1a66cc" font-family="Arial,sans-serif" font-size="19" font-style="italic" font-weight="800">VISA</text></svg>
-        <svg class="kf-pay-logo kf-pay-logo-paypal" viewBox="0 0 70 22" role="img" aria-label="PayPal"><text x="0" y="17" font-family="Arial,sans-serif" font-size="16" font-weight="700"><tspan fill="#0079c1">Pay</tspan><tspan fill="#00457c">Pal</tspan></text></svg>
-        <svg class="kf-pay-logo kf-pay-logo-bitcoin" viewBox="0 0 88 22" role="img" aria-label="Bitcoin"><circle cx="11" cy="11" r="10" fill="#f7931a"/><text x="11" y="16" fill="#fff" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" transform="rotate(12 11 11)">₿</text><text x="25" y="15" fill="#d4d4d8" font-family="Arial,sans-serif" font-size="11" font-style="italic" font-weight="600">bitcoin</text></svg>
-        <svg class="kf-pay-logo kf-pay-logo-mastercard" viewBox="0 0 44 30" role="img" aria-label="Mastercard"><circle cx="16" cy="11" r="9" fill="#eb001b"/><circle cx="27" cy="11" r="9" fill="#f79e1b"/><text x="22" y="28" fill="#f4f4f5" font-family="Arial,sans-serif" font-size="5.5" font-weight="600" text-anchor="middle">mastercard</text></svg>
-        <svg class="kf-pay-logo kf-pay-logo-amex" viewBox="0 0 64 26" role="img" aria-label="American Express"><rect x="1" y="1" width="62" height="24" rx="3" fill="#1a66cc"/><text x="32" y="11" fill="#fff" font-family="Arial,sans-serif" font-size="7" font-weight="700" letter-spacing=".3" text-anchor="middle">AMERICAN</text><text x="32" y="20" fill="#fff" font-family="Arial,sans-serif" font-size="8" font-weight="800" letter-spacing=".5" text-anchor="middle">EXPRESS</text></svg>
-        <svg class="kf-pay-logo kf-pay-logo-skrill" viewBox="0 0 56 22" role="img" aria-label="Skrill"><text x="1" y="17" fill="#811e68" font-family="Arial,sans-serif" font-size="16" font-weight="800">Skrill</text></svg>`;
+        const paymentLogos = '<span class="crypto-payment-label">USDT · BTC · USDC</span>';
       const checkIcon = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#f0c869"/><path d="m5 9 2.5 2.5L13 6" stroke="#141416" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-      return `<div class="kf-payments" aria-label="Accepted payment methods">${paymentLogos}</div>
+      return `<div class="pricing-promo" aria-label="Applied promotion"><input aria-label="Applied promo code" value="KNIFE30" readonly /><strong>30% OFF APPLIED</strong><small>One promo code per order. Entering a new code replaces the currently applied discount at checkout.</small></div>
+        <div class="kf-payments" aria-label="Accepted payment methods">${paymentLogos}</div>
         <div class="kf-features">${PRICING_FEATURES.map(feature => `<div class="kf-feature-item">${checkIcon}<span>${feature}</span></div>`).join("")}</div>`;
     }
-    function renderTrustBadge() {
-      return `<p class="kf-trust"><strong>★</strong> Listed on TradingPilot 4.7</p>`;
-    }
-    function renderCta(label) {
+    function renderCta() {
+      const label = state.model === "1step" ? "Start 1-Step →" : state.model === "2step" ? "Start 2-Step →" : "Start Instant →";
       return `<button type="button" class="kf-cta" id="kf-cta-btn"><span>${label}</span><span class="kf-cta-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></button>`;
     }
     function storeSelectedPlan(plan) {
@@ -1375,10 +1696,11 @@
             <div><div class="kf-eyebrow">${model.eyebrow}</div><h3 class="kf-card-title">${model.name}</h3></div>
             <span class="kf-badge">${model.badge}</span>
           </div>
-          ${renderPrice(price.normal, price.offer)}
+          ${renderPrice(price)}
           <div class="kf-toggle-group" role="group" aria-label="1-Step account model">
-            <button type="button" class="kf-toggle-btn${state.oneStepModel === "core" ? " active" : ""}" aria-pressed="${state.oneStepModel === "core"}" data-1step="core">6% Static DD • Apex</button>
-            <button type="button" class="kf-toggle-btn${state.oneStepModel === "max" ? " active" : ""}" aria-pressed="${state.oneStepModel === "max"}" data-1step="max">8% Static DD • Apex Max</button>
+            <button type="button" class="kf-toggle-btn${state.oneStepModel === "core" ? " active" : ""}" aria-pressed="${state.oneStepModel === "core"}" data-1step="core">Apex 2% DD</button>
+            <button type="button" class="kf-toggle-btn${state.oneStepModel === "core3" ? " active" : ""}" aria-pressed="${state.oneStepModel === "core3"}" data-1step="core3">Apex 3% DD</button>
+            <button type="button" class="kf-toggle-btn${state.oneStepModel === "max" ? " active" : ""}" aria-pressed="${state.oneStepModel === "max"}" data-1step="max">Apex Max</button>
           </div>
           ${renderRules([
             ["target", "Profit Target", model.profitTarget],
@@ -1391,8 +1713,7 @@
             ["shield", "Consistency Rule", "None"]
           ])}
           ${renderCardExtras()}
-          ${renderCta(model.cta)}
-          ${renderTrustBadge()}
+          ${renderCta()}
         </div>`;
 
       cardArea.querySelectorAll("[data-1step]").forEach(button => {
@@ -1406,9 +1727,10 @@
           name: model.name,
           category: "1-Step",
           size: "$" + state.size,
-          normalPrice: price.normal,
-          finalPrice: PROMO_ACTIVE ? price.offer : price.normal,
+          normalPrice: price.list,
+          finalPrice: price.offer,
           promoCode: PROMO_ACTIVE ? PROMO_CODE : null,
+          floorPrice: price.floor,
           drawdownOption: model.drawdownOption,
           profitTarget: model.profitTarget
         });
@@ -1423,15 +1745,14 @@
             <div><div class="kf-eyebrow">${model.eyebrow}</div><h3 class="kf-card-title">${model.name}</h3></div>
             <span class="kf-badge">${model.badge}</span>
           </div>
-          ${renderPrice(price.normal, price.offer)}
+          ${renderPrice(price)}
           <div class="kf-toggle-group" role="group" aria-label="2-Step challenge model">
             <button type="button" class="kf-toggle-btn${state.twoStepModel === "blade" ? " active" : ""}" aria-pressed="${state.twoStepModel === "blade"}" data-2step="blade">Classic (10% / 5%)</button>
             <button type="button" class="kf-toggle-btn${state.twoStepModel === "steel" ? " active" : ""}" aria-pressed="${state.twoStepModel === "steel"}" data-2step="steel">Premium (8% / 6%)</button>
           </div>
           ${renderRules(model.rules)}
           ${renderCardExtras()}
-          ${renderCta(model.cta)}
-          ${renderTrustBadge()}
+          ${renderCta()}
         </div>`;
 
       cardArea.querySelectorAll("[data-2step]").forEach(button => {
@@ -1445,10 +1766,11 @@
           name: model.name,
           category: "2-Step",
           size: "$" + state.size,
-          normalPrice: price.normal,
-          finalPrice: PROMO_ACTIVE ? price.offer : price.normal,
+          normalPrice: price.list,
+          finalPrice: price.offer,
           promoCode: PROMO_ACTIVE ? PROMO_CODE : null,
-          drawdownOption: "10% Static DD"
+          floorPrice: price.floor,
+          drawdownOption: model.key === "blade" ? "8% Static DD" : "10% Static DD"
         });
       });
     }
@@ -1475,18 +1797,17 @@
             <button type="button" class="kf-sub-btn${state.katanaDD === "6" ? " active" : ""}" aria-pressed="${state.katanaDD === "6"}" data-dd="6">6% Static DD</button>
             <button type="button" class="kf-sub-btn${state.katanaDD === "9" ? " active" : ""}" aria-pressed="${state.katanaDD === "9"}" data-dd="9">9% Static DD</button>
           </div>` : ""}
-          ${renderPrice(price.normal, price.offer)}
+          ${renderPrice(price)}
           ${renderRules([
             ["daily", "Maximum Daily Loss", dailyLoss],
-            ["loss", "Maximum Loss", maximumLoss],
+            ["loss", "Maximum Loss", maximumLoss.includes("DD") ? maximumLoss : `${maximumLoss} DD`],
             ["period", "Trading Period", "Unlimited"],
             ["leverage", "Leverage", "1:100"],
             ["shield", "Consistency Rule", consistency],
             ["reward", "Rewards", isKatana ? "80% Bi-weekly" : "90% Bi-weekly"]
           ])}
           ${renderCardExtras()}
-          ${renderCta(model.cta)}
-          ${renderTrustBadge()}
+          ${renderCta()}
         </div>`;
 
       cardArea.querySelectorAll("[data-instant]").forEach(button => {
@@ -1506,9 +1827,11 @@
           name: model.name,
           category: "Instant Funding",
           size: "$" + state.size,
-          normalPrice: price.normal,
-          finalPrice: PROMO_ACTIVE ? price.offer : price.normal,
+          normalPrice: price.list,
+          finalPrice: price.offer,
           promoCode: PROMO_ACTIVE ? PROMO_CODE : null,
+          floorPrice: price.floor,
+          marketingCodePrice: price.marketing || null,
           drawdownOption: isKatana ? katanaOption.label : null
         });
       });
@@ -1550,26 +1873,71 @@
         render();
       });
     });
-    function updatePromoCountdown() {
-      const promoBar = document.getElementById("launchPromo");
-      const timer = document.getElementById("promoCountdown");
-      promoBar.hidden = !PROMO_ACTIVE;
-      if (!PROMO_ACTIVE) return;
-
-      const now = Date.now();
-      let expiresAt = Number.parseInt(localStorage.getItem(PROMO_COUNTDOWN_KEY), 10);
-      if (!Number.isFinite(expiresAt) || expiresAt <= 0) {
-        expiresAt = now + PROMO_DURATION_MS;
-        localStorage.setItem(PROMO_COUNTDOWN_KEY, String(expiresAt));
-      }
-      const remaining = Math.max(0, expiresAt - now);
-      const hours = Math.floor(remaining / 3600000);
-      const minutes = Math.floor((remaining % 3600000) / 60000);
-      const seconds = Math.floor((remaining % 60000) / 1000);
-      timer.textContent = [hours, minutes, seconds].map(value => String(value).padStart(2, "0")).join(":");
+    document.querySelectorAll("[data-terminal-tab]").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll("[data-terminal-tab]").forEach(item => {
+          const active = item === tab;
+          item.classList.toggle("active", active);
+          item.setAttribute("aria-selected", String(active));
+        });
+        document.querySelectorAll("[data-terminal-panel]").forEach(panel => {
+          panel.hidden = panel.dataset.terminalPanel !== tab.dataset.terminalTab;
+        });
+      });
+    });
+    const equityChart = document.querySelector(".terminal-panel[data-terminal-panel='overview'] .equity-chart");
+    equityChart.addEventListener("pointermove", event => {
+      const rect = equityChart.getBoundingClientRect();
+      const x = Math.max(0, Math.min(720, (event.clientX - rect.left) * 720 / rect.width));
+      const line = document.getElementById("equityCrosshair");
+      line.setAttribute("x1", String(x));
+      line.setAttribute("x2", String(x));
+      equityChart.querySelector(".chart-hover").setAttribute("cx", String(x));
+      const tooltipX = Math.max(4, Math.min(600, x + 9));
+      document.getElementById("equityTooltip").setAttribute("transform", `translate(${tooltipX} 20)`);
+    });
+    let calculatorSize = "5K";
+    let calculatorSplit = 80;
+    const calculatorGain = document.getElementById("calcGain");
+    function updateCalculator() {
+      const amount = Number.parseInt(calculatorSize, 10) * 1000;
+      const gain = Number(calculatorGain.value);
+      const gross = amount * gain / 100;
+      document.getElementById("calcGainLabel").value = `${gain}%`;
+      document.getElementById("calcGross").textContent = formatPrice(gross);
+      document.getElementById("calcShare").textContent = formatPrice(gross * calculatorSplit / 100);
+      const start = document.getElementById("calcStart");
+      start.textContent = `Start $${calculatorSize} Challenge →`;
+      start.dataset.size = calculatorSize;
     }
-    updatePromoCountdown();
-    window.setInterval(updatePromoCountdown, 1000);
+    document.querySelectorAll("[data-calc-size]").forEach(button => button.addEventListener("click", () => {
+      calculatorSize = button.dataset.calcSize;
+      document.querySelectorAll("[data-calc-size]").forEach(item => item.classList.toggle("active", item === button));
+      updateCalculator();
+    }));
+    document.querySelectorAll("[data-calc-split]").forEach(button => button.addEventListener("click", () => {
+      calculatorSplit = Number(button.dataset.calcSplit);
+      document.querySelectorAll("[data-calc-split]").forEach(item => item.classList.toggle("active", item === button));
+      updateCalculator();
+    }));
+    calculatorGain.addEventListener("input", updateCalculator);
+    document.getElementById("calcStart").addEventListener("click", () => {
+      state.size = calculatorSize;
+      render();
+    });
+    updateCalculator();
+    const paymentSoonModal = document.getElementById("paymentSoonModal");
+    document.querySelectorAll("[data-payment-soon]").forEach(button => button.addEventListener("click", () => { paymentSoonModal.hidden = false; }));
+    document.querySelector("[data-close-modal]").addEventListener("click", () => { paymentSoonModal.hidden = true; });
+    paymentSoonModal.addEventListener("click", event => { if (event.target === paymentSoonModal) paymentSoonModal.hidden = true; });
+    const socialSoonModal = document.getElementById("socialSoonModal");
+    const socialSoonMessage = document.getElementById("socialSoonMessage");
+    document.querySelectorAll("[data-social-soon]").forEach(button => button.addEventListener("click", () => {
+      socialSoonMessage.textContent = `Our official ${button.dataset.socialSoon} community is launching soon. Join us on Discord, Telegram, or X in the meantime!`;
+      socialSoonModal.hidden = false;
+    }));
+    document.querySelector("[data-close-social-modal]").addEventListener("click", () => { socialSoonModal.hidden = true; });
+    socialSoonModal.addEventListener("click", event => { if (event.target === socialSoonModal) socialSoonModal.hidden = true; });
 
     function handleAuth() {
       const email = document.getElementById("authEmail").value.trim() || "trader@knifefunded.com";
@@ -1604,26 +1972,6 @@
     render();
     updateHeaderAuth();
 
-    const supportClockTicks = document.getElementById("supportClockTicks");
-    const supportClockHand = document.getElementById("supportClockHand");
-    const svgNamespace = "http://www.w3.org/2000/svg";
-    for (let tick = 0; tick < 36; tick++) {
-      const line = document.createElementNS(svgNamespace, "line");
-      const isQuarter = tick % 9 === 0;
-      line.setAttribute("class", isQuarter ? "support-clock-tick support-clock-tick-quarter" : "support-clock-tick");
-      line.setAttribute("x1", "110");
-      line.setAttribute("y1", isQuarter ? "13" : "17");
-      line.setAttribute("x2", "110");
-      line.setAttribute("y2", isQuarter ? "27" : "23");
-      line.setAttribute("transform", `rotate(${tick * 10} 110 110)`);
-      supportClockTicks.appendChild(line);
-    }
-    let supportClockAngle = 0;
-    window.setInterval(() => {
-      supportClockAngle = (supportClockAngle + 6) % 360;
-      supportClockHand.setAttribute("transform", `rotate(${supportClockAngle} 110 110)`);
-    }, 1000);
   </script>
-  <script src="chat-widget.js"></script>
 </body>
 </html>

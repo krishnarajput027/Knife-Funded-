@@ -232,6 +232,7 @@
     .checkout-model-name { color: #f5f6f7; font-size: 11px; font-weight: 760; }
     .checkout-model-detail { color: #959ba5; font-size: 9px; line-height: 1.5; }
     .checkout-model-price { margin-top: auto; color: var(--gold); font-size: 10px; font-weight: 750; }
+    .checkout-model-price s { margin-right: 4px; color: #858c97; font-weight: 500; }
     .checkout-model-check { position: absolute; top: 11px; right: 11px; display: grid; width: 19px; height: 19px; place-items: center; border: 1px solid #38404a; border-radius: 50%; color: transparent; font-size: 11px; }
     .checkout-model[aria-pressed="true"] .checkout-model-check { border-color: var(--gold); background: var(--gold); color: #101114; }
     .checkout-divider { height: 1px; margin: 15px 0; background: var(--checkout-border); }
@@ -263,6 +264,7 @@
     .checkout-discount summary { color: #d4d7dd; font-size: 10px; font-weight: 650; cursor: pointer; }
     .checkout-discount-form { display: flex; gap: 7px; margin-top: 9px; }
     .checkout-discount-form input { width: 100%; min-width: 0; min-height: 35px; padding: 0 9px; border: 1px solid #2a303a; border-radius: 8px; background: #0b0e13; color: #fff; font-size: 10px; }
+    .checkout-discount-help { margin: 7px 0 0; color: #858c97; font-size: 9px; line-height: 1.5; }
     .checkout-apply { padding: 0 11px; border: 1px solid rgba(245,200,76,.32); border-radius: 8px; background: rgba(245,200,76,.1); color: var(--gold); font-size: 9px; font-weight: 750; cursor: pointer; }
     .checkout-applied { display: flex; justify-content: space-between; margin-top: 9px; padding: 9px 10px; border: 1px solid rgba(86,214,139,.28); border-radius: 8px; background: rgba(86,214,139,.08); color: #71dfa0; font-size: 9px; font-weight: 750; }
     .checkout-breakdown { display: grid; gap: 9px; margin-top: 14px; }
@@ -589,8 +591,9 @@
                 <details class="checkout-discount" id="checkoutDiscountDetails">
                   <summary>Have a discount code?</summary>
                   <div class="checkout-discount-form"><input id="checkoutPromoCode" type="text" autocomplete="off" placeholder="Enter code" aria-label="Discount code" /><button class="checkout-apply" id="checkoutApplyPromo" type="button">Apply</button></div>
+                  <p class="checkout-discount-help">One promo code per order. Entering a new code will replace the currently applied discount.</p>
                 </details>
-                <div class="checkout-applied" id="checkoutAppliedPromo" hidden><span id="checkoutAppliedLabel"></span><button class="checkout-text-button" id="checkoutRemovePromo" type="button">REMOVE</button></div>
+                <div class="checkout-applied" id="checkoutAppliedPromo" hidden><span id="checkoutAppliedLabel"></span><button class="checkout-text-button" id="checkoutRemovePromo" type="button">RESET</button></div>
                 <div class="checkout-breakdown" aria-live="polite">
                   <div class="checkout-breakdown-row"><span>Subtotal</span><strong id="checkoutSubtotal">$0.00</strong></div>
                   <div class="checkout-breakdown-row discount"><span>Bundle savings</span><strong id="checkoutBundleDiscount">−$0.00</strong></div>
@@ -731,16 +734,17 @@
       const CHECKOUT_CONFIG = window.KNIFEFUNDED_CHECKOUT_CONFIG || { OWNER_EMAIL: "", BUNDLE_DISCOUNTS: { 1: 0, 2: 0.05, 3: 0.10, 4: 0.15 }, PROMO_CODES: {} };
       const CHECKOUT_SIZES = ["5K", "10K", "25K", "50K", "100K"];
       const CHECKOUT_MODELS = {
-        apex: { category: "evaluation", name: "1-Step Apex", details: "10% target · 3% Daily DD · 6% Static Max DD · 80% Split", drawdown: "6% Static", daily: 0.03, maxLoss: 0.06, profitTarget: 0.10, prices: { "5K": 59, "10K": 89, "25K": 189, "50K": 289, "100K": 489 } },
-        apexMax: { category: "evaluation", name: "1-Step Apex Max (8% DD)", details: "12% target · 4% Daily DD · 8% Static Max DD · 80% Split", drawdown: "8% Static", daily: 0.04, maxLoss: 0.08, profitTarget: 0.12, prices: { "5K": 79, "10K": 119, "25K": 249, "50K": 369, "100K": 619 } },
-        classic: { category: "evaluation", name: "2-Step Classic", details: "10% / 5% targets · 5% Daily DD · 10% Static Max DD · 80% Split", drawdown: "10% Static", daily: 0.05, maxLoss: 0.10, profitTarget: 0.10, prices: { "5K": 29, "10K": 59, "25K": 119, "50K": 199, "100K": 359 } },
-        premium: { category: "evaluation", name: "2-Step Premium", details: "8% / 6% targets · 5% Daily DD · 10% Static Max DD · 80% Split", drawdown: "10% Static", daily: 0.05, maxLoss: 0.10, profitTarget: 0.08, prices: { "5K": 39, "10K": 69, "25K": 139, "50K": 229, "100K": 399 } },
-        razor: { category: "instant", name: "Instant Razor", details: "3% Daily DD · 5% Trailing DD · 1% Floating Loss · 15% Consistency · 80% Split", drawdown: "5% Trailing", daily: 0.03, maxLoss: 0.05, profitTarget: 0, prices: { "5K": 29, "10K": 49, "25K": 109, "50K": 159, "100K": 289 } },
-        edge: { category: "instant", name: "Instant Edge", details: "3% Daily DD · 6% Trailing DD · 1% Floating Loss · 15% Consistency · 80% Split", drawdown: "6% Trailing", daily: 0.03, maxLoss: 0.06, profitTarget: 0, prices: { "5K": 49, "10K": 89, "25K": 189, "50K": 259, "100K": 449 } },
-        katana6: { category: "instant", name: "Instant Katana (6% DD)", details: "3% Daily DD · 6% Static DD · 1% Floating Loss · 15% Consistency · 80% Split", drawdown: "6% Static", daily: 0.03, maxLoss: 0.06, profitTarget: 0, prices: { "5K": 109, "10K": 199, "25K": 409, "50K": 639, "100K": 1049 } },
-        katana9: { category: "instant", name: "Instant Katana (9% DD)", details: "3% Daily DD · 9% Static DD · 1% Floating Loss · 15% Consistency · 80% Split", drawdown: "9% Static", daily: 0.03, maxLoss: 0.09, profitTarget: 0, prices: { "5K": 139, "10K": 249, "25K": 519, "50K": 799, "100K": 1309 } }
+        apex2: { category: "evaluation", name: "1-Step Apex (2% Daily DD)", details: "10% target · 2% Daily DD · 6% Static DD · 80% Split", drawdown: "6% Static", daily: 0.02, maxLoss: 0.06, profitTarget: 0.10, prices: { "5K": 45, "10K": 83, "25K": 214, "50K": 352, "100K": 614 } },
+        apex: { category: "evaluation", name: "1-Step Apex (3% Daily DD)", details: "10% target · 3% Daily DD · 6% Static DD · 80% Split", drawdown: "6% Static", daily: 0.03, maxLoss: 0.06, profitTarget: 0.10, prices: { "5K": 60, "10K": 106, "25K": 275, "50K": 445, "100K": 768 } },
+        apexMax: { category: "evaluation", name: "1-Step Apex Max", details: "12% target · 3% Daily DD · 8% Static DD · 80% Split", drawdown: "8% Static", daily: 0.03, maxLoss: 0.08, profitTarget: 0.12, prices: { "5K": 75, "10K": 137, "25K": 337, "50K": 537, "100K": 922 } },
+        classic: { category: "evaluation", name: "2-Step Classic", details: "10% / 5% targets · 4% Daily Loss · 8% Static DD · 80% Split", drawdown: "8% Static", daily: 0.04, maxLoss: 0.08, profitTarget: 0.10, prices: { "5K": 45, "10K": 83, "25K": 214, "50K": 352, "100K": 614 } },
+        premium: { category: "evaluation", name: "2-Step Premium", details: "8% / 6% targets · 5% Daily Loss · 10% Static DD · 80% Split", drawdown: "10% Static", daily: 0.05, maxLoss: 0.10, profitTarget: 0.08, prices: { "5K": 52, "10K": 98, "25K": 260, "50K": 414, "100K": 722 } },
+        razor: { category: "instant", name: "Instant Razor", details: "3% Daily Loss · 5% Trailing DD · 15% Consistency · 90% Rewards", drawdown: "5% Trailing", daily: 0.03, maxLoss: 0.05, profitTarget: 0, prices: { "5K": 60, "10K": 106, "25K": 260, "50K": 445, "100K": 768 } },
+        edge: { category: "instant", name: "Instant Edge", details: "3% Daily Loss · 6% Trailing DD · 15% Consistency · 90% Rewards", drawdown: "6% Trailing", daily: 0.03, maxLoss: 0.06, profitTarget: 0, prices: { "5K": 137, "10K": 229, "25K": 506, "50K": 768, "100K": 1306 } },
+        katana6: { category: "instant", name: "Instant Katana (6% Static DD)", details: "3% Daily Loss · 6% Static DD · No Consistency · 80% Rewards", drawdown: "6% Static", daily: 0.03, maxLoss: 0.06, profitTarget: 0, prices: { "5K": 183, "10K": 306, "25K": 614, "50K": 1075, "100K": 1845 } },
+        katana9: { category: "instant", name: "Instant Katana (9% Static DD)", details: "3% Daily Loss · 9% Static DD · No Consistency · 80% Rewards", drawdown: "9% Static", daily: 0.03, maxLoss: 0.09, profitTarget: 0, prices: { "5K": 229, "10K": 383, "25K": 768, "50K": 1306, "100K": 2306 } }
       };
-      const checkoutState = { category: "evaluation", model: "apex", size: "5K", platform: "MT5", quantity: 1, promoCode: "", promoRate: 0, demo: false };
+      const checkoutState = { category: "evaluation", model: "apex2", size: "5K", platform: "MT5", quantity: 1, appliedCode: "KNIFE30", referralCode: "", demo: false };
       const competitions = [];
       const ENDED_PAGE_SIZE = 8;
       let toastTimer = 0;
@@ -839,6 +843,42 @@
       }
       function checkoutBasePrice() {
         return CHECKOUT_MODELS[checkoutState.model].prices[checkoutState.size];
+      }
+      function isSizeLockedCodeEligible() {
+        return checkoutState.category === "instant"
+          && ["razor", "edge"].includes(checkoutState.model)
+          && ["5K", "10K"].includes(checkoutState.size)
+          && checkoutState.quantity === 1;
+      }
+      function sizeLockedCodeStorageKey() {
+        return `kf_instant5k_redeemed:${encodeURIComponent(currentUserEmail())}`;
+      }
+      function getPromoRate(code = checkoutState.appliedCode) {
+        if (code === "INSTANT5K") return 0;
+        const configuredRate = Number(CHECKOUT_CONFIG.PROMO_CODES?.[code]);
+        if (Number.isFinite(configuredRate) && configuredRate > 0 && configuredRate < 1) return configuredRate;
+        const prefixes = Array.isArray(CHECKOUT_CONFIG.AFFILIATE_PREFIXES) ? CHECKOUT_CONFIG.AFFILIATE_PREFIXES : [];
+        if (prefixes.some(prefix => code.startsWith(prefix) && /^[A-Z0-9][A-Z0-9_-]{2,}$/.test(code.slice(prefix.length)))) return 0.30;
+        return 0;
+      }
+      function getPromoUnitPrice(listPrice, modelKey = checkoutState.model, size = checkoutState.size, code = checkoutState.appliedCode) {
+        if (code === "INSTANT5K" && ["razor", "edge"].includes(modelKey) && ["5K", "10K"].includes(size)) {
+          const specialPrices = { razor: { "5K": 24, "10K": 49 }, edge: { "5K": 35, "10K": 79 } };
+          return specialPrices[modelKey][size];
+        }
+        const rate = getPromoRate(code);
+        return rate ? Math.floor((listPrice * (100 - Math.round(rate * 100)) + 50) / 100) : listPrice;
+      }
+      function resetIneligibleSizeLockedCode() {
+        if (checkoutState.appliedCode !== "INSTANT5K" || isSizeLockedCodeEligible()) return false;
+        checkoutState.appliedCode = "KNIFE30";
+        checkoutState.referralCode = "";
+        $("#checkoutPromoCode").value = "";
+        return true;
+      }
+      function isAffiliateCode(code) {
+        const prefixes = Array.isArray(CHECKOUT_CONFIG.AFFILIATE_PREFIXES) ? CHECKOUT_CONFIG.AFFILIATE_PREFIXES : [];
+        return prefixes.some(prefix => code.startsWith(prefix) && /^[A-Z0-9][A-Z0-9_-]{2,}$/.test(code.slice(prefix.length)));
       }
       function getAccountStatus(account) {
         const status = String(account.status || account.state || "active").trim().toLowerCase();
@@ -1136,13 +1176,14 @@
           button.innerHTML = '<span class="checkout-model-check" aria-hidden="true">✓</span><span class="checkout-model-name"></span><span class="checkout-model-detail"></span><span class="checkout-model-price"></span>';
           $(".checkout-model-name", button).textContent = model.name;
           $(".checkout-model-detail", button).textContent = model.details;
-          $(".checkout-model-price", button).textContent = `${formatMoney(model.prices[checkoutState.size])} · ${checkoutState.size}`;
+          $(".checkout-model-price", button).innerHTML = `<s>${formatMoney(model.prices[checkoutState.size])}</s> ${formatMoney(getPromoUnitPrice(model.prices[checkoutState.size], key, checkoutState.size))} · ${checkoutState.size}`;
           container.append(button);
         });
       }
       function renderCheckoutSummary() {
         const model = CHECKOUT_MODELS[checkoutState.model];
         const basePrice = checkoutBasePrice();
+        const discountedBasePrice = getPromoUnitPrice(basePrice);
         const quantity = checkoutState.quantity;
         const bundleRate = Number(CHECKOUT_CONFIG.BUNDLE_DISCOUNTS?.[quantity] || 0);
         const baseSubtotal = basePrice * quantity;
@@ -1151,21 +1192,21 @@
         const subtotal = baseSubtotal + addonTotal;
         const bundleSavings = Math.round(baseSubtotal * bundleRate * 100) / 100;
         const beforeCoupon = subtotal - bundleSavings;
-        const couponSavings = Math.round(beforeCoupon * checkoutState.promoRate * 100) / 100;
+        const couponSavings = Math.round((basePrice - discountedBasePrice) * quantity * 100) / 100;
         const total = Math.max(0, Math.round((beforeCoupon - couponSavings) * 100) / 100);
         const accountValue = Number.parseInt(checkoutState.size, 10) * 1000;
-        $("#checkoutSelectedPlan").innerHTML = `<h3>${model.name} <span style="color:#858d98;font-size:9px">× ${quantity}</span></h3><p>${checkoutState.size} Account · ${checkoutState.platform} · ${model.drawdown} · 80% Profit Split</p><p style="margin-top:7px;color:#e5e7eb">Base Price: ${formatMoney(basePrice)} / account</p>`;
+        $("#checkoutSelectedPlan").innerHTML = `<h3>${model.name} <span style="color:#858d98;font-size:9px">× ${quantity}</span></h3><p>${checkoutState.size} Account · ${checkoutState.platform} · ${model.drawdown} · ${model.category === "instant" ? (["razor", "edge"].includes(checkoutState.model) ? "90%" : "80%") : "80%"} Rewards</p><p style="margin-top:7px;color:#e5e7eb">List Price: ${formatMoney(basePrice)} / account · With ${checkoutState.appliedCode}: ${formatMoney(discountedBasePrice)}</p>`;
         $("#checkoutSubtotal").textContent = formatMoney(subtotal);
         $("#checkoutBundleDiscount").textContent = `−${formatMoney(bundleSavings)}`;
         $("#checkoutSavings").textContent = bundleSavings
           ? `Save ${formatMoney(bundleSavings)} | ${formatMoney(bundleSavings / quantity)} / account`
           : "No bundle discount for one account.";
-        $("#checkoutCouponRow").hidden = !checkoutState.promoRate;
+        $("#checkoutCouponRow").hidden = !checkoutState.appliedCode;
         $("#checkoutCouponDiscount").textContent = `−${formatMoney(couponSavings)}`;
         $("#checkoutGrandTotal").textContent = formatMoney(total);
         $("#checkoutPerAccount").textContent = `${formatMoney(total / quantity)} per account`;
-        $("#checkoutAppliedPromo").hidden = !checkoutState.promoRate;
-        $("#checkoutAppliedLabel").textContent = `${checkoutState.promoCode} APPLIED`;
+        $("#checkoutAppliedPromo").hidden = !checkoutState.appliedCode;
+        $("#checkoutAppliedLabel").textContent = `${checkoutState.appliedCode} APPLIED${checkoutState.referralCode ? ` · REFERRAL ${checkoutState.referralCode}` : ""}`;
         $$("#checkoutSizes [data-checkout-size]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.checkoutSize === checkoutState.size)));
         $$("#checkoutPlatforms [data-checkout-platform]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.checkoutPlatform === checkoutState.platform)));
         $$("[data-checkout-quantity]").forEach(button => button.setAttribute("aria-pressed", String(Number(button.dataset.checkoutQuantity) === quantity)));
@@ -1217,6 +1258,11 @@
         $("#checkoutError").textContent = "";
         checkoutState.demo = false;
         $("#checkoutDemoToggle").checked = false;
+        if (checkoutState.appliedCode === "INSTANT5K" && localStorage.getItem(sizeLockedCodeStorageKey())) {
+          checkoutState.appliedCode = "KNIFE30";
+          checkoutState.referralCode = "";
+          showToast("INSTANT5K has already been used by this account. KNIFE30 has been restored.");
+        }
         setCheckoutStep(1);
         prefillCheckoutDetails();
         renderCheckoutSummary();
@@ -1305,6 +1351,8 @@
           platform: checkoutState.platform,
           quantity: checkoutState.quantity,
           total: totals.total,
+          appliedCode: checkoutState.appliedCode,
+          referralCode: checkoutState.referralCode || null,
           status: checkoutState.demo ? "Confirmed — Demo" : "Pending Crypto Confirmation",
           paymentMethod: "Crypto (USDT TRC20 / BEP20)",
           createdAt: new Date().toISOString()
@@ -1321,6 +1369,13 @@
             loadLiveData();
           } else {
             saveCheckoutOrder(order);
+          }
+          if (checkoutState.appliedCode === "INSTANT5K") {
+            try {
+              localStorage.setItem(sizeLockedCodeStorageKey(), order.id);
+            } catch (error) {
+              console.error("Could not record the INSTANT5K redemption for this browser account.", error);
+            }
           }
         } catch (error) {
           console.error("Could not place checkout order.", error);
@@ -1504,17 +1559,23 @@
           checkoutState.category = button.dataset.checkoutCategory;
           checkoutState.model = Object.keys(CHECKOUT_MODELS).find(key => CHECKOUT_MODELS[key].category === checkoutState.category);
           $$("[data-checkout-category]").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+          const reset = resetIneligibleSizeLockedCode();
           renderCheckoutSummary();
+          if (reset) showToast("INSTANT5K is only valid for one $5K or $10K Instant Razor or Edge account. KNIFE30 has been restored.");
         }));
         $("#checkoutModels").addEventListener("click", event => {
           const button = event.target.closest("[data-checkout-model]");
           if (!button) return;
           checkoutState.model = button.dataset.checkoutModel;
+          const reset = resetIneligibleSizeLockedCode();
           renderCheckoutSummary();
+          if (reset) showToast("INSTANT5K is only valid for one $5K or $10K Instant Razor or Edge account. KNIFE30 has been restored.");
         });
         $$("[data-checkout-size]").forEach(button => button.addEventListener("click", () => {
           checkoutState.size = button.dataset.checkoutSize;
+          const reset = resetIneligibleSizeLockedCode();
           renderCheckoutSummary();
+          if (reset) showToast("INSTANT5K is only valid for one $5K or $10K Instant Razor or Edge account. KNIFE30 has been restored.");
         }));
         $$("[data-checkout-platform]").forEach(button => button.addEventListener("click", () => {
           checkoutState.platform = button.dataset.checkoutPlatform;
@@ -1522,18 +1583,37 @@
         }));
         $$("[data-checkout-quantity]").forEach(button => button.addEventListener("click", () => {
           checkoutState.quantity = Number(button.dataset.checkoutQuantity);
+          const reset = resetIneligibleSizeLockedCode();
           renderCheckoutSummary();
+          if (reset) showToast("INSTANT5K is limited to one account. KNIFE30 has been restored.");
         }));
         $$("[data-checkout-addon]").forEach(input => input.addEventListener("change", renderCheckoutSummary));
         $("#checkoutApplyPromo").addEventListener("click", () => {
           const code = $("#checkoutPromoCode").value.trim().toUpperCase();
-          const rate = CHECKOUT_CONFIG.PROMO_CODES?.[code];
-          if (!code || !Number.isFinite(rate) || rate <= 0) {
+          const rate = getPromoRate(code);
+          const isMarketingCode = code === "INSTANT5K";
+          if (isMarketingCode && localStorage.getItem(sizeLockedCodeStorageKey())) {
+            checkoutState.appliedCode = "KNIFE30";
+            checkoutState.referralCode = "";
+            $("#checkoutPromoCode").value = "";
+            renderCheckoutSummary();
+            showToast("INSTANT5K has already been used by this account. KNIFE30 has been restored.");
+            return;
+          }
+          if (!code || (!isMarketingCode && rate <= 0)) {
             showToast("That discount code is not valid.");
             return;
           }
-          checkoutState.promoCode = code;
-          checkoutState.promoRate = rate;
+          if (isMarketingCode && !isSizeLockedCodeEligible()) {
+            checkoutState.appliedCode = "KNIFE30";
+            checkoutState.referralCode = "";
+            $("#checkoutPromoCode").value = "";
+            renderCheckoutSummary();
+            showToast("INSTANT5K is only valid for one $5K or $10K Instant Razor or Edge account. KNIFE30 has been restored.");
+            return;
+          }
+          checkoutState.appliedCode = code;
+          checkoutState.referralCode = isAffiliateCode(code) ? code : "";
           $("#checkoutDiscountDetails").open = false;
           renderCheckoutSummary();
         });
@@ -1543,8 +1623,8 @@
           $("#checkoutApplyPromo").click();
         });
         $("#checkoutRemovePromo").addEventListener("click", () => {
-          checkoutState.promoCode = "";
-          checkoutState.promoRate = 0;
+          checkoutState.appliedCode = "KNIFE30";
+          checkoutState.referralCode = "";
           $("#checkoutPromoCode").value = "";
           renderCheckoutSummary();
         });
