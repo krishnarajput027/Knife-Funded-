@@ -22,12 +22,16 @@
       background: #000000; color: #ffffff;
       font-family: Arial, Helvetica, sans-serif;
     }
+    .auth-shell { width: min(100%,440px); }
+    .back-home { display: inline-flex; margin: 0 0 12px 8px; color: #9ca3af; font-size: 13px; text-decoration: none; }
+    .back-home:hover { color: #d4af37; }
     .auth-card {
       width: 100%; max-width: 440px; padding: 40px 24px;
       border: 1px solid rgba(245,200,76,.2); border-radius: 28px;
       background: #0c0c0e; box-shadow: 0 10px 30px rgba(0,0,0,.5);
     }
-    .emblem { display: block; width: 72px; height: 72px; margin: 0 auto 16px; object-fit: contain; }
+    .auth-logo-link { display: block; width: 72px; height: 72px; margin: 0 auto 16px; }
+    .emblem { display: block; width: 100%; height: 100%; object-fit: contain; }
     h1 { margin: 0 0 24px; color: #ffffff; font-size: 34px; font-weight: 900; letter-spacing: .02em; line-height: 1.05; text-align: center; }
     .auth-form { animation: form-enter .2s ease both; }
     @keyframes form-enter { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
@@ -134,8 +138,10 @@
   </style>
 </head>
 <body>
+  <div class="auth-shell">
+  <a class="back-home" href="./index.html">← Back to Home</a>
   <main class="auth-card">
-    <img class="emblem" src="./logo.png" alt="" />
+    <a class="auth-logo-link" href="./index.html" aria-label="KnifeFunded home"><img class="emblem" src="./logo.png" alt="KnifeFunded" /></a>
     <h1 id="formHeading">WELCOME</h1>
 
     <form class="auth-form" id="loginForm" novalidate>
@@ -183,7 +189,7 @@
       </div>
       <div class="signup-consents">
         <label class="consent-option"><input id="termsConsent" type="checkbox" required /><span>I agree to the <a href="#" target="_blank" rel="noopener">Terms &amp; Conditions</a> <span class="consent-star">*</span></span></label>
-        <label class="consent-option"><input id="updatesConsent" type="checkbox" required /><span>I agree to receive news, updates, promotions, surveys, and other communications from KnifeFunded. <span class="consent-star">*</span></span></label>
+        <label class="consent-option"><input id="updatesConsent" type="checkbox" /><span>I agree to receive news, updates, promotions, surveys, and other communications from KnifeFunded.</span></label>
       </div>
       <p class="form-error" id="signupError" role="alert" hidden></p>
       <button class="login-button" type="submit">Sign up today</button>
@@ -207,6 +213,7 @@
       <button class="change-email" id="changeEmail" type="button">← Change email</button>
     </form>
   </main>
+  </div>
 
   <script>
     const loginForm = document.getElementById("loginForm");
@@ -228,7 +235,7 @@
       });
       const requiredInputs = [...form.querySelectorAll("input[required]")];
       let complete = requiredInputs.every(input =>
-        input.type === "checkbox" ? input.checked : input.value.trim().length > 0
+        input.type === "checkbox" ? input.checked : input.value.trim().length > 0 && input.validity.valid
       );
       const confirmPassword = [...form.querySelectorAll('input[type="password"]')]
         .find(input => /confirm/i.test(`${input.name} ${input.id}`));
@@ -334,12 +341,11 @@
       const email = document.getElementById("signupEmail").value.trim();
       const password = document.getElementById("signupPassword").value;
       const termsAccepted = document.getElementById("termsConsent").checked;
-      const updatesAccepted = document.getElementById("updatesConsent").checked;
       if (!firstName || !lastName || !email || !password.trim() ||
           !document.getElementById("signupEmail").validity.valid ||
           !document.getElementById("signupPassword").validity.valid ||
-          !termsAccepted || !updatesAccepted) {
-        signupError.textContent = "Complete every field and accept both required checkboxes.";
+          !termsAccepted) {
+        signupError.textContent = "Complete every required field and accept the Terms & Conditions.";
         signupError.hidden = false;
         return;
       }
@@ -449,6 +455,5 @@
     document.getElementById("showSignup").addEventListener("click", () => showView("signup"));
     document.getElementById("showLogin").addEventListener("click", () => showView("login"));
   </script>
-  <script src="chat-widget.js"></script>
 </body>
 </html>

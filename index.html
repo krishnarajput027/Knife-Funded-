@@ -95,7 +95,7 @@
     .drawer.open { right: 0; }
     .drawer-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
     .drawer-brand { display: flex; align-items: center; gap: 9px; color: #FFF; font-size: 18px; font-weight: 800; }
-    .drawer-brand-mark { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 8px; background: #f4c44e; color: #111; font-size: 10px; font-weight: 900; }
+    .drawer-brand-mark { display: block; width: 34px; height: 34px; flex: 0 0 34px; object-fit: contain; }
     .drawer-brand span span { color: #f4c44e; }
     .drawer-close { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid #26262a; border-radius: 10px; background: #141416; color: #FFF; font-size: 18px; }
     .drawer-links { display: flex; flex-direction: column; gap: 10px; }
@@ -655,6 +655,8 @@
     .footer-links a { padding: 4px 0; color: var(--muted); font-size: 13px; }
     .footer-links a:hover { color: var(--gold-light); }
     .footer-payments { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 22px; margin: 24px 0; color: #777780; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+    .footer-payment-method { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .footer-payment-method svg { display: block; width: 20px; height: 20px; flex: 0 0 20px; }
     .payment-mastercard { display: inline-flex; align-items: center; gap: 6px; }
     .payment-mastercard-mark { display: inline-flex; align-items: center; }
     .payment-mastercard-mark i { width: 12px; height: 12px; border: 1px solid #777780; border-radius: 50%; }
@@ -664,7 +666,9 @@
     .footer-copyright { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); color: #777780; font-size: 12px; text-align: center; }
     @media (max-width: 560px) {
       .footer-accordions { grid-template-columns: 1fr; }
-      .footer-payments { gap: 12px 18px; }
+      .footer-payments { flex-wrap: nowrap; gap: 6px; }
+      .footer-payment-method { gap: 5px; font-size: clamp(8px,3vw,10px); letter-spacing: normal; }
+      .footer-payment-method svg { width: 17px; height: 17px; flex-basis: 17px; }
     }
     @media (max-width: 767px) {
       .container { padding-right: 16px; padding-left: 16px; }
@@ -770,7 +774,7 @@
   <nav class="drawer" id="drawer">
     <div class="drawer-head">
       <a class="drawer-brand" href="#hero" onclick="goSection('hero')">
-        <span class="drawer-brand-mark" aria-hidden="true">KF</span>
+        <img class="drawer-brand-mark" src="./logo.png" alt="" />
         <span>Knife<span>Funded</span></span>
       </a>
       <button class="drawer-close" onclick="toggleDrawer(false)" aria-label="Close navigation">✕</button>
@@ -1486,7 +1490,9 @@
         </details>
       </div>
       <div class="footer-payments" aria-label="Crypto payment methods available">
-        <span>USDT · TRC-20 / ERC-20</span><span>₿ Bitcoin</span><span>USDC</span>
+        <span class="footer-payment-method"><svg viewBox="0 0 24 24" role="img" aria-label="Tether"><circle cx="12" cy="12" r="11" fill="#26A17B"/><path d="M5.5 6.5h13v3h-5v1.7c3.3.2 5.5.8 5.5 1.7 0 1-3.1 1.8-7 1.8s-7-.8-7-1.8c0-.9 2.2-1.5 5.5-1.7V9.5h-5v-3Zm6.5 5.5c-3.1 0-5 .5-5 .9s1.9.9 5 .9 5-.5 5-.9-1.9-.9-5-.9Zm-.8 2.6h1.6v3h-1.6v-3Z" fill="#fff"/></svg>USDT • TRC-20 / ERC-20</span>
+        <span class="footer-payment-method"><svg viewBox="0 0 24 24" role="img" aria-label="Bitcoin"><circle cx="12" cy="12" r="11" fill="#F7931A"/><path d="M14.7 11.2c1-.5 1.5-1.3 1.3-2.3-.2-1.3-1.3-2-3.1-2.2V4.5h-1.6v2.1h-1.2V4.5H8.5v2.2H6.7v1.7h1.2v7.2H6.7v1.7h1.8v2.2h1.6v-2.1h1.2v2.1h1.6v-2.2c2.2-.2 3.5-1.2 3.5-2.9 0-1.4-.7-2.3-1.7-2.8Zm-4.8-2.8h2.1c1.1 0 1.7.4 1.7 1.2 0 .8-.6 1.2-1.7 1.2H9.9V8.4Zm2.4 7.2H9.9v-2.5h2.4c1.2 0 1.9.4 1.9 1.2 0 .9-.7 1.3-1.9 1.3Z" fill="#fff"/></svg>Bitcoin</span>
+        <span class="footer-payment-method"><svg viewBox="0 0 24 24" role="img" aria-label="USD Coin"><circle cx="12" cy="12" r="11" fill="#2775CA"/><path d="M14.3 8.2c-.5-.6-1.3-.9-2.4-.9-1.7 0-2.8.8-2.8 2.1 0 1.2.8 1.7 2.6 2.1l.8.2c1.2.3 1.7.5 1.7 1.1 0 .7-.8 1.1-2 1.1-1.1 0-2-.4-2.6-1.1l-1.3 1.1c.7.9 1.8 1.4 3.2 1.5v1.4h1.4v-1.4c1.9-.2 3.1-1.1 3.1-2.7 0-1.3-.8-2-2.7-2.4l-.8-.2c-1.1-.2-1.6-.5-1.6-1 0-.6.6-1 1.6-1 1 0 1.7.3 2.2.9l1.6-.8ZM6.7 7.8H5.3v8.4h1.4V7.8Zm13.4 0h-1.4v8.4h1.4V7.8Z" fill="#fff"/></svg>USDC</span>
       </div>
       <p class="footer-disclaimer" id="disclaimer">Disclaimer: KnifeFunded provides access to simulated (demo) trading evaluations only. All content on this website is for informational and educational purposes and is not investment, financial, or trading advice. KnifeFunded is not a financial broker and does not accept customer deposits. Purchase fees are strictly for participation in simulated evaluations and access to the simulated trading environment. Hypothetical or simulated performance results have inherent limitations and do not represent actual trading. Past performance is not indicative of future results. Any trading decisions are solely your own responsibility.</p>
       <p class="footer-disclaimer">Registered entity: [Registered offshore entity name to be added].</p>
